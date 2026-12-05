@@ -1,0 +1,9 @@
+{
+  "name": "effect",
+  "displayName": "Effect v4",
+  "description": "Skills for writing, reviewing and testing Effect v4 TypeScript code, and for looking up the Effect API that matches the installed version instead of guessing from v3-era memory.",
+  "version": "0.1.0",
+  "author": {
+    "name": "PathAble"
+  }
+}
