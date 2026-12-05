@@ -14,7 +14,7 @@ responses, files, queues, environment, database rows, third-party callbacks.
 
 **v4 Schema is not v3 Schema.** Constructors take arrays, filters are `check(...)`, decoding functions are renamed,
 and transformations are built differently. If an example writes `Schema.Literal("a", "b")`, `Schema.Union(A, B)`,
-`Schema.filter`, `Schema.transform` or `ParseResult`, it is v3; see the `effect-v3-to-v4` skill. The full guide is
+`Schema.filter`, `Schema.transform` or `ParseResult`, it is v3: do not copy it. The full guide is
 `packages/effect/SCHEMA.md` in the Effect repository and the `/docs/v4/schema/` pages on effect.website; use the
 `effect-lookup` skill to read the section you need for your installed version. `examples.md` has worked examples
 that type-check.

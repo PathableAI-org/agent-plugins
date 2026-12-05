@@ -91,7 +91,8 @@ doc page, the compiler is right for this version.
 
 - Installed source beats everything for signatures and behaviour.
 - A guide or doc page that shows `Context.Tag`, `Effect.Service`, `Either`, `catchAll`, `Effect.fork` or
-  `@effect/platform` imports is v3. Use the `effect-v3-to-v4` skill to translate it, and do not copy it.
+  `@effect/platform` imports is v3. Do not copy it; find the v4 name in the installed source or the rename
+  map (`migration/v3-to-v4.md`, see `sources.md`).
 - The website and the repository's `main` branch can be ahead of your version. If an API exists there but not in
   your installed `src`, it is newer than your version: do not use it, and mention that an upgrade would provide it.
 - If nothing answers the question, say what you checked and what is still unknown. Do not invent an API.

@@ -9,7 +9,7 @@ you can point at the line and say what goes wrong; the project's own rules come 
 - [ ] No v3 shapes: `Context.Tag`, `Context.GenericTag`, `Effect.Tag`, `Effect.Service`, `Either`, `catchAll`,
       `catchAllCause`, `Effect.fork`, `forkDaemon`, `Effect.async`, `Layer.scoped`, `FiberRef`, `Runtime<R>`,
       `@effect/platform`, `@effect/schema`, `effect/unstable/*` paths, `Schema.Literal("a", "b")`,
-      `Schema.Union(A, B)`. See the `effect-v3-to-v4` skill.
+      `Schema.Union(A, B)`. Look up the v4 name with the `effect-lookup` skill.
 - [ ] Unstable or experimental modules are used only where the task needs them, and the summary says so.
 
 ## Types tell the truth

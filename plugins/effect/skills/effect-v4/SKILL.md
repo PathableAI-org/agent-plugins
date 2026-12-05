@@ -14,7 +14,7 @@ skill and the project differ, the project is right for that project.
 
 **Check every API.** If you are not sure an API exists in v4 with that name and signature, use the `effect-lookup`
 skill before writing it. If you see v3 shapes (`Context.Tag`, `Effect.Service`, `Either`, `catchAll`, `Effect.fork`,
-`@effect/platform` imports), use the `effect-v3-to-v4` skill. Schema has its own skill (`effect-schema`), and so do
+`@effect/platform` imports), they are v3: look up the v4 equivalent instead of using them. Schema has its own skill (`effect-schema`), and so do
 tests (`effect-testing`).
 
 `patterns.md` has a complete worked example of each section below. `review.md` is the checklist for reviewing Effect
