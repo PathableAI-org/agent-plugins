@@ -1,0 +1,23 @@
+# Scenarios
+
+Fixed questions with expected answers, answered from this skill's files alone. Run them when this skill or a core agent
+definition changes: a fresh reader answers each question from the files, quoting the sentence that decides it, and
+the answer must match. A change that alters a rule on purpose updates that scenario's expected answer in the same pull
+request. Never change an expected answer to make a scenario pass when the rule was not meant to change.
+
+| ID | Question | Expected answer |
+| --- | --- | --- |
+| O-01 | Can a profile turn off the scope reviewer for docs-only changes? | No. The code reviewer, the scope reviewer and the check pass run on every task. |
+| O-02 | The implementer replied. Can the lead commit before the check pass? | No. Commit only when the check pass reports every check passed on the exact tree committed. |
+| O-03 | Static review has one blocking finding open. Can the verifier start? | No. Observers start only once static review leaves no blocking finding open. |
+| O-04 | The lead fixed an advisory finding. Does that need a new review round? | No. It is committed after its check pass and recorded `fixed, not re-reviewed`. |
+| O-05 | The lead fixed a blocking code finding. Who reviews the fix? | The reviewer that raised it, plus any role the selection requires for the fix diff alone that has not reviewed those paths, with `since:` set. |
+| O-06 | A blocking finding is still open after round three. What happens? | The lead stops and sends the person the open findings and options. |
+| O-07 | A scope finding is open after round three. Is that a stop? | No. Scope findings are advisory and never trigger a stop by count, but each needs an answer. |
+| O-08 | The implementer skipped a file the brief named. What changes? | Its effort, one step. |
+| O-09 | The implementer at `sonnet`/`high` still fails the same way. What next? | The lead takes the task back; the stop points apply if a check still fails. |
+| O-10 | Can the lead tell the code reviewer what the change is meant to do? | No. Pass only the request fields, never a description of the change or its intent. |
+| O-11 | The repository has no `.agents/orchestration.yml`. What does the lead do? | Stop and tell the person; the skill does not guess a repository's checks, reviewers or merge policy. |
+| O-12 | A reviewer finds an unrelated defect in old code. Where does it go? | Its own issue, filed as the repository says, named in the round summary, never added to the pull request. |
+| O-13 | Profile `merge: person`. CI is green. Can the lead merge? | Only when a person asks after approving the current head. Never auto-merge. |
+| O-14 | Can a repository add a security reviewer? | Yes: an agent in `.claude/agents/`, an entry under `reviewers`, and the selection listing it. |

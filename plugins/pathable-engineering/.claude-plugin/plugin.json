@@ -1,7 +1,9 @@
 {
   "name": "pathable-engineering",
   "displayName": "PathAble engineering",
-  "description": "Shared engineering practice for PathAble repositories: how to plan verification for a change and how to judge tests and other evidence.",
-  "version": "0.1.0",
-  "author": { "name": "PathAble" }
+  "description": "Shared engineering practice for PathAble repositories: the orchestration loop that leads a task to a reviewed pull request, how to plan verification for a change, and how to judge tests and other evidence.",
+  "version": "0.2.0",
+  "author": {
+    "name": "PathAble"
+  }
 }
