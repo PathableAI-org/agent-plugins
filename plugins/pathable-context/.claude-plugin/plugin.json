@@ -1,0 +1,7 @@
+{
+  "name": "pathable-context",
+  "displayName": "PathAble context",
+  "description": "Company-level context for agents working on PathAble: read the Notion entry page, keep project facts in the project, and propose company knowledge for human review.",
+  "version": "0.1.0",
+  "author": { "name": "PathAble" }
+}

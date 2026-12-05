@@ -1,0 +1,14 @@
+{
+  "name": "pathable",
+  "description": "PathAble's Claude Code plugins for agents.",
+  "owner": {
+    "name": "PathAble"
+  },
+  "plugins": [
+    {
+      "name": "pathable-context",
+      "source": "./plugins/pathable-context",
+      "description": "Tells agents when to read PathAble's Notion entry page, how to choose project vs company memory, and how to propose (not make) edits."
+    }
+  ]
+}
