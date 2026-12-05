@@ -5,7 +5,7 @@ PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its
 | Plugin | What it gives agents |
 | --- | --- |
 | `pathable-context` | When to read PathAble's Notion entry page ("PathAble: context for agents"), how to choose between project and company memory, and how to keep company knowledge up to date. The knowledge itself lives in Notion; this plugin only holds the rules for using it. |
-| `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs) and `review-evidence` (whether a test or a pull request's evidence means anything). |
+| `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs) `review-evidence` (whether a test or a pull request's evidence means anything) and `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request), with the loop's five core subagents. |
 
 ## Rules for plugin content
 
@@ -37,6 +37,18 @@ them:
   "enabledPlugins": { "pathable-engineering@pathable": true }
 }
 ```
+
+## Use the orchestration loop in a repo
+
+Enable `pathable-engineering`, then add `.agents/orchestration.yml` to the repo. The profile names the repo's
+checks, how reviewers are selected, any extra reviewers (security, visual, UX and so on), its merge policy and its
+owning documents. `plugins/pathable-engineering/skills/orchestrate/profile.md` lists every key. The `orchestrate`
+skill stops if a repo has no profile.
+
+The code reviewer, the scope reviewer and the check pass run on every task. A repo adds reviewers through its
+profile and its own `.claude/agents/`; it cannot remove those three. When you change the skill or a core agent,
+answer the questions in `skills/orchestrate/scenarios.md` from the files alone and update an expected answer only
+when the rule changed on purpose.
 
 ## Pointer for each repo
 

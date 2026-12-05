@@ -1,0 +1,43 @@
+# Pull request
+
+Read this at [Round](SKILL.md#round) step 6.
+
+## Pull request body
+
+Use the repository's pull request template (`docs.pr-template`) and its headings. Fill each heading the template has,
+and put the **Evidence** section below in it, extended by the profile's `evidence-extras`. Paste or link the confirmed
+task so a reviewer can read what was accepted. Post no reviewer findings or records on the pull request: the Evidence
+section is where they go.
+
+Open the pull request ready for review, not draft, since all review is done.
+
+## Evidence section
+
+````markdown
+## Evidence
+
+Selection: required: code, scope, verifier (final selection output below)
+Checks: final check pass green on <short SHA>; red on base: <result, or not applicable: reason>
+Reviews: code, scope, verifier; <n> rounds
+Check passes: <short SHA> <count>, ...
+
+| Reviewer | ID   | Severity | Closure                | Summary                                       |
+| -------- | ---- | -------- | ---------------------- | --------------------------------------------- |
+| code     | CR-1 | blocking | fixed                  | Retry loop never exits on a closed connection |
+| scope    | SR-1 | advisory | justified              | Extra helper is needed by the second criterion |
+| code     | CR-2 | advisory | fixed, not re-reviewed | Misleading name on the cache key              |
+
+Claims (when the verifier ran):
+
+| Claim | Result      | Evidence                         | Limits             |
+| ----- | ----------- | -------------------------------- | ------------------ |
+| V-1   | established | Screenshot of the saved record   | Seeded data only   |
+
+Verified SHA: <full SHA, when the verifier ran>
+Step-ups: <role, round, cause, old setting → new setting; or none>
+Lead edits: <each edit you wrote yourself and why; or none>
+Stops for the person: <each stop and its answer; or none>
+````
+
+Put the final selection output in a collapsed `<details>` block under the table. Record each step-up as
+[models-and-effort.md](models-and-effort.md#stepping-up) says.
