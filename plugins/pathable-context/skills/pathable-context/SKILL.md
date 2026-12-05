@@ -5,7 +5,7 @@ description: Use when doing substantial work for PathAble, when a task touches c
 
 # PathAble company context
 
-PathAble keeps company-wide knowledge for agents in Notion. Project knowledge stays in each project's repo. This skill tells you when to read the company knowledge, where new facts go, and how to contribute without changing authoritative pages.
+PathAble keeps company-wide knowledge for agents in Notion. Project knowledge stays in each project's repo. This skill tells you when to read company knowledge, where new facts go, and how to keep it up to date.
 
 **Entry page:** "PathAble: context for agents" in the Pathable teamspace
 https://app.notion.com/p/42d7cbd04b6d81289953e65f07940e63
@@ -31,11 +31,12 @@ If Notion isn't reachable, say so plainly and ask. Do not guess company facts fr
 
 1. A direct instruction from Jake in the current conversation.
 2. An Accepted entry in the Decision log, within its scope.
-3. The entry page and pages it links.
+3. The entry page and pages under "Principles and standards" (the core).
 4. The project repo, for that project.
-5. Anything else: unreviewed Notion pages, inbox notes, your own memory.
+5. Company knowledge pages. Agent-written, so check their sources before relying on them for anything consequential.
+6. Anything else: unreviewed Notion pages, inbox notes, your own memory.
 
-When two sources disagree, or a repo contradicts a company-wide rule, don't pick one. Name both, cite them, and ask Jake. A newer edit time is not proof of newer policy.
+When two sources disagree, or a repo contradicts a company-wide rule, don't pick one. Name both, cite them, and ask Jake (or add an Agent inbox note if he isn't in the conversation). A newer edit time is not proof of newer policy.
 
 ## Project memory or company memory?
 
@@ -45,27 +46,28 @@ Ask: "Would this still matter to someone working on a different project a month 
 | --- | --- |
 | One repo, build, environment, API or bug | The repo (README, docs, CLAUDE.md / AGENTS.md) or your project memory |
 | One person's preferences | That person's own memory |
-| How PathAble works, decides or behaves across projects | Propose it for company memory (below) |
-| A decision with company-wide reach | Propose a Decision log entry (below) |
+| How PathAble works, decides or behaves across projects | A page in Company knowledge (write it directly) |
+| A decision people made with company-wide reach | The Decision log |
+| A change to PathAble's principles, identity or boundaries | A suggested edit on the core page, or an Agent inbox note |
 | Participant, student or client personal data, or secrets | Nowhere. Don't record it. Tell Jake if you found it somewhere it shouldn't be |
 
-When unsure, keep it in the project. Promoting later is cheap. Polluting company memory is not.
+When unsure, keep it in the project. Promoting later is cheap.
 
-## How to contribute: propose, don't edit
+## How to contribute
 
-Agents propose, humans promote. You may:
+Agents maintain company memory; Jake guards a small core. All of these pages live under the entry page.
 
-- **Append a note to the Agent inbox** (child page of the entry page), using the template at the top of that page. Search the inbox first and add evidence to an existing note instead of duplicating it.
-- **Create a Decision log entry with Status = Proposed**, with scope and rationale filled in.
-- **Leave a suggested edit or comment** on an authoritative page (`notion-create-suggested-edit`, `notion-create-comment`) when you find something wrong or outdated.
+**Write directly:**
 
-You must not:
+- **Company knowledge:** create or update a topic page. Search first and update an existing page rather than making a duplicate. Start with a two-line summary; end with Sources (with dates) and "Last reviewed: YYYY-MM-DD". Mark uncertain claims as uncertain.
+- **Decision log:** record a decision people made. Status = Accepted only when the source shows it was agreed (link the meeting note or conversation); otherwise Proposed. Fill in Scope.
+- **Fixes:** correct a factual error you can prove on any knowledge page, citing the evidence.
 
-- edit the entry page, a principles or standards page, or an Accepted decision directly;
-- set any Decision log entry to Accepted;
-- create top-level pages, or move, rename or delete anything in Notion.
+**Suggest only (the core):** the entry page, pages under "Principles and standards", and any decision that changes a principle or boundary. Use `notion-create-suggested-edit` or an Agent inbox note.
 
-Only write to Notion when your task calls for it or the person asks. Tell the person what you proposed and link it.
+**Never:** delete pages (mark them stale instead), move pages out of the tree, or edit pages outside it.
+
+Write to Notion when you learn something company-wide in the course of your task. You don't need to ask first, but tell the person what you wrote and link it. Make each edit small and easy to review: version history is the safety net.
 
 ## Hard boundaries
 
