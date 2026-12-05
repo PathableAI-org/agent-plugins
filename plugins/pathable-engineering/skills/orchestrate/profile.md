@@ -10,8 +10,8 @@ adds its own reviewers and checks without changing the loop. Paths in it are rel
 | `intake.input` | Yes | `task-file` or `issue`: what the loop's confirmed task is |
 | `intake.guide` | Yes | The repository file that says how to turn an argument into a confirmed task |
 | `checks.runner` | Yes | `lead` (you run the checks) or `checker` (a checker subagent runs them) |
-| `checks.command` | Yes | The command that chooses and runs, or prints, the checks for the changed paths. `{base}` is filled in |
-| `checks.routing` | No | A repository document that routes checks by path, when no command chooses them |
+| `checks.command` | One of these | The command that chooses and runs, or prints, the checks for the changed paths. `{base}` is filled in |
+| `checks.routing` | One of these | Repository documents whose tables route checks by changed path or by task property, when no command chooses them |
 | `checks.red-on-base` | No | The command that runs new or changed tests against the base, expecting red |
 | `select.command` | One of these | Prints JSON `{"required": [roles]}` for `{base}`, `{head}` and `{task}` |
 | `select.table` | One of these | A list of `{paths: [globs], roles: [roles]}` entries |

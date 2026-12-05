@@ -55,7 +55,8 @@ resumes.
 ## Check pass
 
 The profile's `checks` decides who runs the checks and how they are chosen. Never compose the list of checks by hand
-when the profile names a command that chooses them.
+when the profile names a command that chooses them. With `checks.routing` instead, take every command those documents
+route for the changed paths and the task's recorded properties, row by row, and list them in the request in order.
 
 - **`runner: lead`.** Run `checks.command` yourself on the tree you will commit, in the background with its output in
   a file, once per pass. It must run every check even after one fails.
