@@ -2,7 +2,7 @@
 
 PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its own folder under `plugins/` and gets an entry in `.claude-plugin/marketplace.json`. Today it has one plugin, `pathable-context`. Its skill tells agents when to read
 PathAble's Notion entry page ("PathAble: context for agents"), how to choose between project and company
-memory, and how to propose company knowledge for review instead of editing it.
+memory, and how to keep company knowledge up to date.
 
 The knowledge itself lives in Notion. This repo only holds the rules for using it.
 
@@ -28,8 +28,8 @@ And this to `AGENTS.md` (for Codex and other harnesses without the plugin):
 
 ```
 Company-wide context for PathAble lives in Notion: "PathAble: context for agents" in the Pathable teamspace.
-Read it before substantial work. Agents may only propose changes (Agent inbox, Proposed decisions,
-suggested edits); never edit authoritative pages. Never copy private Notion content into this repo
+Read it before substantial work. Agents may write to "Company knowledge" and the Decision log directly, but only suggest
+changes to the core (entry page, principles). Never copy private Notion content into this repo
 without human approval. If Notion isn't reachable, say so and ask instead of guessing.
 ```
 
