@@ -11,6 +11,10 @@ The code reviewer and the scope reviewer always run. Everything else runs when t
 - **`select.table`**: a list of path globs, each with the roles it requires. A role is selected when any changed path
   matches one of its globs.
 
+- **`select.task-properties`**: roles a property recorded on the task requires, such as a risk tier set on the issue.
+  Read the property from the task; never set or lower it yourself to change the selection. Raise an understated one
+  as the repository says.
+
 Never decide by hand that a role is not needed. Selection can add roles between rounds but never drops one that has
 already run on the task: a role that ran keeps reviewing what changes in its paths.
 

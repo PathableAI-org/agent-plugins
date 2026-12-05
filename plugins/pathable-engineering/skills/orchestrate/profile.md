@@ -15,6 +15,7 @@ adds its own reviewers and checks without changing the loop. Paths in it are rel
 | `checks.red-on-base` | No | The command that runs new or changed tests against the base, expecting red |
 | `select.command` | One of these | Prints JSON `{"required": [roles]}` for `{base}`, `{head}` and `{task}` |
 | `select.table` | One of these | A list of `{paths: [globs], roles: [roles]}` entries |
+| `select.task-properties` | No | Roles a recorded task property requires, such as `{property: risk tier, value: High, roles: [verifier]}`. Used with a command or table |
 | `select.predict` | No | The command for a prediction from expected paths at intake |
 | `agents` | No | Maps a core role (`implementer`, `checker`, `code-reviewer`, `scope-reviewer`, `verifier`) to a repository agent |
 | `reviewers` | No | Repository reviewers: each with `agent`, `kind` (`static` or `observer`), and optional `extra-fields`, `prepare` and `skip` |
