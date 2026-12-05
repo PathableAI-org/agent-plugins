@@ -14,6 +14,11 @@
       "name": "pathable-engineering",
       "source": "./plugins/pathable-engineering",
       "description": "Shared engineering practice: the orchestration loop with its core subagents, verification principles, planning verification for a change, property testing, design models, and reviewing tests and evidence."
+    },
+    {
+      "name": "effect",
+      "source": "./plugins/effect",
+      "description": "Effect v4 for TypeScript: how to look up the API for the installed version, write idiomatic v4 code, translate v3 code, use Schema, and test with @effect/vitest."
     }
   ]
 }
