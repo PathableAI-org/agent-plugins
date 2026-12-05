@@ -23,6 +23,9 @@ and the concrete reason (for example, the broken implementation it would still p
 - **Rewrite test.** Would it stay valid, unchanged, if the code were rewritten from scratch to the same requirements?
   If not, it is implementation evidence. That is fine for a module's contract; it is a finding when it is presented
   as proof the product works.
+- **Independent expectation.** Did the expected value come from the requirement or another source independent of the
+  code, or was it copied from what the code produced (a pasted output, a regenerated snapshot)? A copied expectation
+  encodes whatever the code does, bugs included.
 - **Can it fail?** Describe a broken product it would still pass. If that is easy, it is vacuous. Has it been seen to
   fail at least once against a deliberate, realistic break?
 - **Intent, not structure.** Does it assert the outcome the requirement names, through the interface the consumer
@@ -38,6 +41,11 @@ and the concrete reason (for example, the broken implementation it would still p
 
 - A deleted, skipped, loosened or narrowed check, or an excluded generated input, is either a change to the
   definition that a person approved, referenced as such, or a suppression. Name which.
+- Look for these signs in the diff, before reading the rest of the change: a deleted test file or fewer cases in a
+  changed one; a new `skip`, `only`, `todo` or equivalent tag; fewer assertions in a changed test; a matcher loosened
+  (an exact value replaced by "is defined" or "any"); a snapshot or fixture updated in the same change as the code it
+  checks; a branch in product code on a test-only value. Each is a finding until the change to the definition is shown
+  to be approved.
 - When tests are consolidated, the surviving evidence for each claim should be named.
 - Durable tests should not assert logs, spans, metrics or telemetry payloads. Telemetry is observed by people and
   verification agents.

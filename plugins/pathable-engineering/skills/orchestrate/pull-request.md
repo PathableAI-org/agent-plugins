@@ -34,6 +34,10 @@ Claims (when the verifier ran):
 | V-1   | established | Screenshot of the saved record   | Seeded data only   |
 
 Verified SHA: <full SHA, when the verifier ran>
+Test changes: <each deleted, skipped or loosened check and each change to protected evidence, with the person's
+answer; or none>
+New dependencies: <each package added, why, and the person's answer; or none>
+Conflicts: <each conflict the implementer reported and how it was settled; or none>
 Step-ups: <role, round, cause, old setting → new setting; or none>
 Lead edits: <each edit you wrote yourself and why; or none>
 Stops for the person: <each stop and its answer; or none>
