@@ -21,7 +21,9 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    tests to stand in for missing ones.
 2. **Write each claim as consumer, claim, meaningful violation.** Who depends on the behaviour, what they rely on,
    under which conditions, and what a real violation would look like. State the conditions as carefully as the
-   outcome.
+   outcome. Give each claim its expected observation, the concrete value or state, taken from the requirement and not
+   from existing code. Settle an ambiguous claim with the person now: an implementer working against an ambiguous
+   check is the case most likely to bend the check instead of meeting it.
 3. **Choose the observation and channel.** Pick the interface the consumer depends on: accessible roles, names and
    states for users; requests and responses for API clients; the packed artifact for package consumers;
    requirement-level telemetry for operators. Pick the channel that can actually observe the fact. A build does not
@@ -49,6 +51,8 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 7. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not.
 8. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
 9. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
+10. **Name the protected evidence.** List the existing tests, fixtures, snapshots and scenarios that encode accepted
+    behaviour this change must keep. They, and the confirmed claims, change only by a person's decision.
 
 ## Output
 
@@ -57,9 +61,9 @@ A short table the person can approve before implementation, in the repository's 
 | Claim | Meaningful violation | Observation | Channel | Kind | Limits |
 | ----- | -------------------- | ----------- | ------- | ---- | ------ |
 
-Follow it with: what is at risk and how it will be checked, what is deliberately not checked and why, and any gaps in
-the definition. Keep the plan proportionate. A one-line fix needs one or two rows, not a matrix; there is no required
-count of happy, edge and error cases.
+Follow it with: the protected evidence, what is at risk and how it will be checked, what is deliberately not checked
+and why, and any gaps in the definition. Keep the plan proportionate. A one-line fix needs one or two rows, not a
+matrix; there is no required count of happy, edge and error cases.
 
 ## Do not
 

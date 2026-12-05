@@ -18,13 +18,17 @@ field is missing or a SHA is not in the repository, reply with that and stop.
 
 ## Work
 
-1. Read the repository's verification harness and its evidence channels: `docs.verification-harness` and
+1. **Expect before you look.** Before you read the diff or the code, write down for each claim, from the task and the
+   claim text alone, what you expect to observe if it holds and what a meaningful violation would show. Do not revise an
+   expectation after reading the code. If the code makes you think a claim is wrong or ambiguous, report that under
+   Open as a question about the claim; never adjust the expectation to fit what the code does.
+2. Read the repository's verification harness and its evidence channels: `docs.verification-harness` and
    `docs.evidence-channels` in `.agents/orchestration.yml`. The repository's channel names and commands win.
-2. Build or reach the head in your own worktree or through the running app the request names. Never start or stop a
+3. Build or reach the head in your own worktree or through the running app the request names. Never start or stop a
    shared app unless the harness tells you to.
-3. Observe each claim through the channel it names. Use the `review-evidence` skill to judge whether what you observed
-   would fail for a meaningful violation of the claim.
-4. Report each claim `established`, `failed` or `not observed`, with the evidence its channel names. A head that does
+4. Observe each claim through the channel it names. Use the `review-evidence` skill to judge whether what you observed
+   would fail for a meaningful violation of the claim, and compare it with the expectation you wrote in step 1.
+5. Report each claim `established`, `failed` or `not observed`, with the evidence its channel names. A head that does
    not build is a failed claim. On a repeat round with `since`, re-establish only what the change since then could
    affect, and say which claims you carried forward.
 
@@ -37,6 +41,7 @@ Never edit source, commit, push or post. Write only to your scratchpad. Report a
 ```text
 claims:
   - id: <claim number>
+    expected: <what you wrote in step 1, before reading the code>
     result: established | failed | not observed
     evidence: <what you observed, through which channel>
     limits: <what the observation does not cover, or none>

@@ -36,6 +36,9 @@ before anything is built.
   add one to the pull request's scope.
 - **No suppressions.** Never disable or loosen a lint, type, test or accessibility check to get green. Never skip or
   quarantine a test.
+- **The oracle comes first.** The confirmed claims and the protected evidence are fixed before anything is built. Only
+  the person changes what they mean. A loop that retries until green rewards whatever gets it green, so make the honest
+  route the cheapest: answer a conflict the implementer reports, never press it for a passing run.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
 
 ## Roles
@@ -58,8 +61,9 @@ Models and effort: [models-and-effort.md](models-and-effort.md).
 ## Start
 
 1. **Intake.** Follow the profile's `intake`. The result is a task with an outcome, scope, exclusions, acceptance
-   criteria and, when a verifier may run, numbered claims. Draft claims with the `plan-verification` skill, using the
-   repository's evidence channels (`docs.evidence-channels`). Never build on scope the person has not confirmed. If
+   criteria, the protected evidence and, when a verifier may run, numbered claims, each with its expected observation.
+   Draft claims and protected evidence with the `plan-verification` skill, using the repository's evidence channels
+   (`docs.evidence-channels`). Never build on scope the person has not confirmed. If
    you wrote or drafted any of it, stop once for the person's confirmation.
 2. **Size.** If the task is larger than the profile's `size-limit`, stop and propose a split.
 3. **Branch.** Resume an existing pull request or branch for the task, or branch from the current default branch as
@@ -107,6 +111,10 @@ Stop, send the person the open findings or question and your options, and wait, 
   rounds from the first round that observer ran);
 - a blocking finding's fix needs a design trade-off or sets two documented rules against each other (stop when it first
   appears, instead of trying fixes round by round);
+- the implementer reports a conflict between a test, fixture, claim or protected item and the task, and settling it
+  would change the confirmed definition;
+- the diff deletes, skips or loosens an existing check, changes protected evidence or adds a dependency, and the person
+  has not answered it;
 - a check still fails after the implementer reached the top of [the ladder](models-and-effort.md#the-ladder) and you
   took the task back;
 - a subagent fails or hits a usage limit twice running;

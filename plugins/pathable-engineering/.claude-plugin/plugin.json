@@ -2,7 +2,7 @@
   "name": "pathable-engineering",
   "displayName": "PathAble engineering",
   "description": "Shared engineering practice for PathAble repositories: the orchestration loop that leads a task to a reviewed pull request, how to plan verification for a change, when and how to write property tests, when and how to model a design, and how to judge tests and other evidence.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "author": {
     "name": "PathAble"
   }

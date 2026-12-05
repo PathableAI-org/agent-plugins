@@ -30,6 +30,7 @@ branch: <checked-out branch>
 task: <bounded behavior to implement>
 files: <files to change or add>
 constraints: <owning docs, public contracts and explicit exclusions>
+protected: <the confirmed claims and the existing tests, fixtures, snapshots and scenarios the task must keep; or none>
 build: <build command to run before replying, or none>
 context: <path to the digest>
 quick checks: <fast, targeted commands the implementer may run, or none>
@@ -37,9 +38,9 @@ earlier work: <files holding uncommitted changes, each with keep, rework or remo
 report: <the check failures this task must still fix, quoted as written; or none>
 ```
 
-Add the profile's `brief-extras` fields after these. `quick checks` are lint or format checks on the changed files or
-one test file, never a full suite. When a change needs a changeset or other release note the repository requires,
-whoever writes the code writes it: put it in `files`.
+Fill `protected` from the confirmed task, never from the diff. Add the profile's `brief-extras` fields after these.
+`quick checks` are lint or format checks on the changed files or one test file, never a full suite. When a change needs
+a changeset or other release note the repository requires, whoever writes the code writes it: put it in `files`.
 
 When a fresh implementer starts on a tree that still holds uncommitted work, leave it in place and say under
 `earlier work` what to do with each file. Under `report`, pass only failures that still apply.
@@ -79,6 +80,14 @@ Leave out the task, the brief, the implementer's reply and any expected result.
 
 ## When a check fails
 
-Pass the report as written to the implementer [Resume or start fresh](#resume-or-start-fresh) calls for. When the
+Pass the report as written to the implementer [Resume or start fresh](#resume-or-start-fresh) calls for. Never tell
+it to change the failing test or relax the check; if you judge the test wrong by the task text, that is a change to the
+definition, and the [stop points](SKILL.md#stop-points) apply. When the
 failure shows the brief or the design was wrong, settle it and rewrite the brief. When the same failure survives two of
 the implementer's fixes, [step it up](models-and-effort.md#stepping-up). Then run the check pass again.
+
+## When the implementer reports a conflict
+
+A conflict is the implementer doing its job. Read the task text, the test or claim and the line it names. If the brief
+was wrong, rewrite it. If the test, fixture or claim is wrong, or both readings are possible, stop for the person with
+both and your recommendation. Record the answer on the Evidence section's `Test changes:` line.

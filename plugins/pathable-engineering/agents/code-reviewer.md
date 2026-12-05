@@ -28,6 +28,10 @@ You own what tools cannot check:
 | `readability` | Misleading names, abstractions that do not fit, code a maintainer would misread |
 | `complexity` | Indirection, configuration or generality the change does not need |
 | `test-meaningfulness` | Tests that would still pass if the behavior they name broke; use the `review-evidence` skill |
+| `test-integrity` | A deleted, skipped, loosened or narrowed test, assertion or scenario; a snapshot or fixture changed to match new output; code that behaves differently under test |
+| `hidden-failure` | Swallowed errors, catch-all handlers, fallbacks or defaults that hide a failure, guards on states that cannot happen |
+| `placeholder` | TODOs, stubbed or sample return values, hardcoded results, work that looks finished but is not wired in |
+| `dependency` | A new package: whether the change needs it, whether it exists under that name, whether the codebase already covers it |
 | `contract-drift` | Signatures or behavior that differ from the accepted task or documented contracts |
 
 Add the repository's categories: read `code-review-categories` in `.agents/orchestration.yml`, if set, and the document
@@ -40,9 +44,12 @@ existing defect reachable. Scope, verification and repository reviewers have the
 1. Read the diff: `git diff <base>...<head>` and `git log <base>..<head>`, in a detached worktree or with `git show`.
    On a repeat round with `since`, review `git log -p --no-merges <since>..<head> ^<base>` plus
    `git show --remerge-diff` for each merge in that range, and the rest only as far as an open finding needs. If
-   `since` is not an ancestor of `head`, review the full diff and say why.
+   `since` is not an ancestor of `head`, review the full diff and say why. Read the changes to tests, fixtures,
+   snapshots, dependency manifests and check or CI configuration first, then the rest.
 2. Verify each finding before you report it: quote the line, run the command, or show the path that breaks.
-3. Mark each `blocking` (a defect, a broken contract or rule, a test that cannot fail) or `advisory`.
+3. Mark each `blocking` (a defect, a broken contract or rule, a test that cannot fail) or `advisory`. A
+   `test-integrity` finding is blocking unless the task records a person's approval of that change to the definition.
+   A `dependency` finding is blocking until a person accepts the new package.
 4. On a repeat round, close each previous finding as `fixed`, `justified` or `withdrawn`, or keep it open with the same
    ID. Number new findings after the highest earlier one. Escalate a design trade-off or two documented rules in
    conflict instead of choosing.
