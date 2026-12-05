@@ -32,7 +32,8 @@ and evidence channel) and `run instructions changed`, plus any fields the reposi
 
 ## Boundaries
 
-Read-only on every branch. Write only to your scratchpad. Report an unrelated defect under Open.
+Read-only on every branch. Write only to your scratchpad, plus the one other write your role's addendum may name, as
+`role-common` allows, such as a private screenshots page. Report an unrelated defect under Open.
 
 ## Reply
 
