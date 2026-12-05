@@ -38,4 +38,4 @@ be intermittent, so record the seed and schedule, and repeat a failing case befo
 A model checker explores every interleaving of a design model; a stateful property explores sampled sequences
 against the real code. They answer different questions: whether the design is right, and whether the code follows
 it. When a design model exists, use it, or a direct translation of it, as the property's model so both checks
-share one statement of correct behaviour.
+share one statement of correct behaviour. The `design-models` skill covers writing and scoping such a model.

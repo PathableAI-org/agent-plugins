@@ -55,6 +55,13 @@ and the concrete reason (for example, the broken implementation it would still p
 - Where several examples check one rule over a broad input space, ask whether a property should replace or join
   them; the `property-testing` skill says when one fits.
 
+## Design models
+
+- A model's result is presented as evidence about the design, not the code, with its method (simulation, exhaustive
+  check, bounded check, proof), its constants or step bound and what the model leaves out.
+- Every outcome the model's properties depend on is shown to be reachable, and a planted design bug has been seen to
+  break a property. Otherwise a pass may be vacuous. The `design-models` skill says what each method proves.
+
 ## A pull request's evidence as a whole
 
 - Does it overstate? Separate planned from executed, partial from full, substitute from observed, and installed

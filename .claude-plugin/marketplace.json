@@ -13,7 +13,7 @@
     {
       "name": "pathable-engineering",
       "source": "./plugins/pathable-engineering",
-      "description": "Shared engineering practice: the orchestration loop with its core subagents, verification principles, planning verification for a change, property testing, and reviewing tests and evidence."
+      "description": "Shared engineering practice: the orchestration loop with its core subagents, verification principles, planning verification for a change, property testing, design models, and reviewing tests and evidence."
     }
   ]
 }

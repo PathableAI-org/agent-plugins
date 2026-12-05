@@ -156,7 +156,8 @@ of them does.
   stateful rather than waiting for examples to miss a defect.
 - Design models checked across every interleaving suit protocols whose risk is in the design itself, such as
   concurrent actors, retries or distributed state. They are the heaviest technique: reach for them when that risk is
-  real, not in advance.
+  real, not in advance. A checked model is evidence about the design, within its bounds, not about the code; the
+  `design-models` skill covers when one pays and what a pass proves.
 
 A technique the team likes is not a reason to use it. Adding a tool or layer must answer a current need.
 
