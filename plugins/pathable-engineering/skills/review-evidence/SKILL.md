@@ -1,0 +1,61 @@
+---
+name: review-evidence
+description: Use when writing, changing, deleting or reviewing a test, property, BDD scenario or other verification evidence, or when judging whether a pull request's evidence supports what it claims.
+---
+
+# Review evidence
+
+A check is worth having only when it would fail for a meaningful violation of a part of the product's definition, and
+it is presented as what it is. Use these questions on your own tests as you write them and on anyone else's when you
+review. For the reasoning behind them, use the `verification-principles` skill.
+
+**The repository wins.** If the repository has its own test-review checklist, evidence channels, traceability
+convention (requirement IDs in test names, scenario tags) or claim format, apply it too and use its terms. These
+questions add to it; they do not replace it.
+
+Each question below should end in either "fine" or a finding. Report findings with the check, the question it fails,
+and the concrete reason (for example, the broken implementation it would still pass).
+
+## Every check
+
+- **Traced.** Which requirement part, acceptance criterion or claim does it support? A requirement ID on a test
+  records which requirement it serves; it does not establish the whole requirement.
+- **Rewrite test.** Would it stay valid, unchanged, if the code were rewritten from scratch to the same requirements?
+  If not, it is implementation evidence. That is fine for a module's contract; it is a finding when it is presented
+  as proof the product works.
+- **Can it fail?** Describe a broken product it would still pass. If that is easy, it is vacuous. Has it been seen to
+  fail at least once against a deliberate, realistic break?
+- **Intent, not structure.** Does it assert the outcome the requirement names, through the interface the consumer
+  uses (accessible roles and names, HTTP responses, the published artifact), rather than private helpers, DOM
+  ancestry or which internal API was called?
+- **Right boundary.** Does it observe at the boundary responsible for the claim, through a channel that can see the
+  fact? Does it duplicate an observation another layer already makes, without a distinct reason?
+- **Stable.** Could it fail intermittently? A flaky conformance check is a defect to fix, not noise to retry past.
+- **Worth keeping.** Does it protect a continuing claim future implementations must keep, or was it scaffolding for
+  this change that should not become permanent?
+
+## Changes to existing evidence
+
+- A deleted, skipped, loosened or narrowed check, or an excluded generated input, is either a change to the
+  definition that a person approved, referenced as such, or a suppression. Name which.
+- When tests are consolidated, the surviving evidence for each claim should be named.
+- Durable tests should not assert logs, spans, metrics or telemetry payloads. Telemetry is observed by people and
+  verification agents.
+
+## Properties and generated inputs
+
+- The rule is named and stated without restating the implementation.
+- The input domain is explicit and reaches the meaningful boundaries.
+- The expected answer is independent: not derived by copying the code under test, and a model does not delegate its
+  decisions to the system under test.
+- A plausible broken implementation would fail it. "Does not throw" is only useful when totality is the contract.
+- A failure can be replayed.
+
+## A pull request's evidence as a whole
+
+- Does it overstate? Separate planned from executed, partial from full, substitute from observed, and installed
+  monitoring from evidence that the monitoring works.
+- Does every claim the change makes have evidence, and every gap a mention?
+- Is anything presented as conformance that is really implementation evidence, without a person's recorded
+  decision to accept it as a substitute?
+- The number of tests, or coverage, is never the argument.

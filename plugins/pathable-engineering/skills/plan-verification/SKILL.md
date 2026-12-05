@@ -1,0 +1,60 @@
+---
+name: plan-verification
+description: Use before implementing a change, or when writing acceptance criteria or verification claims, to decide what evidence would show the change meets its requirements and what the change puts at risk.
+---
+
+# Plan verification for a change
+
+Confidence in a change comes from checks against the product's definition (its accepted requirements), not from the
+amount of testing. Conformance evidence shows the product meets its definition. Implementation evidence shows a
+module keeps its contract. Both are useful; only the first establishes the product. For the reasoning behind these
+steps, use the `verification-principles` skill.
+
+**The repository wins.** If the repository has its own verification guidance (an evidence-channel list, a claim
+format, risk tiers, a verification plan section in its requirements), find it first and use its names, formats and
+commands. These steps supply the judgment; the repository supplies the vocabulary.
+
+## Steps
+
+1. **Find the definition.** Locate the requirements, acceptance criteria or issue scope the change touches. If none
+   exist, or a part cannot be checked, report the gap to the person. Do not invent requirements, and do not write
+   tests to stand in for missing ones.
+2. **Write each claim as consumer, claim, meaningful violation.** Who depends on the behaviour, what they rely on,
+   under which conditions, and what a real violation would look like. State the conditions as carefully as the
+   outcome.
+3. **Choose the observation and channel.** Pick the interface the consumer depends on: accessible roles, names and
+   states for users; requests and responses for API clients; the packed artifact for package consumers;
+   requirement-level telemetry for operators. Pick the channel that can actually observe the fact. A build does not
+   prove keyboard behaviour, a DOM snapshot does not prove rendering, and a source diff does not prove the published
+   artifact.
+4. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
+   requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by
+   a person's recorded decision.
+5. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
+   Your belief about what it affects may add checks, never remove them. A change to something everything depends on
+   puts everything at risk. Say what you are not checking and why.
+6. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not.
+7. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
+8. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
+
+## Output
+
+A short table the person can approve before implementation, in the repository's claim format if it has one:
+
+| Claim | Meaningful violation | Observation | Channel | Kind | Limits |
+| ----- | -------------------- | ----------- | ------- | ---- | ------ |
+
+Follow it with: what is at risk and how it will be checked, what is deliberately not checked and why, and any gaps in
+the definition. Keep the plan proportionate. A one-line fix needs one or two rows, not a matrix; there is no required
+count of happy, edge and error cases.
+
+## Do not
+
+- Count tests, or aim for coverage, as the measure of the plan.
+- Plan durable tests that assert logs, spans or other telemetry. Telemetry is observed, not tested.
+- Weaken, skip or delete an existing check to make room for the change unless a person approved a change to the
+  definition. Otherwise it is a suppression.
+- Plan behaviour that users could reach before it is finished. Keep it out of reach, or order the steps so each
+  leaves a coherent product.
+
+When the plan is written, the `review-evidence` skill is the check on the tests that implement it.

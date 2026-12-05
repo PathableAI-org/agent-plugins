@@ -1,0 +1,7 @@
+{
+  "name": "pathable-engineering",
+  "displayName": "PathAble engineering",
+  "description": "Shared engineering practice for PathAble repositories: how to plan verification for a change and how to judge tests and other evidence.",
+  "version": "0.1.0",
+  "author": { "name": "PathAble" }
+}
