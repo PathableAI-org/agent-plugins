@@ -27,15 +27,27 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    requirement-level telemetry for operators. Pick the channel that can actually observe the fact. A build does not
    prove keyboard behaviour, a DOM snapshot does not prove rendering, and a source diff does not prove the published
    artifact.
-4. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
+4. **Choose the technique.** Decide how the cases are chosen, from cheapest to heaviest:
+   - **Examples** when the claim names specific decisions or cases.
+   - **Generated inputs** when the claim's conditions describe a set ("any valid date", "every tenant", "for all
+     amounts"), the code converts between forms, there is an independent answer to compare against (an old version,
+     a simpler implementation, a model), or the input space is large or awkward. Examples only sample such a claim.
+   - **Generated sequences of operations** when the claim is about a stateful contract: what holds after any order of
+     creates, updates, deletes or events.
+   - **A design model checked across every interleaving** when the risk is in a protocol's design itself, such as
+     concurrent actors, retries or distributed state, before or beside the code.
+
+   For the two generated techniques, use the `property-testing` skill. Say in the observation which technique each
+   claim uses, and keep named examples beside a property for the decisions it would hide.
+5. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
    requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by
    a person's recorded decision.
-5. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
+6. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
    Your belief about what it affects may add checks, never remove them. A change to something everything depends on
    puts everything at risk. Say what you are not checking and why.
-6. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not.
-7. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
-8. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
+7. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not.
+8. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
+9. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
 
 ## Output
 

@@ -147,13 +147,16 @@ of them does.
 ## Choose techniques for fit, not preference
 
 - Generated inputs (property-based tests) keep the author's assumptions from choosing the cases. They are worth most
-  where the input space is broad and the rule can be stated without restating the implementation, which mostly means
-  pure logic.
+  where the input space is broad and the rule can be stated without restating the implementation. That includes
+  effectful code tested through its public interface, not only pure logic.
 - Generators are code to maintain. When they cost more than the behaviour they check, examples are better evidence.
   Examples also communicate named decisions that properties hide.
-- Heavier techniques, such as generated action sequences or design models checked across interleavings, suit
-  protocols whose risk is in the order of events. Reach for them when cheaper evidence has missed defects, not in
-  advance.
+- Generated sequences of operations, checked against a simple model, suit any component with a stateful contract.
+  Comparison with a model is among the most effective ways to find wrong answers, so plan it when the contract is
+  stateful rather than waiting for examples to miss a defect.
+- Design models checked across every interleaving suit protocols whose risk is in the design itself, such as
+  concurrent actors, retries or distributed state. They are the heaviest technique: reach for them when that risk is
+  real, not in advance.
 
 A technique the team likes is not a reason to use it. Adding a tool or layer must answer a current need.
 

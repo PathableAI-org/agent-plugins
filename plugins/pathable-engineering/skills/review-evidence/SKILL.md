@@ -49,7 +49,11 @@ and the concrete reason (for example, the broken implementation it would still p
 - The expected answer is independent: not derived by copying the code under test, and a model does not delegate its
   decisions to the system under test.
 - A plausible broken implementation would fail it. "Does not throw" is only useful when totality is the contract.
+- Valid inputs are generated directly, not mostly filtered out, and someone has looked at the distribution of
+  generated cases: the interesting branches are reached, not only trivial inputs.
 - A failure can be replayed.
+- Where several examples check one rule over a broad input space, ask whether a property should replace or join
+  them; the `property-testing` skill says when one fits.
 
 ## A pull request's evidence as a whole
 
