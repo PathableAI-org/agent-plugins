@@ -46,19 +46,8 @@ Add these per role:
 
 ## Findings format
 
-Every reviewer replies with:
-
-```text
-closures: <for each previous finding: id, closed | still open, one line why>
-findings:
-  - id: <role prefix and number, such as CR-3>
-    severity: blocking | advisory
-    category: <the reviewer's category>
-    location: <path:line, story, fixture or claim number>
-    finding: <what is wrong, in one or two sentences>
-    evidence: <the command, quote or observation that shows it>
-escalation: <a design trade-off or a conflict between documented rules, or none>
-```
+Every reviewer replies in the findings format of the `role-common` skill
+([its Findings section](../role-common/SKILL.md#findings)), then its [core marker](SKILL.md#roles).
 
 Scope findings are always advisory. A verifier reports each claim as `established`, `failed` or `not observed`, with
 its evidence; a failed or unobserved claim is a blocking finding.

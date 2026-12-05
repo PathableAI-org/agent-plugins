@@ -20,4 +20,10 @@ request. Never change an expected answer to make a scenario pass when the rule w
 | O-11 | The repository has no `.agents/orchestration.yml`. What does the lead do? | Stop and tell the person; the skill does not guess a repository's checks, reviewers or merge policy. |
 | O-12 | A reviewer finds an unrelated defect in old code. Where does it go? | Its own issue, filed as the repository says, named in the round summary, never added to the pull request. |
 | O-13 | Profile `merge: person`. CI is green. Can the lead merge? | Only when a person asks after approving the current head. Never auto-merge. |
-| O-14 | Can a repository add a security reviewer? | Yes: an agent in `.claude/agents/`, an entry under `reviewers`, and the selection listing it. |
+| O-14 | Can a repository add a security reviewer? | Yes: an agent in `.claude/agents/` (which may preload `role-common`), an entry under `reviewers`, and the selection listing it. |
+| O-15 | A repository needs two extra code-review categories. Does it copy the code reviewer agent? | No. It writes them in an addendum named as `roles.code-reviewer.addendum`; the plugin's agent reads it beside the role skill. |
+| O-16 | A repository's implementer must run with a hook. What does it do? | Writes its own agent, named as `roles.implementer.agent`, that preloads `role-common` and `role-implementer` and holds only the additions. |
+| O-17 | An addendum tells the implementer to drop the `Conflicts` reply line. What happens? | The implementer keeps it: an addendum may not remove a core reply line or loosen a rule, and the stricter rule wins. |
+| O-18 | A code reviewer's reply has no `core:` line. What does the lead do? | Not use it, and start the role once more; a second reply without the marker is a stop. |
+| O-19 | Can a profile point the code reviewer at a page in `docs/` written for people? | No. Files a profile names are agent guidance; agents read human documentation only when a task or a person asks. |
+| O-20 | The profile still maps the code reviewer through the old `agents` key, and its reply has no `core:` line. Is that a stop? | No. It is a legacy copy: the lead skips the marker check and says each round that the role runs without the current core rules. |

@@ -1,7 +1,11 @@
 # Orchestration profile
 
 Each repository that uses this skill keeps one profile at `.agents/orchestration.yml`. The profile is how a repository
-adds its own reviewers and checks without changing the loop. Paths in it are relative to the repository root.
+adds its own reviewers and checks, and extends the core roles, without changing the loop. Paths in it are relative to
+the repository root.
+
+Every file a profile names is read by agents, so point it at guidance written for agents, such as files under
+`.agents/`, not at documentation written for people. Agents read human documentation only when a task or a person asks.
 
 ## Keys
 
@@ -17,11 +21,13 @@ adds its own reviewers and checks without changing the loop. Paths in it are rel
 | `select.table` | One of these | A list of `{paths: [globs], roles: [roles]}` entries |
 | `select.task-properties` | No | Roles a recorded task property requires, such as `{property: risk tier, value: High, roles: [verifier]}`. Used with a command or table |
 | `select.predict` | No | The command for a prediction from expected paths at intake |
-| `agents` | No | Maps a core role (`implementer`, `checker`, `code-reviewer`, `scope-reviewer`, `verifier`) to a repository agent |
+| `roles.<role>.addendum` | No | A file of repository rules a core role (`implementer`, `checker`, `code-reviewer`, `scope-reviewer`, `verifier`) reads beside its role skill. See [Extending a core role](#extending-a-core-role) |
+| `roles.<role>.agent` | No | A repository agent that plays a core role in place of the plugin's agent. It preloads the same role skills |
+| `agents` | No | Deprecated: the same as `roles.<role>.agent` for each role it maps. Still read; removed in a later minor version |
 | `reviewers` | No | Repository reviewers: each with `agent`, `kind` (`static` or `observer`), and optional `extra-fields`, `prepare` and `skip` |
 | `request-extras` | No | Extra request fields for a core role, by role |
 | `brief-extras` | No | Extra implementer brief fields |
-| `code-review-categories` | No | A repository document listing code-review categories beyond the shared ones |
+| `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
 | `models` | No | Overrides a role's model and effort |
 | `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head) or `routine-self-merge` |
 | `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine |
@@ -38,13 +44,48 @@ A profile adds to the loop. It cannot:
 - remove the code reviewer, the scope reviewer or the check pass;
 - let anything be pushed before the loop is clean;
 - loosen a [stop point](SKILL.md#stop-points) or the [rules every loop keeps](SKILL.md#rules-every-loop-keeps);
-- let a subagent post, commit or push.
+- let a subagent post, commit or push;
+- replace a core role with an agent that does not preload that role's skills, or loosen a role's rules through an
+  addendum.
+
+## Extending a core role
+
+The core roles' rules live in this plugin's role skills (`role-common` and one skill per role), so a change to them
+reaches every repository with no copying. A repository extends a role in one of two ways, and never by copying a
+role's rules into its own files.
+
+1. **Addendum, the default.** Write the repository's rules for the role in one file, such as
+   `.agents/roles/code-reviewer.md`, and name it as `roles.<role>.addendum`. The plugin's agent plays the role and
+   reads the file. Use it for extra review categories, boundaries, input fields, reply lines and the repository's
+   owning files.
+2. **Own agent, only when frontmatter must differ.** Plugin agents ignore `hooks`, `mcpServers` and `permissionMode`,
+   and their tools, model and effort are fixed. When a role needs one of those to differ, write an agent in the
+   repository's `.claude/agents/` and name it as `roles.<role>.agent`. Its frontmatter preloads the role skills:
+
+   ```yaml
+   skills:
+     - pathable-engineering:role-common
+     - pathable-engineering:role-code-reviewer
+   ```
+
+   Its body holds only the additions, as an addendum would. Keep `Skill` in its `tools`, or tell it in its body to
+   stop when the role skills are not in its context. An addendum can still be named beside it.
+
+An addendum or a repository agent may add input fields, categories, boundaries, reply lines and owning files, and may
+make a rule stricter. It may not remove a core input field or reply line, drop a category, loosen a boundary or change
+the [core marker](SKILL.md#roles). Write rules in the addendum itself: state each rule rather than sending the agent to
+documentation written for people, and leave the reasons to that documentation.
+
+Fields an addendum adds still reach the role only through `request-extras` or `brief-extras`, which tell the lead to
+send them.
 
 ## Adding a reviewer
 
 1. Write the agent definition in the repository's `.claude/agents/`. It is read-only, accepts the
    [common request fields](review.md#requests) plus its `extra-fields`, and replies in the
-   [findings format](review.md#findings-format).
+   [findings format](review.md#findings-format) with a core marker. Preload `pathable-engineering:role-common` in its
+   `skills` to get the shared input rules, boundaries, findings format and marker, and set its own scope and
+   `core: role-common` marker in its body.
 2. Add it under `reviewers` with its `kind`. A **static** reviewer reads the diff beside the code and scope reviewers.
    An **observer** looks at the built or running head, after static review is clean.
 3. Make the selection list it: add it to what `select.command` can print, or add a `select.table` entry.
@@ -68,6 +109,12 @@ checks:
   red-on-base: node scripts/red-on-base.mjs --base {base}
 select:
   command: node scripts/select-reviewers.mjs --base {base} --head {head}
+roles:
+  code-reviewer:
+    addendum: .agents/roles/code-reviewer.md
+  implementer:
+    agent: implementer
+    addendum: .agents/roles/implementer.md
 reviewers:
   - agent: visual-reviewer
     kind: observer
@@ -75,11 +122,11 @@ reviewers:
     prepare: node scripts/visual-capture.mjs --base {base} --head {head} --classify
     skip: 3
 merge: routine-self-merge
-merge-rules: docs/engineering/git-workflow.md#merge-timing
+merge-rules: .agents/git-workflow.md#merge-timing
 size-limit: one reviewable pull request
 docs:
-  git-workflow: docs/engineering/git-workflow.md
+  git-workflow: .agents/git-workflow.md
   pr-template: .github/pull_request_template.md
-  verification-harness: docs/engineering/verification-harness.md
-  evidence-channels: docs/engineering/verification-harness.md
+  verification-harness: .agents/verification-harness.md
+  evidence-channels: .agents/verification-harness.md
 ```

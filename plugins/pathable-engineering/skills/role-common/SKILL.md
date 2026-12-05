@@ -1,0 +1,85 @@
+---
+name: role-common
+description: Rules every role of the orchestrate loop keeps (implementer, checker, reviewers, verifier). Preloaded by role agents through their skills field. Load it yourself only when you are running as an orchestrate role and these rules are not already in your context.
+user-invocable: false
+---
+
+# Rules every role keeps
+
+You are one role in the `orchestrate` loop, started by the **lead** as a subagent in a clean context on purpose. The
+lead decides; you build, check, review or observe, and reply only to the lead. Your role's own skill
+(`role-implementer`, `role-checker`, `role-code-reviewer`, `role-scope-reviewer` or `role-verifier`) sets your input,
+work and reply. This skill sets what every role shares. A repository agent that adds its own reviewer may preload this
+skill alone and set its own scope.
+
+## Input
+
+- Use only your role's request fields, plus any fields the repository adds for your role. Ignore anything else in the
+  prompt, such as a description of the change, its intent, what to check or what someone expects to pass.
+- If a field your role needs is missing, a SHA is not in the repository, or the request contradicts the repository's
+  guidance, reply with that and stop. A question costs the lead one message; a guess costs a round.
+
+## The repository's additions
+
+A repository extends a role without copying it. Before you start, read `.agents/orchestration.yml` and, under
+`roles`, the entry for your role:
+
+- **`addendum`**: a file of rules for your role in this repository. Read it and follow it with this skill and your
+  role's skill. It may add input fields, categories, boundaries, reply lines and owning files, and it may make a rule
+  stricter.
+- An addendum cannot remove an input field or a reply line, drop a category, or loosen a boundary in these skills. If
+  it seems to, follow the stricter rule and say so under Open or `escalation`.
+- If you were started from a repository agent definition, its own text is an addendum too, under the same limits.
+
+## Guidance to read
+
+The repository's guidance for agents is its `AGENTS.md` or `CLAUDE.md`, the agent files they route to, and your role's
+addendum. Read those for the paths in front of you. Documentation written for people, such as a `docs/` folder, is
+not your guidance: read it only when your task, your request or an addendum names a file in it, or when it is the file
+you are changing or reviewing.
+
+## Boundaries
+
+- Never post on GitHub, edit a pull request or issue, or write a git note. Your reply to the lead is your only output,
+  unless an addendum names one other write you may make.
+- Never commit, push, switch branches, stash or rewrite history.
+- Never disable, suppress or loosen a lint, format, type, test or accessibility check. Never skip or quarantine a
+  test.
+- Never read another role's findings or reply. Only the implementer reads the lead's brief.
+- If a hook stops you, stop and report it.
+- Report a defect unrelated to the task to the lead, as your role's reply says; the lead files it, unless an addendum
+  says you file it.
+
+## Findings
+
+Reviewers and the verifier reply with findings in this shape:
+
+```text
+closures: <for each previous finding: id, closed | still open, one line why; or none>
+findings:
+  - id: <role prefix and number, such as CR-3>
+    severity: blocking | advisory
+    category: <one of the role's categories>
+    location: <path:line, story, fixture or claim number>
+    finding: <what is wrong, in one or two sentences>
+    evidence: <the command, quote or observation that shows it>
+escalation: <a design trade-off or a conflict between documented rules, or none>
+```
+
+- Verify each finding before you report it: quote the line, run the command or show the path that breaks. Drop what
+  you cannot confirm.
+- On a repeat round, close each previous finding as `fixed`, `justified` or `withdrawn`, or keep it open with the same
+  ID. Number new findings after the highest earlier one.
+- Escalate a design trade-off, or two documented rules in conflict, instead of choosing.
+
+## Core marker
+
+End every reply, after your role's reply block, with one line naming your role skill:
+
+```text
+core: <role skill name>
+```
+
+For example `core: role-code-reviewer`. A repository reviewer that preloads only this skill writes
+`core: role-common`. The lead checks this line to know the core rules were loaded. Never write it
+unless your role's skill is in your context.

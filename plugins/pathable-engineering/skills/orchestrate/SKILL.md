@@ -52,9 +52,19 @@ before anything is built.
 | Verifier | When selected | Observer | `pathable-engineering:verifier` |
 | Repository reviewers | When selected | Static or observer | As the profile's `reviewers` names them |
 
-The profile's `agents` map may replace a core role's agent with a repository agent. A replacement takes the same
-request fields and replies in the same [findings format](review.md#findings-format). The code reviewer, the scope
-reviewer and the check pass run on every task; no profile removes them.
+Each core role's rules live in a role skill (`role-implementer`, `role-checker`, `role-code-reviewer`,
+`role-scope-reviewer`, `role-verifier`) plus `role-common`, which every role agent preloads. That keeps the rules in
+this plugin while a repository extends a role through its profile's `roles` entry
+([profile.md](profile.md#extending-a-core-role)): an `addendum` of extra rules the role reads, and, only when it needs
+different tools, hooks, MCP servers or permission mode, its own `agent` that preloads the same role skills. Either
+way the role takes the same request fields, plus any the profile adds, and replies in the same format. The code
+reviewer, the scope reviewer and the check pass run on every task; no profile removes them.
+
+**Core marker.** Every core role's reply ends with `core: <role skill>`, such as `core: role-code-reviewer`. When a
+reply lacks it, or names another role's skill, the core rules were not loaded: do not use the reply. Start that role
+once more; if the marker is missing again, stop. A role played by an agent mapped through the deprecated `agents` key
+is a legacy copy that may not preload the role skills: skip the marker check for it, and say in each round summary
+that it runs without the current core rules.
 
 Models and effort: [models-and-effort.md](models-and-effort.md).
 
@@ -117,7 +127,7 @@ Stop, send the person the open findings or question and your options, and wait, 
   has not answered it;
 - a check still fails after the implementer reached the top of [the ladder](models-and-effort.md#the-ladder) and you
   took the task back;
-- a subagent fails or hits a usage limit twice running;
+- a subagent fails or hits a usage limit twice running, or replies twice running without its core marker;
 - the pull request is ready and the profile's `merge` needs a person;
 - any extra stop point in the profile's `stop-points`.
 
