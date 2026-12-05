@@ -5,7 +5,7 @@ PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its
 | Plugin | What it gives agents |
 | --- | --- |
 | `pathable-context` | When to read PathAble's Notion entry page ("PathAble: context for agents"), how to choose between project and company memory, and how to keep company knowledge up to date. The knowledge itself lives in Notion; this plugin only holds the rules for using it. |
-| `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs), `property-testing` (when a rule should be checked over generated inputs or operation sequences, and how), `design-models` (when a design is worth a formal model checked across every interleaving, how to scope it and what a pass proves), `review-evidence` (whether a test or a pull request's evidence means anything) and `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request), with the loop's five core subagents. |
+| `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs), `property-testing` (when a rule should be checked over generated inputs or operation sequences, and how), `design-models` (when a design is worth a formal model checked across every interleaving, how to scope it and what a pass proves), `review-evidence` (whether a test or a pull request's evidence means anything) and `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request), with the loop's five core subagents and the role skills (`role-common` plus one per role) that hold their rules. |
 | `effect` | Skills for Effect v4 TypeScript code: `effect-lookup` (finding the API that matches the installed version: the package's own agent guide, examples and source, the Effect repository at the matching tag, effect.website and the language-service CLI), `effect-v4` (idioms, worked patterns and a review checklist), `effect-schema` and `effect-testing`. Examples are type-checked against the Effect version named in each file. |
 
 ## Rules for plugin content
@@ -47,7 +47,9 @@ owning documents. `plugins/pathable-engineering/skills/orchestrate/profile.md` l
 skill stops if a repo has no profile.
 
 The code reviewer, the scope reviewer and the check pass run on every task. A repo adds reviewers through its
-profile and its own `.claude/agents/`; it cannot remove those three. When you change the skill or a core agent,
+profile and its own `.claude/agents/`; it cannot remove those three. A repo extends a core role without copying it:
+an addendum file named under `roles` in the profile, or, when the role needs different tools, hooks or permissions,
+its own agent that preloads the plugin's role skills. The core rules stay in the role skills here. When you change the skill or a core agent,
 answer the questions in `skills/orchestrate/scenarios.md` from the files alone and update an expected answer only
 when the rule changed on purpose.
 
