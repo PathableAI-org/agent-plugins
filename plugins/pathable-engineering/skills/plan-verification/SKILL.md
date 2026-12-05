@@ -37,7 +37,8 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    - **A design model checked across every interleaving** when the risk is in a protocol's design itself, such as
      concurrent actors, retries or distributed state, before or beside the code.
 
-   For the two generated techniques, use the `property-testing` skill. Say in the observation which technique each
+   For the two generated techniques, use the `property-testing` skill; for a design model, use the `design-models`
+   skill. Say in the observation which technique each
    claim uses, and keep named examples beside a property for the decisions it would hide.
 5. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
    requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by

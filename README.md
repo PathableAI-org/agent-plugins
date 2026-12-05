@@ -5,7 +5,7 @@ PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its
 | Plugin | What it gives agents |
 | --- | --- |
 | `pathable-context` | When to read PathAble's Notion entry page ("PathAble: context for agents"), how to choose between project and company memory, and how to keep company knowledge up to date. The knowledge itself lives in Notion; this plugin only holds the rules for using it. |
-| `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs), `property-testing` (when a rule should be checked over generated inputs or operation sequences, and how), `review-evidence` (whether a test or a pull request's evidence means anything) and `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request), with the loop's five core subagents. |
+| `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs), `property-testing` (when a rule should be checked over generated inputs or operation sequences, and how), `design-models` (when a design is worth a formal model checked across every interleaving, how to scope it and what a pass proves), `review-evidence` (whether a test or a pull request's evidence means anything) and `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request), with the loop's five core subagents. |
 
 ## Rules for plugin content
 
