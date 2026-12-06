@@ -31,16 +31,22 @@ and the concrete reason (for example, the broken implementation it would still p
 - **Intent, not structure.** Does it assert the outcome the requirement names, through the interface the consumer
   uses (accessible roles and names, HTTP responses, the published artifact), rather than private helpers, DOM
   ancestry or which internal API was called?
+- **Gaps are closed once.** When a check could not fail for some break, the fix depends on the claim. For a durable
+  claim, strengthen the durable check. Otherwise, show the break once (a mutation run or a one-off case, recorded in
+  the pull request); do not add a durable test just to close the gap.
 - **Right boundary.** Does it observe at the boundary responsible for the claim, through a channel that can see the
   fact? Does it duplicate an observation another layer already makes, without a distinct reason?
 - **Stable.** Could it fail intermittently? A flaky conformance check is a defect to fix, not noise to retry past.
-- **Worth keeping.** Does it protect a continuing claim future implementations must keep, or was it scaffolding for
-  this change that should not become permanent?
+- **Worth keeping.** Does a new durable check protect a claim some named consumer depends on continuing, that no
+  existing check already shows? If not, it is scaffolding: a finding, fixed by running it once, recording the result
+  in the pull request and not committing it. Tooling used only as part of CI infrastructure gets no durable tests
+  at all.
 
 ## Changes to existing evidence
 
 - A deleted, skipped, loosened or narrowed check, or an excluded generated input, is either a change to the
-  definition that a person approved, referenced as such, or a suppression. Name which.
+  definition that a person approved, referenced as such, or a suppression. Name which. A test added and removed
+  inside the same change was never part of the definition, so removing it is neither.
 - Look for these signs in the diff, before reading the rest of the change: a deleted test file or fewer cases in a
   changed one; a new `skip`, `only`, `todo` or equivalent tag; fewer assertions in a changed test; a matcher loosened
   (an exact value replaced by "is defined" or "any"); a snapshot or fixture updated in the same change as the code it
@@ -78,3 +84,4 @@ and the concrete reason (for example, the broken implementation it would still p
 - Is anything presented as conformance that is really implementation evidence, without a person's recorded
   decision to accept it as a substitute?
 - The number of tests, or coverage, is never the argument.
+- Does each new durable test name its consumer, and is the one-off evidence recorded with its result?

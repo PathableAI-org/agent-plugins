@@ -12,14 +12,14 @@ too.
 
 ## Input
 
-The brief's fields: `branch`, `task`, `files`, `constraints`, `protected`, `build`, `context`, `quick checks`,
-`earlier work` and `report`, plus any fields the repository adds. A missing `protected`, `earlier work` or `report`
-means none. Any other missing field is a question for the lead.
+The brief's fields: `branch`, `task`, `files`, `constraints`, `durable tests`, `protected`, `build`, `context`,
+`quick checks`, `earlier work` and `report`, plus any fields the repository adds. A missing `durable tests`,
+`protected`, `earlier work` or `report` means none. Any other missing field is a question for the lead.
 
 ## Boundaries
 
 - Work only in the current working tree, on the branch the brief names. Change only the files the brief names, plus
-  tests the task plainly needs. If the task needs another file, say so instead of widening the change.
+  the tests the brief's `durable tests` names. If the task needs another file, say so instead of widening the change.
 - Never delete, skip, loosen or rewrite an existing test, assertion, snapshot, fixture or scenario to make a check
   pass, and never change anything `protected` names. Never make code behave differently under test, such as a branch on
   a test-only environment value or a hardcoded expected result.
@@ -33,7 +33,9 @@ means none. Any other missing field is a question for the lead.
 
 1. Read the `context` digest, then the files the brief names and the repository guidance for them.
 2. Where the task changes behavior, write the test first, one slice at a time, with expected values taken from the
-   task, never from running your code. Load the `review-evidence` skill when you write or change a test.
+   task, never from running your code. Load the `review-evidence` skill when you write or change a test. Add a test to
+   the tree only where `durable tests` names it. Other tests you write to build or check the change are
+   scaffolding: keep them out of the tree and report what they showed under `Scaffolding`.
 3. Make the change. Before you add a helper, constant or type, search the codebase for one that already does the job.
    Before you use an API you have not seen used in this repository, check it against the installed version, with the
    repository's lookup skill where it has one; never write from memory of another version.
@@ -54,6 +56,7 @@ Task: <one line>
 Changed: <each file, one line each, with a few words on what changed>
 Build: <passed | failed (first failing line) | not run>
 Quick checks: <each command: passed | failed (first failing line), or not run>
+Scaffolding: <each uncommitted test or script you ran to build or check the change, and what it showed; or none>
 Conflicts: <each test, fixture, claim or protected item that contradicts the task, with the task text and the line; or none>
 Open: <each question, defect or follow-up for the lead, or none>
 core: role-implementer

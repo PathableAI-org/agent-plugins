@@ -87,6 +87,25 @@ A check adds confidence only when all of these hold:
 The number of checks is not a measure of confidence. One check that meets all four is worth more than many that do
 not. Coverage can point to unexplored code; it cannot say whether the assertions protect anything.
 
+## Durable checks and one-off evidence
+
+Evidence has two lifetimes. A **durable check** stays in the repository and gates every later change. It encodes a
+claim that future implementations must keep, so it belongs there only when an identifiable consumer depends on that
+claim continuing, and no existing check already shows it. **One-off evidence** shows that this change did what it set
+out to do: a comparison of old and new output, a mutation run, a characterization test, a scratch script. It runs
+once, its result goes in the pull request, and it is not committed.
+
+Writing a test is now cheap. Maintaining it, reading it and being constrained by it are not. A durable suite is the
+set of things the product has decided to remember, not every test anyone wrote. So:
+
+- Decide the lifetime of each piece of evidence when it is planned, not when it is already written.
+- Default to one-off. A durable check needs a named consumer and the claim it protects.
+- Tooling used only as part of CI infrastructure (check scripts, CI helpers, generators a check runs) gets no
+  durable tests. Its consumer is the check that runs it, and a break shows up as
+  that check failing or as a wrong result someone reads. Verify a change to it with one-off evidence.
+- Deleting a check that was never a claim (scaffolding, or a test added and removed inside one change) is not a
+  suppression. Deleting a durable check is a change to the definition, as below.
+
 ## Runtime: the failsafe
 
 Some deviations only appear in production: real traffic, real timing, real configuration. Telemetry is how the

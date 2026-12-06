@@ -27,3 +27,6 @@ request. Never change an expected answer to make a scenario pass when the rule w
 | O-18 | A code reviewer's reply has no `core:` line. What does the lead do? | Not use it, and start the role once more; a second reply without the marker is a stop. |
 | O-19 | Can a profile point the code reviewer at a page in `docs/` written for people? | No. Files a profile names are agent guidance; agents read human documentation only when a task or a person asks. |
 | O-20 | The profile still maps the code reviewer through the old `agents` key, and its reply has no `core:` line. Is that a stop? | No. It is a legacy copy: the lead skips the marker check and says each round that the role runs without the current core rules. |
+| O-21 | The task changes a script used only as part of CI infrastructure. Does the plan include durable tests for it? | No. Tooling used only as part of CI infrastructure gets one-off evidence, recorded in the pull request, never durable tests. |
+| O-22 | A test added earlier on this branch is removed before merge. Is that a `test-integrity` finding? | No. A test added and removed inside the same change was never part of the definition. |
+| O-23 | A new test could not fail for one break, and its claim is not durable. What does the code reviewer ask for? | The break shown once and recorded in the pull request, not a new durable test. |

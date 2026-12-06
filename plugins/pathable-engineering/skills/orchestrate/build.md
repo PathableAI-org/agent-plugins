@@ -30,6 +30,7 @@ branch: <checked-out branch>
 task: <bounded behavior to implement>
 files: <files to change or add>
 constraints: <owning docs, public contracts and explicit exclusions>
+durable tests: <the tests the confirmed task marks durable, each with the claim it protects; or none>
 protected: <the confirmed claims and the existing tests, fixtures, snapshots and scenarios the task must keep; or none>
 build: <build command to run before replying, or none>
 context: <path to the digest>
@@ -38,8 +39,8 @@ earlier work: <files holding uncommitted changes, each with keep, rework or remo
 report: <the check failures this task must still fix, quoted as written; or none>
 ```
 
-Fill `protected` from the confirmed task, never from the diff. Add the profile's `brief-extras` fields after these.
-`quick checks` are lint or format checks on the changed files or one test file, never a full suite. When a change needs
+Fill `durable tests` and `protected` from the confirmed task, never from the diff. Add the profile's `brief-extras`
+fields after these. `quick checks` are lint or format checks on the changed files or one test file, never a full suite. When a change needs
 a changeset or other release note the repository requires, whoever writes the code writes it: put it in `files`.
 
 When a fresh implementer starts on a tree that still holds uncommitted work, leave it in place and say under
