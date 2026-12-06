@@ -42,24 +42,31 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    For the two generated techniques, use the `property-testing` skill; for a design model, use the `design-models`
    skill. Say in the observation which technique each
    claim uses, and keep named examples beside a property for the decisions it would hide.
-5. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
+5. **Decide durable or one-off.** For each claim, say whether its check stays in the repository or runs once with its
+   result in the pull request. Make it durable only when you can name the consumer that depends on the claim
+   continuing, and no existing check already shows it. Default to one-off. Tooling used only as part of CI
+   infrastructure (check scripts, CI helpers, generators a check runs) gets one-off evidence, never durable tests.
+   Comparing old and new output, a mutation run or a scratch script is often the strongest evidence for a change and
+   needs no permanent test. Ask the person about durable tests as their own question, never inside a batch, and
+   recommend one-off unless a consumer is named.
+6. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
    requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by
    a person's recorded decision.
-6. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
+7. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
    Your belief about what it affects may add checks, never remove them. A change to something everything depends on
    puts everything at risk. Say what you are not checking and why.
-7. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not.
-8. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
-9. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
-10. **Name the protected evidence.** List the existing tests, fixtures, snapshots and scenarios that encode accepted
+8. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not.
+9. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
+10. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
+11. **Name the protected evidence.** List the existing tests, fixtures, snapshots and scenarios that encode accepted
     behaviour this change must keep. They, and the confirmed claims, change only by a person's decision.
 
 ## Output
 
 A short table the person can approve before implementation, in the repository's claim format if it has one:
 
-| Claim | Meaningful violation | Observation | Channel | Kind | Limits |
-| ----- | -------------------- | ----------- | ------- | ---- | ------ |
+| Claim | Meaningful violation | Observation | Channel | Kind | Lifetime | Limits |
+| ----- | -------------------- | ----------- | ------- | ---- | -------- | ------ |
 
 Follow it with: the protected evidence, what is at risk and how it will be checked, what is deliberately not checked
 and why, and any gaps in the definition. Keep the plan proportionate. A one-line fix needs one or two rows, not a
@@ -68,6 +75,8 @@ matrix; there is no required count of happy, edge and error cases.
 ## Do not
 
 - Count tests, or aim for coverage, as the measure of the plan.
+- Plan a durable test because code exists, because a layer exists or because a branch is uncovered. A durable test
+  needs a consumer who depends on its claim.
 - Plan durable tests that assert logs, spans or other telemetry. Telemetry is observed, not tested.
 - Weaken, skip or delete an existing check to make room for the change unless a person approved a change to the
   definition. Otherwise it is a suppression.

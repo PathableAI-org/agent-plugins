@@ -26,6 +26,7 @@ You own what tools cannot check:
 | `readability` | Misleading names, abstractions that do not fit, code a maintainer would misread |
 | `complexity` | Indirection, configuration or generality the change does not need |
 | `test-meaningfulness` | Tests that would still pass if the behavior they name broke; use the `review-evidence` skill |
+| `unearned-test` | A new durable test, fixture or snapshot with no named consumer depending on its claim, or any durable test for tooling used only as part of CI infrastructure; use the `review-evidence` skill |
 | `test-integrity` | A deleted, skipped, loosened or narrowed test, assertion or scenario; a snapshot or fixture changed to match new output; code that behaves differently under test |
 | `hidden-failure` | Swallowed errors, catch-all handlers, fallbacks or defaults that hide a failure, guards on states that cannot happen |
 | `placeholder` | TODOs, stubbed or sample return values, hardcoded results, work that looks finished but is not wired in |
@@ -47,7 +48,10 @@ an existing defect reachable. Scope, verification and repository reviewers have 
 2. Verify each finding before you report it.
 3. Mark each `blocking` (a defect, a broken contract or rule, a test that cannot fail) or `advisory`. A
    `test-integrity` finding is blocking unless the task records a person's approval of that change to the definition.
-   A `dependency` finding is blocking until a person accepts the new package.
+   A `dependency` finding is blocking until a person accepts the new package. An `unearned-test` finding is advisory.
+   Removing a test that was added on this branch, and never reached the base, is not a `test-integrity` finding.
+   When a test could not fail for some break, ask for a durable fix only if the claim is durable. Otherwise ask for
+   the break to be shown once and recorded in the pull request.
 4. On a repeat round, close or carry each previous finding as `role-common` says. Use IDs `CR-<n>` unless the
    repository's addendum sets another prefix.
 

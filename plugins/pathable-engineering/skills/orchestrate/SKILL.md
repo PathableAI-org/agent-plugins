@@ -72,6 +72,9 @@ Models and effort: [models-and-effort.md](models-and-effort.md).
 
 1. **Intake.** Follow the profile's `intake`. The result is a task with an outcome, scope, exclusions, acceptance
    criteria, the protected evidence and, when a verifier may run, numbered claims, each with its expected observation.
+   Mark the evidence for each criterion durable (committed, gating later changes, with its consumer) or one-off
+   (run once, result in the pull request). Default to one-off, and never plan durable tests for tooling used only as
+   part of CI infrastructure.
    Draft claims and protected evidence with the `plan-verification` skill, using the repository's evidence channels
    (`docs.evidence-channels`). Never build on scope the person has not confirmed. If
    you wrote or drafted any of it, stop once for the person's confirmation.
