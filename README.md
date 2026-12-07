@@ -6,6 +6,7 @@ PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its
 | --- | --- |
 | `pathable-context` | When to read PathAble's Notion entry page ("PathAble: context for agents"), how to choose between project and company memory, and how to keep company knowledge up to date. The knowledge itself lives in Notion; this plugin only holds the rules for using it. |
 | `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs), `property-testing` (when a rule should be checked over generated inputs or operation sequences, and how), `design-models` (when a design is worth a formal model checked across every interleaving, how to scope it and what a pass proves), `review-evidence` (whether a test or a pull request's evidence means anything), `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request), with the loop's five core subagents and the role skills (`role-common` plus one per role) that hold their rules, the planning skills `grilling`, `grill-me`, `grill-with-docs` and `domain-modeling` (planning by interview and sharpening a repository's vocabulary), and `drift-review` (finding slow drift in one area of a repository). |
+| `formal-specs` | Planning a feature as a checked spec before development: `write-spec` (the workflow a person runs: grill, draft claims, settle terms, write the spec files, check, resolve counterexamples, review, open the pull request), `spec-writing` (the style guide: parts of a spec, claim shapes, evidence tables, literate Alloy and Quint, what each part becomes in code, a worked example), `spec-check` (run order, witnesses, planted bugs, what a result proves), `alloy-lang` (Alloy 6 reference), and the clean-context `spec-checker` and `spec-reviewer` agents. Depends on `pathable-engineering` and on `quint-llm-kit` from Informal's marketplace. |
 | `effect` | Skills for Effect v4 TypeScript code: `effect-lookup` (finding the API that matches the installed version: the package's own agent guide, examples and source, the Effect repository at the matching tag, effect.website and the language-service CLI), `effect-v4` (idioms, worked patterns and a review checklist), `effect-schema` and `effect-testing`. Examples are type-checked against the Effect version named in each file. |
 
 ## Rules for plugin content
@@ -66,6 +67,26 @@ context only and the label policy. `plugins/pathable-engineering/skills/drift-re
 sections. The skill stops if a repo has no drift file.
 
 Plugin skills are invoked with the plugin prefix, for example `/pathable-engineering:grill-me`.
+
+## Use the spec workflow in a repo
+
+`formal-specs` depends on two plugins, which install with it: `pathable-engineering` from this marketplace and
+`quint-llm-kit` from Informal's `quint-llm-kit` marketplace. This marketplace allows that one cross-marketplace
+dependency, but the `quint-llm-kit` marketplace still has to be added, or `formal-specs` installs and then fails to
+load:
+
+```sh
+claude plugin marketplace add quint-co/quint-llm-kit
+claude plugin install formal-specs@pathable
+```
+
+On claude.ai, enable `pathable-engineering` and `quint-llm-kit` beside `formal-specs`. `quint-llm-kit` has no release
+tags, so the dependency is unpinned and follows its current release.
+
+Then add a `## Specs` section to `.agents/planning.md` (where specs go, the requirements and glossary they cite, the
+claim ID format, check commands and tools in use), and optionally a `### Spec` plan under `## Plans` to seed grilling.
+`plugins/pathable-engineering/skills/grilling/planning-file.md` lists the fields. Run `/formal-specs:write-spec`. The
+checks need Java 17 or later for Alloy, Go for `lmt`, and the Quint CLI.
 
 ## Pointer for each repo
 

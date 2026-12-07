@@ -1,0 +1,71 @@
+---
+name: spec-check
+description: Use when checking a spec's Alloy or Quint files, or judging what a spec check proved - typecheck, witnesses, invariants and assertions, a planted bug per invariant, exhaustive versus sampled results and how to report them. Applies to spec files written with spec-writing.
+---
+
+# Checking a spec
+
+A spec check is worth something only if it could have failed. This skill is the run order, the guards against a pass
+that proves nothing and the report format. It extends the "Guard against a pass that proves nothing" and "What a result
+proves" parts of `design-models` to Alloy and evidence tables; read those for the reasoning.
+
+**The repository wins.** Use the check commands the planning file's `## Specs` section names. Otherwise use the tools'
+standard commands below. `alloy-lang` and `quint-lang` hold the command details.
+
+## Run order
+
+Run the steps in order for every spec file you were given. Run all of them even after one fails, and report each.
+
+1. **Extract and typecheck.** Tangle each literate Quint file with `lmt` and typecheck every `.qnt` it writes. Run each
+   literate Alloy file; a syntax or type error stops Alloy before any command runs.
+2. **Witnesses.** Every outcome that matters must be reachable: an Alloy `run` that is satisfiable (SAT), or a Quint
+   witness reached in at least one trace. In Quint 0.35 and later a witness is an `observation` definition, and
+   `quint run` reports how many traces reached it; older versions use `--witnesses`. A witness that finds nothing means the model may be empty or
+   over-constrained, and every check that passes over it is in doubt.
+3. **Claims.** Run every Alloy `check` and every Quint invariant that cites a claim. An Alloy `check` passes when it is
+   unsatisfiable (UNSAT: no counterexample within the scope) and fails when it is SAT. A Quint invariant passes when no
+   trace violates it.
+4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
+   confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
+   add a shortcut stage to an evidence table. A check no realistic bug breaks is vacuous: report it.
+5. **Clean up.** Delete the scratch copies. Leave the spec files exactly as you found them.
+
+## Exhaustive or sampled
+
+Say which method every result came from. The method sets what a pass means:
+
+| Method | A pass means |
+| --- | --- |
+| Alloy `check ... for N` | No counterexample exists up to N atoms of each signature, and within the integer bit width |
+| Quint `run` (random simulation) | No violation in the traces sampled. It proves nothing |
+| Quint `verify` (bounded model checking) | Every behaviour up to the step bound satisfies it, for these constants |
+| Quint `verify --inductive-invariant` | It holds for behaviours of any length, for these constants |
+
+Prefer an exhaustive method once a model settles. When only simulation could run, say so, give the sample count and
+step bound, and never call the result a proof.
+
+## When a check fails
+
+A failure comes with a counterexample. Read it before changing anything, and describe it in domain words: "two
+members both saw 9:00 free, then both saved a booking". Then it is a question for the person, with these options:
+
+- **Change the design**, and record the decision in the spec with the trace that forced it.
+- **Add a missing fact or guard** the real system has, and write down why it holds.
+- **Correct the claim**, if the claim itself was wrong.
+
+Never add a guard, shrink a scope, drop an invariant or reword a claim to make a check pass without that choice.
+
+## Report
+
+```text
+Files: <each spec file, and each .qnt it tangled to>
+Typecheck: <passed | failed, with the first error>
+Witnesses:
+  - <run or witness name> (<claim IDs or outcome>): found | not found, with the trace count for a Quint witness
+Claims:
+  - <claim ID> <check name>: passed | failed — <method and bounds: "Alloy for 4", "simulated 5000 x 10 steps", "verify 12 steps">
+    <for a failure, the counterexample in domain words, then the raw trace or instance>
+Planted bugs:
+  - <claim ID> <bug planted>: caught by <check> | not caught
+Not run: <anything you could not run and why, or none>
+```
