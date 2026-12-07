@@ -60,7 +60,8 @@ last block whose closing fence has none. The `.qnt` files are build output: neve
 by hand, and don't commit them unless the repository says to. A file can tangle several targets, such as a model and its
 tests (`quint bookingTest.qnt +=`).
 
-A block's prose sits right before it and says what the block means in domain words, with the claim IDs it holds.
+A block's prose sits right before it and says, in domain words, how the block encodes the claims it holds, by ID. The
+claim's sentence stays in the claim map.
 
 ## Headers and names
 

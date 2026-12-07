@@ -6,8 +6,9 @@ names the spec root. Everything below is relative to it.
 
 ## Shapes
 
-**Small project, or the first feature.** One feature folder holds everything, as in [example.md](example.md). Move a
-model out to the shared level the first time a second feature needs it, not before.
+**Small project, or the first feature.** One feature folder holds everything but the pipeline, as in
+[example.md](example.md). There is only ever one pipeline, so it sits at the spec root from the first feature. Move a
+domain or behaviour model out to the shared level the first time a second feature needs it, not before.
 
 **Larger project.** Shared models sit at the spec root, grouped by what they describe. Feature folders hold only what
 is theirs.
@@ -25,7 +26,7 @@ is theirs.
     server.md          imports components/session
   features/
     booking/
-      README.md        claim map, decisions, limits for this feature
+      README.md        claim map and limits for this feature
       rules.md         properties and named examples
       booking.md       only a model no other feature needs
 ```
@@ -42,8 +43,9 @@ thing is described in one place.
   section of the root README). A feature claim that depends on a shared claim cites it by ID.
 - **Feature folders reference, never redefine.** A feature's claim map may point at a check in a shared file as the
   file that holds a claim, when the shared model already checks it.
-- **One pipeline.** The evidence table covers every entry point of the system. A feature adds rows to it, in the same
-  pull request as the feature's spec, and the whole table is checked again.
+- **One pipeline.** The evidence table covers every entry point of the system and sits at the spec root from the first
+  feature. A feature adds rows to it, in the same pull request as the feature's spec, and the whole table is checked
+  again.
 - **Composition is explicit.** Each behaviour model's header says which models it imports and what it assumes of them,
   and what it guarantees to its importers. Review holds the two sides to each other.
 - **Grow by splitting, not by nesting deeper.** When a shared file answers two questions, split it in two at the same

@@ -16,7 +16,8 @@ spec, element by element. This table is the mapping. Use the repository's own co
 | Quint invariant | A check on traces replayed against the running code, or a model-based property test |
 | Rule property | A property test against a simple reference |
 | Named example | An example test |
-| Decision | A constraint or structure in code that enforces it, cited in the pull request |
+| Decision table | A function with one case per row, an example test per row, and a property test per intent claim |
+| Reason beside a row, fact or action | The constraint or structure in code that makes it true, such as one transaction for a check and its write |
 
 ## Rules
 
