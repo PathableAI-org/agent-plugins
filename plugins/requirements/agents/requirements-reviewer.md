@@ -27,7 +27,8 @@ Work through the `requirement-writing` review checklist for each file, then:
 
 - **Overlap:** search the whole active tree under `root` for duplicates and conflicts, and the retired folder for ID
   reuse, supersession and dependencies on retired requirements.
-- **Changes to accepted requirements:** compare with `base` (`git diff <base> -- <file>`). Name each changed
+- **Changes to accepted requirements:** run `git diff -M --name-status <base>` with no path filter, so a move or a
+  retirement shows as a rename with its old path, then diff each file against its old path. Name each changed
   obligation, the dependents it affects, and evidence that cites the ID and may no longer hold (search the repository
   for the ID).
 - **Waivers:** a recorded human waiver of a verification plan is respected, not re-flagged. A waiver with no

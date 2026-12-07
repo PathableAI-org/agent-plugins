@@ -13,8 +13,8 @@
 ## Discovery
 
 The file system is the index; keep no separate list of requirements. Before writing, search the whole active tree for
-overlapping obligations, conflicts and prerequisites, not just the area you expect to own it. Skip the templates, the
-guide for people and the folders the planning file marks as context. Include the retired folder when checking IDs,
+overlapping obligations, conflicts and prerequisites, not just the area you expect to own it. Skip templates,
+documentation written for people and the folders the planning file marks to skip. Include the retired folder when checking IDs,
 supersession and dependencies.
 
 ## Dependencies

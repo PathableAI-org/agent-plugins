@@ -51,5 +51,18 @@ Report the requirement IDs and the default-branch revision used, what each piece
 and the results actually run. Tell apart planned evidence from executed evidence, a discovery or dry run from a real
 run, and installed monitoring from monitoring shown to work. Never invent a result.
 
+## Review
+
+When you have written or changed evidence that cites a requirement, start the `requirements:acceptance-reviewer` agent
+with only these fields, never your reasoning or what you expect:
+
+```text
+acceptance-reviewer
+files: <the evidence files you wrote or changed, as paths>
+ids: <the requirement IDs they cite>
+```
+
+Answer each finding with a fix or a reason before you report the evidence as done.
+
 New relationships between existing evidence and a requirement become authoritative only when a person approves them in
 review; propose them, don't assert them.
