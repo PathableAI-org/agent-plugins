@@ -32,6 +32,12 @@ Work through the `spec-writing` review checklist, then these, each with the file
   an atomic step hiding a race the claim is about, a model that mirrors code instead of the claim.
 - **Records:** a decision without its trace, limits that leave out the bounds used or say a sampled result proved
   something.
+- **Completeness:** an accepted claim that no model, rule or table encodes and Limits does not list.
+- **Filler:** a check, observation or scenario test that cites no claim, decision or outcome, or one added to exercise
+  an action rather than to hold a claim.
+- **Constants:** a runnable model whose constants are larger than its claims need, too small to show the violation
+  (one request for a race), or unexplained.
+- **Copies:** a signature, evidence row or component behaviour written in two places instead of opened or imported.
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec.
 
 Read only. Do not run the checks; that is the spec checker's job.

@@ -54,7 +54,8 @@ A booking succeeds only if the slot is free.
 ```
 ````
 
-Run `lmt booking.md` to write `booking.qnt`, then run Quint on it. End the Markdown file with a newline: `lmt` drops a
+Run `lmt booking.md` to write `booking.qnt`, then run Quint on it. In a spec with shared models, write every label as a
+path from the spec root and run `lmt` from there ([layout.md](layout.md#paths-for-the-tools)). End the Markdown file with a newline: `lmt` drops a
 last block whose closing fence has none. The `.qnt` files are build output: never edit them
 by hand, and don't commit them unless the repository says to. A file can tangle several targets, such as a model and its
 tests (`quint bookingTest.qnt +=`).

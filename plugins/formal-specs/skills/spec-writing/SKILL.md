@@ -34,11 +34,14 @@ feature may have only claims and a rules file.
 | Rules | What does each calculation return? | Properties in plain words and a table of named examples | Review; property tests later | A pure calculation or validation |
 | Limits | What is left out, and how big were the checks? | Short list | Review | Always |
 
-A feature's spec is a folder with a `README.md` (scope, actors, the claim map, decisions and limits) and one file per
-model or question. The claim map is the index: it links each claim to the requirement it serves and the file that holds
-it. The spec cites requirements; requirements never link to the spec, unless the planning file says otherwise.
+Each feature has a folder with a `README.md` (scope, actors, the claim map, decisions and limits) and only the files
+that are its own. Things many features rely on, such as the core domain, the request pipeline and shared components,
+are written once as shared models and opened or imported, never copied. The claim map is the index: it links each claim
+to the requirement it serves and the file that holds it. The spec cites requirements; requirements never link to the
+spec, unless the planning file says otherwise.
 
-[example.md](example.md) is a complete small spec to copy from.
+[layout.md](layout.md) has the layout for a project of any size and the paths the tools need. [example.md](example.md)
+is a complete small spec, in one feature folder, to copy from.
 
 ## Sort each claim by shape
 
@@ -94,6 +97,28 @@ one atomic step (BOOK-001, from the two-request trace)".
   what each spec element becomes in code.
 - When code and spec disagree, decide which is wrong before changing either. A plan change updates the spec first.
 
+## Meaningful checks
+
+The goal is a spec that encodes everything that must be true of the system, and nothing else. It is not a coverage
+target: a check counts only for what it says about a claim.
+
+- **Complete.** Every accepted claim is encoded in a model, a rule or an evidence table, or is listed under Limits with
+  the reason it isn't yet. A claim held only in prose, when its shape has a tool, is a gap.
+- **Every check earns its place.** Each invariant, assertion, property, observation, witness `run` and scenario test
+  cites the claim it holds, or the decision or outcome it shows is reachable. A check that cites nothing is deleted, not
+  tagged.
+- **No check restates the model.** An invariant that repeats an action's guard, a fact that repeats its assertion, or a
+  test that replays the model's own steps and asserts what they just did proves nothing. The claim must be able to
+  fail if the design is wrong.
+- **A scenario test is a decision or a named example,** such as "the two-request race ends with one booking". Write one
+  when a reader would question the outcome, not to exercise every action.
+- **Constants are chosen, not arbitrary.** A runnable model fixes its constants to the smallest values that can still
+  show the violation its claims rule out (two requests for a race, two tenants for isolation), and its header says why.
+  A parameterised model is a library and is only run through a model that instantiates it.
+- **Observations show outcomes that matter,** such as "a booking was stored" or "a session expired". One per outcome a
+  claim depends on, not one per action.
+- **Every check can fail.** The spec records one planted bug per claim that a check caught (`spec-check`).
+
 ## File format
 
 [file-format.md](file-format.md) covers literate Alloy and literate Quint. In short: every spec file is Markdown, Alloy
@@ -109,6 +134,9 @@ and each file uses one tool. Files link to each other by claim ID.
 - [ ] Every ordering rule is an evidence table, and each piece of evidence has exactly one stage that gives it.
 - [ ] A behaviour model exists only where two actors can interleave.
 - [ ] Each model has a witness for every outcome that matters, and a planted bug it caught.
+- [ ] Every accepted claim is encoded or listed under Limits; no check cites nothing; no check restates the model.
+- [ ] Each runnable model's constants are the smallest that can show its claims' violations, with the reason stated.
+- [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied.
 - [ ] Every decision a counterexample forced is recorded with its trace.
 - [ ] Limits list what is out of scope and the sizes the checks used, and say which results were sampled.
 - [ ] Nothing in the spec is implementation code or names a table, endpoint, library or framework.

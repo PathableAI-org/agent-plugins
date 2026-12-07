@@ -28,7 +28,10 @@ Run the steps in order for every spec file you were given. Run all of them even 
 4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
    confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
    add a shortcut stage to an evidence table. A check no realistic bug breaks is vacuous: report it.
-5. **Clean up.** Delete the scratch copies. Leave the spec files exactly as you found them.
+5. **Judge what the checks are worth.** Report any check that cites no claim, decision or outcome, any invariant that
+   restates a guard or a fact, and any accepted claim no check holds. Never add a check to raise a count; a missing
+   check is a gap for the lead to put to the person.
+6. **Clean up.** Delete the scratch copies. Leave the spec files exactly as you found them.
 
 ## Exhaustive or sampled
 
@@ -67,5 +70,7 @@ Claims:
     <for a failure, the counterexample in domain words, then the raw trace or instance>
 Planted bugs:
   - <claim ID> <bug planted>: caught by <check> | not caught
+Constants: <each runnable model's constants, and whether its header says why they suffice>
+Worth: <checks that cite nothing or restate the model, and claims no check holds; or none>
 Not run: <anything you could not run and why, or none>
 ```

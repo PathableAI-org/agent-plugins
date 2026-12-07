@@ -24,7 +24,9 @@ When the person passes an issue or requirement, read it as seed: questions to pu
    Nothing is modelled before this. **Stop for the person.**
 3. **Settle terms.** Run `domain-modeling` on every domain noun the claims use. New terms go to the glossary the
    planning file names, the way its `## Glossary writes` says.
-4. **Write the spec files.** Following `spec-writing`: the README with the claim map, then the domain model and
+4. **Write the spec files.** Following `spec-writing` and its [layout](../spec-writing/layout.md), change a shared
+   model where the feature relies on one, rather than copying it, and add the feature's rows to the shared pipeline.
+   Then: the README with the claim map, then the domain model and
    evidence tables in Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`,
    `quint-modeling`, `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only the file list and the claim IDs.

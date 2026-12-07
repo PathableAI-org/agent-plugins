@@ -109,7 +109,8 @@ The evidence tables and their Alloy check, exactly as in [evidence-tables.md](ev
 `````markdown
 # Booking: can two requests for one slot both succeed?
 
-Two requests ask for room A at 9:00, and a third for 10:00. The stored bookings are the state.
+Two requests ask for room A at 9:00, the fewest that can race for one slot, and a third asks for 10:00, so a model
+that refused every second booking would fail the observation below. The stored bookings are the state.
 
 ```quint booking.qnt +=
 module booking {
@@ -154,7 +155,7 @@ empty states only. `quint run` reports how many traces reached each `observation
   val noDoubleBooking = booked.forall(a => booked.forall(b =>
     (a.id != b.id and a.room == b.room) implies a.hour != b.hour))
 
-  // Witness: two bookings are stored at once.
+  // Outcome BOOK-001 depends on: two bookings for one room are stored at once.
   observation twoBooked = booked.size() == 2
 }
 ```
