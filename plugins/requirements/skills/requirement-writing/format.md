@@ -10,11 +10,11 @@ status).
 
 ```yaml
 ---
-id: BOOK-002
+id: REQ-BOOK-002
 classifications:
   - Functional
 dependencies:
-  - TEAM-001
+  - REQ-BOOK-001
 ---
 ```
 

@@ -20,9 +20,11 @@ dependencies:
 
 ## Description
 
-A current member of a team books one of the team's rooms for a slot. The booking succeeds when no active booking for
-that room overlaps the slot. When the slot overlaps an active booking, the request is refused and the member is told
-the slot is taken. When two members ask for overlapping slots at the same time, at most one succeeds.
+A current member of a team books one of the team's rooms for a slot. The booking succeeds when the slot is valid (it
+starts before it ends, lasts at most 4 hours, and starts and ends on a 15-minute boundary) and no active booking for
+that room overlaps it. An invalid slot is refused, and the member is told which rule it breaks. When the slot overlaps
+an active booking, the request is refused and the member is told the slot is taken. When two members ask for overlapping
+slots at the same time, at most one succeeds.
 
 ## Rationale
 
@@ -35,7 +37,7 @@ and the member who booked second has no warning.
 
 ## Acceptance criteria
 
-1. A current member who asks for a free slot in a team room gets a booking that holds that room for that slot.
+1. A current member who asks for a free, valid slot in a team room gets a booking that holds that room for that slot.
 2. A request for a slot that overlaps an active booking for the same room is refused, and the member is told the slot
    is taken.
 3. When two requests for overlapping slots in one room arrive together, at most one booking results.
@@ -104,6 +106,6 @@ Omitted by explicit maintainer decision.
 Reason: membership removal is not built yet; the plan will be written with the first delivery that touches it.
 ````
 
-Points to notice: criterion 3 of REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes an outsider would notice,
-so they belong here. How the design guarantees them (one atomic step, the order of removal and cancellation) belongs in the
+Points to notice: criterion 3 of REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes an outsider would notice, so
+they belong here. How the design guarantees them (one atomic step, the order of removal and cancellation) belongs in the
 spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never supplies one.
