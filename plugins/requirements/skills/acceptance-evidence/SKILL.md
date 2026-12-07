@@ -1,0 +1,69 @@
+---
+name: acceptance-evidence
+description: Use when writing, scaffolding or reviewing evidence that cites a requirement ID - behaviour scenarios, end-to-end tests, manual procedures, policy or telemetry checks - or when judging whether evidence supports the requirement it names. Tool-neutral; the repository supplies its tool's conventions.
+---
+
+# Evidence that cites a requirement
+
+Evidence shows that the running system meets a requirement. It owns its links to requirement IDs; the requirement never
+lists its evidence. For judging any test, use the `review-evidence` skill; this skill adds what is specific to citing a
+requirement.
+
+**The repository wins.** The planning file's `## Requirements` section names where requirement-backed evidence lives,
+how it cites an ID (a tag, a description, adjacent metadata) and the addendum with its tool's rules, such as a scenario
+runner's tag format, its partial marker and its step folders. Read that addendum before writing evidence. Prefer the
+tool's own readable convention over a uniform annotation.
+
+## Start from the accepted requirement
+
+- Assert only what the requirement says **as merged on the default branch**. Fetch the default branch and read the
+  requirement there; record the revision. A requirement added or strengthened only on a branch can't justify a new
+  assertion: merge the requirement first.
+- If you can't reach the default branch, say so and defer the assertions that depend on it. Never assume a local copy
+  is current.
+- Specs, current code, issue text and reviewer suggestions never stand in for the requirement. They can explain a
+  slice; they can't widen the promise.
+
+## Write
+
+- **Every assertion serves a cited requirement.** For each scenario or check, name the condition, the outcome and the
+  violation it would catch, and trace each to the requirement's description, a criterion, its Observability section or
+  an approved constraint.
+- **Distinct observations, not permutations.** Choose the cases that show different outcomes. Don't add counts, error
+  matrices or examples the requirement doesn't need.
+- **Cite precisely.** Add an ID only where the evidence contributes to that requirement. An ID establishes traceability,
+  not complete verification.
+- **Partial is honest.** When evidence covers part of a requirement, mark it partial in the tool's convention, with
+  what it shows and what it leaves open. Partial evidence must still run and pass; it is never a reason to skip or leave
+  steps pending.
+- **Undocumented behaviour is a question.** Behaviour worth checking that no requirement states goes to the person as a
+  possible requirement, not into the evidence.
+
+## Shared steps and helpers
+
+Read the step definitions, helpers, fixtures and hooks that a scenario uses, not only the scenario. Flag a helper that
+asserts something the scenario doesn't name, a hook that makes product assertions during setup, and any canned success.
+Reuse a step only when it observes what the scenario claims; reuse never justifies an extra assertion. Before changing a
+shared step, check its other callers.
+
+## Report
+
+Report the requirement IDs and the default-branch revision used, what each piece of evidence shows, what remains open,
+and the results actually run. Tell apart planned evidence from executed evidence, a discovery or dry run from a real
+run, and installed monitoring from monitoring shown to work. Never invent a result.
+
+## Review
+
+When you have written or changed evidence that cites a requirement, start the `requirements:acceptance-reviewer` agent
+with only these fields, never your reasoning or what you expect:
+
+```text
+acceptance-reviewer
+files: <the evidence files you wrote or changed, as paths>
+ids: <the requirement IDs they cite>
+```
+
+Answer each finding with a fix or a reason before you report the evidence as done.
+
+New relationships between existing evidence and a requirement become authoritative only when a person approves them in
+review; propose them, don't assert them.

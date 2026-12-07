@@ -10,7 +10,7 @@ and fenced blocks hold what the tools check. The tools check the plan itself, so
 plan before any code exists. The code, its types included, is derived from the spec, never the other way round.
 
 **The repository wins.** Read the `## Specs` section of the repository's planning file (`.agents/planning.md`, the
-file the `grilling` skill reads) before writing anything. It says where specs live, where requirements live, which
+file the `grilling` skill reads) before writing anything. It says where specs live, where requirements live (unless a `## Requirements` section does), which
 glossary claims use, the claim ID format, the check commands and which tools are in use. Use what it says. A part whose
 tool the repository does not use is written in prose and listed under Limits. Without that section, ask the person where
 the spec goes before writing a file.
@@ -38,7 +38,12 @@ Each feature has a folder with a `README.md` (scope, actors, the claim map, deci
 that are its own. Things many features rely on, such as the core domain, the request pipeline and shared components,
 are written once as shared models and opened or imported, never copied. The claim map is the index: it links each claim
 to the requirement it serves and the file that holds it. The spec cites requirements; requirements never link to the
-spec, unless the planning file says otherwise.
+spec, unless the planning file says otherwise. Cite requirements in the ID format the planning file's `## Requirements`
+section names, or as `## Specs` says when there is no such section, and only requirements merged to the default branch.
+
+A claim that a user, API client, operator or auditor would notice being broken is a requirement, not only a spec claim.
+When a spec claim turns out to be one, and no accepted requirement states it, raise it with the person as a missing
+requirement (`write-requirement`, when the `requirements` plugin is installed).
 
 [layout.md](layout.md) has the layout for a project of any size and the paths the tools need. [example.md](example.md)
 is a complete small spec, in one feature folder, to copy from.
