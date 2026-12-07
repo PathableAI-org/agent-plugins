@@ -10,6 +10,10 @@ description: Sharpen a repository's domain vocabulary in GLOSSARY.md and route i
 Actively sharpen the project's language and route its decisions as you design: challenge terms, invent edge cases and
 write down, or propose writing down, what settles. Merely reading a document for vocabulary is not this skill.
 
+Spec claims count as a source of terms. A claim that uses a domain noun the glossary does not define, or uses it
+differently, is a conflict to surface like any other. The `spec-writing` skill, when the `formal-specs` plugin is
+installed, says how claims use the glossary.
+
 Read the repository's planning file at `.agents/planning.md` first. The `grilling` skill's
 [planning-file.md](../grilling/planning-file.md) says what each section means. Its `## Vocabulary`, `## Cross-checks`,
 `## Edge cases`, `## Decisions`, `## Glossary writes` and `## Extra rules` sections supply this repository's sources,

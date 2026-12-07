@@ -4,6 +4,9 @@
   "owner": {
     "name": "PathAble"
   },
+  "allowCrossMarketplaceDependenciesOn": [
+    "quint-llm-kit"
+  ],
   "plugins": [
     {
       "name": "pathable-context",
@@ -14,6 +17,11 @@
       "name": "pathable-engineering",
       "source": "./plugins/pathable-engineering",
       "description": "Shared engineering practice: the orchestration loop with its core subagents, verification principles, planning verification for a change, property testing, design models, reviewing tests and evidence, planning by interview and drift review."
+    },
+    {
+      "name": "formal-specs",
+      "source": "./plugins/formal-specs",
+      "description": "Plan a feature as a checked spec before development: claims sorted by shape, an Alloy domain model, evidence tables, Quint behaviour models and rules, with the write-spec workflow and clean-context spec checker and reviewer. Depends on pathable-engineering and quint-llm-kit."
     },
     {
       "name": "effect",

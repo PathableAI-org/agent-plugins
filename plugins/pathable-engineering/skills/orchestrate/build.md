@@ -39,7 +39,10 @@ earlier work: <files holding uncommitted changes, each with keep, rework or remo
 report: <the check failures this task must still fix, quoted as written; or none>
 ```
 
-Fill `durable tests` and `protected` from the confirmed task, never from the diff. Add the profile's `brief-extras`
+Fill `durable tests` and `protected` from the confirmed task, never from the diff. When the task cites spec claim
+IDs, list them in `protected` and `constraints`, name the spec files in `constraints`, and tell the implementer to
+derive the code from them as the `spec-writing` skill's from-spec-to-code reference maps it. The verifier request
+carries the same claim IDs. Add the profile's `brief-extras`
 fields after these. `quick checks` are lint or format checks on the changed files or one test file, never a full suite. When a change needs
 a changeset or other release note the repository requires, whoever writes the code writes it: put it in `files`.
 
