@@ -19,7 +19,8 @@ and the concrete reason (for example, the broken implementation it would still p
 ## Every check
 
 - **Traced.** Which requirement part, acceptance criterion or claim does it support? A requirement ID on a test
-  records which requirement it serves; it does not establish the whole requirement.
+  records which requirement it serves; it does not establish the whole requirement. A check that cites a spec claim
+  ID must observe that claim's violation, not only mention the ID.
 - **Rewrite test.** Would it stay valid, unchanged, if the code were rewritten from scratch to the same requirements?
   If not, it is implementation evidence. That is fine for a module's contract; it is a finding when it is presented
   as proof the product works.

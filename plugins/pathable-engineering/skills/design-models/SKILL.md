@@ -18,6 +18,9 @@ repository already has. Language and tool skills own syntax, operators and comma
 around them and names no tool. If the repository has no modelling setup and a model is worth writing, propose one to
 the person rather than adding it yourself.
 
+When the model is part of a feature spec written before development, the `formal-specs` plugin's `spec-writing` skill
+says where it sits in the spec and which claims it holds, and its `spec-check` skill says how to check it.
+
 ## The mental model
 
 - **State:** the few variables that decide the question, such as a request's phase and its response.

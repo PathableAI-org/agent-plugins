@@ -16,7 +16,9 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 
 ## Steps
 
-1. **Find the definition.** Locate the requirements, acceptance criteria or issue scope the change touches. If none
+1. **Find the definition.** Locate the requirements, acceptance criteria or issue scope the change touches. When the
+   repository has an accepted spec for the feature, its claims are part of the definition: cite their IDs, and take
+   each expected observation from the claim and its named examples. If none
    exist, or a part cannot be checked, report the gap to the person. Do not invent requirements, and do not write
    tests to stand in for missing ones.
 2. **Write each claim as consumer, claim, meaningful violation.** Who depends on the behaviour, what they rely on,
