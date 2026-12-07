@@ -27,7 +27,8 @@ tool's own readable convention over a uniform annotation.
 ## Write
 
 - **Every assertion serves a cited requirement.** For each scenario or check, name the condition, the outcome and the
-  violation it would catch, and trace each to the requirement's description, a criterion, its Observability section or an approved constraint.
+  violation it would catch, and trace each to the requirement's description, a criterion, its Observability section or
+  an approved constraint.
 - **Distinct observations, not permutations.** Choose the cases that show different outcomes. Don't add counts, error
   matrices or examples the requirement doesn't need.
 - **Cite precisely.** Add an ID only where the evidence contributes to that requirement. An ID establishes traceability,
