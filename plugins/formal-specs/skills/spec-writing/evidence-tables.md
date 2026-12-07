@@ -6,7 +6,9 @@ becomes a type with one constructor, so the compiler enforces the order ("parse,
 
 ## Format
 
-Two tables in the pipeline file, then one claim per rule.
+Two tables in the pipeline file, the one file at the spec root that every feature adds its rows to
+([layout.md](layout.md)). The table defines its stage, evidence and handler names, so they need no glossary
+entry, and claims may use them.
 
 | Stage | Needs | Gives |
 | --- | --- | --- |
@@ -19,8 +21,8 @@ Two tables in the pipeline file, then one claim per rule.
 | List bookings, Book | Tenant-scoped |
 | Payment webhook | Signed webhook |
 
-- **PIPE-001:** a request never becomes tenant-scoped without first being authenticated.
-- **PIPE-002:** every handler accepts evidence that some path from a raw request produces.
+The order claims the tables hold, here PIPE-001 and PIPE-002, are rows of the claim map for the pipeline
+([example.md](example.md#root-readmemd)). The pipeline file cites their IDs and does not repeat their sentences.
 
 ## Rules
 
@@ -65,4 +67,5 @@ check handlersReachable
 ```
 
 The planted bug for this model is a shortcut stage, such as "tenant from API key", that needs `Raw` and gives
-`TenantScoped`. With it added, `authBeforeTenant` must fail. Record that it did.
+`TenantScoped`. With it added, `authBeforeTenant` must fail. The checker reports whether it did, and the pull request
+body lists it; the pipeline file does not.

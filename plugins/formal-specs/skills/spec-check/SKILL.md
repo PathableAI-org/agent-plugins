@@ -27,10 +27,13 @@ Run the steps in order for every spec file you were given. Run all of them even 
    trace violates it.
 4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
    confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
-   add a shortcut stage to an evidence table. A check no realistic bug breaks is vacuous: report it.
-5. **Judge what the checks are worth.** Report any check that cites no claim, decision or outcome, any invariant that
-   restates a guard or a fact, and any accepted claim no check holds. Never add a check to raise a count; a missing
-   check is a gap for the lead to put to the person.
+   add a shortcut stage to an evidence table, or change one row of a decision table. A check no realistic bug breaks is
+   vacuous: report it. The planted bugs go in your report, and the lead lists them in the pull request body, never in
+   a spec file.
+5. **Judge what the checks are worth.** Report any check that cites no claim or outcome, any invariant that restates
+   a guard or a fact, any assertion that regroups a decision table's rows, and any accepted claim that no check,
+   evidence table or rules file holds. A computation claim a rules file holds as properties and named examples is not a
+   gap. Never add a check to raise a count; a missing check is a gap for the lead to put to the person.
 6. **Clean up.** Delete the scratch copies. Leave the spec files exactly as you found them.
 
 ## Exhaustive or sampled
@@ -52,7 +55,9 @@ step bound, and never call the result a proof.
 A failure comes with a counterexample. Read it before changing anything, and describe it in domain words: "two
 members both saw 9:00 free, then both saved a booking". Then it is a question for the person, with these options:
 
-- **Change the design**, and record the decision in the spec with the trace that forced it.
+- **Change the design.** The spec gives the reason beside the row, fact or action that changed, in the present tense,
+  and keeps the counterexample as a witness or named example of the settled outcome. The trace and who chose go in the
+  pull request body.
 - **Add a missing fact or guard** the real system has, and write down why it holds.
 - **Correct the claim**, if the claim itself was wrong.
 
@@ -71,6 +76,6 @@ Claims:
 Planted bugs:
   - <claim ID> <bug planted>: caught by <check> | not caught
 Constants: <each runnable model's constants, and whether its header says why they suffice>
-Worth: <checks that cite nothing or restate the model, and claims no check holds; or none>
+Worth: <checks that cite nothing or restate the model, and claims no check, table or rules file holds; or none>
 Not run: <anything you could not run and why, or none>
 ```

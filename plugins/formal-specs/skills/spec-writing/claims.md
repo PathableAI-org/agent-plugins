@@ -1,7 +1,7 @@
 # Claims
 
 A claim is one sentence that must always hold. It is the unit everything else in a spec answers to: a model exists to
-check claims, a decision protects a claim, and development cites claims.
+check claims, a design reason says how the plan keeps a claim, and development cites claims.
 
 ## Format
 
@@ -10,16 +10,20 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 ```markdown
 | ID | Claim | Shape | Serves | Held by |
 | --- | --- | --- | --- | --- |
-| BOOK-001 | Two active bookings for one room never overlap | Data, then several actors | REQ-BOOK-003 | domain.md, booking.md |
+| BOOK-001 | Two active bookings for one room never overlap | Data, then several actors | REQ-BOOK-002 | domain.md, booking.md |
 ```
 
 - **ID:** in the format the planning file's `## Specs` section names. Without one, use an area token and a three-digit
-  number. IDs are never reused, and a retired claim keeps its row, marked retired with the date and the reason.
+  number. IDs become stable at merge: before it, renumber without leaving a gap; after it, an ID is never reused. A
+  retired claim is deleted from the map; git and the pull request that retired it hold the record.
 - **Claim:** one sentence, in glossary words, with "every", "never" or "always", that says what a violation looks like.
+  This is the only place the sentence is written: the files that hold the claim cite its ID, and the pull request links
+  the map.
 - **Shape:** one of data, order, computation or actors. "Data, then several actors" marks a structure claim that also
   needs a behaviour model (see below).
 - **Serves:** the requirement IDs it supports, when the repository keeps requirements. A claim that serves none is a
-  design claim; say so.
+  design claim: write `design`. A claim that contradicts a requirement it serves is a stop point: the requirement
+  changes first, or in the same pull request.
 - **Held by:** the files that hold it. A claim with no file yet is open, and Limits says so.
 
 ## Is it a claim?
@@ -31,6 +35,8 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 | Two active bookings for one room never overlap | Yes | A violation is two overlapping active bookings |
 | Booking is fast | No | Performance is out of scope for these tools; put it in the requirements |
 | A slot lasts at most 4 hours | Yes | A violation is a stored slot longer than 4 hours |
+| A booking is cancelled exactly when the requester is its booker or a team admin and it is active | No | The decision table read aloud: it holds whatever the rows say. Claim what the rows must get right ([decision tables](decision-tables.md)) |
+| A user who is not a current member of a room's team never cancels a booking for it | Yes | A violation is a row where an outsider's request cancels |
 
 ## Splitting a sentence with two shapes
 
