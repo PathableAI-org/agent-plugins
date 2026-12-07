@@ -80,6 +80,10 @@ each claim is agreed:
    consumer that depends on the claim continuing. Tooling used only as part of CI infrastructure gets one-off evidence,
    never durable tests. The `plan-verification` skill holds the rule.
 
+When grilling shows that the plan needs new or changed behaviour that no accepted requirement covers, and the
+repository keeps requirements, say so: the next step is a requirement first (`write-requirement`, when the
+`requirements` plugin is installed), and the plan waits for it to merge.
+
 When the plan's kind is not in the planning file, build the tree from the plan: its outcome and who it is for first,
 then scope and exclusions, dependencies, risk, and verification as above.
 

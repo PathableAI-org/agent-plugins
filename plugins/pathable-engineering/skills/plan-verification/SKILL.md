@@ -18,7 +18,9 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 
 1. **Find the definition.** Locate the requirements, acceptance criteria or issue scope the change touches. When the
    repository has an accepted spec for the feature, its claims are part of the definition: cite their IDs, and take
-   each expected observation from the claim and its named examples. If none
+   each expected observation from the claim and its named examples. When a requirement has a Verification Plan, start
+   from it: it names the external evidence the requirement expects, and the `requirements` plugin's
+   `acceptance-evidence` skill covers evidence that cites a requirement. If none
    exist, or a part cannot be checked, report the gap to the person. Do not invent requirements, and do not write
    tests to stand in for missing ones.
 2. **Write each claim as consumer, claim, meaningful violation.** Who depends on the behaviour, what they rely on,
