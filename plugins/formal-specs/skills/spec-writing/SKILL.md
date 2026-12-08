@@ -72,7 +72,7 @@ also a several-actors claim: write it in both parts. [claims.md](claims.md) has 
 
 - **One claim, one sentence, one shape.** Use "every", "never" or "always".
 - **Rule patterns.** Review each claim against the checks in [rule-writing](../rule-writing/pairs.md). A claim keeps
-  "every", "never" or "always" in place of that skill's rule keywords, and check 7 does not apply to them.
+  "every", "never" or "always" in place of that skill's rule keywords, and check 7 does not apply to those three words.
 - **Name what a violation looks like.** "Two active bookings for one room overlap" is checkable. "Bookings are
   consistent" is not.
 - **Use glossary words only,** or the stage, evidence and handler names the evidence table defines. No database
