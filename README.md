@@ -46,7 +46,8 @@ them:
 Enable `pathable-engineering`, then add `.agents/orchestration.yml` to the repo. The profile names the repo's
 checks, how reviewers are selected, any extra reviewers (security, visual, UX and so on), its merge policy and its
 owning documents. `plugins/pathable-engineering/skills/orchestrate/profile.md` lists every key. The `orchestrate`
-skill stops if a repo has no profile.
+skill stops if a repo has no profile. This repository uses the loop for its own changes: its profile is
+`.agents/orchestration.yml`, with its agent rules under `.agents/` and the check script `scripts/check-plugins.mjs`.
 
 The code reviewer, the scope reviewer and the check pass run on every task. A repo adds reviewers through its
 profile and its own `.claude/agents/`; it cannot remove those three. A repo extends a core role without copying it:

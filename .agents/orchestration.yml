@@ -1,0 +1,51 @@
+# Orchestration profile for the shared `orchestrate` skill, used to change this
+# repository itself. The pathable-engineering plugin's
+# skills/orchestrate/profile.md defines every key. The lead's rules for this
+# repository are in .agents/orchestrate.md; plugin content rules are in
+# .agents/plugin-rules.md; each core role's additions are under .agents/roles/.
+
+intake:
+  input: task-file
+  guide: .agents/orchestrate.md#intake
+
+checks:
+  runner: lead
+  command: node scripts/check-plugins.mjs --base {base}
+  red-on-base: .agents/orchestrate.md#red-on-base
+
+select:
+  table:
+    - paths:
+        - "plugins/pathable-engineering/skills/orchestrate/**"
+        - "plugins/pathable-engineering/skills/role-*/**"
+        - "plugins/pathable-engineering/agents/**"
+      roles: [scenario-reader]
+
+roles:
+  implementer:
+    addendum: .agents/roles/implementer.md
+  code-reviewer:
+    addendum: .agents/roles/code-reviewer.md
+  scope-reviewer:
+    addendum: .agents/roles/scope-reviewer.md
+
+reviewers:
+  - agent: scenario-reader
+    kind: static
+    extra-fields: [task, scenarios]
+
+merge: person
+
+size-limit: one reviewable pull request, normally one plugin; propose a split when it changes unrelated rules in more than one plugin or passes about 25 changed files
+
+stop-points:
+  - Every stop point in .agents/orchestrate.md#stop-points
+
+evidence-extras:
+  - Each plugin's version before and after, and the consumers named under .agents/orchestrate.md#consumers that the change affects
+
+wrap-up: .agents/orchestrate.md#after-the-merge
+
+docs:
+  git-workflow: .agents/git-workflow.md
+  pr-template: .agents/git-workflow.md#pull-request-body
