@@ -46,6 +46,16 @@ with a participant. Which do you mean?"
 When a term is vague or overloaded, propose one canonical term and say which others to avoid. For example, "tenant",
 "organization" and "agency" may all be used for one concept; pick one and list the rest under `_Avoid_`.
 
+These wordings in a rule usually hide a missing term. Propose one for each:
+
+- "have" between two independent things: name the relation, such as "assigned to" or "approved by";
+- "etc." closing a list: name the whole set;
+- the same list of conditions in more than one rule: name the list;
+- a number written into a rule: name the threshold;
+- a condition written into a rule: name the condition.
+
+When the `formal-specs` plugin is installed, its `rule-writing` skill has the forms for naming each one.
+
 ### Stress-test with scenarios
 
 Invent concrete edge cases that probe the boundary between two concepts and force the person to be precise, of the

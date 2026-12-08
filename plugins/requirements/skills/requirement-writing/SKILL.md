@@ -67,6 +67,9 @@ it never drops Observability or the Verification Plan.
 - **No implementation.** No tables, endpoints, libraries, metric names or test steps. Preserve a design constraint only
   when a person explicitly approved it, and say so.
 - **Code is not a source.** Current behaviour explains what exists; it never establishes what is required.
+- **Rule patterns.** When the `formal-specs` plugin is installed, write and review the Description and each
+  acceptance criterion with its `rule-writing` skill. Criteria stay outcome statements: apply its checks, not its
+  "must" and "only" keywords.
 - **Don't invent policy.** A failure policy, scope or condition the sources don't settle is a question for the person.
 - **Stop asking when it is clear.** Once the contract is clear, recommend finishing and list non-blocking uncertainty
   under Open questions.
@@ -87,6 +90,8 @@ skill covers writing and judging evidence that cites a requirement.
 - [ ] Passes the boundary test; no design detail or implementation.
 - [ ] One coherent contract; any split is independently adoptable.
 - [ ] Consumer, conditions, and success and failure outcomes are stated; every criterion names a meaningful violation.
+- [ ] No criterion embeds a threshold value or an unnamed condition; each is a named term.
+- [ ] A criterion with several conditions lists them under "the following" with a threshold (any, all, exactly one).
 - [ ] ID follows the planning file's format, is unique across active and retired requirements and is never reused.
 - [ ] Dependencies are hard prerequisites only, with none missing, circular or retired.
 - [ ] Every source is attributed, regulatory duties are told apart from product decisions, and nothing is invented.

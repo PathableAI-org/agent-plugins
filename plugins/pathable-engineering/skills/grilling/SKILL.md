@@ -45,6 +45,10 @@ including multiple choices>
 
 Word each question so that "yes" accepts your recommended answer.
 
+When an answer states a rule, ask what it leaves open: at least one, exactly one or all of the conditions; only
+this actor or anyone; only at that moment or at all times. When the `formal-specs` plugin is installed, its
+`rule-writing` skill has the full set of checks behind these questions.
+
 Each round the person answers reshapes the tree: settled decisions push the frontier outward and unblock questions that
 depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question
 still open in this round belongs to a later round.
