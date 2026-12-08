@@ -27,9 +27,12 @@ Run the steps in order for every spec file you were given. Run all of them even 
    trace violates it.
 4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
    confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
-   add a shortcut stage to an evidence table, or change one row of a decision table. A check no realistic bug breaks is
-   vacuous: report it. The planted bugs go in your report, and the lead lists them in the pull request body, never in
-   a spec file.
+   add a shortcut stage to an evidence table, or change one row of a decision table. When you were given requirement
+   files, also read the requirement sentences each claim serves (the claim map, in the spec folder's `README.md`, links
+   them), and for each "never", "only" and "whatever" in them plant the design that does the opposite. When you were
+   given `planted`, plant each of those bugs again too, so the report compares the same bugs. A check no realistic bug
+   breaks is vacuous: report it. The planted bugs go in your report, and the lead lists them in the pull request body,
+   never in a spec file.
 5. **Judge what the checks are worth.** Report any check that cites no claim or outcome, any invariant that restates
    a guard or a fact, any assertion that regroups a decision table's rows, and any accepted claim that no check,
    evidence table or rules file holds. A computation claim a rules file holds as properties and named examples is not a
@@ -75,6 +78,7 @@ Claims:
     <for a failure, the counterexample in domain words, then the raw trace or instance>
 Planted bugs:
   - <claim ID> <bug planted>: caught by <check> | not caught
+    <for a bug planted from requirement text: from <requirement ID>: "<the sentence>">
 Constants: <each runnable model's constants, and whether its header says why they suffice>
 Worth: <checks that cite nothing or restate the model, and claims no check, table or rules file holds; or none>
 Not run: <anything you could not run and why, or none>

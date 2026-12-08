@@ -2,7 +2,7 @@
   "name": "formal-specs",
   "displayName": "Formal specs",
   "description": "Plan a feature as a checked spec before development: claims sorted by shape, a glossary, an Alloy domain model, evidence tables for ordering rules, Quint behaviour models where actors interleave, rules and limits, in literate Markdown. Includes the write-spec workflow, the spec style guide, how to check a spec and what a result proves, sentence patterns for writing and reviewing rules, an Alloy reference, and clean-context spec-checker and spec-reviewer agents.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "author": {
     "name": "PathAble"
   },

@@ -17,8 +17,16 @@ only `spec-writing not loaded` and stop. Use `design-models` for judging a behav
 ## Input
 
 Only these fields: `claim map` (the file holding it), `files` (spec files), `requirements` (files, or none) and
-`glossary` (a file). Ignore anything else in the prompt. If a field is missing or a file does not exist, reply with
-that and stop.
+`glossary` (a file), and in a later round `previous` (your earlier findings, each with the lead's answer) and `since`
+(the commit the earlier round reviewed). Ignore anything else in the prompt. If a required field is missing or a file
+does not exist, reply with that and stop.
+
+## Scope
+
+Without `previous`, review the whole slice. With it, report each earlier finding as closed or open, then raise new
+findings only on what changed since `since` (`git diff <since>` over the files). A claim the default branch already
+holds is out of scope when the slice changes neither its sentence nor any model, table, rule or check that holds it,
+together with the checks that hold only it.
 
 ## What to look for
 
@@ -33,6 +41,7 @@ Work through the `spec-writing` review checklist, then these, each with the file
   rows, a decision table with no exactly-one-outcome check, a check with no witness beside it, a scope that allows an
   empty world, facts that state the assertion. For each, offer a stronger wording: an intent claim that a wrong design
   would break.
+- **Wrong part:** a claim the behaviour model holds that fails the interleaving test in `spec-writing`.
 - **Bent models:** a guard that rules out the bug the claim exists to catch, a collaborator stubbed to always succeed,
   an atomic step hiding a race the claim is about, a model that mirrors code instead of the claim.
 - **History:** a decision, trace, who or when, planted bugs or check results, a retired claim or a claim's earlier
@@ -43,8 +52,7 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Completeness:** an accepted claim that no model, rule or table encodes and Limits does not list.
 - **Filler:** a check, observation or scenario test that cites no claim or outcome, or one added to exercise an action
   rather than to hold a claim.
-- **Constants:** a runnable model whose constants are larger than its claims need, too small to show the violation
-  (one request for a race), or unexplained.
+- **Constants:** a runnable model whose constants break the constants rule in `spec-writing`, or are unexplained.
 - **Copies:** a signature, evidence row or component behaviour written in two places instead of opened or imported,
   or a claim's sentence written outside the claim map.
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec.
@@ -57,6 +65,8 @@ A finding is blocking when the spec would mislead a reader, a check proves less 
 history or contradicts a requirement; otherwise it is advisory.
 
 ```text
+Earlier findings: <later round only>
+  - <the earlier finding's first line>: closed | open — <what in the change closes it, or what is left>
 Findings:
   - [blocking | advisory] <category> <file>:<line> — <what is wrong, and the claim it affects>
     <for a restating or vacuous check: the stronger wording you offer>

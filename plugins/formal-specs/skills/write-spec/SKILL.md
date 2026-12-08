@@ -18,14 +18,15 @@ spec describes the system to be built.
 
 ## Steps
 
-1. **Grill.** First ask how much the person wants to review in one pull request, and propose slices of the feature
-   that each fit; the spec covers one slice. Then run `grilling`. When the planning file has a `### Spec` plan under
-   `## Plans`, seed the design tree from it; otherwise seed it with the actors, what is stored, the steps a request or
-   job passes through, what must never happen, and the edge cases. Stop when you and the person share an
-   understanding.
+1. **Grill.** First ask how much the person wants to review in one pull request, as a number of claims and a number
+   of models, and record that size budget. Propose slices of the feature that each fit it; the spec covers one slice.
+   Then run `grilling`. When the planning file has a `### Spec` plan under `## Plans`, seed the design tree from it;
+   otherwise seed it with the actors, what is stored, the steps a request or job passes through, what must never
+   happen, and the edge cases. Stop when you and the person share an understanding.
 2. **Draft claims.** Following `spec-writing` and its [claims](../spec-writing/claims.md) reference, turn the answers
    into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
    list and ask the person to accept, reword or drop each. Nothing is modelled before this. **Stop for the person.**
+   Then compare the accepted claims with the size budget.
 3. **Settle terms.** Run `domain-modeling` on every domain noun the claims use, except the stage, evidence and handler
    names the evidence table defines. New terms go to the glossary the planning file names, the way its
    `## Glossary writes` says.
@@ -35,24 +36,40 @@ spec describes the system to be built.
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
    sentence stays in the claim map, and each reason sits beside what it explains, with no history.
-5. **Check.** Start the `formal-specs:spec-checker` agent with only the file list and the claim IDs.
+5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
+   agents](#requests-to-the-agents). After the first check, show the person each runnable model's constants, the reason
+   its header gives and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, or correct the claim. **Stop for the
    person.** Change the spec to the chosen design, with the reason beside what changed and the counterexample kept as
    a witness or named example of the settled outcome. Keep the choice, who made it and the trace for the pull request
    body, not the spec. Then go back to step 5. Never edit a model to make a check pass without the person's choice.
-7. **Review.** Start the `formal-specs:spec-reviewer` agent with only the claim map file, the spec file list, the
-   glossary and, when there are any, the requirement files. Fix what is clearly a slip; put anything that changes a
-   claim, a decision or a limit to the person, passing the reviewer's questions as written. Where the reviewer offers a
-   stronger wording for a restating check, show it to the person as an option: a restating check is rewritten or
-   deleted, never moved to Limits. If a claim or model changed, go back to step 5 and review again, so the last review
-   runs after the last claim change. Go on only when no blocking finding is open, unless the person waived it by name.
+7. **Review, at most two rounds.** Before each round, commit the spec files on a branch, as the repository's branch and
+   commit rules say, so a later round has a base. Round 1 starts the `formal-specs:spec-reviewer` agent with the
+   first-round fields and reviews the whole slice. Fix what is clearly a slip; put anything that changes a claim's
+   meaning, a decision or a limit to the person, passing the reviewer's questions as written. Where the reviewer offers
+   a stronger wording for a restating check, show it to the person as an option: a restating check is rewritten or
+   deleted, never moved to Limits. If a claim or model changed, go back to step 5, then run round 2 with `previous` and
+   `since` added, so it closes round 1's findings and reviews only what changed. Answer round 2's findings the same way,
+   and run step 5 again if a claim or model changed, but start no third round. Every finding still open after the last
+   round that ran, whether round 1 or round 2, goes to the pull request body as an open question for the person who
+   reviews it. Compare the spec with the size budget after each round.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body links the
    claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
-   the alternatives and the trace that forced it) and **Evidence** (what each check proved, with method and bounds,
-   sampled or exhaustive; the planted bugs and the check that caught each; and the CI job that ran the spec's checks,
-   when the repository has one). Merging it is the acceptance; the spec has no status field. Once the pull request is
-   up, file each gap between the spec and the current code or requirements as an issue that cites the spec.
+   the alternatives and the trace that forced it, and the wording you settled yourself), **Evidence** (what each check
+   proved, with method and bounds, sampled or exhaustive; the planted bugs, the requirement sentence each came from and
+   the check that caught each; and the CI job that ran the spec's checks, when the repository has one) and **Open
+   questions** (each review finding still open after the last review round, as the reviewer wrote it, or none). Merging
+   it is the acceptance; the spec has no status field. Once the pull request is up, file each gap between the spec and
+   the current code or requirements as an issue that cites the spec.
+
+## Questions to the person
+
+Put to the person only a change to what the system must do or to what is left unchecked: a claim added, dropped or
+given a different meaning, a design choice, a limit or an accepted constant. Settle wording that keeps a claim's
+meaning yourself, such as a glossary word in place of a synonym or a sentence split by shape, and list what you settled
+with your next question and in the pull request body. After about ten questions in one run, propose a smaller slice to
+the person instead of asking more.
 
 ## Requests to the agents
 
@@ -63,6 +80,8 @@ spec-checker
 files: <spec files, as paths>
 claims: <claim IDs to check>
 commands: <the planning file's check commands, or "standard">
+requirements: <requirement files the claims cite, or none>
+planted: <for a constant change only: the planted bugs from the checker's earlier report, or none>
 ```
 
 ```text
@@ -71,17 +90,25 @@ claim map: <path to the README holding the claim map>
 files: <spec files, as paths>
 requirements: <requirement files the claims cite, or none>
 glossary: <path to the glossary>
+previous: <round 2 only: round 1's findings, each with your answer>
+since: <round 2 only: the commit round 1 reviewed>
 ```
 
 ## Stop points
 
 Stop and ask the person when:
 
-- a claim needs to be added, reworded or dropped;
+- a claim needs to be added, dropped or given a different meaning;
 - a claim contradicts an accepted requirement. The requirement changes first, or in the same pull request; a spec never
   merges in disagreement with the requirements;
 - a check fails and the fix is a design choice;
-- a reviewer finding would change a claim, a decision or a limit, or a blocking finding is open;
+- a reviewer finding would change a claim's meaning, a decision or a limit;
+- the spec goes over the size budget. Offer two options: move something to a follow-up issue, or split the pull
+  request. A decision the run raises that is not about the slice, such as retiring a requirement, goes to its own pull
+  request;
+- a constant or scope of a model whose constants the person accepted needs to change. Pass the checker the planted bugs
+  from its earlier report as `planted`, and show the person its results at the new value. That every planted bug is
+  still caught is not by itself a reason, since a smaller value can miss a bug nobody planted; the person decides;
 - the planning file is missing or a tool it names cannot run here. Say what could not run; never report a check you
   did not run.
 
