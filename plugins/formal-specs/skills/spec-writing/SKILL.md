@@ -66,6 +66,11 @@ A structure claim that only holds because operations are careful, rather than be
 also a several-actors claim: write it in both parts. [claims.md](claims.md) has the claim format and worked splits, and
 [decision-tables.md](decision-tables.md) the decision-table pattern.
 
+**The interleaving test.** Ask of each claim: could a different ordering of the same steps break it? The behaviour
+model holds only the claims where the answer is yes. A claim where the answer is no is a rule for the code: state it in
+the rules file, and keep it out of the behaviour model. When a behaviour-model check holds by construction, move its
+claim to the rules file; adding state to the model so that a planted bug can break the check is the wrong fix.
+
 ## Writing rules
 
 ### Claims
@@ -141,8 +146,10 @@ target: a check counts only for what it says about a claim.
 - **A scenario test is a named example,** such as "the two-request race ends with one booking". Write one when a reader
   would question the outcome, or to keep the counterexample behind a design choice checked, not to exercise every
   action.
-- **Constants are chosen, not arbitrary.** A runnable model fixes its constants to the smallest values that can still
-  show the violation its claims rule out (two requests for a race, two tenants for isolation), and its header says why.
+- **Constants are chosen, not arbitrary.** A runnable model fixes its constants to the smallest values at which every
+  bug `spec-check` plants for its claims is caught, the bugs planted from the requirement text included (two requests
+  for a race, two tenants for isolation), and its header says why. A time bound of 1 step never shows a lifetime being
+  renewed or extended.
   A parameterised model is a library and is only run through a model that instantiates it.
 - **Observations show outcomes that matter,** such as "a booking was stored" or "a session expired". One per outcome a
   claim depends on, not one per action.
@@ -165,11 +172,12 @@ and each file uses one tool. Files link to each other by claim ID.
       defines.
 - [ ] Every Alloy fact maps to a database constraint or a named operation that keeps it.
 - [ ] Every ordering rule is an evidence table, and each piece of evidence has exactly one stage that gives it.
-- [ ] A behaviour model exists only where two actors can interleave.
+- [ ] Every claim a behaviour model holds passes [the interleaving test](#sort-each-claim-by-shape).
 - [ ] Each model has a witness for every outcome that matters.
 - [ ] Each decision table has a check that every case has exactly one outcome.
 - [ ] Every accepted claim is encoded or listed under Limits; no check cites nothing; no check restates the model.
-- [ ] Each runnable model's constants are the smallest that can show its claims' violations, with the reason stated.
+- [ ] Each runnable model's constants follow the constants rule under [Meaningful checks](#meaningful-checks), with the
+      reason stated.
 - [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied.
 - [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
       decisions, traces, planted bugs, check results, retired claims, issue links or plans for later.

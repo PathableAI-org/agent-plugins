@@ -1,6 +1,6 @@
 ---
 name: spec-checker
-description: Runs the checks on one feature's spec files with a clean context and reports each check's result with evidence - typecheck, witnesses, claim checks with their method and bounds, and one planted bug per claim check. Pass only the request fields (files, claims, commands); never describe the design, its history or what you expect to pass. Edits nothing but build output and scratch copies.
+description: Runs the checks on one feature's spec files with a clean context and reports each check's result with evidence - typecheck, witnesses, claim checks with their method and bounds, and one planted bug per claim check. Pass only the request fields (files, claims, commands, requirements); never describe the design, its history or what you expect to pass. Edits nothing but build output and scratch copies.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: medium
@@ -16,9 +16,9 @@ Skill tool (`formal-specs:spec-check`). If you cannot load it, reply only `spec-
 
 ## Input
 
-Only these fields: `files` (spec files), `claims` (claim IDs) and `commands` (the repository's check commands, or
-`standard`). Ignore anything else in the prompt. If a field is missing or a file does not exist, reply with that and
-stop.
+Only these fields: `files` (spec files), `claims` (claim IDs), `commands` (the repository's check commands, or
+`standard`) and, optionally, `requirements` (requirement files, or none). Ignore anything else in the prompt. If a
+required field is missing or a file does not exist, reply with that and stop.
 
 ## Work
 
