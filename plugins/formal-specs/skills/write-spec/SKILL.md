@@ -44,31 +44,31 @@ spec describes the system to be built.
    person.** Change the spec to the chosen design, with the reason beside what changed and the counterexample kept as
    a witness or named example of the settled outcome. Keep the choice, who made it and the trace for the pull request
    body, not the spec. Then go back to step 5. Never edit a model to make a check pass without the person's choice.
-7. **Review, at most two rounds.** Commit the spec files before each round, so a later round has a base. Round 1
-   starts the `formal-specs:spec-reviewer` agent with the first-round fields and reviews the whole slice. Fix what is
-   clearly a slip; put anything that changes a claim's meaning, a decision or a limit to the person, passing the
-   reviewer's questions as written. Where the reviewer offers a stronger wording for a restating check, show it to the
-   person as an option: a restating check is rewritten or deleted, never moved to Limits. If a claim or model changed,
-   go back to step 5, then run round 2 with `previous` and `since` added, so it closes round 1's findings and reviews
-   only what changed. Answer round 2's findings the same way, and run step 5 again if a claim or model changed, but
-   start no third round: every finding still open after round 2 goes to the pull request body as an open question for
-   the person who reviews it. Compare the spec with the size budget after each round.
+7. **Review, at most two rounds.** Before each round, commit the spec files on a branch, as the repository's branch and
+   commit rules say, so a later round has a base. Round 1 starts the `formal-specs:spec-reviewer` agent with the
+   first-round fields and reviews the whole slice. Fix what is clearly a slip; put anything that changes a claim's
+   meaning, a decision or a limit to the person, passing the reviewer's questions as written. Where the reviewer offers
+   a stronger wording for a restating check, show it to the person as an option: a restating check is rewritten or
+   deleted, never moved to Limits. If a claim or model changed, go back to step 5, then run round 2 with `previous` and
+   `since` added, so it closes round 1's findings and reviews only what changed. Answer round 2's findings the same way,
+   and run step 5 again if a claim or model changed, but start no third round. Every finding still open after the last
+   round that ran, whether round 1 or round 2, goes to the pull request body as an open question for the person who
+   reviews it. Compare the spec with the size budget after each round.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body links the
    claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
    the alternatives and the trace that forced it, and the wording you settled yourself), **Evidence** (what each check
    proved, with method and bounds, sampled or exhaustive; the planted bugs, the requirement sentence each came from and
    the check that caught each; and the CI job that ran the spec's checks, when the repository has one) and **Open
-   questions** (each review finding still open after round 2, as the reviewer wrote it, or none). Merging it is the
-   acceptance; the spec has no status field. Once the pull request is up, file each gap between the spec and the
-   current code or requirements as an issue that cites the spec.
+   questions** (each review finding still open after the last review round, as the reviewer wrote it, or none). Merging
+   it is the acceptance; the spec has no status field. Once the pull request is up, file each gap between the spec and
+   the current code or requirements as an issue that cites the spec.
 
 ## Questions to the person
 
 Put to the person only a change to what the system must do or to what is left unchecked: a claim added, dropped or
 given a different meaning, a design choice, a limit or an accepted constant. Settle wording that keeps a claim's
 meaning yourself, such as a glossary word in place of a synonym or a sentence split by shape, and list what you settled
-with your next question and in the pull request body. Gather the questions of one stop point into one message, each in
-domain words with its options and your recommendation. After about ten questions in one run, propose a smaller slice to
+with your next question and in the pull request body. After about ten questions in one run, propose a smaller slice to
 the person instead of asking more.
 
 ## Requests to the agents
@@ -106,7 +106,8 @@ Stop and ask the person when:
   request. A decision the run raises that is not about the slice, such as retiring a requirement, goes to its own pull
   request;
 - a constant or scope of a model whose constants the person accepted needs to change. Show the planted bugs the checker
-  ran again at the new value. That every planted bug is still caught is not by itself a reason;
+  ran again at the new value. That every planted bug is still caught is not by itself a reason, since a smaller value
+  can miss a bug nobody planted; the person decides;
 - the planning file is missing or a tool it names cannot run here. Say what could not run; never report a check you
   did not run.
 

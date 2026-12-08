@@ -66,10 +66,11 @@ A structure claim that only holds because operations are careful, rather than be
 also a several-actors claim: write it in both parts. [claims.md](claims.md) has the claim format and worked splits, and
 [decision-tables.md](decision-tables.md) the decision-table pattern.
 
-**The interleaving test.** Ask of each claim: could a different ordering of the same steps break it? The behaviour
-model holds only the claims where the answer is yes. A claim where the answer is no is a rule for the code: state it in
-the rules file, and keep it out of the behaviour model. When a behaviour-model check holds by construction, move its
-claim to the rules file; adding state to the model so that a planted bug can break the check is the wrong fix.
+**The interleaving test.** Before a claim goes in the behaviour model, ask: could a different ordering of the same
+steps, by actors acting at once, break it? The behaviour model holds only the claims where the answer is yes. A claim
+where the answer is no stays out of it: it goes to the part its other shape names, or, when it has none, it is a rule
+for the code, stated in the rules file. When a behaviour-model check holds by construction, move its claim out the same
+way; adding state to the model so that a planted bug can break the check is the wrong fix.
 
 ## Writing rules
 

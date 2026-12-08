@@ -28,10 +28,10 @@ Run the steps in order for every spec file you were given. Run all of them even 
 4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
    confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
    add a shortcut stage to an evidence table, or change one row of a decision table. When you were given requirement
-   files, also read the requirement sentences each claim serves (the claim map links them), and for each "never",
-   "only" and "whatever" in them plant the design that does the opposite. A check no realistic bug breaks is vacuous:
-   report it. The planted bugs go in your report, and the lead lists them in the pull request body, never in
-   a spec file.
+   files, also read the requirement sentences each claim serves (the claim map, in the spec folder's `README.md`, links
+   them), and for each "never", "only" and "whatever" in them plant the design that does the opposite. A check no
+   realistic bug breaks is vacuous: report it. The planted bugs go in your report, and the lead lists them in the pull
+   request body, never in a spec file.
 5. **Judge what the checks are worth.** Report any check that cites no claim or outcome, any invariant that restates
    a guard or a fact, any assertion that regroups a decision table's rows, and any accepted claim that no check,
    evidence table or rules file holds. A computation claim a rules file holds as properties and named examples is not a
