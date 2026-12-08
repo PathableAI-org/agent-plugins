@@ -38,6 +38,8 @@ Start with the subject.
 | Advice: not required | `A <term> need not <fact> if <condition>.` | A delivery need not carry a signature if it is left in a parcel locker. |
 
 - "If" holds at every moment; "when" holds only at the instant of an event. Use "when" only for an action on an event.
+- A derived rule defines its term for exactly the cases its condition covers. Where a reader could take it as one-way,
+  also state that a case outside the condition is not that term.
 - "May … if" without "only" is advice and says nothing about the other cases. Write "may … only if" for a rule.
 - A word that names one specific value rather than a kind of thing goes in quotes: a 'priority' label.
 - Many conditions go in a list introduced by "the following" with a threshold: "any of", "all", "exactly one of",
