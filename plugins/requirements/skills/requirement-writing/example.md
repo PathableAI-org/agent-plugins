@@ -20,11 +20,16 @@ dependencies:
 
 ## Description
 
-A current member of a team books one of the team's rooms for a slot. The booking succeeds when the slot is valid (it
-starts before it ends, lasts at most 4 hours, and starts and ends on a 15-minute boundary) and no active booking for
-that room overlaps it. An invalid slot is refused, and the member is told which rule it breaks. When the slot overlaps
-an active booking, the request is refused and the member is told the slot is taken. When two members ask for overlapping
-slots at the same time, at most one succeeds.
+A current member of a team books one of the team's rooms for a slot. The booking succeeds when the slot is valid and no
+active booking for that room overlaps it. A slot is valid if all of the following are true:
+
+- it starts before it ends;
+- its length is at most the maximum slot length, 4 hours;
+- it starts and ends on a slot boundary, which falls every 15 minutes.
+
+An invalid slot is refused, and the member is told which condition it breaks. When the slot overlaps an active booking,
+the request is refused and the member is told the slot is taken. When two members ask for overlapping slots at the same
+time, at most one succeeds.
 
 ## Rationale
 
@@ -42,8 +47,7 @@ and the member who booked second has no warning.
    is taken.
 3. When two requests for overlapping slots in one room arrive together, at most one booking results.
 4. Back-to-back slots, where one ends as the next starts, do not overlap.
-5. A request for a slot that does not start before it ends, lasts more than 4 hours, or does not start and end on a
-   15-minute boundary is refused, and the member is told why.
+5. A request for a slot that is not valid is refused, and the member is told which validity condition it breaks.
 
 ## Observability
 
@@ -53,7 +57,7 @@ how often each happens.
 ## Verification Plan
 
 - Behaviour scenarios at the application boundary for criteria 1, 2, 4 and 5: a free slot, an overlapping slot,
-  back-to-back slots, and one invalid slot for each rule.
+  back-to-back slots, and one invalid slot for each validity condition.
 - Criterion 3 needs concurrent requests. A scenario that sends two requests at once shows only one interleaving; the
   design's race is the spec's to check. Limit: a passing scenario does not prove every interleaving.
 - Observability: a manual procedure that triggers a taken-slot refusal and an unrelated failure, and confirms an

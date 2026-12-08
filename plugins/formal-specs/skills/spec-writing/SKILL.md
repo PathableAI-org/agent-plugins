@@ -71,6 +71,9 @@ also a several-actors claim: write it in both parts. [claims.md](claims.md) has 
 ### Claims
 
 - **One claim, one sentence, one shape.** Use "every", "never" or "always".
+- **Rule patterns.** Write and review each claim with [rule-writing](../rule-writing/SKILL.md), keeping "every",
+  "never" and "always" as the quantifiers. A computation claim takes the "must be computed as" form and a
+  classification takes "must be considered … if".
 - **Name what a violation looks like.** "Two active bookings for one room overlap" is checkable. "Bookings are
   consistent" is not.
 - **Use glossary words only,** or the stage, evidence and handler names the evidence table defines. No database

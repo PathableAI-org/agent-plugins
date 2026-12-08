@@ -19,6 +19,9 @@ Apply these to every file under `plugins/`.
 - Leave reasons out unless an agent needs the reason to apply the rule to a case the text does not name.
 - One rule lives in one file. Other files link to it rather than restate it, so the two never drift.
 - Links inside a plugin use relative paths, with heading anchors that exist.
+- A new or changed sentence that states a rule, rather than a step, passes the rule-or-advice, keyword and emphasis
+  checks (1 to 7) in [rule-writing](../plugins/formal-specs/skills/rule-writing/pairs.md). Steps stay imperative.
+  Existing text changes only when a task touches it.
 
 ## Skills and agents
 
