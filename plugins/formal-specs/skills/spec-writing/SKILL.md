@@ -178,7 +178,8 @@ and each file uses one tool. Files link to each other by claim ID.
 - [ ] Each decision table has a check that every case has exactly one outcome.
 - [ ] Every accepted claim is encoded or listed under Limits; no check cites nothing; no check restates the model.
 - [ ] Each runnable model's constants follow the constants rule under [Meaningful checks](#meaningful-checks), with the
-      reason stated.
+      reason stated. Review judges the sizes and the reason; whether every planted bug is caught is the checker's
+      report.
 - [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied.
 - [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
       decisions, traces, planted bugs, check results, retired claims, issue links or plans for later.

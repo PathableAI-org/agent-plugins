@@ -36,9 +36,9 @@ spec describes the system to be built.
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
    sentence stays in the claim map, and each reason sits beside what it explains, with no history.
-5. **Check.** Start the `formal-specs:spec-checker` agent with only the file list, the claim IDs and the requirement
-   files. After the first check, show the person each runnable model's constants, the reason its header gives and the
-   planted bugs that need them. The constants the person accepts are limits of the spec.
+5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
+   agents](#requests-to-the-agents). After the first check, show the person each runnable model's constants, the reason
+   its header gives and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, or correct the claim. **Stop for the
    person.** Change the spec to the chosen design, with the reason beside what changed and the counterexample kept as

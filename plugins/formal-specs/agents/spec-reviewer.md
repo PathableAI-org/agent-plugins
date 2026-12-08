@@ -25,7 +25,8 @@ does not exist, reply with that and stop.
 
 Without `previous`, review the whole slice. With it, report each earlier finding as closed or open, then raise new
 findings only on what changed since `since` (`git diff <since>` over the files). A claim the default branch already
-holds is out of scope when the slice changes neither its sentence nor any model, table, rule or check that holds it.
+holds is out of scope when the slice changes neither its sentence nor any model, table, rule or check that holds it,
+together with the checks that hold only it.
 
 ## What to look for
 
@@ -51,9 +52,7 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Completeness:** an accepted claim that no model, rule or table encodes and Limits does not list.
 - **Filler:** a check, observation or scenario test that cites no claim or outcome, or one added to exercise an action
   rather than to hold a claim.
-- **Constants:** a runnable model whose header does not say why its constants suffice, or whose constants are too
-  small to show a violation its claims rule out (one request for a race, a time bound of 1 step for a renewed
-  lifetime). Whether every planted bug is caught is the checker's report, not part of this review.
+- **Constants:** a runnable model whose constants break the constants rule in `spec-writing`, or are unexplained.
 - **Copies:** a signature, evidence row or component behaviour written in two places instead of opened or imported,
   or a claim's sentence written outside the claim map.
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec.
