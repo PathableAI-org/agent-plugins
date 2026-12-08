@@ -14,7 +14,8 @@ The document's own style guide wins where it sets a wording: spec claims keep "e
 ## When the forms apply
 
 - A **rule** removes a freedom: something must or must not be true. It takes the forms below.
-- In agent guidance, a present-tense statement ("A plugin never links to another repository") counts as a rule.
+- In agent guidance, a present-tense statement ("A plugin never links to another repository") is a rule that keeps
+  its shape. Apply checks 5 to 7 in [pairs.md](pairs.md) to it, not the keywords.
 - A **step** in a procedure or skill ("Read the planning file first") stays an imperative. Do not rewrite steps as
   rules.
 - An **outcome statement** ("the request is refused, and the member is told why") keeps its shape. Apply the checks in
