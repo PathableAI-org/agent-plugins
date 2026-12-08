@@ -9,6 +9,7 @@ Read the owning file for the task in front of you, only when it is relevant.
 | --- | --- |
 | Writing or changing anything under `plugins/` | `.agents/plugin-rules.md` |
 | Branching, versioning, writing a pull request body or merging | `.agents/git-workflow.md` |
+| Planning a change by interview, or turning a plan into a task | `.agents/planning.md`, then the `to-task` skill |
 | Leading a change through the `pathable-engineering:orchestrate` loop | `.agents/orchestration.yml` and `.agents/orchestrate.md` |
 | Playing a core role in that loop | your role's addendum under `.agents/roles/` |
 

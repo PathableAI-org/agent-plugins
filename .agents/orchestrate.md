@@ -17,6 +17,9 @@ point a subagent at the working tree's copy of a role skill to make it follow th
 
 The argument is a person's prose, an issue in this repository, or an existing branch.
 
+An issue filed by the `to-task` skill already holds the task headings and the person's confirmation: copy it to the
+task file and skip step 4.
+
 1. Read the request where it was given. Read the plugin files it touches and their `README.md` row, and list the
    consumers it affects ([Consumers](#consumers)).
 2. Write the task to `.git/orchestrate/<branch>.md` in the main clone (create the folders), which is never
