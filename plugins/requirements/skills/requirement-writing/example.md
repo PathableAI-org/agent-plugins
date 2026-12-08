@@ -27,9 +27,9 @@ active booking for that room overlaps it. A slot must be considered valid if all
 - its length is at most the maximum slot length, 4 hours;
 - it starts and ends on a slot boundary, which falls every 15 minutes.
 
-A slot that fails any of these is invalid. An invalid slot is refused, and the member is told which condition it breaks. When the slot overlaps an active booking,
-the request is refused and the member is told the slot is taken. When two members ask for overlapping slots at the same
-time, at most one succeeds.
+A slot that fails any of these is invalid. An invalid slot is refused, and the member is told which condition it breaks.
+When the slot overlaps an active booking, the request is refused and the member is told the slot is taken. When two
+members ask for overlapping slots at the same time, at most one succeeds.
 
 ## Rationale
 
