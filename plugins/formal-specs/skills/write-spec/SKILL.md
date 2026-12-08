@@ -81,6 +81,7 @@ files: <spec files, as paths>
 claims: <claim IDs to check>
 commands: <the planning file's check commands, or "standard">
 requirements: <requirement files the claims cite, or none>
+planted: <for a constant change only: the planted bugs from the checker's earlier report, or none>
 ```
 
 ```text
@@ -105,9 +106,9 @@ Stop and ask the person when:
 - the spec goes over the size budget. Offer two options: move something to a follow-up issue, or split the pull
   request. A decision the run raises that is not about the slice, such as retiring a requirement, goes to its own pull
   request;
-- a constant or scope of a model whose constants the person accepted needs to change. Show the planted bugs the checker
-  ran again at the new value. That every planted bug is still caught is not by itself a reason, since a smaller value
-  can miss a bug nobody planted; the person decides;
+- a constant or scope of a model whose constants the person accepted needs to change. Pass the checker the planted bugs
+  from its earlier report as `planted`, and show the person its results at the new value. That every planted bug is
+  still caught is not by itself a reason, since a smaller value can miss a bug nobody planted; the person decides;
 - the planning file is missing or a tool it names cannot run here. Say what could not run; never report a check you
   did not run.
 
