@@ -14,6 +14,7 @@ The document's own style guide wins where it sets a wording: spec claims keep "e
 ## When the forms apply
 
 - A **rule** removes a freedom: something must or must not be true. It takes the forms below.
+- In agent guidance, a present-tense statement ("A plugin never links to another repository") counts as a rule.
 - A **step** in a procedure or skill ("Read the planning file first") stays an imperative. Do not rewrite steps as
   rules.
 - An **outcome statement** ("the request is refused, and the member is told why") keeps its shape. Apply the checks in
@@ -45,10 +46,8 @@ Start with the subject.
 
 - **Widening is a question.** Removing a "when" or a create, update or delete verb usually makes a rule cover more
   events than before. Ask the person whether the wider rule is meant; never rewrite it silently.
-- **New terms go to the glossary.** A rule that names a condition, threshold or list (check 21 to 23, or a derived
+- **New terms go to the glossary.** A rule that names a condition, threshold or list (checks 21 and 23, or a derived
   list) makes a new term. Record it as the `domain-modeling` skill says.
-- **Decision tables first.** Where a set of rules fits a table, write the table. In a spec, `spec-writing` owns the
-  decision-table pattern.
 
 ## Reviewing
 

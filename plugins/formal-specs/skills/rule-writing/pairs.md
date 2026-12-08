@@ -61,7 +61,7 @@ Ask: does it hold only at certain times? Then say which. Otherwise drop "always"
 Ask: which glossary term and fact is this built on?
 
 - Before: A kid must have a guardian on file.
-- After: A student under the age of majority must have a guardian recorded. ("student", "guardian" and "age of
+- After: A student under the age of majority must be linked to a recorded guardian. ("student", "guardian" and "age of
   majority" are glossary terms.)
 
 ### 9. "Have" only for direct properties
@@ -99,7 +99,7 @@ Ask: does it apply to each one?
 Ask: does it really apply only to this actor, or to the thing itself?
 
 - Before: A nurse must not schedule two appointments for one patient at the same time.
-- After: A patient must not have two clinic appointments that overlap.
+- After: A clinic appointment must not overlap another clinic appointment for the same patient.
 
 ### 14. Numeric threshold, numeric subject
 
@@ -180,7 +180,8 @@ Ask: is there a named result here? Make the computation its own rule with the re
 Ask: does the business have a name for this condition? Name it with a "must be considered … if" rule.
 
 - Before: A player who has two yellow cards in the season and has not served a ban must not be selected.
-- After: A player must be considered suspended if the player has two season yellow cards and no served ban.
+- After: A player must be considered suspended if the player's season yellow-card count has reached the suspension
+  threshold and the player has not served the ban for it.
   A suspended player must not be selected for a match.
 
 ### 24. States, not processes

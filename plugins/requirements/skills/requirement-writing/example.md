@@ -20,8 +20,8 @@ dependencies:
 
 ## Description
 
-A current member of a team books one of the team's rooms for a slot. The booking succeeds when the slot is valid and no
-active booking for that room overlaps it. A slot is valid if all of the following are true:
+A current member of a team books one of the team's rooms for a slot. The booking succeeds if the slot is valid and no
+active booking for that room overlaps it. A slot must be considered valid if all of the following are true:
 
 - it starts before it ends;
 - its length is at most the maximum slot length, 4 hours;
@@ -97,7 +97,7 @@ team meets.
 1. A request from someone who is not a current member of a room's team to book that room is refused.
 2. After a member is removed, none of their bookings for the team's rooms that had not started remains active.
 3. Their bookings that had started or ended are kept.
-4. A booking the member makes while their removal is happening is either refused or cancelled with the rest.
+4. A booking the member makes while their removal is happening is refused or cancelled with the rest.
 
 ## Observability
 

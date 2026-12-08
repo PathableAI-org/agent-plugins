@@ -49,7 +49,7 @@ When a term is vague or overloaded, propose one canonical term and say which oth
 These wordings in a rule usually hide a missing term. Propose one for each:
 
 - "have" between two independent things: name the relation, such as "assigned to" or "approved by";
-- "etc." or "such as" closing a list: name the whole set;
+- "etc." closing a list: name the whole set;
 - the same list of conditions in more than one rule: name the list;
 - a number written into a rule: name the threshold;
 - a condition written into a rule: name the condition.
