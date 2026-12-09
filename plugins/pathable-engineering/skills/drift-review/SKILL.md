@@ -49,6 +49,7 @@ checks for them.
 | `complexity` | A module whose responsibilities have grown or blurred, or flexibility nothing uses: options, parameters or abstractions with one caller |
 | `test-meaningfulness` | A promise in the owning document that no test would notice breaking, or a test that would still pass if the behaviour it names broke |
 | `readability` | Names or structure that now mislead a maintainer because the code around them changed |
+| `stale-seam` | A test seam whose removal condition is met, or one the repository's open-seam list does not name, as the `plan-verification` skill's `test-seams.md` reference defines them |
 | `correctness` | A defect found while reviewing for the above; the review does not hunt for bugs |
 
 ## Findings
@@ -133,6 +134,9 @@ categories, and these for the core ones:
   abstractions with a single caller or a single value in use.
 - **test-meaningfulness**: for each documented promise, find the test or story that would fail if it broke. Report a
   promise with no such test, or a test whose assertions would survive the behaviour breaking.
+- **stale-seam**: read the open-seam list the planning file's `## Test seams` section names. For each listed seam in
+  the area, check whether its removal condition is met: the production path or contract signal it names exists. Report
+  each seam whose condition is met, and each test-only route, switch or hook in the area that the list does not name.
 
 Do not report: style preferences; anything the owning document already lists as a known gap, accepted limitation or
 linked open issue; findings from context-only tools; or a change that would merely be nicer. A single unused parameter,

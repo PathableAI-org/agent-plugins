@@ -56,7 +56,8 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Constants:** a runnable model whose constants break the constants rule in `spec-writing`, or are unexplained.
 - **Copies:** a signature, evidence row or component behaviour written in two places instead of opened or imported,
   or a claim's sentence written outside the claim map.
-- **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec.
+- **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
+  seam (a route, switch or hook that exists only for tests) named anywhere in it.
 
 Read only. Do not run the checks; that is the spec checker's job.
 

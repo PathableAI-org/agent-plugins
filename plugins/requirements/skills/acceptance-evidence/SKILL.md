@@ -35,6 +35,8 @@ tool's own readable convention over a uniform annotation.
   matrices or examples the requirement doesn't need.
 - **Cite precisely.** Add an ID only where the evidence contributes to that requirement. An ID establishes traceability,
   not complete verification.
+- **Seams are limits.** Evidence that observes or sets up through a test seam names the seam as a limit, as
+  the `pathable-engineering:plan-verification` skill's `test-seams.md` reference says, and moves to the production path when the seam goes.
 - **Partial is honest.** When evidence covers part of a requirement, mark it partial in the tool's convention, with
   what it shows and what it leaves open. Partial evidence must still run and pass; it is never a reason to skip or leave
   steps pending.

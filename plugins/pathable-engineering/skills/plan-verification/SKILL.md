@@ -29,10 +29,11 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    from existing code. Settle an ambiguous claim with the person now: an implementer working against an ambiguous
    check is the case most likely to bend the check instead of meeting it.
 3. **Choose the observation and channel.** Pick the interface the consumer depends on: accessible roles, names and
-   states for users; requests and responses for API clients; the packed artifact for package consumers;
-   requirement-level telemetry for operators. Pick the channel that can actually observe the fact. A build does not
-   prove keyboard behaviour, a DOM snapshot does not prove rendering, and a source diff does not prove the published
-   artifact.
+   states for users; requests and responses for API clients; the packed artifact for package consumers; the signals
+   an operations expectation names for operators. Pick the channel that can actually observe the fact. A build does
+   not prove keyboard behaviour, a DOM snapshot does not prove rendering, and a source diff does not prove the
+   published artifact. When no production path or contract signal can observe the fact and the plan needs a
+   test-only route, switch or hook, follow [test-seams.md](test-seams.md).
 4. **Choose the technique.** Decide how the cases are chosen, from cheapest to heaviest:
    - **Examples** when the claim names specific decisions or cases.
    - **Generated inputs** when the claim's conditions describe a set ("any valid date", "every tenant", "for all
@@ -59,7 +60,9 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 7. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
    Your belief about what it affects may add checks, never remove them. A change to something everything depends on
    puts everything at risk. Say what you are not checking and why.
-8. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not.
+8. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not. An
+   operator need with no accepted operations expectation behind it is a gap in the definition: report it to the
+   person.
 9. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
 10. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
 11. **Name the protected evidence.** List the existing tests, fixtures, snapshots and scenarios that encode accepted
