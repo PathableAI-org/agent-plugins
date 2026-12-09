@@ -18,7 +18,7 @@ dependencies:
 ```
 
 - **id**: in the format the planning file names, typically a prefix, an `OPS` token and a three-digit number. IDs
-  follow the requirement ID rules: never reused, searched across active and retired expectations before allocating.
+  follow the ID rules in `requirements:requirement-writing`, applied to the active and retired expectations.
 - **area**: one area the planning file allows ([Areas](SKILL.md#areas)). It replaces a requirement's
   `classifications`.
 - **serves**: the requirement IDs the expectation supports, or left out for a cross-cutting need
