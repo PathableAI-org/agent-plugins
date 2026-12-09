@@ -29,11 +29,10 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    from existing code. Settle an ambiguous claim with the person now: an implementer working against an ambiguous
    check is the case most likely to bend the check instead of meeting it.
 3. **Choose the observation and channel.** Pick the interface the consumer depends on: accessible roles, names and
-   states for users; requests and responses for API clients; the packed artifact for package consumers; the signals
-   an operations expectation names for operators. Pick the channel that can actually observe the fact. A build does
-   not prove keyboard behaviour, a DOM snapshot does not prove rendering, and a source diff does not prove the
-   published artifact. When no production path or contract signal can observe the fact and the plan needs a
-   test-only route, switch or hook, follow [test-seams.md](test-seams.md).
+   states for users; requests and responses for API clients; the packed artifact for package consumers; the signals an
+   operations expectation names for operators. Pick the channel that can actually observe the fact. A build does not
+   prove keyboard behaviour, a DOM snapshot does not prove rendering, and a source diff does not prove the published
+   artifact. When the plan adds or removes a test-only route, switch or hook, follow [test-seams.md](test-seams.md).
 4. **Choose the technique.** Decide how the cases are chosen, from cheapest to heaviest:
    - **Examples** when the claim names specific decisions or cases.
    - **Generated inputs** when the claim's conditions describe a set ("any valid date", "every tenant", "for all

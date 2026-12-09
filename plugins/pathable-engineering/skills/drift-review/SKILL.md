@@ -136,8 +136,8 @@ categories, and these for the core ones:
   promise with no such test, or a test whose assertions would survive the behaviour breaking.
 - **stale-seam**: read the `## Test seams` section of the planning file (`.agents/planning.md`) and the open-seam
   list it names. Without that section, skip this category and say so in the report. For each listed seam in the area,
-  check whether its removal condition is met: the production path or contract signal it names exists. Report each seam
-  whose condition is met.
+  check whether its removal condition is met: the production path or contract signal it names exists and shows the
+  same fact the seam supplies. Report each seam whose condition is met.
 
 Do not report: style preferences; anything the owning document already lists as a known gap, accepted limitation or
 linked open issue; findings from context-only tools; or a change that would merely be nicer. A single unused parameter,

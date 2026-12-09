@@ -17,8 +17,8 @@ for tests.
 4. The repository lists every open test seam, with its removal condition, where the `## Test seams` section of its
    planning file (`.agents/planning.md`) says. Without that section, ask the person where the list goes before adding
    a seam.
-5. Evidence that observes through a test seam names the seam as a limit: what it shows, and that a production path
-   does not yet show it. When the seam goes, the evidence moves to the production path in the same change.
+5. Evidence that observes or sets up through a test seam names the seam as a limit: what it shows, and that a production
+   path does not yet show it. When the seam goes, the evidence moves to the production path in the same change.
 6. Containment that keeps test seams unreachable in production, such as an ingress rule that blocks their paths, lasts
    while any test seam exists, and goes with the last one.
 
