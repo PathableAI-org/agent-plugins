@@ -1,8 +1,8 @@
 {
   "name": "requirements",
   "displayName": "Requirements",
-  "description": "Write durable requirements: behavioural contracts that say what users, clients, operators and auditors can expect, one per file, accepted by merge. Includes the write-requirement workflow, the requirement style guide, rules for evidence that cites a requirement, and clean-context requirements and acceptance reviewers.",
-  "version": "0.2.0",
+  "description": "Write durable requirements: behavioural contracts that say what users, clients and auditors can expect, one per file, accepted by merge. Includes the write-requirement workflow, the requirement style guide, rules for evidence that cites a requirement, and clean-context requirements and acceptance reviewers.",
+  "version": "0.3.0",
   "author": {
     "name": "PathAble"
   },

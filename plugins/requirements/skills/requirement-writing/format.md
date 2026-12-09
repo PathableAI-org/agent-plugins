@@ -33,8 +33,7 @@ behaviour, replacements and open product questions are not dependencies.
 | Description | The consumer, the expected behaviour, the conditions, the scope, and success and failure outcomes | How it is built |
 | Rationale | Why the obligation exists and what a failure means to its consumer | A restatement of the description |
 | Sources | Where the obligation comes from, attributed ([sources.md](sources.md)) | Classifications |
-| Acceptance criteria | Numbered, externally meaningful outcomes under named conditions, including failure and boundary outcomes | Test steps, internal checks |
-| Observability | What operators must detect, distinguish, measure or diagnose, or `Not applicable` after deliberate thought | Metric names, spans, dashboards |
+| Acceptance criteria | Numbered, externally meaningful outcomes under named conditions, including failure and boundary outcomes | Test steps, internal checks, operator needs |
 | Verification Plan | The external evidence expected: what must be shown, the evidence category, the claim, assumptions, limits and open questions | Unit tests, test steps, internal strategies |
 | Open questions | Optional: unresolved decisions or source conflicts | Anything already decided |
 

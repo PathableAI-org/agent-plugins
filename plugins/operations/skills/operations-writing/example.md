@@ -1,0 +1,100 @@
+# Example: room booking
+
+Two operations expectations for the imaginary room-booking app that the `requirements` and `formal-specs` examples
+use. The ID format here is `OPS-<NNN>`, which keeps expectation IDs apart from requirement IDs such as `REQ-BOOK-002`
+and spec claim IDs such as `BOOK-001`; use the planning file's format.
+
+## OPS-001
+
+A diagnosis expectation. It carries the operator need behind REQ-BOOK-002: the requirement says what members rely on,
+and this file says what operators rely on to support it.
+
+````markdown
+---
+id: OPS-001
+area: Diagnosis
+serves:
+  - REQ-BOOK-002
+---
+
+# Tell a taken slot from a failed booking
+
+## Description
+
+When a booking request is refused or fails, an operator can tell whether the slot was taken, the slot was invalid, or
+the booking failed for another reason, and can see how often each happens for each room.
+
+## Rationale
+
+Members see a refusal either way, but the fixes differ. Many taken-slot refusals for one room mean the team needs
+another room; failures for another reason mean the system is broken. An operator who sees only "refused" cannot tell a
+busy room from an outage.
+
+## Sources
+
+- Internal product decision, booking scope, 2026-11-30, recorded with REQ-BOOK-002.
+
+## Acceptance criteria
+
+1. For every booking request that does not result in a booking, an operator can tell which one of the following
+   caused it: a taken slot, an invalid slot, or another failure.
+2. An operator can tell how many requests ended in each of those outcomes for each room, over a period they choose.
+3. No diagnostic record of a booking request carries the member's name or the meeting's title.
+
+## Verification Plan
+
+Runtime telemetry check in the local verification mode. Evidence covers a taken slot, an invalid slot and a failure
+injected at the store, and shows an operator can tell the three apart from exported telemetry alone. Limit: it shows
+the signal leaves a local process, not that a production dashboard displays it.
+````
+
+## OPS-002
+
+A deployment expectation with a named limit. It serves no single requirement, so it has no `serves` list.
+
+````markdown
+---
+id: OPS-002
+area: Deployment
+---
+
+# Undo a release
+
+## Description
+
+An operator can return production to the previous release without a code change and within the rollback time, and can
+tell which release is running.
+
+## Rationale
+
+A bad release needs a faster fix than a forward change through review and CI. A rollback that needs a schema reversal
+is not a fast fix, and an operator who cannot see which release is running cannot tell whether the rollback worked.
+
+## Sources
+
+- Internal decision, release process, 2026-12-01.
+
+## Acceptance criteria
+
+1. An operator can return every production service to its previous release within the rollback time, using only the
+   release pipeline.
+2. A rollback never needs a migration to be reversed: every released schema serves both the new release and the one
+   before it.
+3. An operator can tell which release each production service is running.
+
+## Limits
+
+- Rollback time: 15 minutes.
+
+## Verification Plan
+
+Criterion 2 is a spec claim checked before code, serving this expectation. Criteria 1 and 3 are shown by a rollback
+drill in staging, run by a person, and a deployed-environment check of the running release. Limit: a staging drill does
+not prove production has the same capacity.
+````
+
+Points to notice: no criterion names a span, a metric or a dashboard, and the rollback time is a named term with its
+value under Limits. Criterion 3 of OPS-001 limits this diagnosis only; a rule that no signal carries member data would
+be a requirement. So would "bookings made after a release survive a rollback", since a member notices a lost booking;
+OPS-002 would then serve it. The operator need for member removals in REQ-BOOK-001 would be a third expectation, in
+its own file.

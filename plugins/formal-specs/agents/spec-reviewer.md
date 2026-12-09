@@ -1,6 +1,6 @@
 ---
 name: spec-reviewer
-description: Reviews one feature's spec read-only, with a clean context, against the spec-writing checklist - claims with two shapes or no violation named, claims that restate the design or contradict a cited requirement, words missing from the glossary, vacuous or bent models, claims no file holds, checks that cite no claim, history and implementation detail in the spec, and requirements the claims miss. Pass only the request fields; never describe the design or what you expect.
+description: Reviews one feature's spec read-only, with a clean context, against the spec-writing checklist - claims with two shapes or no violation named, claims that restate the design or contradict a cited requirement or operations expectation, served IDs that are missing or retired, words missing from the glossary, vacuous or bent models, claims no file holds, checks that cite no claim, history and implementation detail in the spec, and requirements the claims miss. Pass only the request fields; never describe the design or what you expect.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -16,7 +16,7 @@ only `spec-writing not loaded` and stop. Use `design-models` for judging a behav
 
 ## Input
 
-Only these fields: `claim map` (the file holding it), `files` (spec files), `requirements` (files, or none) and
+Only these fields: `claim map` (the file holding it), `files` (spec files), `requirements` (requirement and operations-expectation files, or none) and
 `glossary` (a file), and in a later round `previous` (your earlier findings, each with the lead's answer) and `since`
 (the commit the earlier round reviewed). Ignore anything else in the prompt. If a required field is missing or a file
 does not exist, reply with that and stop.
@@ -34,8 +34,9 @@ Work through the `spec-writing` review checklist, then these, each with the file
 
 - **Claims:** two shapes in one sentence, no violation named, words not in the glossary or the evidence table,
   implementation nouns, a claim that restates the design ("outcome X exactly when <the table's rows>").
-- **Requirements:** a claim that contradicts a requirement it cites. Always blocking: the requirement changes first, or
-  in the same pull request.
+- **Requirements:** a claim that contradicts a requirement or operations expectation it cites. Always blocking: the
+  requirement or expectation changes first, or in the same pull request. A served ID that exists under neither the
+  requirements root nor the operations root the planning file names, or that is retired, is blocking.
 - **Coverage:** a claim no file holds, a check that cites no claim, a requirement the claims don't cover.
 - **Vacuous models:** an invariant that restates a guard or a fact, an assertion that regroups a decision table's
   rows, a decision table with no exactly-one-outcome check, a check with no witness beside it, a scope that allows an
@@ -62,7 +63,7 @@ Read only. Do not run the checks; that is the spec checker's job.
 ## Reply
 
 A finding is blocking when the spec would mislead a reader, a check proves less than its claim says, or the spec holds
-history or contradicts a requirement; otherwise it is advisory.
+history or contradicts a requirement or operations expectation; otherwise it is advisory.
 
 ```text
 Earlier findings: <later round only>

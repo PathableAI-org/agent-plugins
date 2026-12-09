@@ -1,0 +1,12 @@
+{
+  "name": "operations",
+  "displayName": "Operations",
+  "description": "Write operations expectations: durable contracts that say what the people who run and change a system rely on (diagnosis, health and alerting, deployment and rollback, environments, recovery drills), one per file, accepted by merge. Includes the write-operations-expectation workflow, the operations style guide and a clean-context operations reviewer. Reuses the requirement format and lifecycle from the requirements plugin.",
+  "version": "0.1.0",
+  "author": {
+    "name": "PathAble"
+  },
+  "dependencies": [
+    { "name": "requirements", "marketplace": "pathable" }
+  ]
+}

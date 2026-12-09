@@ -1,6 +1,6 @@
 ---
 name: acceptance-reviewer
-description: Reviews evidence that cites requirement IDs read-only, with a clean context - each assertion against the requirement as merged on the default branch, partial markers against their stated gaps, hidden assertions in shared steps and helpers, and claims the evidence does not support. Pass only the request fields (files, ids); never describe the change or what you expect.
+description: Reviews evidence that cites requirement IDs, or operations-expectation IDs, read-only, with a clean context - each assertion against the requirement as merged on the default branch, partial markers against their stated gaps, hidden assertions in shared steps and helpers, and claims the evidence does not support. Pass only the request fields (files, ids); never describe the change or what you expect.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: high
@@ -16,9 +16,11 @@ If you cannot load it, reply only `acceptance-evidence not loaded` and stop.
 
 ## Input
 
-Only these fields: `files` (the evidence files: scenarios, tests, procedures) and `ids` (the requirement IDs they cite).
+Only these fields: `files` (the evidence files: scenarios, tests, procedures) and `ids` (the requirement IDs they cite,
+and any operations-expectation IDs, which you review the same way).
 Ignore anything else in the prompt. If a field is missing or a file does not exist, reply with that and stop. Read the
-planning file's `## Requirements` section and the evidence addendum it names.
+planning file's `## Requirements` section and the evidence addendum it names, and its `## Operations` section when `ids`
+holds an operations-expectation ID.
 
 ## Work
 

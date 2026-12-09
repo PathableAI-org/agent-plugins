@@ -49,19 +49,12 @@ and the member who booked second has no warning.
 4. Back-to-back slots, where one ends as the next starts, do not overlap.
 5. A request for a slot that is not valid is refused, and the member is told which validity condition it breaks.
 
-## Observability
-
-An operator can tell refused requests for a taken slot apart from bookings that failed for another reason, and can see
-how often each happens.
-
 ## Verification Plan
 
 - Behaviour scenarios at the application boundary for criteria 1, 2, 4 and 5: a free slot, an overlapping slot,
   back-to-back slots, and one invalid slot for each validity condition.
 - Criterion 3 needs concurrent requests. A scenario that sends two requests at once shows only one interleaving; the
   design's race is the spec's to check. Limit: a passing scenario does not prove every interleaving.
-- Observability: a manual procedure that triggers a taken-slot refusal and an unrelated failure, and confirms an
-  operator can tell them apart.
 ````
 
 ## REQ-BOOK-001
@@ -98,10 +91,6 @@ team meets.
 2. After a member is removed, none of their bookings for the team's rooms that had not started remains active.
 3. Their bookings that had started or ended are kept.
 4. A booking the member makes while their removal is happening is refused or cancelled with the rest.
-
-## Observability
-
-An operator can see, for each removal, how many future bookings were cancelled.
 
 ## Verification Plan
 

@@ -1,6 +1,6 @@
 ---
 name: requirements-reviewer
-description: Reviews new or changed durable requirements read-only, with a clean context - contract clarity, failure outcomes, the boundary test, sources and confidentiality, duplicates, conflicts and dependencies, observability, verification plans, IDs and lifecycle, and evidence the change may invalidate. Pass only the request fields (files, root, base); never describe the change or what you expect.
+description: Reviews new or changed durable requirements read-only, with a clean context - contract clarity, failure outcomes, the boundary test, operator needs stated in a requirement, sources and confidentiality, duplicates, conflicts and dependencies, verification plans, IDs and lifecycle, and evidence the change may invalidate. Pass only the request fields (files, root, base); never describe the change or what you expect.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -35,6 +35,8 @@ Work through the `requirement-writing` review checklist for each file, then:
 - **Waivers:** a recorded human waiver of a verification plan is respected, not re-flagged. A waiver with no
   person's reason is a finding.
 - **Authority:** status fields, evidence inventories, invented sources or approvals are findings.
+- **Operator needs:** a statement only an operator, on-call or the team shipping a change would notice, in any section,
+  is a finding: it belongs in an operations expectation, not in the requirement.
 
 Missing implementation or evidence is not by itself a defect in a clear contract. Missing optional sections are not
 findings.
