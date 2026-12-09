@@ -62,7 +62,7 @@ with only these fields, never your reasoning or what you expect:
 ```text
 acceptance-reviewer
 files: <the evidence files you wrote or changed, as paths>
-ids: <the requirement IDs they cite>
+ids: <the requirement and operations-expectation IDs they cite>
 ```
 
 Answer each finding with a fix or a reason before you report the evidence as done.
