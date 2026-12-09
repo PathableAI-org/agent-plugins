@@ -59,6 +59,8 @@ through every service; that is legitimate, and the empty list is how a reviewer 
 - **Criteria name the outcomes to tell apart.** A diagnosis criterion lists the outcomes under "an operator can tell
   which one of the following" and names each. A criterion with no outcome named, such as "requests are observable",
   names no violation.
+- **No test seams.** An expectation never names a test seam, as `pathable-engineering:plan-verification`'s
+  `test-seams.md` reference defines it and says. An operator relies on production signals; a seam is not one.
 - **No numbers in criteria.** A limit such as a rollback time is a named term in the criterion, with its value under
   Limits.
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
@@ -84,7 +86,7 @@ Evidence cites an expectation's ID the way it cites a requirement's, as `require
 - [ ] One coherent contract, in one area the planning file allows.
 - [ ] Every `serves` ID exists and is not retired; an empty `serves` list is a cross-cutting need.
 - [ ] Every criterion names the outcomes the operator tells apart, or the state they rely on, and a violation.
-- [ ] No criterion names a signal, span, attribute, log field, metric, dashboard or tool.
+- [ ] No criterion names a signal, span, attribute, log field, metric, dashboard, tool or test seam.
 - [ ] No criterion embeds a number; each limit is a named term with its value under Limits.
 - [ ] No regulatory or audit duty is stated as an expectation.
 - [ ] ID, sources, verification plan and lifecycle meet the `requirements:requirement-writing` checklist.

@@ -37,6 +37,8 @@ and the concrete reason (for example, the broken implementation it would still p
   the pull request); do not add a durable test just to close the gap.
 - **Right boundary.** Does it observe at the boundary responsible for the claim, through a channel that can see the
   fact? Does it duplicate an observation another layer already makes, without a distinct reason?
+- **Seam named.** Does it observe or set up through a test seam? Evidence that does so without naming the seam as a
+  limit is a finding, as rule 5 of [test-seams.md](../plan-verification/test-seams.md) says.
 - **Stable.** Could it fail intermittently? A flaky conformance check is a defect to fix, not noise to retry past.
 - **Worth keeping.** Does a new durable check protect a claim some named consumer depends on continuing, that no
   existing check already shows? If not, it is scaffolding: a finding, fixed by running it once, recording the result
