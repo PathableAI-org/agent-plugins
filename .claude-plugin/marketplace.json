@@ -29,6 +29,11 @@
       "description": "Durable requirements: behavioural contracts one per file, accepted by merge, with the write-requirement workflow, the requirement style guide, rules for evidence that cites a requirement, and clean-context requirements and acceptance reviewers. Depends on pathable-engineering."
     },
     {
+      "name": "operations",
+      "source": "./plugins/operations",
+      "description": "Operations expectations: durable contracts with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills), one per file, accepted by merge, with the write-operations-expectation workflow, the operations style guide and a clean-context operations reviewer. Depends on requirements."
+    },
+    {
       "name": "effect",
       "source": "./plugins/effect",
       "description": "Effect v4 for TypeScript: how to look up the API for the installed version, write idiomatic v4 code, use Schema, and test with @effect/vitest."

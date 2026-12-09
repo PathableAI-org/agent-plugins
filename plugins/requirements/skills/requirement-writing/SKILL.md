@@ -1,6 +1,6 @@
 ---
 name: requirement-writing
-description: Use when writing, changing, retiring or reviewing a durable requirement - a behavioural contract that says what a user, API client, operator or auditor can expect - or when deciding whether a statement belongs in a requirement, a spec or engineering guidance. The style guide for requirements.
+description: Use when writing, changing, retiring or reviewing a durable requirement - a behavioural contract that says what a user, API client or auditor can expect - or when deciding whether a statement belongs in a requirement, an operations expectation, a spec or engineering guidance. The style guide for requirements; operations expectations have their own guide in the operations plugin.
 ---
 
 # Writing a requirement
@@ -16,16 +16,23 @@ the person where requirements go before writing a file.
 
 ## The boundary test
 
-A statement belongs in a requirement when a user, API client, operator or auditor would notice it being violated.
+Sort a statement by who notices when it breaks, and where. A statement belongs in a requirement when a user, API
+client or auditor would notice it being violated.
 
-| Statement | Belongs in |
-| --- | --- |
-| An unknown tenant's request is refused, and the operator can tell it apart from a configuration failure | Requirement |
-| The cache read and the session check are one atomic step | Spec (a design claim; `spec-writing` in `formal-specs`) |
-| Sessions are stored in Redis with a TTL | Engineering guidance or code |
-| The session check runs in under 50 ms | Requirement, if a consumer relies on it; otherwise engineering guidance |
+| Statement | Who notices a break | Belongs in |
+| --- | --- | --- |
+| An unknown tenant's request is refused | A user or API client | Requirement |
+| Protected data is recoverable from backups | An auditor | Requirement |
+| The session check runs in under 50 ms | A user or client, if one relies on it; otherwise developers | Requirement, or engineering guidance |
+| An operator tells an unknown tenant apart from a failed configuration load | An operator | Operations expectation |
+| The cache read and the session check are one atomic step | Nobody directly; it carries one of the above | Spec (a design claim; `spec-writing` in `formal-specs`) |
+| Sessions are stored in Redis with a TTL | Developers, in code | Engineering guidance or code |
 
-A design claim that someone outside the team comes to rely on is a missing requirement: raise it with the person.
+A design claim that someone outside the team comes to rely on is a missing requirement: raise it with the person. A
+duty that answers to an auditor or a regulator stays a requirement even when operators carry it out. A need that only
+operators, on-call or the team shipping a change would notice is an operations expectation, never a requirement
+section: write it with the `operations` plugin's `write-operations-expectation` when that plugin is installed, and
+otherwise raise it with the person.
 
 ## Authority
 
@@ -46,15 +53,14 @@ a new ID; a refinement of the same contract keeps its ID.
 
 ## Sections
 
-Every requirement has a title, Description, Rationale, Sources, Acceptance criteria, Observability and Verification Plan,
-plus optional Open questions. [format.md](format.md) says what goes in each. A repository's template may add sections;
-it never drops Observability or the Verification Plan.
+Every requirement has a title, Description, Rationale, Sources, Acceptance criteria and Verification Plan, plus
+optional Open questions. [format.md](format.md) says what goes in each. A repository's template may add sections; it
+never drops the Verification Plan, and it holds no section for operator needs.
 
 - **Sources:** where the obligation comes from, attributed. [sources.md](sources.md) has the rules, including never
   naming a client or partner in a public file.
-- **Observability and Verification Plan:** what operators must detect, and what external evidence would show the
-  contract holds. [observability-and-verification.md](observability-and-verification.md) has the rules and the human
-  waiver.
+- **Verification Plan:** what external evidence would show the contract holds.
+  [verification-plans.md](verification-plans.md) has the rules and the human waiver.
 
 [example.md](example.md) has two complete requirements to copy from.
 
@@ -76,9 +82,9 @@ it never drops Observability or the Verification Plan.
 
 ## Changing a requirement
 
-Before editing an accepted requirement, explain the effect on its contract, its dependents, its observability, its
-verification plan, the evidence that cites it and other areas. Update the verification plan with changed criteria or
-observability in the same pull request. Group logically dependent changes; don't bundle unrelated ones.
+Before editing an accepted requirement, explain the effect on its contract, its dependents, its verification plan, the
+evidence that cites it, the operations expectations that serve it and other areas. Update the verification plan with
+changed criteria in the same pull request. Group logically dependent changes; don't bundle unrelated ones.
 
 ## Evidence
 
@@ -96,6 +102,6 @@ skill covers writing and judging evidence that cites a requirement.
 - [ ] Dependencies are hard prerequisites only, with none missing, circular or retired.
 - [ ] Every source is attributed, regulatory duties are told apart from product decisions, and nothing is invented.
 - [ ] No client or partner is named anywhere in the file, its links or its filename.
-- [ ] Observability is considered deliberately, without instrumentation detail.
+- [ ] No operator need is stated in the requirement; each is an operations expectation.
 - [ ] The Verification Plan names external evidence categories, claims and limits, or records a person's waiver.
 - [ ] No status fields, evidence inventories or test steps.

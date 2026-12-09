@@ -21,14 +21,17 @@ passes an issue, a source or notes, read them as seed: questions to put to the p
    whether this refines an existing contract (same ID) or is a new obligation (new ID).
 2. **Grill.** Run `grilling`. When the planning file has a `### Requirement` plan under `## Plans`, seed the design tree
    from it; otherwise seed it with: who depends on this, under which conditions, what success and failure look like,
-   what an operator must tell apart, and where the obligation comes from. Use `domain-modeling` for the words.
+   and where the obligation comes from. Use `domain-modeling` for the words. A need that only operators would notice
+   is an operations expectation, not part of this requirement: note it for
+   `operations:write-operations-expectation` when the `operations` plugin is installed, and otherwise list it for the
+   person.
 3. **Draft.** Following `requirement-writing`, draft one contract per requirement, in the repository's template, and
    show the drafts to the person. Don't write to an accepted requirement yet.
 4. **Decide.** **Stop for the person** on a conflict with an accepted requirement, a material ambiguity, a failure
    policy, a scope or condition the sources don't settle, or any change to an established obligation. Settle editorial
    points yourself. Keep drafting what doesn't depend on the answer.
-5. **Impact.** For a change to an accepted requirement, tell the person its effect on dependents, observability, the
-   verification plan, the evidence that cites it and other areas, before you edit it.
+5. **Impact.** For a change to an accepted requirement, tell the person its effect on dependents, the operations
+   expectations that serve it, the verification plan, the evidence that cites it and other areas, before you edit it.
 6. **Write.** Once the person has reviewed the drafts and settled every decision, write the files: one per contract,
    named by its ID. Move or retire a file with `git mv`, and stage new files with `git add -N`, so the reviewer sees a
    move as a rename. For a request to draft only, write them to a scratch folder outside the repository instead, so the

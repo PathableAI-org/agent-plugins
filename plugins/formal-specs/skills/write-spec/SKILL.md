@@ -12,9 +12,11 @@ skills each step names.
 
 Before step 1, read the `## Specs` section of the repository's planning file (`.agents/planning.md`). Without one, say
 so in one line and ask the person where the spec should go, which glossary to use and which tools the repository uses.
-When the person passes an issue or requirement, read it as seed: questions to put to the person, not answers. You may
-read the current code to find questions to ask and gaps to file; it is never a reason in a recommendation, since the
-spec describes the system to be built.
+Read the `## Requirements` and `## Operations` sections too, when the planning file has them, for where the
+requirements and operations expectations the claims serve live. When the person passes an issue, requirement or
+operations expectation, read it as seed: questions to put to the person, not answers. You may read the current code
+to find questions to ask and gaps to file; it is never a reason in a recommendation, since the spec describes the
+system to be built.
 
 ## Steps
 
@@ -57,11 +59,11 @@ spec describes the system to be built.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body links the
    claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
    the alternatives and the trace that forced it, and the wording you settled yourself), **Evidence** (what each check
-   proved, with method and bounds, sampled or exhaustive; the planted bugs, the requirement sentence each came from and
-   the check that caught each; and the CI job that ran the spec's checks, when the repository has one) and **Open
-   questions** (each review finding still open after the last review round, as the reviewer wrote it, or none). Merging
-   it is the acceptance; the spec has no status field. Once the pull request is up, file each gap between the spec and
-   the current code or requirements as an issue that cites the spec.
+   proved, with method and bounds, sampled or exhaustive; the planted bugs, the requirement or expectation sentence each
+   came from and the check that caught each; and the CI job that ran the spec's checks, when the repository has one) and
+   **Open questions** (each review finding still open after the last review round, as the reviewer wrote it, or none).
+   Merging it is the acceptance; the spec has no status field. Once the pull request is up, file each gap between the
+   spec and the current code or requirements as an issue that cites the spec.
 
 ## Questions to the person
 
@@ -80,7 +82,7 @@ spec-checker
 files: <spec files, as paths>
 claims: <claim IDs to check>
 commands: <the planning file's check commands, or "standard">
-requirements: <requirement files the claims cite, or none>
+requirements: <requirement and operations-expectation files the claims cite, or none>
 planted: <for a constant change only: the planted bugs from the checker's earlier report, or none>
 ```
 
@@ -88,7 +90,7 @@ planted: <for a constant change only: the planted bugs from the checker's earlie
 spec-reviewer
 claim map: <path to the README holding the claim map>
 files: <spec files, as paths>
-requirements: <requirement files the claims cite, or none>
+requirements: <requirement and operations-expectation files the claims cite, or none>
 glossary: <path to the glossary>
 previous: <round 2 only: round 1's findings, each with your answer>
 since: <round 2 only: the commit round 1 reviewed>
@@ -99,8 +101,8 @@ since: <round 2 only: the commit round 1 reviewed>
 Stop and ask the person when:
 
 - a claim needs to be added, dropped or given a different meaning;
-- a claim contradicts an accepted requirement. The requirement changes first, or in the same pull request; a spec never
-  merges in disagreement with the requirements;
+- a claim contradicts an accepted requirement or operations expectation. It changes first, or in the same pull
+  request; a spec never merges in disagreement with either;
 - a check fails and the fix is a design choice;
 - a reviewer finding would change a claim's meaning, a decision or a limit;
 - the spec goes over the size budget. Offer two options: move something to a follow-up issue, or split the pull

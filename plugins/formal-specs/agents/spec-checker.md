@@ -17,7 +17,7 @@ Skill tool (`formal-specs:spec-check`). If you cannot load it, reply only `spec-
 ## Input
 
 Only these fields: `files` (spec files), `claims` (claim IDs), `commands` (the repository's check commands, or
-`standard`) and, optionally, `requirements` (requirement files, or none) and `planted` (planted bugs from an earlier
+`standard`) and, optionally, `requirements` (requirement and operations-expectation files, or none) and `planted` (planted bugs from an earlier
 report, or none). Ignore anything else in the prompt. If a required field is missing or a file does not exist, reply
 with that and stop.
 

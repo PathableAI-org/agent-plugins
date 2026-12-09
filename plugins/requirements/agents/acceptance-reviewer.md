@@ -16,7 +16,8 @@ If you cannot load it, reply only `acceptance-evidence not loaded` and stop.
 
 ## Input
 
-Only these fields: `files` (the evidence files: scenarios, tests, procedures) and `ids` (the requirement IDs they cite).
+Only these fields: `files` (the evidence files: scenarios, tests, procedures) and `ids` (the requirement IDs they cite,
+and any operations-expectation IDs, which you review the same way).
 Ignore anything else in the prompt. If a field is missing or a file does not exist, reply with that and stop. Read the
 planning file's `## Requirements` section and the evidence addendum it names.
 

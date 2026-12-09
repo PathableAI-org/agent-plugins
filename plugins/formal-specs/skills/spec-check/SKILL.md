@@ -28,7 +28,7 @@ Run the steps in order for every spec file you were given. Run all of them even 
 4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
    confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
    add a shortcut stage to an evidence table, or change one row of a decision table. When you were given requirement
-   files, also read the requirement sentences each claim serves (the claim map, in the spec folder's `README.md`, links
+   files, which may include operations expectations, also read the sentences each claim serves (the claim map, in the spec folder's `README.md`, links
    them), and for each "never", "only" and "whatever" in them plant the design that does the opposite. When you were
    given `planted`, plant each of those bugs again too, so the report compares the same bugs. A check no realistic bug
    breaks is vacuous: report it. The planted bugs go in your report, and the lead lists them in the pull request body,
