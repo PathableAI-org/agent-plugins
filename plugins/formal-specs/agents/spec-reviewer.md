@@ -57,7 +57,7 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Copies:** a signature, evidence row or component behaviour written in two places instead of opened or imported,
   or a claim's sentence written outside the claim map.
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
-  seam (a route, switch or hook that exists only for tests) named anywhere in it.
+  seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 
 Read only. Do not run the checks; that is the spec checker's job.
 

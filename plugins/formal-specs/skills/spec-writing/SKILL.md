@@ -130,8 +130,9 @@ and still be needed, if the spec had been written this way from the start?
 ### Independence from development
 
 - The spec describes the system to be built, not the one that exists.
-- The spec never names a test seam (a route, switch or hook that exists only for tests), as the `pathable-engineering:plan-verification` skill's `test-seams.md` reference
-  says. While one exists, the handler behind it is outside the spec's scope and listed under Limits as "not modelled".
+- The spec never names a test seam, as `pathable-engineering:plan-verification`'s `test-seams.md` reference defines it
+  and says. Behaviour that only a test seam exposes is outside the spec's scope; Limits lists it as "not modelled" in
+  contract words, without the seam's route, switch or name.
 - The spec holds no implementation code, not even type definitions. [from-spec-to-code.md](from-spec-to-code.md) says
   what each spec element becomes in code.
 - When code and spec disagree, decide which is wrong before changing either. A plan change updates the spec first.

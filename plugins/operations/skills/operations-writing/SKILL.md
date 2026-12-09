@@ -59,8 +59,8 @@ through every service; that is legitimate, and the empty list is how a reviewer 
 - **Criteria name the outcomes to tell apart.** A diagnosis criterion lists the outcomes under "an operator can tell
   which one of the following" and names each. A criterion with no outcome named, such as "requests are observable",
   names no violation.
-- **No test seams.** An expectation never names a test seam (a route, switch or hook that exists only for tests), as
-  the `pathable-engineering:plan-verification` skill's `test-seams.md` reference says. An operator relies on production signals; a seam is not one.
+- **No test seams.** An expectation never names a test seam, as `pathable-engineering:plan-verification`'s
+  `test-seams.md` reference defines it and says. An operator relies on production signals; a seam is not one.
 - **No numbers in criteria.** A limit such as a rollback time is a named term in the criterion, with its value under
   Limits.
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no

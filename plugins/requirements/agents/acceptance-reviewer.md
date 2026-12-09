@@ -29,7 +29,8 @@ holds an operations-expectation ID.
 2. For each assertion, name the requirement text it serves. An assertion that serves none is a finding.
 3. Read the step definitions, helpers, fixtures and hooks the evidence uses. Flag hidden assertions and canned success.
 4. Check each partial marker against its stated gaps, and each unmarked file for claims of full coverage it doesn't
-   establish. Evidence that observes or sets up through a test seam without naming it as a limit is a finding.
+   establish. Evidence that observes or sets up through a test seam without naming it as a limit is a
+   finding (`pathable-engineering:plan-verification`'s `test-seams.md` reference).
 5. If the evidence was run, read the run's output; if not, say so. Never treat a dry run or discovery as a pass.
 
 Read only. Don't edit evidence or requirements.

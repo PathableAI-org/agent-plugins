@@ -10,7 +10,7 @@ for tests.
 1. A test seam exists only while no production path, and no signal an accepted contract names, shows the same fact.
    Before adding one, check whether a production path, a requirement's interface or an operations expectation's
    signal already shows the fact; when one does, use it instead.
-2. No requirement, operations expectation or spec claim names a test seam, its path or its switch. A contract that
+2. No requirement, operations expectation or spec names a test seam, its path or its switch. A contract that
    needs the fact names the need; the seam is how a test reaches it for now.
 3. The delivery issue that adds a test seam states its removal condition: the production path or contract signal that
    replaces it, and the delivery that brings it.

@@ -33,7 +33,7 @@ for IDs, sources, verification plans and status fields. Then:
 - **Serves:** every `serves` ID exists under the requirements root and is not retired. Name each expectation with no
   `serves` list as cross-cutting, which is not by itself a finding.
 - **Signals:** a criterion that names a span, attribute, log field, metric, dashboard or tool is a finding. So is an
-  expectation that names a test seam (a route, switch or hook that exists only for tests).
+  expectation that names a test seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference).
 - **Overlap:** search the whole active tree under `root` for duplicates and conflicts, and the retired folder for ID
   reuse, supersession and dependencies on retired expectations.
 - **Changes to accepted expectations:** run `git diff -M --name-status <base>` with no path filter, so a move or a

@@ -70,8 +70,9 @@ never drops the Verification Plan, and it holds no section for operator needs.
   failure look like. State conditions as carefully as outcomes.
 - **Name a meaningful violation.** Each acceptance criterion is an externally meaningful outcome that a real failure
   would break. "Requests are handled correctly" names none.
-- **No test seams.** A requirement never names a test seam (a route, switch or hook that exists only for tests), as
-  the `pathable-engineering:plan-verification` skill's `test-seams.md` reference says. A criterion names the outcome; a seam is only how a test reaches it for now.
+- **No test seams.** A requirement never names a test seam, as `pathable-engineering:plan-verification`'s
+  `test-seams.md` reference defines it and says. A criterion names the outcome; a seam is only how a test reaches it for
+  now.
 - **No implementation.** No tables, endpoints, libraries, metric names or test steps. Preserve a design constraint only
   when a person explicitly approved it, and say so.
 - **Code is not a source.** Current behaviour explains what exists; it never establishes what is required.

@@ -1,14 +1,14 @@
 ---
 name: plan-verification
-description: Use before implementing a change, or when writing acceptance criteria or verification claims, to decide what evidence would show the change meets its requirements and what the change puts at risk.
+description: Use before implementing a change, or when writing acceptance criteria or verification claims, to decide what evidence would show the change meets its requirements and what the change puts at risk, or before adding or removing a test-only route, switch or hook (a test seam).
 ---
 
 # Plan verification for a change
 
-Confidence in a change comes from checks against the product's definition (its accepted requirements), not from the
-amount of testing. Conformance evidence shows the product meets its definition. Implementation evidence shows a
-module keeps its contract. Both are useful; only the first establishes the product. For the reasoning behind these
-steps, use the `verification-principles` skill.
+Confidence in a change comes from checks against the product's definition (its accepted requirements and operations
+expectations), not from the amount of testing. Conformance evidence shows the product meets its definition.
+Implementation evidence shows a module keeps its contract. Both are useful; only the first establishes the product. For
+the reasoning behind these steps, use the `verification-principles` skill.
 
 **The repository wins.** If the repository has its own verification guidance (an evidence-channel list, a claim
 format, risk tiers, a verification plan section in its requirements), find it first and use its names, formats and
