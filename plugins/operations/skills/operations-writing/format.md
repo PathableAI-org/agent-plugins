@@ -34,7 +34,6 @@ The requirement sections apply, with these differences.
 | --- | --- |
 | Description | Names the operator, on-call or developer who relies on it, not a user |
 | Acceptance criteria | Operator outcomes: what they tell apart, see or do, with no signal names |
-| Observability | None. An expectation is itself the operator's contract |
 | Limits | Optional. Each named value a criterion uses, such as "Rollback time: 15 minutes" |
 | Verification Plan | The categories under [Verification](SKILL.md#verification) |
 

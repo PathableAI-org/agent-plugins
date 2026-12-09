@@ -1,6 +1,6 @@
 ---
 name: operations-writing
-description: Use when writing, changing, retiring or reviewing an operations expectation - a durable contract with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills) - or when deciding whether a statement belongs in one. The style guide for operations expectations; requirement-writing stays the guide for requirements.
+description: Use when writing, changing, retiring or reviewing an operations expectation - a durable contract with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills). The style guide for operations expectations; for sorting a statement between a requirement, an operations expectation, a spec and engineering guidance, requirement-writing's boundary test wins.
 ---
 
 # Writing an operations expectation
@@ -22,22 +22,16 @@ and any extra rules. Without that section, ask the person where expectations go 
 
 ## Who notices
 
-Sort a statement by who notices when it breaks, and where.
+The boundary test in `requirements:requirement-writing` sorts a statement into a requirement, an operations
+expectation, a spec claim or engineering guidance by who notices when it breaks. A statement belongs here when only
+operators, on-call or the team shipping a change would notice it. These cases are specific to expectations:
 
-| Statement | Who notices a break | Belongs in |
-| --- | --- | --- |
-| An unknown tenant's request is refused | A user or API client | Requirement |
-| Protected data is recoverable from backups | An auditor | Requirement |
-| An operator tells an unknown tenant apart from a failed configuration load | An operator | Operations expectation |
-| A release is undone without a code change | The team shipping a change | Operations expectation |
-| The cache read and the session check are one atomic step | Nobody directly; it carries one of the above | Spec claim (`formal-specs:spec-writing`) |
-| Exporters use OTLP over protobuf | Developers, in code | Engineering guidance or code |
-
-A duty that answers to an auditor or a regulator, such as backups, retention or audit records, is a requirement even
-when operators carry it out. An expectation may add how operators see that the duty is met, such as an alert when a
-backup fails. A statement a user, API client or auditor would notice is a missing requirement: raise it with the
-person and write it with `requirements:write-requirement`. CI quality gates such as lint, tests and review protect the
-code, not a running system, and stay engineering guidance.
+- A duty that answers to an auditor stays a requirement, as that test says. An expectation may add how operators see
+  that the duty is met, such as an alert when a backup fails.
+- A statement a user, API client or auditor would notice is a missing requirement: raise it with the person and write
+  it with `requirements:write-requirement`.
+- CI quality gates such as lint, tests and review protect the code, not a running system, and stay engineering
+  guidance.
 
 ## Areas
 

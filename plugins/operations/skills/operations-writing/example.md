@@ -62,13 +62,13 @@ area: Deployment
 
 ## Description
 
-An operator can return production to the previous release without a code change, within the rollback time, and without
-losing bookings made since the release.
+An operator can return production to the previous release without a code change and within the rollback time, and can
+tell which release is running.
 
 ## Rationale
 
-A bad release needs a faster fix than a forward change through review and CI. A rollback that needs a schema reversal,
-or that loses bookings members already rely on, is not a fast fix.
+A bad release needs a faster fix than a forward change through review and CI. A rollback that needs a schema reversal
+is not a fast fix, and an operator who cannot see which release is running cannot tell whether the rollback worked.
 
 ## Sources
 
@@ -80,8 +80,7 @@ or that loses bookings members already rely on, is not a fast fix.
    release pipeline.
 2. A rollback never needs a migration to be reversed: every released schema serves both the new release and the one
    before it.
-3. Bookings made after a release stay readable once the release is rolled back.
-4. An operator can tell which release each production service is running.
+3. An operator can tell which release each production service is running.
 
 ## Limits
 
@@ -89,11 +88,13 @@ or that loses bookings members already rely on, is not a fast fix.
 
 ## Verification Plan
 
-Criterion 2 is a spec claim checked before code, serving this expectation. Criteria 1, 3 and 4 are shown by a rollback
+Criterion 2 is a spec claim checked before code, serving this expectation. Criteria 1 and 3 are shown by a rollback
 drill in staging, run by a person, and a deployed-environment check of the running release. Limit: a staging drill does
 not prove production has the same capacity.
 ````
 
 Points to notice: no criterion names a span, a metric or a dashboard, and the rollback time is a named term with its
 value under Limits. Criterion 3 of OPS-001 limits this diagnosis only; a rule that no signal carries member data would
-be a requirement. The operator need for member removals in REQ-BOOK-001 would be a third expectation, in its own file.
+be a requirement. So would "bookings made after a release survive a rollback", since a member notices a lost booking;
+OPS-002 would then serve it. The operator need for member removals in REQ-BOOK-001 would be a third expectation, in
+its own file.
