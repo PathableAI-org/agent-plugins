@@ -27,7 +27,7 @@ system to be built.
    happen, and the edge cases. Stop when you and the person share an understanding. Then, before drafting claims,
    search the spec root for every concept the feature needs. A concept that a sibling feature's file declares is a stop
    point: propose the refactor pull request that moves it to a shared model first, as
-   [layout](../spec-writing/layout.md#moving-a-model-to-the-shared-level) says. **Stop for the person.**
+   [layout](../spec-writing/layout.md#moving-a-model-to-the-shared-level) says, and stop for the person.
 2. **Draft claims.** Following `spec-writing` and its [claims](../spec-writing/claims.md) reference, turn the answers
    into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
    list and ask the person to accept, reword or drop each. Nothing is modelled before this. **Stop for the person.**
@@ -37,14 +37,15 @@ system to be built.
    `## Glossary writes` says.
 4. **Write the spec files.** Following `spec-writing` and its [layout](../spec-writing/layout.md), change a shared
    model where the feature relies on one, rather than copying it, and add the feature's rows to the one pipeline at
-   the spec root. A claim that names another feature's outcomes goes in the
-   [composition file](../spec-writing/layout.md#composition-file). Then: the README with the claim map, then the domain model, decision tables and evidence tables in
+   the spec root. Add the feature's decision tables to the
+   [composition file](../spec-writing/layout.md#composition-file)'s `open` lines, and put a claim that names another
+   feature's outcomes there. Then: the README with the claim map, then the domain model, decision tables and evidence tables in
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
    sentence stays in the claim map, and each reason sits beside what it explains, with no history.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
    agents](#requests-to-the-agents). When the slice changes a shared model, its `files` include every file that opens
-   that model, and the composition file. After the first check, show the person each runnable model's constants, the reason
+   that model, directly or through another model, and the composition file when there is one. After the first check, show the person each runnable model's constants, the reason
    its header gives and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, or correct the claim. **Stop for the

@@ -57,20 +57,21 @@ thing is described in one place.
 
 ## Composition file
 
-A larger project has one composition file at the spec root (`system.md` in the tree above). It is literate Alloy that
+A project with more than one feature has one composition file at the spec root (`system.md` in the tree above). It is literate Alloy that
 opens every feature's decision tables and holds every claim that names the outcomes of more than one feature. A claim
 that names another feature's outcomes goes in the composition file, never in a feature folder. The composition file's
 claims take a claim-ID area of their own, in the ID format the planning file's `## Specs` section names, and its claim
 map is a section of the root README. Each claim it holds has a check and a witness like any other.
 
-A small project with one feature has no composition file; add it with the first claim that names two features'
-outcomes. Quint behaviour models compose by import, as [Rules](#rules) says, and have no composition file.
+A project with one feature has no composition file; add it with the second feature. Each new feature adds its decision
+tables to the composition file's `open` lines in the feature's own pull request. Quint behaviour models compose by import, as [Rules](#rules) says, and have no composition file.
 
 ## Moving a model to the shared level
 
 A concept that a sibling feature's file declares moves to a shared model in a refactor pull request of its own, merged
 before the pull request of the feature that needs it. The refactor pull request adds, changes and removes no claim, and
-every check and witness gives the same result before and after it. A feature spec never copies a sibling's signature,
+every check and witness gives the same result before and after it. Claims the moved model holds move with it to the
+shared claim map, with their IDs and sentences unchanged; only the file that holds each one changes. A feature spec never copies a sibling's signature,
 enum or evidence row, including to stay inside its size budget.
 
 ## Shared models
@@ -90,9 +91,8 @@ enum or evidence row, including to stay inside its size budget.
   declares its own path as its module name (`module domain/scheduling`). Alloy then finds `domain/tenancy.md`, a
   literate file, without any `.als` copy.
 - **Alloy module names.** An Alloy name holds no `-`. A file in a folder whose name has a `-` writes `_` in its module
-  name instead (`module tenant_lookup/outcomes` in `tenant-lookup/outcomes.md`): Alloy matches only the name's depth
-  against the file's path, so the file runs. No other file opens it, since `open` resolves a name to the path it
-  spells. Every file that another file opens, including each feature's decision tables that the composition file opens,
+  name instead (`module sign_in/limits` in `sign-in/limits.md`): Alloy matches only the name's depth against the file's
+  path, so the file runs. No other file opens it, since `open` resolves a name to the path it spells. Every file that another file opens, including each feature's decision tables that the composition file opens,
   sits on a path with no `-`.
 - **Quint.** Write every `lmt` label as a path from the spec root (`quint components/session.qnt +=`) and always run
   `lmt` from the spec root, since it writes paths relative to the folder it runs in. Imports then use paths between the
