@@ -30,7 +30,8 @@ before anything is built.
 - **Answer everything.** Answer every finding with a fix or a written justification, and record each in the
   pull request's [Evidence section](pull-request.md#evidence-section).
 - **No polling.** Run long commands and subagents in the background and end your turn. While waiting on CI or a person,
-  schedule at most one check-in about two hours out, never a loop. A reminder about uncommitted work while a subagent
+  schedule at most one check-in about two hours out, never a loop. The one exception is a pull request in the merge
+  queue, which [merging.md](merging.md#routes) follows with one 30-minute check-in at a time. A reminder about uncommitted work while a subagent
   runs is no reason to commit early.
 - **Unrelated defects** become their own issues, filed as the repository says. Name each in your round summary. Never
   add one to the pull request's scope.
@@ -66,7 +67,8 @@ once more; if the marker is missing again, stop. A role played by an agent mappe
 is a legacy copy that may not preload the role skills: skip the marker check for it, and say in each round summary
 that it runs without the current core rules.
 
-Models and effort: [models-and-effort.md](models-and-effort.md).
+Models and effort: [models-and-effort.md](models-and-effort.md). When a spec or milestone session started you, also
+follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-session).
 
 ## Start
 
@@ -109,8 +111,9 @@ Models and effort: [models-and-effort.md](models-and-effort.md).
 6. **Push.** Bring the [pull request body](pull-request.md) current, push, and open or update one pull request ready
    for review, not draft.
 7. **CI.** Fix a CI failure through steps 1 to 5 before pushing again.
-8. **Merge or hand off.** Follow the profile's `merge`. Never enable auto-merge, never merge with failing or pending CI
-   and never merge a release pull request. Keep the branch current with the default branch while it waits.
+8. **Merge or hand off.** Get the approval the profile's `merge` requires, then merge or enqueue by its `merge-route`,
+   as [merging.md](merging.md) says, including when to merge the default branch back in. Never enable auto-merge,
+   never merge with failing or pending CI and never merge a release pull request.
 
 After the merge, remove any worktree you or your subagents left, and run the profile's `wrap-up` if it names one.
 

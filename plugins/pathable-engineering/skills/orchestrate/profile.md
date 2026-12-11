@@ -30,7 +30,10 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
 | `models` | No | Overrides a role's model and effort |
 | `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head) or `routine-self-merge` |
-| `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine |
+| `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine, and any further vetoes |
+| `merge-route` | No | `queue` (the default branch requires GitHub's merge queue; each lead enqueues its own) or `direct` (a merge pinned to the head SHA). Default `direct`. See [merging.md](merging.md#routes) |
+| `parallel.hot-spots` | No | Paths or globs that two issues delivered at once must not both change. See [parallel-delivery.md](parallel-delivery.md#when-to-parallelise) |
+| `parallel.audit-checks` | No | Commands a spec audit or milestone review runs on the default branch |
 | `size-limit` | Yes | When to stop and propose a split, such as `20 counted files` |
 | `stop-points` | No | Extra stop points, each one line, with a document link where it has one |
 | `evidence-extras` | No | Extra lines the Evidence section carries |
@@ -123,6 +126,10 @@ reviewers:
     skip: 3
 merge: routine-self-merge
 merge-rules: .agents/git-workflow.md#merge-timing
+merge-route: queue
+parallel:
+  hot-spots: [AGENTS.md, package.json, pnpm-lock.yaml]
+  audit-checks: [pnpm lint, pnpm test]
 size-limit: one reviewable pull request
 docs:
   git-workflow: .agents/git-workflow.md

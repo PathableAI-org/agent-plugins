@@ -1,0 +1,136 @@
+# Parallel delivery
+
+The `pathable-engineering:orchestrate-spec` and `pathable-engineering:orchestrate-milestone` skills deliver several
+issues at once, each led in its own cloud session by this skill, within a session budget, `max-sessions=N`. Each of
+those skills owns its arguments, its order of work and the prompts it sends. This file owns the rules both follow, and
+the rules a lead follows when one of them coordinates it.
+
+A **coordinating session** is a spec or milestone session. It coordinates and relays: it never implements, reviews,
+merges or closes anything itself.
+
+## Starting a session
+
+Start every session with `create_session`, and pass:
+
+- `model` and `effort`, explicitly, on every session, from [models-and-effort.md](models-and-effort.md#roles). A
+  session inherits its caller's model when `model` is omitted, and falls back to the default effort when `effort` is
+  omitted, so a lead started without them runs on the coordinator's lighter model.
+- `source_url`: the repository URL, `https://github.com/<owner>/<repo>` of the issue. A session started without it
+  has no checkout and blocks.
+- `title`: `Issue #<n>: <title>`, `Spec #<n>: <title>`, or the audit or review title the starting skill gives.
+
+Tell the person each session's title and ID when it starts.
+
+Every prompt that asks a session to run a `pathable-engineering` skill also tells it: when that skill is not
+available in the session, stop and report "pathable-engineering not loaded" to the session that started it. A
+coordinating session that receives that report tells the person and starts no more sessions until they answer.
+
+## Session budget
+
+- The budget counts the sessions in the whole orchestration tree that are working towards landing a pull request:
+  leads building, reviewing, waiting on CI or a person, or following their pull request in the merge queue. A lead
+  whose pull request is enqueued counts until it merges or is dropped. Coordinating sessions do not count.
+- A coordinating session may **park** a lead so other work can go first, but only before its pull request is
+  enqueued, never while it is in the queue. A parked lead ends its turn and leaves its branch as it is, and stops
+  counting even when its pull request is open. Resuming it takes a free slot, like starting a new session.
+- A milestone frees a spec's slots by lowering the spec's budget, never by parking the spec session. A spec session
+  whose budget drops below its working leads parks the not-yet-enqueued leads furthest from merging until it is within
+  the new budget, waits for enqueued ones to merge or be dropped when that is not enough, and reports the freed slots
+  to the milestone.
+- With `max-sessions=1` at the top, one lead works at a time. It gets its approval, merges or enqueues, and updates
+  from the default branch by the same rules as every other lead.
+
+## When to parallelise
+
+Two issues may run at once only when:
+
+- neither blocks the other, directly or through other issues; and
+- the coordinating session expects them not to touch the same files, a shared component, the lockfile, or a hot spot
+  the profile lists under `parallel.hot-spots`.
+
+Otherwise they run one after the other. When it announces the order, the coordinating session states its grouping
+and the reason for each group. Two independent issues are not an ambiguous order to ask the person about; a
+dependency cycle or an open blocker outside the spec or milestone is.
+
+## Approving a lead's pull request
+
+A coordinating session approves its own leads' routine pull requests, as [merging.md](merging.md#approval) says,
+when the profile's `merge` is `routine-self-merge`:
+
+1. Read the pull request on GitHub.
+2. Confirm the four items in [Approval](merging.md#approval): routine under `merge-rules`, every local review round
+   reported clean with no escalation open, every CI check on the named head SHA passed, and no veto.
+3. Reply `approved <head SHA>`, or say which item fails.
+
+It never approves a pull request that needs a person, or any pull request under `merge: person`. It relays those to
+the person, or the lead asks the person directly, as the starting skill says.
+
+## Relaying to the person
+
+When something reaches a coordinating session that only a person can decide (a stop point, an escalation from
+review, a guardrail stop, or a pull request waiting for a person's approval):
+
+- Put it to the person as one clear question: which issue and pull request, what is being decided, the options, and
+  a recommendation with its reason. Send a push notification when the session can.
+- Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a routine pull
+  request is the coordinating session's own decision, not the person's.
+- Pass the person's answer to the lead with `send_message`, word for word.
+
+## Leading under a coordinating session
+
+When a coordinating session started you, lead the issue with this skill as usual, and:
+
+1. Take the pull request to [ready](merging.md#ready), apart from approval.
+2. Ask for its [approval](merging.md#approval), naming the head SHA: from the person, routed as your prompt says,
+   when it needs a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
+   SHA, its tier or class, and that every local review round is clean with no escalation open. End your turn while you
+   wait.
+3. Merge or enqueue it, and follow it until it merges or is dropped, as [merging.md](merging.md#routes) says. Merge
+   the default branch in only as [Keeping up to date](merging.md#keeping-up-to-date) says.
+4. Report "merged" to the session that started you, with the pull request URL, a one-line summary and each trivial
+   conflict you resolved with its resolution, or none. Report "dropped from the queue and not recoverable", with the
+   reason, to the same session.
+
+## Trivial conflicts
+
+A lead judges and resolves trivial conflicts as
+[Approval across merges of the default branch](merging.md#approval-across-merges-of-the-default-branch) says.
+Getting them to the person works the same in every run:
+
+- Every "merged" report names each trivial conflict resolved while merging the default branch, with its resolution,
+  or says there were none. A spec session's report that its work is done carries its leads'.
+- The coordinating session that receives a report passes the conflicts and resolutions to the person in its next
+  update, each pull request's once, even when a report repeats them. Nothing waits on an answer: each conflict was
+  already resolved.
+- The spec session lists every trivial conflict its leads reported again when it relays the spec audit, and the
+  milestone session lists every one reported in the milestone again when it relays the milestone review. The
+  conflicts are not on the pull requests, so after context compaction read a lost report again from the reporting
+  session's transcript (`list_events`) before listing them.
+
+## Archiving finished sessions
+
+A coordinating session archives the sessions it started (`archive_session`) once their work is done, and only in
+these cases:
+
+- A spec session archives a lead once it has confirmed on GitHub that the lead's pull request merged and its issue is
+  closed, and its audit session once it has relayed the audit to the person.
+- A milestone session archives a standalone issue session once that issue is closed, and a spec session once the
+  person has closed the spec.
+
+It archives only the sessions it started itself, never their children. It never archives a parked session, a session
+waiting on a person, or a failed or stalled one; it reports those to the person instead. Before archiving, read the
+session's state with `get_session`, and archive it only when its `status_bucket` is neither `working`, `blocked` nor
+`failed`. A session still finishing its wrap-up is archived at the next turn or check-in at which it has stopped;
+when that leaves an archive pending with no check-in scheduled, schedule one about two hours out. After context
+compaction, find the sessions with `list_sessions` (`children: true`).
+
+It names each session it archived, by title and ID, in its next update to the person. Archiving needs no further
+approval.
+
+## Waiting
+
+A coordinating session ends its turn while it waits: reports, approval requests and questions arrive as new turns.
+While any issue is open, keep exactly one check-in scheduled, about two hours out (`send_later`). At each check-in,
+read each running issue on GitHub and each running session with `get_session` (a `status_bucket` of `failed` means its
+last turn errored) and `list_events`, tell the person about any session that failed or stalled, and schedule the next
+check-in. Cancel the pending check-in (`delete_trigger`) once nothing is left to wait on.

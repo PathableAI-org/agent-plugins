@@ -1,0 +1,101 @@
+---
+name: orchestrate-spec
+description: Deliver a spec issue's sub-issues, independent ones in parallel within a session budget, each led in its own cloud session by the orchestrate skill, then audit main against the spec. Use only when a person runs it on a spec issue in a repository with an orchestration profile.
+argument-hint: <spec-issue-url> [model=<lead model>] [effort=<lead effort>] [max-sessions=3]
+disable-model-invocation: true
+---
+
+# Orchestrate a spec
+
+Arguments: `$ARGUMENTS`
+
+The first argument is the spec issue URL: an issue whose native sub-issues are its delivery issues (its
+**children**). The optional `model=` and `effort=` set the model and effort of every session this skill starts, for
+this run only; they default to the Lead row of the orchestrate skill's
+[models and effort](../orchestrate/models-and-effort.md#roles). The optional `max-sessions=N` is the session budget,
+default 3. When a milestone session started this session, the milestone sets the budget and may change it by message;
+never ask it for more.
+
+This session is a coordinating session under the orchestrate skill's
+[parallel-delivery.md](../orchestrate/parallel-delivery.md), which owns the budget, when issues run in parallel,
+approval of leads' routine pull requests, relaying to the person, trivial conflicts, archiving and waiting. Read it
+and the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no profile, stop and
+tell the person. Each child is led by the `pathable-engineering:orchestrate` skill, which owns the roles that lead
+starts and their models.
+
+## 1. Work out the order
+
+1. Read the spec issue and its sub-issues (`gh api --paginate repos/<owner>/<repo>/issues/<n>/sub_issues`).
+2. For each child, read its blocked-by dependencies
+   (`gh api --paginate repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by`).
+3. Order the open children so that each comes after all its blockers. Break every remaining tie by the lowest issue
+   number, without asking. A closed child counts as delivered once its pull request is confirmed merged, as in step
+   2.5.
+4. Group the children that may run at once, as
+   [When to parallelise](../orchestrate/parallel-delivery.md#when-to-parallelise) says.
+5. For a dependency cycle, or an open blocker outside the spec, ask the person, as
+   [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says, with what you see and a
+   recommendation. Otherwise tell the person the order, the grouping with its reasons and the budget, and go on.
+
+## 2. Deliver the children within the budget
+
+Start the next child in the order whenever a slot is free and the child may run beside every child already running:
+
+1. Confirm every blocker is closed and its pull request merged.
+2. Start a lead session, as [Starting a session](../orchestrate/parallel-delivery.md#starting-a-session) says, with
+   the `model` and `effort` arguments, and this prompt, filled in:
+
+   ```text
+   Run the pathable-engineering:orchestrate skill on <child issue URL>, a child of spec <spec issue URL>.
+   If that skill is not available in this session, stop and report
+   "pathable-engineering not loaded" to session <this session's ID> with send_message.
+   Its blockers are merged: <each blocker issue and its merged pull request URL, or none>. Link them in the pull
+   request body.
+   Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
+   parallel-delivery.md says, and merge it as its merging.md says.
+   Approval, naming the head SHA:
+   - When the pull request needs a person, the person approves, by an approving review on the pull request or their
+     own answer, relayed to you word for word by this session.
+   - Otherwise session <this session's ID> approves: send it the pull request URL, head SHA, tier or class, and that
+     every local review round is clean with no escalation open. It replies "approved <head SHA>".
+   Use send_message to session <this session's ID> for:
+   - anything only a person can decide: a stop point, an escalation from review, a guardrail stop, or a pull request
+     waiting for a person's approval. Give the question, the options and your recommendation, then wait.
+   - an approval request for a routine pull request.
+   - "merged", with the pull request URL, a one-line summary and each trivial conflict and its resolution, or none.
+   - "dropped from the queue and not recoverable", with the reason.
+   ```
+
+3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says.
+4. Answer each approval request as
+   [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says, and
+   relay each question for a person as
+   [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says. When a lead reports
+   "dropped from the queue and not recoverable", tell the person.
+5. When a lead reports "merged", confirm on GitHub that the pull request merged
+   (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`) and the child issue is closed before counting it
+   delivered. If either is not so, ask the lead, and tell the person if that does not settle it. Its slot is then
+   free. Pass its trivial conflicts on and archive the lead, as
+   [Trivial conflicts](../orchestrate/parallel-delivery.md#trivial-conflicts) and
+   [Archiving finished sessions](../orchestrate/parallel-delivery.md#archiving-finished-sessions) say.
+
+## 3. Audit the spec
+
+1. When every child has merged, re-read the spec issue and confirm its sub-issue summary shows every child closed. If
+   it does not, tell the person which are open and stop.
+2. Start one more session, titled `Spec #<n> audit`, with the `model` and `effort` arguments and this prompt, filled
+   in:
+
+   ```text
+   Read-only audit of spec <spec issue URL>. Do not change code, commit, push, merge anything, or edit or comment on
+   issues.
+   On the latest origin/<default branch>, check each item of the spec's scope, verification and completion
+   criteria, and say whether the default branch delivers it, with the evidence (files, pull requests, check output).
+   Run <each command under parallel.audit-checks in .agents/orchestration.yml, or the repository's full lint and test
+   commands its guidance names> and report the results.
+   Report gaps, follow-ups and any deviation from the spec's wording to session <this session's ID> with
+   send_message. Then wait.
+   ```
+
+3. Relay the audit report to the person in full, with every trivial conflict the leads reported. Archive the audit
+   session. Leave the spec issue open, and every gap and follow-up alone, until the person says how to proceed.
