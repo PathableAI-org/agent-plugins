@@ -77,7 +77,7 @@ lowering its share, never by parking the spec session.
 
 Start the next issue in the order whenever a slot is free and the issue may run beside every issue already running:
 
-1. Confirm every top-level issue its blockers map to is closed. Blockers inside the same spec are `orchestrate-spec`'s
+1. Confirm every top-level issue its blockers map to is delivered, as step 5 says. Blockers inside the same spec are `orchestrate-spec`'s
    to order.
 2. Start its session.
    - For a spec, the prompt is exactly, filled in, with no `model=` or `effort=` arguments, so its leads take the
@@ -120,6 +120,8 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      - for a standalone issue: ask for approval of a routine pull request, and report "dropped from the queue and not
        recoverable", with the reason.
      - for a spec: report the slots it frees when its budget is lowered.
+     - report "pathable-engineering not loaded" when the pathable-engineering skill this session is asked to run is
+       not available, and stop.
      ```
 
      For a spec, add, filled in:
@@ -136,7 +138,10 @@ Start the next issue in the order whenever a slot is free and the issue may run 
    [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says. Never
    approve a pull request that needs a person: that session asks the person directly. When a standalone issue session
    reports "dropped from the queue and not recoverable", tell the person.
-5. Count an issue delivered only when GitHub shows it closed; its slots are then free. Archive its session as
+5. Count an issue delivered only when GitHub shows it closed and its work is done: for a standalone issue, its pull
+   request merged (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`); for a spec, its session reported
+   its work done. Its slots are then free, and issues it blocks may start. An issue closed before its work is done is
+   not delivered: tell the person, and keep its slots counted until they say how to proceed. Archive its session as
    [Archiving finished sessions](../orchestrate/parallel-delivery.md#archiving-finished-sessions) says. The person
    closes a spec; a standalone issue closes when its pull request merges with `Closes #<n>`. Never close an issue, or
    ask a session to close one. When a session reports its issue closed but it is still open, tell the person and wait.

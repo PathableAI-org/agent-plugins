@@ -62,8 +62,9 @@ it itself as soon as it is ready. No session keeps a queue of its own, orders me
 3. The request returns 202 with a request `uuid`, 200 when the pull request is already queued or merged, and 409
    while an earlier request is pending. In the same turn, read
    `gh api repos/<owner>/<repo>/pulls/<number>/merge-async/<uuid>` until its state is `enqueued`, `merged` or
-   `failed`. `pending` is not final. This takes seconds and is not polling. Report a `failed` request with its
-   reason.
+   `failed`, at most five times over about a minute. `pending` is not final. When it is still `pending` after that,
+   keep the `uuid`, go to step 4, and read the request again at the check-in before the timeline. Report a `failed`
+   request with its reason.
 4. `enqueued` is not merged. End the turn with one check-in about 30 minutes out (`send_later` in cloud sessions).
 5. At each check-in, read the latest merge-queue event on the pull request's timeline, then whether it merged
    (`gh api repos/<owner>/<repo>/pulls/<number> --jq .merged`). Read every timeline page, `page=1`, `2` and on, until a
@@ -119,9 +120,10 @@ Then:
 
 - Merge `origin/<default branch>` into the branch locally and run the check pass on the result. Never use GitHub's
   "Update branch" or its API, and never rebase or force-push.
-- Run any review round and get any new approval that
-  [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch) requires. Push, wait
-  for CI on the new head, and merge or enqueue again.
+- Run any review round that
+  [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch) requires, and push
+  only when it is clean. Wait for CI on the new head, then get any new approval that section requires, and merge or
+  enqueue again.
 - A drop for any other reason, or one that merging the default branch cannot recover, is reported as "dropped from
   the queue and not recoverable", with the reason, to the session that started you, or to the person when none did.
 
@@ -138,7 +140,7 @@ A conflict is **trivial** when its resolution is not about either change's inten
 paragraphs added at the same place. The session that merged the default branch judges this, and names each trivial
 conflict and its resolution in its report to the session that started it, or to the person, not on the pull request.
 
-Any other conflict resolution needs a review round on the resolution alone, pushed only when it is clean, and then a
-new approval. A non-merge commit after the approval goes through a review round as usual and needs a new approval. A
+Any other conflict resolution needs a review round on the resolution alone, pushed only when it is clean, and a new
+approval once CI has passed on the pushed head. A non-merge commit after the approval goes through a review round as usual and needs a new approval. A
 verification result covers one SHA only, so work that ran the verifier needs a new verification round after any merge
 of the default branch, whatever its conflicts.
