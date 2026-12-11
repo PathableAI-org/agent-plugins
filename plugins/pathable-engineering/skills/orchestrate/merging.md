@@ -1,0 +1,146 @@
+# Merging
+
+Read this at [Round](SKILL.md#round) step 8. The profile's `merge` says who approves; its `merge-route` says how the
+pull request reaches the default branch. The repository's `merge-rules` document and `docs.git-workflow` win for the
+exact commands and anything else they state more specifically.
+
+## Ready
+
+A pull request is **ready** when, for its current head:
+
+- every local review round is clean, with no escalation open;
+- every CI check has completed and passed, with none pending, cancelled or skipped because another job failed;
+- an [approval](#approval) covers that head;
+- no [veto](#vetoes) applies.
+
+## Approval
+
+Every pull request is approved for the head it merges or enqueues, before it does. The request for approval names the
+head SHA.
+
+- **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves: an approving review
+  by a person on the pull request, or the person's own answer approving it, given in your session or relayed word for
+  word by a session that coordinates you. Passing checks and bot comments are not approval. An answer at another stop
+  point is not a merge approval. Under `merge: person`, the lead merges or enqueues only when the person also asks it
+  to, after approving the current head; an approving review alone leaves the merge to the person.
+- **A routine pull request under `merge: routine-self-merge`.** The session that coordinates you approves it (see
+  [parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)). With no coordinating session, you
+  approve your own. The approver confirms each of these and otherwise does not approve:
+  1. `merge-rules` classes the pull request as routine, and its recorded tier or class says so;
+  2. the lead reports every local review round clean, with no escalation open;
+  3. every CI check on the named head SHA has completed and passed;
+  4. no veto applies.
+
+  The approver replies `approved <head SHA>`. Record `Approved by <session or person> at <SHA>` in the pull request
+  body.
+
+An approval covers a later head only as [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch)
+says. Otherwise ask again.
+
+## Vetoes
+
+No session merges or enqueues past any of these, whatever approval it holds:
+
+- a release pull request, such as one that publishes packages: only a person merges it;
+- a person asking for the pull request to wait, including a person taking it out of the merge queue;
+- any further veto `merge-rules` names, such as a hold label.
+
+Check for vetoes immediately before you merge or enqueue.
+
+## Routes
+
+### `merge-route: queue`
+
+The default branch requires GitHub's merge queue, and it is the only queue. The lead of each pull request enqueues
+it itself as soon as it is ready. No session keeps a queue of its own, orders merges or tells a lead when to merge.
+
+1. Re-read the pull request's head on GitHub and confirm it equals the SHA the approval covers. The enqueue request
+   takes no head SHA, so this check is what ties the queue entry to the approved head.
+2. Enqueue with the exact command `docs.git-workflow` gives, as the whole command. When it gives none, the command
+   is `gh api -X PUT repos/<owner>/<repo>/pulls/<number>/merge-async -f merge_action=merge_queue`. Send no
+   `merge_method`, `commit_title` or `commit_message`: GitHub rejects them in a queue request.
+3. The request returns 202 with a request `uuid`, 200 when the pull request is already queued or merged, and 409
+   while an earlier request is pending. In the same turn, read
+   `gh api repos/<owner>/<repo>/pulls/<number>/merge-async/<uuid>` until its state is `enqueued`, `merged` or
+   `failed`, at most five times over about a minute. `pending` is not final. When it is still `pending` after that,
+   keep the `uuid`, go to step 4, and read the request again at the check-in before the timeline. Report a `failed`
+   request with its reason.
+4. `enqueued` is not merged. End the turn with one check-in about 30 minutes out (`send_later` in cloud sessions).
+5. At each check-in, read the latest merge-queue event on the pull request's timeline, then whether it merged
+   (`gh api repos/<owner>/<repo>/pulls/<number> --jq .merged`). Read every timeline page, `page=1`, `2` and on, until a
+   page holds fewer than 100 events, and take the last queue event across all of them:
+
+   ```sh
+   gh api 'repos/<owner>/<repo>/issues/<number>/timeline?per_page=100&page=<n>' \
+     --jq '"events: \(length)", (.[] | select(.event == "added_to_merge_queue" or .event == "removed_from_merge_queue") | "\(.event) \(.actor.login)")'
+   ```
+
+   Then:
+   - `merged` is true: it merged. Report "merged".
+   - The latest queue event is `removed_from_merge_queue` and `merged` is false: it left the queue without merging.
+     A successful merge also records that event, so read `merged` once more before acting. When the event's actor is
+     `github-merge-queue[bot]`, the queue **dropped** it: handle it as [Keeping up to date](#keeping-up-to-date)
+     says. When the actor is a person, that person took it out: treat it as a request to wait, do not enqueue it
+     again, and report "dropped from the queue and not recoverable", with the reason "taken out of the queue by
+     <login>".
+   - The latest queue event is `added_to_merge_queue`: it is still queued. Schedule the next check-in, about 30
+     minutes out.
+   - No queue event on any page: report "dropped from the queue and not recoverable", with the reason "no
+     merge-queue event found", instead of scheduling another check-in.
+
+This chain of check-ins is the one exception to the single two-hour check-in of
+[No polling](SKILL.md#rules-every-loop-keeps): at most one check-in is scheduled at a time, and the chain ends when
+the pull request merges or is reported dropped.
+
+When GitHub reports that the default branch does not require a merge queue, use the direct route instead, under the
+same rules for when a pull request is ready.
+
+### `merge-route: direct`
+
+Merge with the exact command `docs.git-workflow` gives, pinned to the approved head SHA. When it gives none, the
+command is `gh api -X PUT repos/<owner>/<repo>/pulls/<number>/merge -f merge_method=<method> -f sha=<head SHA>`, with
+the repository's merge method and the 40-character head SHA.
+
+Under either route, say a pull request merged only once GitHub shows it merged.
+
+## Keeping up to date
+
+Under `merge-route: queue`, the queue tests each pull request against the default branch in its merge group, so a
+pull request is not kept up to date while it waits for CI, an approval or the queue. Merge the default branch into it
+only when:
+
+1. GitHub reports a conflict with the default branch (the pull request's `mergeable` is `false`);
+2. the queue dropped it: a conflict with an entry ahead of it, or a failed merge group with no conflict; or
+3. the queue refuses to enqueue it because it is behind the default branch.
+
+Under `merge-route: direct`, merge the default branch in when GitHub reports a conflict, or when branch protection
+requires the branch to be up to date before it merges.
+
+Then:
+
+- Merge `origin/<default branch>` into the branch locally and run the check pass on the result. Never use GitHub's
+  "Update branch" or its API, and never rebase or force-push.
+- Run any review round that
+  [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch) requires, and push
+  only when it is clean. Wait for CI on the new head, then get any new approval that section requires, and merge or
+  enqueue again.
+- A drop for any other reason, or one that merging the default branch cannot recover, is reported as "dropped from
+  the queue and not recoverable", with the reason, to the session that started you, or to the person when none did.
+
+## Approval across merges of the default branch
+
+An approval and the last clean local code review both still cover a later head when:
+
+1. every commit after the approved or reviewed one is a merge of `origin/<default branch>`, with no non-merge commit
+   of the branch's own since: `git rev-list --first-parent --no-merges <approved SHA>..<head>` prints nothing, and each
+   merge's second parent is a commit of the default branch; and
+2. every conflict in those merges was trivial.
+
+A conflict is **trivial** when its resolution is not about either change's intent, for example ordering two
+paragraphs added at the same place. The session that merged the default branch judges this, and names each trivial
+conflict and its resolution in its report to the session that started it, or to the person, not on the pull request.
+
+Any other conflict resolution needs a review round on the resolution alone, pushed only when it is clean, and a new
+approval once CI has passed on the pushed head. A non-merge commit after the approval goes through a review round as usual and needs a new approval. A
+verification result covers one SHA only, so work that ran the verifier needs a new verification round after any merge
+of the default branch, whatever its conflicts.
