@@ -106,20 +106,24 @@ Do not change code, commit, push, or create, edit, close, link or comment
 on issues or milestones. Read the milestone description, every issue in
 the milestone and every sub-issue of those issues, with their blocked-by
 links, using read-only gh api. Check and report, with evidence (issue
-URLs and quoted text):
-1. Every outcome and guarantee in the milestone description is covered by
-   at least one spec.
-2. No two specs claim the same scope.
-3. The blocked-by links between specs and between child issues have no
+URLs and quoted text). Leave out every issue closed as not planned
+(state_reason not_planned).
+1. Every outcome in the milestone description is covered by at least one
+   spec.
+2. No spec contradicts a guarantee in the milestone description, and every
+   spec that touches a guarantee says it keeps it.
+3. No two specs claim the same scope.
+4. The blocked-by links between specs and between child issues have no
    cycles, and agree with what each spec and child issue says it builds on
    (its scope, implementation approach and what it delivers): every issue
    that uses another's outcome is blocked by it, and no link lacks such a
    reason.
-4. No draft spec and no orphan issue (an open issue in the milestone with
-   no parent whose body lacks the spec template's ## Outcome and
+5. No open draft spec and no orphan issue (an open issue in the milestone
+   with no parent whose body lacks the spec template's ## Outcome and
    ## Verification headings) remains in the milestone.
-5. When the repository's planning file names risk tiers, each spec's risk
-   tier names the triggers it matched.
+6. When the ## Issues section of the repository's .agents/planning.md
+   names a risk-tier document, each spec's risk tier names the triggers it
+   matched.
 ```
 
 And this `append_system_prompt`, filled in:

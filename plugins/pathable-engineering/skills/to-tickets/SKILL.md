@@ -21,7 +21,7 @@ Also:
 ## 1. Gather context
 
 Work from the conversation. If the person passes a spec issue, fetch its body and comments with read-only `gh api`,
-and its existing sub-issues with the blocked-by links of each. When the conversation was a grilling session on a draft
+and its existing sub-issues with the blocked-by links of each and the issues each blocks. When the conversation was a grilling session on a draft
 spec, it already settled each sub-issue's fate; carry those decisions over.
 
 ## 2. Explore
@@ -43,7 +43,8 @@ Give every existing sub-issue of the spec exactly one fate:
 - **Split**: rewrite it as one of the new slices, and create the others as new children.
 
 Then list the blocked-by links on the spec's sub-issues that no longer hold after the reconciliation; they are
-removed.
+removed. For a split issue, list each issue it blocks that needs the new slices too; those get blocked-by links to
+them.
 
 ## 4. Draft vertical slices
 
@@ -90,7 +91,7 @@ On approval, apply the reconciliation first, with the
 [commands](../to-spec/issue-rules.md#native-relationship-commands):
 
 1. **Keep** and **split**: replace the issue's body with the child template, and set its labels.
-2. **Move**: move it under the other spec, then leave the hand-off comment when the new parent is a draft spec.
+2. **Move**: move it under the other spec, update its `## Parent` link when it has one, then leave the hand-off comment when the new parent is a draft spec.
 3. **Close**: comment with a link to the spec, close it as not planned, then detach it from the spec.
 4. Remove each blocked-by link that no longer holds.
 

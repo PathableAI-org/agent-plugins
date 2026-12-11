@@ -27,8 +27,8 @@ its field. Without the section, issues carry no labels and no risk tiers, and us
   can: inline it within that decision and mark it as coming from a prototype.
 - Ordering between issues is a native GitHub blocked-by dependency, and grouping is a native sub-issue. Neither is
   written as prose.
-- An issue carries only the labels the `## Issues` section names, applied as it says. With no such field, an issue
-  carries no label. Never create a label: if one the section names is missing, say so.
+- Apply only the labels the `## Issues` section names, as it says. With no such field, apply none. Leave labels a
+  person put on an existing issue. Never create a label: if one the section names is missing, say so.
 - Only `to-milestone` sets, reads or mentions a milestone, unless the person asks.
 - The repository is unchanged: these skills write GitHub issues, links, comments and milestones only, and only after
   the person approves the draft.
@@ -70,6 +70,7 @@ comment, and treat it like the template's own sections.
 | --- | --- |
 | Read sub-issues | `gh api --paginate repos/<owner>/<repo>/issues/<n>/sub_issues` |
 | Read blocked-by links | `gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by` |
+| Read the issues it blocks | `gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocking` |
 | Attach a sub-issue | `gh api -X POST repos/<owner>/<repo>/issues/<parent>/sub_issues -F sub_issue_id=<id>` |
 | Move a sub-issue to another parent | the same, with `-F replace_parent=true` |
 | Detach a sub-issue | `gh api -X DELETE repos/<owner>/<repo>/issues/<parent>/sub_issue -F sub_issue_id=<id>` |
@@ -85,6 +86,6 @@ Create issues in dependency order, blockers first, so every link can reference a
 ## Grilling a draft spec
 
 When `grill-me` runs on a draft spec, also read the description of the draft's milestone and the specs in that
-milestone whose titles no longer start with `draft:`, and treat both as fixed. Before grilling ends, settle with the
+milestone whose titles no longer start with `draft:`, leaving out any closed as not planned, and treat both as fixed. Before grilling ends, settle with the
 person the fate of each of the draft's existing sub-issues: **keep**, **move** to another spec, **close** as not
 planned, or **split**. `to-tickets` applies those decisions.
