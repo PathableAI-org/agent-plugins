@@ -1,6 +1,6 @@
 # Example: room booking
 
-Two requirements for the imaginary room-booking app that the `formal-specs` example also uses. Teams have members and
+Two requirements for the imaginary room-booking app that the `spec-writing` example also uses. Teams have members and
 rooms; a member books a room for a slot; an admin can remove a member. The ID format here is `REQ-<AREA>-<NNN>`, which
 keeps requirement IDs apart from spec claim IDs such as `BOOK-001`; use the planning file's format. These are the
 requirements that example's claim map cites as `REQ-BOOK-002` and `REQ-BOOK-001`.

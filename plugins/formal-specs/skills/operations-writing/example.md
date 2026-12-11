@@ -1,6 +1,6 @@
 # Example: room booking
 
-Two operations expectations for the imaginary room-booking app that the `requirements` and `formal-specs` examples
+Two operations expectations for the imaginary room-booking app that the `requirement-writing` and `spec-writing` examples
 use. The ID format here is `OPS-<NNN>`, which keeps expectation IDs apart from requirement IDs such as `REQ-BOOK-002`
 and spec claim IDs such as `BOOK-001`; use the planning file's format.
 

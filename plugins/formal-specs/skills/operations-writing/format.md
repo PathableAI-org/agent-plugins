@@ -1,6 +1,6 @@
 # Format
 
-An expectation uses the requirement format in `requirements:requirement-writing`, with the differences below. One
+An expectation uses the requirement format in `formal-specs:requirement-writing`, with the differences below. One
 Markdown file per expectation, named by its ID, under the root the planning file's `## Operations` section names. Use
 the repository's template when that section names one.
 
@@ -18,7 +18,7 @@ dependencies:
 ```
 
 - **id**: in the format the planning file names, typically a prefix, an `OPS` token and a three-digit number. IDs
-  follow the ID rules in `requirements:requirement-writing`, applied to the active and retired expectations.
+  follow the ID rules in `formal-specs:requirement-writing`, applied to the active and retired expectations.
 - **area**: one area the planning file allows ([Areas](SKILL.md#areas)). It replaces a requirement's
   `classifications`.
 - **serves**: the requirement IDs the expectation supports, or left out for a cross-cutting need

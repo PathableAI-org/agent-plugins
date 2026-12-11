@@ -28,8 +28,7 @@ tool's own readable convention over a uniform annotation.
 
 - **Every assertion serves a cited requirement.** For each scenario or check, name the condition, the outcome and the
   violation it would catch, and trace each to the requirement's description, a criterion or an approved constraint.
-- **Operations expectations cite the same way.** When the `operations` plugin is installed, evidence may cite an
-  operations-expectation ID exactly as it cites a requirement ID, and every rule here applies to it, with the
+- **Operations expectations cite the same way.** Evidence may cite an operations-expectation ID exactly as it cites a requirement ID, and every rule here applies to it, with the
   `## Operations` root in place of the requirements root.
 - **Distinct observations, not permutations.** Choose the cases that show different outcomes. Don't add counts, error
   matrices or examples the requirement doesn't need.
@@ -58,7 +57,7 @@ run, and installed monitoring from monitoring shown to work. Never invent a resu
 
 ## Review
 
-When you have written or changed evidence that cites a requirement, start the `requirements:acceptance-reviewer` agent
+When you have written or changed evidence that cites a requirement, start the `formal-specs:acceptance-reviewer` agent
 with only these fields, never your reasoning or what you expect:
 
 ```text

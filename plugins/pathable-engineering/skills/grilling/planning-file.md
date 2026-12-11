@@ -1,9 +1,8 @@
 # Planning file
 
 Each repository that uses the planning skills (`grilling`, `grill-me`, `grill-with-docs` and `domain-modeling`,
-`write-spec` from the `formal-specs` plugin, `write-requirement` from the `requirements` plugin and
-`write-operations-expectation` from the `operations` plugin) keeps
-one planning file at `.agents/planning.md`. It holds everything specific to the repository: which plans it makes, the
+and `write-spec`, `write-requirement` and `write-operations-expectation` from the `formal-specs` plugin)
+keeps one planning file at `.agents/planning.md`. It holds everything specific to the repository: which plans it makes, the
 documents that own each decision, where terms and decisions are recorded, and what happens after a plan is settled.
 The skills hold the method.
 
@@ -23,8 +22,8 @@ agents where the repository has it. Links are relative to `.agents/`.
 | `## Edge cases` | No | The kind of concrete scenarios that probe this repository's concepts |
 | `## Decisions` | Yes, for `domain-modeling` | The owner of each kind of decision: product behaviour, principles, design, process and tooling, one delivery's choice. Say for each whether the agent edits it directly once the person says yes, or proposes it through another skill or workflow |
 | `## Glossary writes` | No | `propose` (the default: show each entry and write it only when the person says yes) or `direct` (write each entry as it settles and tell the person) |
-| `## Requirements` | No, for `write-requirement` | The requirements root and how areas are grouped; the retired folder and any folders to skip during discovery; the ID format and the area tokens already allocated; the template; the allowed classifications; where requirement-backed evidence lives, how it cites an ID and the addendum with its tool's rules; confidentiality rules beyond the default; and extra rules, such as tooling the repository has decided against. Add a `### Requirement` plan under `## Plans` to seed grilling for a requirement. The `requirements` plugin's `requirement-writing` skill says what a requirement holds |
-| `## Operations` | No, for `write-operations-expectation` | The operations root and how areas are grouped; the retired folder; the ID format; the areas in use; the template; and extra rules. Add an `### Operations expectation` plan under `## Plans` to seed grilling for one. The `operations` plugin's `operations-writing` skill says what an operations expectation holds |
+| `## Requirements` | No, for `write-requirement` | The requirements root and how areas are grouped; the retired folder and any folders to skip during discovery; the ID format and the area tokens already allocated; the template; the allowed classifications; where requirement-backed evidence lives, how it cites an ID and the addendum with its tool's rules; confidentiality rules beyond the default; and extra rules, such as tooling the repository has decided against. Add a `### Requirement` plan under `## Plans` to seed grilling for a requirement. The `formal-specs` plugin's `requirement-writing` skill says what a requirement holds |
+| `## Operations` | No, for `write-operations-expectation` | The operations root and how areas are grouped; the retired folder; the ID format; the areas in use; the template; and extra rules. Add an `### Operations expectation` plan under `## Plans` to seed grilling for one. The `formal-specs` plugin's `operations-writing` skill says what an operations expectation holds |
 | `## Test seams` | No, before adding a test seam | Where the repository lists its open test seams with their removal conditions, and any containment that keeps them unreachable in production. [test-seams.md](../plan-verification/test-seams.md) holds the rules |
 | `## Specs` | No, for `write-spec` | Where a feature's spec files go and how they are grouped; where accepted requirements live, unless a `## Requirements` section says so, and whether they may link to specs; which glossary claims use (default: `GLOSSARY.md`); the claim ID format; the commands that run Alloy, `lmt` and Quint here, if the repository wraps them; and which modelling tools are in use. Add a `### Spec` plan under `## Plans` to seed grilling for a spec. The `formal-specs` plugin's `spec-writing` skill says what a spec holds |
 | `## Extra rules` | No | Rules every planning skill follows in this repository, such as a constitution that wins over everything else |

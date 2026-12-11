@@ -21,7 +21,7 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    tests to stand in for missing ones. When the repository has an accepted spec for the feature, its claims are part
    of the definition: cite their IDs, and take each expected observation from the claim and its named examples. When a
    requirement has a Verification Plan, start from it: it names the external evidence the requirement expects, and the
-   `requirements` plugin's `acceptance-evidence` skill covers evidence that cites a requirement. A plan a person waived
+   `formal-specs` plugin's `acceptance-evidence` skill covers evidence that cites a requirement. A plan a person waived
    is not a gap.
 2. **Write each claim as consumer, claim, meaningful violation.** Who depends on the behaviour, what they rely on,
    under which conditions, and what a real violation would look like. State the conditions as carefully as the

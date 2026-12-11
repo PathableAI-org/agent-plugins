@@ -23,8 +23,7 @@ passes an issue, a source or notes, read them as seed: questions to put to the p
    from it; otherwise seed it with: who depends on this, under which conditions, what success and failure look like,
    and where the obligation comes from. Use `domain-modeling` for the words. A need that only operators would notice
    is an operations expectation, not part of this requirement: note it for
-   `operations:write-operations-expectation` when the `operations` plugin is installed, and otherwise list it for the
-   person.
+   `write-operations-expectation`.
 3. **Draft.** Following `requirement-writing`, draft one contract per requirement, in the repository's template, and
    show the drafts to the person. Don't write to an accepted requirement yet.
 4. **Decide.** **Stop for the person** on a conflict with an accepted requirement, a material ambiguity, a failure
@@ -36,7 +35,7 @@ passes an issue, a source or notes, read them as seed: questions to put to the p
    named by its ID. Move or retire a file with `git mv`, and stage new files with `git add -N`, so the reviewer sees a
    move as a rename. For a request to draft only, write them to a scratch folder outside the repository instead, so the
    reviewer can still read them.
-7. **Review.** Start the `requirements:requirements-reviewer` agent with only the request below. Fix what is clearly a
+7. **Review.** Start the `formal-specs:requirements-reviewer` agent with only the request below. Fix what is clearly a
    slip; put anything that changes behaviour, scope or a source to the person.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body lists each
    contract and its ID, the decisions the person made, the evidence that may no longer hold, and open questions.

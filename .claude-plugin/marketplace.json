@@ -21,17 +21,7 @@
     {
       "name": "formal-specs",
       "source": "./plugins/formal-specs",
-      "description": "Plan a feature as a checked spec before development: claims sorted by shape, an Alloy domain model, evidence tables, Quint behaviour models and rules, with the write-spec workflow and clean-context spec checker and reviewer. Depends on pathable-engineering and quint-llm-kit."
-    },
-    {
-      "name": "requirements",
-      "source": "./plugins/requirements",
-      "description": "Durable requirements: behavioural contracts one per file, accepted by merge, with the write-requirement workflow, the requirement style guide, rules for evidence that cites a requirement, and clean-context requirements and acceptance reviewers. Depends on pathable-engineering."
-    },
-    {
-      "name": "operations",
-      "source": "./plugins/operations",
-      "description": "Operations expectations: durable contracts with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills), one per file, accepted by merge, with the write-operations-expectation workflow, the operations style guide and a clean-context operations reviewer. Depends on requirements."
+      "description": "Planning before development: durable requirements and operations expectations, one per file and accepted by merge, and checked feature specs (claims sorted by shape, an Alloy domain model, evidence tables, Quint behaviour models and rules), with the write-requirement, write-operations-expectation and write-spec workflows and clean-context reviewers and spec checker. Depends on pathable-engineering and quint-llm-kit."
     },
     {
       "name": "effect",
