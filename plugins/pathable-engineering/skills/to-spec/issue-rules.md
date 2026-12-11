@@ -1,0 +1,91 @@
+# Issue rules
+
+The rules `to-spec`, `to-tickets`, `to-milestone` and `spec-milestone` share. Each skill links here rather than restate
+them. The repository adds to them through the `## Issues` section of its planning file at `.agents/planning.md`
+([planning-file.md](../grilling/planning-file.md)); where that section and this file disagree, the section wins for
+its field. Without the section, issues carry no labels and no risk tiers, and use the base templates.
+
+## Terms
+
+- **Spec**: a GitHub issue that states one deliverable outcome, its scope and how it is verified, written from the
+  spec template by `to-spec`. An issue is a spec when it has no parent, its title does not start with `draft:`, and its
+  body has the template's `## Outcome` and `## Verification` headings. A spec that fits one pull request has no child
+  issues and is itself the issue the `orchestrate` skill runs. A larger one is split into child issues by `to-tickets`.
+- **Child issue**: a sub-issue of a spec that delivers exactly one pull request, ordered against its siblings by native
+  blocked-by links. Not "ticket" or "slice" in prose.
+- **Draft spec**: an issue with no parent whose title starts with `draft:`, filed by `to-milestone`. Its body only seeds a grilling session, and its
+  sub-issues are earlier thinking, not decisions. Comments on a draft outrank its body. No delivery runs on a draft. It
+  stops being a draft when `to-spec` retitles it.
+- **Milestone**: a GitHub milestone used as a planned release. Its description holds its settled goal, outcomes,
+  guarantees and boundaries. Agents act on a milestone only when a person asks.
+- **Seam**: a place where a spec's outcome is observed, through one of the repository's evidence channels.
+
+## Writing issues
+
+- An issue names no file path and holds no code snippet. It describes behaviour and public contracts by name. The one
+  exception is a trimmed state, type or schema shape from a prototype that states a decision more precisely than prose
+  can: inline it within that decision and mark it as coming from a prototype.
+- Ordering between issues is a native GitHub blocked-by dependency, and grouping is a native sub-issue. Neither is
+  written as prose.
+- Apply only the labels the `## Issues` section names, as it says. With no such field, apply none. Leave labels a
+  person put on an existing issue. Never create a label: if one the section names is missing, say so.
+- Only `to-milestone` sets, reads or mentions a milestone, unless the person asks.
+- The repository is unchanged: these skills write GitHub issues, links, comments and milestones only, and only after
+  the person approves the draft.
+- Keep every template's guidance as HTML comments in the published body.
+
+## Looking facts up
+
+Look facts up rather than asking. Dispatch a read-only subagent (the `Explore` or `general-purpose` agent type) with a
+narrow question, on the model the lookup row of the `orchestrate` skill's
+[models and effort](../orchestrate/models-and-effort.md#roles) table sets. Do not hand it the plan or ask it to judge
+anything. Read the repository's agent guidance for the area, and the documents the planning file and the `## Issues`
+section name, and use their vocabulary.
+
+## Risk tiers
+
+When the `## Issues` section names a risk-tier document, every spec, child issue and draft carries a risk tier:
+recommend one with every trigger that matched, and the higher tier when it is unclear whether a trigger matches. The
+maintainer sets the tier, and only the maintainer lowers it, with the reason recorded in the issue. With no risk-tier
+document, leave out every Risk tier section and the tier lines below.
+
+## Seams
+
+A seam's evidence channel comes from the document the `## Issues` section names for evidence channels, or from the
+orchestration profile's `docs.evidence-channels`. Whether a seam's check is durable or one-off is decided as the
+`plan-verification` skill says.
+
+## Template additions
+
+The `## Issues` section may add sections to the spec, child issue, milestone description and draft templates. Each
+addition names its template, its heading, the heading it follows, and its guidance comment. Insert it there, with its
+comment, and treat it like the template's own sections.
+
+## Native relationship commands
+
+`<owner>/<repo>` comes from the URL of the issue or milestone the person names, or the current repository's `origin`.
+`<id>` is an issue's numeric `id` from the API, not its issue number.
+
+| Action | Command |
+| --- | --- |
+| Read sub-issues | `gh api --paginate repos/<owner>/<repo>/issues/<n>/sub_issues` |
+| Read blocked-by links | `gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by` |
+| Read the issues it blocks | `gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocking` |
+| Attach a sub-issue | `gh api -X POST repos/<owner>/<repo>/issues/<parent>/sub_issues -F sub_issue_id=<id>` |
+| Move a sub-issue to another parent | the same, with `-F replace_parent=true` |
+| Detach a sub-issue | `gh api -X DELETE repos/<owner>/<repo>/issues/<parent>/sub_issue -F sub_issue_id=<id>` |
+| Add a blocked-by link | `gh api -X POST repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by -F issue_id=<blocker id>` |
+| Remove a blocked-by link | `gh api -X DELETE repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by/<blocker id>` |
+| Create an issue | `gh api repos/<owner>/<repo>/issues -f title=<title> -F body=@<file>`, plus `-f 'labels[]=<label>'` per label and `-F milestone=<number>` when the skill sets one |
+| Edit an issue | `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f title=<title> -F body=@<file>`, plus labels as above |
+| Close as not planned | `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed -f state_reason=not_planned` |
+| Comment | `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@<file>` |
+
+Create issues in dependency order, blockers first, so every link can reference a real issue.
+
+## Grilling a draft spec
+
+When `grill-me` runs on a draft spec, also read the description of the draft's milestone and the specs in that
+milestone whose titles no longer start with `draft:`, leaving out any closed as not planned, and treat both as fixed. Before grilling ends, settle with the
+person the fate of each of the draft's existing sub-issues: **keep**, **move** to another spec, **close** as not
+planned, or **split**. `to-tickets` applies those decisions.
