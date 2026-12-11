@@ -77,8 +77,8 @@ lowering its share, never by parking the spec session.
 
 Start the next issue in the order whenever a slot is free and the issue may run beside every issue already running:
 
-1. Confirm every top-level issue its blockers map to is delivered, as step 5 says. Blockers inside the same spec are `orchestrate-spec`'s
-   to order.
+1. Confirm every top-level issue its blockers map to is delivered, as step 5 says. Blockers inside the same spec
+   are `orchestrate-spec`'s to order.
 2. Start its session.
    - For a spec, the prompt is exactly, filled in, with no `model=` or `effort=` arguments, so its leads take the
      orchestrate-spec defaults:
