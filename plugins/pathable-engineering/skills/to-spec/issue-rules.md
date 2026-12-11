@@ -7,9 +7,10 @@ its field.
 
 ## Terms
 
-- **Spec**: a GitHub issue that states one deliverable outcome, its scope and how it is verified. A spec that fits one
-  pull request has no child issues and is itself the issue the `orchestrate` skill runs. A larger one is split into
-  child issues by `to-tickets`.
+- **Spec**: a GitHub issue that states one deliverable outcome, its scope and how it is verified, written from the
+  spec template by `to-spec`. An issue is a spec when it has no parent, its title does not start with `draft:`, and its
+  body has the template's `## Outcome` and `## Verification` headings. A spec that fits one pull request has no child
+  issues and is itself the issue the `orchestrate` skill runs. A larger one is split into child issues by `to-tickets`.
 - **Child issue**: a sub-issue of a spec that delivers exactly one pull request, ordered against its siblings by native
   blocked-by links. Not "ticket" or "slice" in prose.
 - **Draft spec**: a spec issue whose title starts with `draft:`. Its body only seeds a grilling session, and its
@@ -51,9 +52,8 @@ document, leave out every Risk tier section and the tier lines below.
 ## Seams
 
 A seam's evidence channel comes from the document the `## Issues` section names for evidence channels, or from the
-orchestration profile's `docs.evidence-channels`. Mark each seam's check durable (committed, gating later changes,
-with the consumer that depends on it) or one-off (run once, its result recorded in the pull request). The
-`plan-verification` skill holds the rule for choosing.
+orchestration profile's `docs.evidence-channels`. Whether a seam's check is durable or one-off is decided as the
+`plan-verification` skill says.
 
 ## Template additions
 

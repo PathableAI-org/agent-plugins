@@ -57,7 +57,7 @@ Put the text given below for each in `append_system_prompt`, not in `prompt`.
    Take the first.
 2. Gather the brief: the URLs of the comments on that draft (hand-off comments,
    `gh api repos/<owner>/<repo>/issues/<n>/comments`), or none; and the specs already settled, which are the issues in
-   the milestone with no parent whose title does not start with `draft:`, leaving out any closed as not planned
+   the milestone that are [specs](../to-spec/issue-rules.md#terms), leaving out any closed as not planned
    (`state_reason` `not_planned`), by URL.
 3. Start the draft session. The prompt is exactly:
 
@@ -77,17 +77,16 @@ Put the text given below for each in `append_system_prompt`, not in `prompt`.
    Specs already settled in this milestone: <each spec URL, or none>.
    Do not start, grill or edit any other draft. The person tells the
    milestone session when this draft is done. If the pathable-engineering
-   skills are not available in this session, tell the person
-   "pathable-engineering not loaded" and stop.
+   skills are not available in this session, report "pathable-engineering
+   not loaded" to session <this session's ID> with send_message, tell the
+   person, and stop.
    ```
 
-4. End the turn. While the draft is open, keep exactly one check-in scheduled, about two hours out (`send_later`). On
-   each check-in, read the draft's title on GitHub and the draft session's state with `get_session` (a `status_bucket`
-   of `failed` means its last turn errored) and `list_events`, tell the person if it failed or stalled, and schedule
-   the next check-in.
+4. End the turn and wait as the `orchestrate` skill's [Waiting](../orchestrate/parallel-delivery.md#waiting) says,
+   reading the draft's title on GitHub at each check-in. On a "pathable-engineering not loaded" report, tell the
+   person and start no more sessions until they answer.
 5. Go on only when both hold: the person says in this session that the draft is done, and GitHub shows its title
    without `draft:`. If the person says done but the title still starts with `draft:`, tell the person and wait.
-   Cancel any pending check-in (`delete_trigger`).
 6. Never run two draft sessions at once.
 
 ## Asking the person
@@ -115,8 +114,9 @@ URLs and quoted text):
    (its scope, implementation approach and what it delivers): every issue
    that uses another's outcome is blocked by it, and no link lacks such a
    reason.
-4. No draft spec and no orphan issue (an open issue in the milestone that
-   is neither a spec nor a child issue of one) remains in the milestone.
+4. No draft spec and no orphan issue (an open issue in the milestone with
+   no parent whose body lacks the spec template's ## Outcome and
+   ## Verification headings) remains in the milestone.
 5. When the repository's planning file names risk tiers, each spec's risk
    tier names the triggers it matched.
 ```

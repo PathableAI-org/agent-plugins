@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft spec, into one spec issue, with no interview beyond agreeing the verification seams. Use when a person asks to write up, file or publish a spec or delivery issue; to split a spec into child issues, use to-tickets.
+description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft spec, into one spec issue, with no interview beyond agreeing the verification seams and whether their checks are durable. Use when a person asks to write up, file or publish a spec or delivery issue; to split a spec into child issues, use to-tickets.
 disable-model-invocation: true
 ---
 
@@ -9,8 +9,8 @@ disable-model-invocation: true
 <!-- Adapted from mattpocock/skills skills/engineering/to-spec/SKILL.md @ v1.3.1. MIT License, Copyright (c) 2026 Matt Pocock. -->
 
 Turn the current conversation, or an existing issue the person names, into one **spec**
-([issue rules](issue-rules.md#terms)). Do not interview the person; synthesise what was already discussed. The one
-question you ask is about verification seams (step 2).
+([issue rules](issue-rules.md#terms)). Do not interview the person; synthesise what was already discussed. The only
+questions you ask are about verification seams (step 2).
 
 Follow [issue-rules.md](issue-rules.md) throughout, and read the planning file's `## Issues` section first.
 
@@ -26,11 +26,10 @@ Look facts up as [Looking facts up](issue-rules.md#looking-facts-up) says.
 ## 2. Agree the verification seams
 
 Sketch the [seams](issue-rules.md#seams) that will show the outcome. Prefer existing seams to new ones, and as few as
-possible; the ideal is one. If a new seam is needed, propose it at the highest point you can. Mark each seam's check
-durable or one-off, and recommend one-off unless a consumer is named.
+possible; the ideal is one. If a new seam is needed, propose it at the highest point you can.
 
-Ask the person whether these seams, and which of them are durable, match their expectations. This is the only question
-you ask.
+Ask the person whether these seams match their expectations. Then ask, as its own question, whether each seam's check
+is durable or one-off, as the `plan-verification` skill says. These are the only questions you ask.
 
 ## 3. Recommend a risk tier
 

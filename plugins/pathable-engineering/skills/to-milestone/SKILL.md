@@ -39,7 +39,7 @@ Use the milestone description template below, with its
 One draft per spec the conversation settled, each with the draft template below, in dependency order (blockers
 first), with the blocked-by links between them.
 
-For an existing milestone, assign each open top-level issue in the milestone that is not a spec and has no sub-issues
+For an existing milestone, assign each open top-level issue in the milestone that is neither a spec nor a draft spec and has no sub-issues
 to the draft it fits; it will become a sub-issue of that draft. Closed issues stay where they are: they are history,
 read only as data. An existing open draft spec that matches a planned draft is that draft: plan to update its title
 and body in place with the draft template, keeping its sub-issues, instead of filing a second one. List for the person
