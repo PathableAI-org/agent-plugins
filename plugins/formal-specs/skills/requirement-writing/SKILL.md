@@ -1,6 +1,6 @@
 ---
 name: requirement-writing
-description: Use when writing, changing, retiring or reviewing a durable requirement - a behavioural contract that says what a user, API client or auditor can expect - or when deciding whether a statement belongs in a requirement, an operations expectation, a spec or engineering guidance. The style guide for requirements; operations expectations have their own guide in the operations plugin.
+description: Use when writing, changing, retiring or reviewing a durable requirement - a behavioural contract that says what a user, API client or auditor can expect - or when deciding whether a statement belongs in a requirement, an operations expectation, a spec or engineering guidance. The style guide for requirements; operations expectations have their own guide, operations-writing.
 ---
 
 # Writing a requirement
@@ -31,8 +31,7 @@ client or auditor would notice it being violated.
 A design claim that someone outside the team comes to rely on is a missing requirement: raise it with the person. A
 duty that answers to an auditor or a regulator stays a requirement even when operators carry it out. A need that only
 operators, on-call or the team shipping a change would notice is an operations expectation, never a requirement
-section: write it with the `operations` plugin's `write-operations-expectation` when that plugin is installed, and
-otherwise raise it with the person.
+section: write it with `write-operations-expectation`.
 
 ## Authority
 
@@ -76,8 +75,8 @@ never drops the Verification Plan, and it holds no section for operator needs.
 - **No implementation.** No tables, endpoints, libraries, metric names or test steps. Preserve a design constraint only
   when a person explicitly approved it, and say so.
 - **Code is not a source.** Current behaviour explains what exists; it never establishes what is required.
-- **Rule patterns.** When the `formal-specs` plugin is installed, write and review the Description and each
-  acceptance criterion with its `rule-writing` skill. Criteria stay outcome statements: apply its checks, not its
+- **Rule patterns.** Write and review the Description and each acceptance criterion with the `rule-writing`
+  skill. Criteria stay outcome statements: apply its checks, not its
   "must" and "only" keywords.
 - **Don't invent policy.** A failure policy, scope or condition the sources don't settle is a question for the person.
 - **Stop asking when it is clear.** Once the contract is clear, recommend finishing and list non-blocking uncertainty

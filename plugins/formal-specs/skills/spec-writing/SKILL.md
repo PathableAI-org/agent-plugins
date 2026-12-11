@@ -46,10 +46,9 @@ branch.
 
 A claim that a user, API client or auditor would notice being broken is a requirement, not only a spec claim. When a
 spec claim turns out to be one, and no accepted requirement states it, raise it with the person as a missing
-requirement (`write-requirement`, when the `requirements` plugin is installed). A claim that an operator, on-call or
+requirement (`write-requirement`). A claim that an operator, on-call or
 the team shipping a change would notice being broken is an operations expectation in the same way: with no accepted
-expectation behind it, raise it as a missing expectation (`write-operations-expectation`, when the `operations` plugin
-is installed). A claim that contradicts an accepted requirement or operations expectation is a stop point: the
+expectation behind it, raise it as a missing expectation (`write-operations-expectation`). A claim that contradicts an accepted requirement or operations expectation is a stop point: the
 requirement or expectation changes first, or in the same pull request. A spec never merges in disagreement with
 either.
 

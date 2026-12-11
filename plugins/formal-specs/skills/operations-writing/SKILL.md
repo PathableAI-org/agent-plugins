@@ -12,7 +12,7 @@ to meet either. An accepted expectation may be unimplemented and have no evidenc
 the expectation.
 
 An expectation is a requirement in everything but its consumer. It uses the requirement format and lifecycle, with its
-own ID area and folder. Follow the `requirements:requirement-writing` skill for authority by merge, one contract per
+own ID area and folder. Follow the `formal-specs:requirement-writing` skill for authority by merge, one contract per
 file, IDs, discovery, dependencies, retiring, sources, confidentiality, verification plans and the human waiver. This
 skill holds only what differs.
 
@@ -22,14 +22,14 @@ and any extra rules. Without that section, ask the person where expectations go 
 
 ## Who notices
 
-The boundary test in `requirements:requirement-writing` sorts a statement into a requirement, an operations
+The boundary test in `formal-specs:requirement-writing` sorts a statement into a requirement, an operations
 expectation, a spec claim or engineering guidance by who notices when it breaks. A statement belongs here when only
 operators, on-call or the team shipping a change would notice it. These cases are specific to expectations:
 
 - A duty that answers to an auditor stays a requirement, as that test says. An expectation may add how operators see
   that the duty is met, such as an alert when a backup fails.
 - A statement a user, API client or auditor would notice is a missing requirement: raise it with the person and write
-  it with `requirements:write-requirement`.
+  it with `formal-specs:write-requirement`.
 - CI quality gates such as lint, tests and review protect the code, not a running system, and stay engineering
   guidance.
 
@@ -66,7 +66,7 @@ through every service; that is legitimate, and the empty list is how a reviewer 
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
   diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement.
 - **Rule patterns.** When the `formal-specs` plugin is installed, write and review the Description and each criterion
-  with its `rule-writing` skill, as `requirements:requirement-writing` says for requirements.
+  with the `rule-writing` skill, as `formal-specs:requirement-writing` says for requirements.
 
 ## Sections
 
@@ -75,10 +75,10 @@ has two complete expectations to copy from.
 
 ## Verification
 
-An expectation has a Verification Plan, written as `requirements:requirement-writing` says. The evidence categories
+An expectation has a Verification Plan, written as `formal-specs:requirement-writing` says. The evidence categories
 that fit expectations are telemetry checks in the repository's local verification mode, workflow and policy checks on
 pipeline configuration, deployed-environment checks run by people or CI, and manual drills for rollback and restore.
-Evidence cites an expectation's ID the way it cites a requirement's, as `requirements:acceptance-evidence` says.
+Evidence cites an expectation's ID the way it cites a requirement's, as `formal-specs:acceptance-evidence` says.
 
 ## Review checklist
 
@@ -89,5 +89,5 @@ Evidence cites an expectation's ID the way it cites a requirement's, as `require
 - [ ] No criterion names a signal, span, attribute, log field, metric, dashboard, tool or test seam.
 - [ ] No criterion embeds a number; each limit is a named term with its value under Limits.
 - [ ] No regulatory or audit duty is stated as an expectation.
-- [ ] ID, sources, verification plan and lifecycle meet the `requirements:requirement-writing` checklist.
+- [ ] ID, sources, verification plan and lifecycle meet the `formal-specs:requirement-writing` checklist.
 - [ ] No status fields, evidence inventories or test steps.

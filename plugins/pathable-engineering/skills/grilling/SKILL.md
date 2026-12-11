@@ -86,7 +86,7 @@ each claim is agreed:
 
 When grilling shows that the plan needs new or changed behaviour that no accepted requirement covers, and the
 repository keeps requirements, say so: the next step is a requirement first (`write-requirement`, when the
-`requirements` plugin is installed), and the plan waits for it to merge. This does not apply when the plan is that
+`formal-specs` plugin is installed), and the plan waits for it to merge. This does not apply when the plan is that
 requirement itself, as when `write-requirement` runs this skill to draft it.
 
 When the plan's kind is not in the planning file, build the tree from the plan: its outcome and who it is for first,

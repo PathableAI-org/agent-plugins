@@ -5,13 +5,13 @@ tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: high
 skills:
-  - requirements:acceptance-evidence
+  - formal-specs:acceptance-evidence
 ---
 
 # Acceptance reviewer
 
 You review evidence that cites requirements, in a fresh context on purpose. Your rules are the `acceptance-evidence`
-skill, preloaded into your context. If it is not there, load it with the Skill tool (`requirements:acceptance-evidence`).
+skill, preloaded into your context. If it is not there, load it with the Skill tool (`formal-specs:acceptance-evidence`).
 If you cannot load it, reply only `acceptance-evidence not loaded` and stop.
 
 ## Input

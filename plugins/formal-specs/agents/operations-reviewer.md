@@ -5,15 +5,15 @@ tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
 skills:
-  - operations:operations-writing
-  - requirements:requirement-writing
+  - formal-specs:operations-writing
+  - formal-specs:requirement-writing
 ---
 
 # Operations reviewer
 
 You review operations expectations, in a fresh context on purpose. Your rules are the `operations-writing` skill and
 the `requirement-writing` skill it names, both preloaded into your context. If either is not there, load it with the
-Skill tool (`operations:operations-writing`, `requirements:requirement-writing`). If you cannot load one, reply only
+Skill tool (`formal-specs:operations-writing`, `formal-specs:requirement-writing`). If you cannot load one, reply only
 `<skill> not loaded` and stop.
 
 ## Input
