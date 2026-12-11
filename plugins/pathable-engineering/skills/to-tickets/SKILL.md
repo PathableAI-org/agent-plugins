@@ -36,7 +36,7 @@ Look for prefactoring that makes the change easy, and put it first: "make the ch
 Give every existing sub-issue of the spec exactly one fate:
 
 - **Keep**: it stays a child of this spec, and its body is rewritten to the child issue template below.
-- **Move**: it becomes a sub-issue of another spec. When that spec is still a draft, leave it a short hand-off comment
+- **Move**: it becomes a sub-issue of another spec or draft spec. When it moves to a draft spec, leave it a short hand-off comment
   saying what moved and why.
 - **Close**: close it as not planned, with a comment linking the spec, and detach it from the spec so no delivery
   counts it as a child.
@@ -90,7 +90,7 @@ On approval, apply the reconciliation first, with the
 [commands](../to-spec/issue-rules.md#native-relationship-commands):
 
 1. **Keep** and **split**: replace the issue's body with the child template, and set its labels.
-2. **Move**: move it under the other spec, then leave the hand-off comment when that spec is a draft.
+2. **Move**: move it under the other spec, then leave the hand-off comment when the new parent is a draft spec.
 3. **Close**: comment with a link to the spec, close it as not planned, then detach it from the spec.
 4. Remove each blocked-by link that no longer holds.
 

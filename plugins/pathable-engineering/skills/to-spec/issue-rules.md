@@ -3,7 +3,7 @@
 The rules `to-spec`, `to-tickets`, `to-milestone` and `spec-milestone` share. Each skill links here rather than restate
 them. The repository adds to them through the `## Issues` section of its planning file at `.agents/planning.md`
 ([planning-file.md](../grilling/planning-file.md)); where that section and this file disagree, the section wins for
-its field.
+its field. Without the section, issues carry no labels and no risk tiers, and use the base templates.
 
 ## Terms
 
@@ -13,7 +13,7 @@ its field.
   issues and is itself the issue the `orchestrate` skill runs. A larger one is split into child issues by `to-tickets`.
 - **Child issue**: a sub-issue of a spec that delivers exactly one pull request, ordered against its siblings by native
   blocked-by links. Not "ticket" or "slice" in prose.
-- **Draft spec**: a spec issue whose title starts with `draft:`. Its body only seeds a grilling session, and its
+- **Draft spec**: an issue with no parent whose title starts with `draft:`, filed by `to-milestone`. Its body only seeds a grilling session, and its
   sub-issues are earlier thinking, not decisions. Comments on a draft outrank its body. No delivery runs on a draft. It
   stops being a draft when `to-spec` retitles it.
 - **Milestone**: a GitHub milestone used as a planned release. Its description holds its settled goal, outcomes,

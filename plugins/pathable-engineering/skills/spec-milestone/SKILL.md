@@ -83,10 +83,11 @@ Put the text given below for each in `append_system_prompt`, not in `prompt`.
    ```
 
 4. End the turn and wait as the `orchestrate` skill's [Waiting](../orchestrate/parallel-delivery.md#waiting) says,
-   reading the draft's title on GitHub at each check-in. On a "pathable-engineering not loaded" report, tell the
-   person and start no more sessions until they answer.
+   with the running draft session, then the review session, as what it waits on in place of open issues. At each
+   check-in, read the draft's title on GitHub.
 5. Go on only when both hold: the person says in this session that the draft is done, and GitHub shows its title
    without `draft:`. If the person says done but the title still starts with `draft:`, tell the person and wait.
+   Cancel the pending check-in (`delete_trigger`) once the review report is relayed.
 6. Never run two draft sessions at once.
 
 ## Asking the person
