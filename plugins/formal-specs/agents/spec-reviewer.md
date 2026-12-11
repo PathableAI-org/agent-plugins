@@ -55,7 +55,10 @@ Work through the `spec-writing` review checklist, then these, each with the file
   rather than to hold a claim.
 - **Constants:** a runnable model whose constants break the constants rule in `spec-writing`, or are unexplained.
 - **Copies:** a signature, evidence row or component behaviour written in two places instead of opened or imported,
-  or a claim's sentence written outside the claim map.
+  or a claim's sentence written outside the claim map. Search the whole spec root, not only `files`: find the spec root
+  in the `## Specs` section of the planning file (`.agents/planning.md`), and search it for each signature, enum and
+  evidence row the slice declares. A declaration that also appears elsewhere under the root is blocking; cite both
+  places. Without a planning file or a `## Specs` section, say so under the finding and search only `files`.
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 
