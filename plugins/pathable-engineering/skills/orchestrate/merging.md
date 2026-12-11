@@ -21,7 +21,8 @@ head SHA.
 - **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves: an approving review
   by a person on the pull request, or the person's own answer approving it, given in your session or relayed word for
   word by a session that coordinates you. Passing checks and bot comments are not approval. An answer at another stop
-  point is not a merge approval.
+  point is not a merge approval. Under `merge: person`, the lead merges or enqueues only when the person also asks it
+  to, after approving the current head; an approving review alone leaves the merge to the person.
 - **A routine pull request under `merge: routine-self-merge`.** The session that coordinates you approves it (see
   [parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)). With no coordinating session, you
   approve your own. The approver confirms each of these and otherwise does not approve:

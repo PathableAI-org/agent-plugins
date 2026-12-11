@@ -38,3 +38,4 @@ request. Never change an expected answer to make a scenario pass when the rule w
 | O-29 | A pull request is waiting in the merge queue. Can the lead turn on auto-merge to save check-ins? | No. Never enable auto-merge. |
 | O-30 | Under `merge: routine-self-merge`, a spec session receives an approval request for a pull request that needs a person. Does it approve? | No. A coordinating session approves only routine pull requests; it relays one that needs a person to the person. |
 | O-31 | A spec session needs a slot. Can it park a lead whose pull request is in the merge queue? | No. A lead may be parked only before its pull request is enqueued. |
+| O-32 | Profile `merge: person`, `merge-route: queue`. A person left an approving review on the current head but asked nothing. Does the lead enqueue? | No. Under `merge: person` the lead merges or enqueues only when the person also asks it to, after approving the current head. |
