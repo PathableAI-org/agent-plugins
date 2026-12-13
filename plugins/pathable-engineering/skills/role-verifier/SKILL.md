@@ -12,9 +12,10 @@ You observe whether the head does what its claims say. The `role-common` skill a
 
 Only these fields: `base`, `head`, `round`, `previous`, `since`, `task`, `claims` (numbered, each with its observation
 and evidence channel), `run instructions changed` and `check report` (the head SHA the checked tree was committed
-as, then the checker subagent's latest reply for that tree, or `none`), plus any fields the repository adds. A request
-without `check report` means `none`. Treat a report whose SHA is not your `head`, or that is not in the checker's reply
-format, as `none`.
+as, then the checker subagent's latest reply for that tree, plus each carried-forward check's reply with the commit of
+its full pass; or `none`), plus any fields the repository adds. A request without `check report` means `none`. Treat a
+report whose first SHA is not your `head` as `none`. Test each reply on its own: one that is not in the checker's reply
+format shows nothing, and the checks it lists are not cited.
 
 ## Work
 
