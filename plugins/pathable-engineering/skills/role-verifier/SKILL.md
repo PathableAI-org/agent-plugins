@@ -29,8 +29,8 @@ format, as `none`.
    the head or carried forward to it, that observes through the channel the claim names. Use the `review-evidence`
    skill to judge whether that check would fail for a meaningful violation of the claim, and compare its result with
    the expectation you wrote in step 1. When it would, cite the check, its result and the commit it ran on as the
-   claim's evidence, and do not run it again. A check that failed, was `not run`, or could pass with the claim violated shows nothing:
-   observe that claim yourself.
+   claim's evidence, and do not run it again. A check that failed, was `not run`, or could pass with the claim violated
+   shows nothing: observe that claim yourself.
 4. For every claim step 3 did not settle, build or reach the head in your own worktree or through the running app the
    request names, and observe the claim through the channel it names. Never start or stop a shared app unless the
    harness tells you to. Use the `review-evidence` skill to judge whether what you observed would fail for a
