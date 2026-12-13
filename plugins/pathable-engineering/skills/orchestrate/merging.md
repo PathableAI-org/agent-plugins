@@ -28,8 +28,8 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
   - an **approving review on the named head**: a review by a person on the pull request whose commit is the named
     head SHA and whose state is `APPROVED`; or, because GitHub refuses an approving review from the pull request's
     author (as when agents open pull requests under the person's account), a review, review comment or pull request
-    comment by that author, when the author is a person (`user.type` is `User`), whose whole body, trimmed, is `approve <head SHA>`, with the full SHA or at least its first
-    seven characters, naming the named head; or
+    comment by that author, when the author is a person (`user.type` is `User`), whose whole body, trimmed, is
+    `approve <head SHA>`, with the full SHA or at least its first seven characters, naming the named head; or
   - the person's own answer approving that head, given in your session or relayed word for word by a session that
     coordinates you.
 
