@@ -101,8 +101,9 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
      parallel-delivery.md says, and merge it as its merging.md says.
      Approval, naming the head SHA:
-     - When the pull request needs a person, the person approves, by an approving review on the pull request or
-       their own answer in this session. Ask them directly.
+     - When the pull request needs a person, the person approves, by an approving review on the named head or
+       their own answer in this session. Ask them directly, once, as merging.md's "Asking a person for approval"
+       says.
      - Otherwise milestone session <this session's ID> approves: send it the pull request URL, head SHA, tier or
        class, and that every local review round is clean with no escalation open. It replies "approved <head SHA>".
      Put anything only a person can decide (a stop point, an escalation from review, a guardrail stop, or a pull

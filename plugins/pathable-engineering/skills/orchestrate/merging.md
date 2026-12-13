@@ -23,11 +23,20 @@ decision the approver reverses is a finding: fix it through the loop, then ask a
 reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose answer changed what shipped,
 naming the reversed entry's category, such as `merge-approval: reversed wording entry`.
 
-- **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves: an approving review
-  by a person on the pull request, or the person's own answer approving it, given in your session or relayed word for
-  word by a session that coordinates you. Passing checks and bot comments are not approval. An answer at another stop
-  point is not a merge approval. Under `merge: person`, the lead merges or enqueues only when the person also asks it
-  to, after approving the current head; an approving review alone leaves the merge to the person.
+- **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves. Ask once, as
+  [Asking a person for approval](#asking-a-person-for-approval) says. The person's approval is either:
+  - an **approving review on the named head**: a review by a person who can merge the pull request, on the pull
+    request, whose commit is the named head SHA and whose state is `APPROVED`; or, because GitHub refuses an approving
+    review from the pull request's author (as when agents open pull requests under the person's account), a review or
+    review comment by that person on the named head whose body says `approve <head SHA>`, with the full SHA or at
+    least its first seven characters; or
+  - the person's own answer approving that head, given in your session or relayed word for word by a session that
+    coordinates you.
+
+  Passing checks and bot comments are not approval. An answer at another stop point is not a merge approval. Under
+  `merge: person`, the lead merges or enqueues only when the person also asks it to, after approving the current head.
+  An approving review on the named head, given in answer to a request that stated such a review approves merging or
+  enqueueing it, is that ask. An approving review left without any such request leaves the merge to the person.
 - **A routine pull request under `merge: routine-self-merge`.** The session that coordinates you approves it (see
   [parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)). With no coordinating session, you
   approve your own. The approver confirms each of these and otherwise does not approve:
@@ -44,6 +53,23 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
 
 An approval covers a later head only as [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch)
 says. Otherwise ask again.
+
+## Asking a person for approval
+
+Exactly one session puts each approval question to the person, once:
+
+1. The lead asks, as its prompt routes questions for a person. When the prompt routes them through a coordinating
+   session, that session asks the person and the lead does not ask as well. With no coordinating session, the lead
+   asks the person directly.
+2. The request names the pull request and its head SHA, lists or links the `Decided without asking` entries, and asks
+   for an approving review on that head, giving the `approve <head SHA>` form for when GitHub refuses the person's
+   approving review. It states that such a review approves merging or enqueueing that head, including those decisions.
+   The session that asks sends one push notification with it when it can.
+3. End the turn and wait. When a pull request event or your one check-in wakes you, read the pull request's reviews and
+   review comments yourself (`gh api repos/<owner>/<repo>/pulls/<number>/reviews` and `.../comments`, each with its
+   `user.login`, `commit_id`, `state` and `body`). No session needs to relay a review: the lead reads it on GitHub.
+4. Never re-post an unanswered approval question, remind the person or send a second notification for the same head,
+   at a check-in or otherwise. Ask again only for a new head that needs a new approval, and then once.
 
 ## Vetoes
 

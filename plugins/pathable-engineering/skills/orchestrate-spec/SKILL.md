@@ -58,8 +58,10 @@ Start the next child in the order whenever a slot is free and the child may run 
    Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
    parallel-delivery.md says, and merge it as its merging.md says.
    Approval, naming the head SHA:
-   - When the pull request needs a person, the person approves, by an approving review on the pull request or their
-     own answer, relayed to you word for word by this session.
+   - When the pull request needs a person, the person approves, by an approving review on the named head, which you
+     read yourself on GitHub, or their own answer, relayed to you word for word by this session. This session puts
+     your request to the person once, as merging.md's "Asking a person for approval" says; never ask the person as
+     well.
    - Otherwise session <this session's ID> approves: send it the pull request URL, head SHA, tier or class, and that
      every local review round is clean with no escalation open. It replies "approved <head SHA>".
    Use send_message to session <this session's ID> for:
