@@ -61,8 +61,9 @@ its command line.
 5. Group the top-level issues that may run at once, as
    [When to parallelise](../orchestrate/parallel-delivery.md#when-to-parallelise) says, judging a spec by all its open
    sub-issues.
-6. For a dependency cycle, or an open blocker whose top-level issue is outside the milestone, ask the person as in
-   [Asking the person](#asking-the-person), with what you see and a recommendation.
+6. For a dependency cycle, or a blocker whose top-level issue is outside the milestone and is not merged, as
+   [When a blocked issue may start](../orchestrate/parallel-delivery.md#when-a-blocked-issue-may-start) says, ask the
+   person as in [Asking the person](#asking-the-person), with what you see and a recommendation.
 7. When no `max-sessions` was given and the grouping shows much more or less parallel work than the default budget
    fits, you may propose a different budget to the person, as in [Asking the person](#asking-the-person), before
    starting.
@@ -150,13 +151,14 @@ Start the next issue in the order whenever a slot is free and the issue may run 
    (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`). Count a spec delivered once its session reports
    its work done and every child is merged; a spec left open after an audit that is not clean is delivered, and
    nothing waits on the person's answer to that audit. A delivered issue's slots are free. An issue closed before its
-   work is done is not delivered: tell the person, and keep its slots counted until they say how to proceed. A spec
-   closed with every child merged is not closed early: its session closes it after a clean audit and then reports,
-   so wait for that report. Archive
-   its session as [Archiving finished sessions](../orchestrate/parallel-delivery.md#archiving-finished-sessions) says.
-   A standalone issue closes when its pull request merges with `Closes #<n>`; a spec session closes its own spec after
-   a clean audit, and the person closes any other spec. Never close an issue yourself, and never ask a session to close one beyond what its prompt above says.
-   When a session reports its issue closed but it is still open, tell the person and wait.
+   work is done is not delivered: tell the person, and keep its slots counted until they say how to proceed. Archive
+   each delivered issue's session as
+   [Archiving finished sessions](../orchestrate/parallel-delivery.md#archiving-finished-sessions) says. A spec closed
+   with every child merged is not closed early: its session closes it after a clean audit and then reports, so wait
+   for that report. A standalone issue closes when its pull request merges with `Closes #<n>`; a spec session closes
+   its own spec after a clean audit, and the person closes any other spec. Never close an issue yourself, and never
+   ask a session to close one beyond what its prompt above says. When a session reports its issue closed but it is
+   still open, tell the person and wait.
 
 ## Asking the person
 
