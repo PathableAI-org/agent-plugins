@@ -17,8 +17,7 @@ A pull request is **ready** when, for its current head:
 ## Approval
 
 Every pull request is approved for the head it merges or enqueues, before it does. Ask for approval only once the
-pull request is ready apart from approval, so never before the verifier, when selected, reports every claim
-`established` on the named head. The request for approval names the head SHA, lists or links the Evidence
+pull request is ready apart from approval. The request for approval names the head SHA, lists or links the Evidence
 section's `Decided without asking` entries, and asks the approver to approve that head including those decisions. A
 decision the approver reverses is a finding: fix it through the loop, then ask again for the new head. Record a
 reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose answer changed what shipped,

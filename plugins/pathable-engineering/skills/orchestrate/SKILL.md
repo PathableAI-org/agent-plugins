@@ -27,7 +27,7 @@ before anything is built.
 - **Replies only to you.** No subagent posts on GitHub, writes a git note or edits a pull request. You answer each
   finding and write the pull request body.
 - **Review before push.** Every review runs on local commits. Push only when [the loop is clean](review.md#clean-loop).
-  The verifier alone may finish after the push; it gates the merge approval instead.
+  The verifier alone may finish after the push; it gates the [ready state](merging.md#ready) instead.
 - **Answer everything.** Answer every finding with a fix or a written justification, and record each in the
   pull request's [Evidence section](pull-request.md#evidence-section).
 - **No polling.** Run long commands and subagents in the background and end your turn. While waiting on CI or a person,
@@ -115,12 +115,13 @@ follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-
 6. **Push.** Bring the [pull request body](pull-request.md) current, push, and open or update one pull request ready
    for review, not draft. A verifier still running goes on while CI runs on the pushed head.
 7. **CI and verifier.** Fix a CI failure, and a claim the verifier reports `failed` or `not observed`, through steps
-   1 to 5 before pushing again; the verifier runs again on the new head, as step 5 says. Bring the Evidence section's
-   claims and `Verified SHA` current each time it reports.
-8. **Merge or hand off.** Once the pull request is [ready](merging.md#ready) apart from approval, with every
-   verifier claim `established` on its head, get the approval the profile's `merge` requires. Then merge or enqueue
-   by its `merge-route`, as [merging.md](merging.md) says, including when to merge the default branch back in. Never
-   enable auto-merge, never merge with failing or pending CI and never merge a release pull request.
+   1 to 5 before pushing again; the verifier runs again on the new head, as step 5 says. A verifier still running on
+   an older head finishes first; then start it on the new head with that reply as `previous` and its head as `since`.
+   Bring the Evidence section's claims and `Verified SHA` current each time it reports.
+8. **Merge or hand off.** Once the pull request is [ready](merging.md#ready) apart from approval, get the approval
+   the profile's `merge` requires. Then merge or enqueue by its `merge-route`, as [merging.md](merging.md) says,
+   including when to merge the default branch back in. Never enable auto-merge, never merge with failing or pending CI
+   and never merge a release pull request.
 
 After the merge, remove any worktree you or your subagents left, and run the profile's `wrap-up` if it names one.
 

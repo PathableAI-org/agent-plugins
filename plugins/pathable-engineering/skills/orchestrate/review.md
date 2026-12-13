@@ -40,9 +40,10 @@ Add these per role:
 
 - **Scope reviewer**: `task: <path to the task file, or the issue URL, or the person's task text quoted verbatim>`.
 - **Verifier**: `task` as above, `claims: <the numbered claims, each with its observation and evidence channel>`,
-  `run instructions changed: <what, or none>`, and `check report: <the latest check pass report covering the head, as
-  the checker wrote it or, when you ran the pass, in the checker's reply format; each carried-forward check marked
-  with the commit of its full pass; or none>`. A report that does not cover the head is `none`.
+  `run instructions changed: <what, or none>`, and `check report: <the head SHA the checked tree was committed as,
+  then the latest reply of the checker subagent for that tree, word for word, with each carried-forward check's reply
+  and the commit of its full pass; or none>`. The report is `none` when you ran the check pass yourself, or when it
+  does not cover the head; the verifier then observes every claim itself.
 - **A repository reviewer**: `task` as above, plus each field in its `extra-fields`.
 - **A core role the profile extends** with `request-extras`: those fields too.
 

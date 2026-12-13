@@ -45,7 +45,9 @@ you are changing or reviewing.
 - Never commit, push, switch branches, stash or rewrite history.
 - Never disable, suppress or loosen a lint, format, type, test or accessibility check. Never skip or quarantine a
   test.
-- Never read another role's findings or reply. Only the implementer reads the lead's brief.
+- Never read another role's findings or reply. Only the implementer reads the lead's brief. The one exception is the
+  verifier's `check report`: the checker subagent's reply, which the verifier reads as evidence, never as findings to
+  answer.
 - If a hook stops you, stop and report it.
 - Report a defect unrelated to the task to the lead, as your role's reply says; the lead files it, unless an addendum
   says you file it.
