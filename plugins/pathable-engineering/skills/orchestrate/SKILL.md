@@ -153,15 +153,26 @@ Stop, too, when:
 - the pull request is ready and the profile's `merge` needs a person;
 - any extra stop point in the profile's `stop-points`.
 
-A profile may add stop points through `stop-points`. No profile removes a reason to ask or a stop point above.
+A profile may add stop points through `stop-points`; [profile.md](profile.md#what-a-profile-cannot-do) says what it
+cannot remove.
 
 ### Decided without asking
 
 Every other choice you make yourself, such as a wording, a moved or stricter test, a dependency the task names, or an
 edit to a file the confirmed scope names. Record each one under `Decided without asking` in the pull request's
 [Evidence section](pull-request.md#evidence-section), with its category, your reason and how to reverse it. The
-person reads them once, in the [merge approval](merging.md#approval). A decision the person reverses there is a
-finding: fix it through the loop like any other.
+approver reads them once, in the [merge approval](merging.md#approval), which says what happens to one it reverses.
+
+Each `Decided without asking` entry takes one of these categories:
+
+| Category | Decision |
+| --- | --- |
+| `test-move` | A test moved, its paths changed, or made stricter |
+| `regenerated-output` | Regenerated output the task's claims predict |
+| `dependency-decided` | A dependency the task names, or a maintained, widely used dev dependency |
+| `wording` | A wording or naming choice you have a recommendation for |
+| `scope-file` | An edit to a file the confirmed scope names, such as a guardrail file |
+| `other` | Any other choice you made yourself |
 
 ### Question log
 
@@ -185,12 +196,11 @@ answer changed what shipped. The categories are:
 | `merge-approval` | The merge approval |
 | `profile` | A stop point from the profile's `stop-points` |
 
-A `Decided without asking` entry uses the category of the reason to ask it would otherwise fall under, or `other`.
-
-The list moves only with evidence. When about 20 logged asks in one category have changed nothing that shipped, that
-category becomes decide-and-record. When the person reverses a decision at merge, its category moves back to ask.
-Moving a category is a change to this skill, made through a task the person confirms; a lead never moves one on its
-own.
+The line between asking and deciding moves only with evidence, and only by a change to this skill, made through a
+task the person confirms. A lead never moves it on its own. The review rule for that task: a reason to ask with about
+20 logged asks and no changed outcome may become a decided category; a decided category with any decision the person
+reversed at merge goes back to being a reason to ask. The fixed stop points that stay (such as `merge-approval`,
+`size` or `ladder`) never move.
 
 When you stop, send one line that leads with what the person must act on, then the open questions. Scope findings
 are advisory: they never trigger a stop by count, but each needs an answer.

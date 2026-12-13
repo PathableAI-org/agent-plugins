@@ -46,14 +46,14 @@ Stops for the person: <each stop as category: question → answer, changed what 
 
 Decided without asking:
 
-| Category      | Decision                                 | Reason                                 | To reverse                    |
-| ------------- | ---------------------------------------- | -------------------------------------- | ----------------------------- |
-| weakens-check | Moved the parser tests to `parse.test.ts` | The module split; no assertion changed | Move them back in one commit  |
-| other         | Kept "sign in" over "log in"             | The glossary uses "sign in"            | Replace the two strings       |
+| Category  | Decision                                  | Reason                                 | To reverse                   |
+| --------- | ----------------------------------------- | -------------------------------------- | ---------------------------- |
+| test-move | Moved the parser tests to `parse.test.ts` | The module split; no assertion changed | Move them back in one commit |
+| wording   | Kept "sign in" over "log in"              | The glossary uses "sign in"            | Replace the two strings      |
 
 Or `Decided without asking: none`.
 ````
 
 Put the final selection output in a collapsed `<details>` block under the table. Record each step-up as
 [models-and-effort.md](models-and-effort.md#stepping-up) says. Fill `Stops for the person` and `Decided without
-asking` as [Stop points](SKILL.md#stop-points) says, with the categories its question log lists.
+asking` as [Stop points](SKILL.md#stop-points) says, with its categories.
