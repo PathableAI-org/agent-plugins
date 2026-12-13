@@ -26,7 +26,8 @@ reply with that and stop.
    - With `stages: none`, run every command in `checks`, in order, even after one fails.
    - With stages, run the stages in the order given. Run a stage marked together with its checks at once, and any
      other stage in its order. Run every check of a stage even after one of them fails. When any check in a stage
-     fails, start no later stage, and report each of its checks as `not run`. Never move a check between stages or
+     fails, start no later stage, and report each check of every later
+     stage as `not run`. Never move a check between stages or
      run a check that is in neither `checks` nor `stages`.
 3. Run `red on base` as given. For new or changed tests, a result other than red on the base is a failure. For
    `not applicable`, a result other than green is a failure. Use the `review-evidence` skill to judge whether a red run
