@@ -158,8 +158,8 @@ cannot remove.
 
 ### Decided without asking
 
-Every other choice you make yourself, such as a wording, a moved or stricter test, a dependency the task names, or an
-edit to a file the confirmed scope names. Record each one under `Decided without asking` in the pull request's
+Every other choice you make yourself, such as a wording, a moved or stricter test, a maintained, widely used
+dependency the task names, or an edit to a file the confirmed scope names. Record each one under `Decided without asking` in the pull request's
 [Evidence section](pull-request.md#evidence-section), with its category, your reason and how to reverse it. The
 approver reads them once, in the [merge approval](merging.md#approval), which says what happens to one it reverses.
 
@@ -169,7 +169,7 @@ Each `Decided without asking` entry takes one of these categories:
 | --- | --- |
 | `test-move` | A test moved, its paths changed, or made stricter |
 | `regenerated-output` | Regenerated output the task's claims predict |
-| `dependency-decided` | A dependency the task names, or a maintained, widely used dev dependency |
+| `dependency-decided` | A maintained, widely used dependency that the task names or that is a dev dependency |
 | `wording` | A wording or naming choice you have a recommendation for |
 | `scope-file` | An edit to a file the confirmed scope names, such as a guardrail file |
 | `other` | Any other choice you made yourself |
@@ -198,9 +198,9 @@ answer changed what shipped. The categories are:
 
 The line between asking and deciding moves only with evidence, and only by a change to this skill, made through a
 task the person confirms. A lead never moves it on its own. The review rule for that task: a reason to ask with about
-20 logged asks and no changed outcome may become a decided category; a decided category with any decision the person
-reversed at merge goes back to being a reason to ask. The fixed stop points that stay (such as `merge-approval`,
-`size` or `ladder`) never move.
+20 logged asks and no changed outcome may become a decided category; a decided category with a decision the person
+reversed at merge may become a reason to ask again, or a new one. The fixed stop points that stay (such as
+`merge-approval`, `size` or `ladder`) never move.
 
 When you stop, send one line that leads with what the person must act on, then the open questions. Scope findings
 are advisory: they never trigger a stop by count, but each needs an answer.

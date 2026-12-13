@@ -19,7 +19,7 @@ Every pull request is approved for the head it merges or enqueues, before it doe
 head SHA, lists or links the Evidence section's `Decided without asking` entries, and asks the approver to approve that
 head including those decisions. A decision the approver reverses is a finding: fix it through the loop, then ask again
 for the new head. Record a reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose
-answer changed what shipped.
+answer changed what shipped, naming the reversed entry's category, such as `merge-approval: reversed wording entry`.
 
 - **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves: an approving review
   by a person on the pull request, or the person's own answer approving it, given in your session or relayed word for
