@@ -89,12 +89,9 @@ review, a guardrail stop, or a pull request waiting for a person's approval):
 - Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a routine pull
   request is the coordinating session's own decision, not the person's.
 - Pass the person's answer to the lead with `send_message`, word for word.
-- Put a pull request waiting for a person's approval to the person once, with one push notification, as
-  [Asking a person for approval](merging.md#asking-a-person-for-approval) says: ask for an approving review on the
-  named head and state that it approves merging or enqueueing that head. The lead reads the review itself on GitHub,
-  so you need not relay it.
-- Never re-post a question the person has not answered, remind them of it or notify them again, at a check-in or
-  otherwise. Their answer or review arrives in its own time.
+- Put a pull request waiting for a person's approval to the person as
+  [Asking a person for approval](merging.md#asking-a-person-for-approval) says. Ask each question once: never re-post
+  one the person has not answered, at a check-in or otherwise.
 
 ## Leading under a coordinating session
 
@@ -155,5 +152,5 @@ A coordinating session ends its turn while it waits: reports, approval requests 
 While any issue is open, keep exactly one check-in scheduled, about two hours out (`send_later`). At each check-in,
 read each running issue on GitHub and each running session with `get_session` (a `status_bucket` of `failed` means its
 last turn errored) and `list_events`, tell the person about any session that failed or stalled, and schedule the next
-check-in. A question the person has not answered, an approval request included, is not news: never re-post it at a
-check-in. Cancel the pending check-in (`delete_trigger`) once nothing is left to wait on.
+check-in. Never re-post a question the person has not answered, as
+[Relaying to the person](#relaying-to-the-person) says. Cancel the pending check-in (`delete_trigger`) once nothing is left to wait on.
