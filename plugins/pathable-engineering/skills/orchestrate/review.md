@@ -60,7 +60,8 @@ The loop is clean when:
 - every scope finding is answered and every advisory finding is fixed or justified;
 - when a verifier ran, its latest reply reports every claim `established`;
 - every observer ran on the head you will push, or on a head whose later changes it could not affect;
-- every check passed on the head you will push;
+- every chosen check passed on the head you will push, or was carried forward to it as
+  [build.md](build.md#scoped-fix-rounds) allows;
 - every change in the diff that is a [reason to ask](SKILL.md#reasons-to-ask) has the person's answer, and every
   other deleted, moved or changed check, change to protected evidence and new dependency is listed under
   `Decided without asking`, both recorded in the Evidence section.

@@ -17,6 +17,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `checks.command` | One of these | The command that chooses and runs, or prints, the checks for the changed paths. `{base}` is filled in |
 | `checks.routing` | One of these | Repository documents whose tables route checks by changed path or by task property, when no command chooses them |
 | `checks.red-on-base` | No | The command that runs new or changed tests against the base, expecting red |
+| `checks.stages` | No | Check stages from fast to slow, and which checks in a stage may run at once. Turns on staged passes and scoped fix rounds. See [Check stages](#check-stages) |
 | `select.command` | One of these | Prints JSON `{"required": [roles]}` for `{base}`, `{head}` and `{task}` |
 | `select.table` | One of these | A list of `{paths: [globs], roles: [roles]}` entries |
 | `select.task-properties` | No | Roles a recorded task property requires, such as `{property: risk tier, value: High, roles: [verifier]}`. Used with a command or table |
@@ -101,6 +102,24 @@ send them.
 Add it to what `checks.command` runs or prints for the paths it covers. A check is never chosen by the lead's judgment
 on a given task.
 
+## Check stages
+
+`checks.stages` is a list of stages, fastest first. Each stage has:
+
+- `checks`: the checks it holds, each a command as `checks.command` prints it or `checks.routing` routes it, or a
+  pattern with `*` matching such commands;
+- `together`: `true` when the stage's checks are independent and may run at once. Default `false`: they run one after
+  another.
+
+A chosen check that no stage matches runs in a last stage of its own, in order. A check matching two stages belongs
+to the first. Stages sort the checks the command or routing chooses; they never choose, add or drop one. A
+`checks.command` that runs the checks itself instead of printing them is one check to the stages, so use stages with a
+printing command or with routing.
+
+Setting `checks.stages` also states that `checks.command` or `checks.routing` chooses the right checks for any
+`{base}` on the branch, which [scoped fix rounds](build.md#scoped-fix-rounds) rely on. Without the key, every pass
+runs every chosen check in order, even after one fails, as [build.md](build.md#without-stages) says.
+
 ## Example
 
 ```yaml
@@ -111,6 +130,12 @@ checks:
   runner: checker
   command: node scripts/task-checks.mjs --base {base} --print
   red-on-base: node scripts/red-on-base.mjs --base {base}
+  stages:
+    - checks: [pnpm lint, pnpm typecheck]
+      together: true
+    - checks: [pnpm build]
+    - checks: ["pnpm test*", "pnpm --filter * test:*"]
+      together: true
 select:
   command: node scripts/select-reviewers.mjs --base {base} --head {head}
 roles:

@@ -1,6 +1,6 @@
 ---
 name: checker
-description: Runs the checks for one task in the lead's working tree, with a fresh context separate from the edit and build. Pass only the check request fields; never describe the change, the implementer's reply or what you expect to pass. Reports each check as passed or failed with evidence. Edits nothing but build output.
+description: Runs the checks for one task in the lead's working tree, with a fresh context separate from the edit and build. Pass only the check request fields; never describe the change, the implementer's reply or what you expect to pass. Reports each check as passed, failed or not run with evidence. Edits nothing but build output.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: medium

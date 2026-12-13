@@ -41,8 +41,9 @@ A run that errors or returns no usable reply shows none of these causes. Rerun i
 
 - **The implementer** steps up on a failed round: a blocking finding or a failed claim in code it wrote, or the same
   check failure surviving two of its fixes. A different finding each round, or a failure it fixes, is ordinary work.
-- **The checker** steps up only when a run did too little: it reports a check it did not run or stops early. A failing
-  check is a result about the code.
+- **The checker** steps up only when a run did too little: it reports a check it did not run or stops early. Checks
+  reported `not run` because an earlier stage failed, as a [staged pass](build.md#staged-passes) requires, are not too
+  little. A failing check is a result about the code.
 - **The verifier and observers** step up only when a run did too little: a claim left unobserved, or a result without
   the evidence its channel names. A failing claim is a result about the code.
 - **Static reviewers** never change.

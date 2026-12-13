@@ -64,7 +64,8 @@ when the profile names a command that chooses them. With `checks.routing` instea
 route for the changed paths and the task's recorded properties, row by row, and list them in the request in order.
 
 - **`runner: lead`.** Run `checks.command` yourself on the tree you will commit, in the background with its output in
-  a file, once per pass. It must run every check even after one fails.
+  a file, once per pass. Without `checks.stages` it must run every check even after one fails. With stages, run the
+  chosen checks [stage by stage](#staged-passes) yourself.
 - **`runner: checker`.** Start a new `checker` for every pass, never a resumed one, with the
   [check request](#check-request).
 
@@ -72,15 +73,53 @@ Either way, when the work adds or changes a check at an agreed seam (a contract,
 `checks.red-on-base` on the new or changed test paths only. A result other than red on the base is a failed check.
 Work with no behavior change says "not applicable" with a reason and runs those checks expecting green.
 
+### Without stages
+
+A profile with no `checks.stages` keeps the serial pass: every pass is a full pass that runs every chosen check, in
+order, even after one fails. Every later pass, including one for an answer to findings or an advisory fix, runs
+every chosen check again. Nothing is carried forward.
+
+### Staged passes
+
+With `checks.stages`, sort the chosen checks into the profile's stages, from fast to slow, as
+[profile.md](profile.md#check-stages) says. Never move a check to another stage or drop one by judgment.
+
+- Run the stages in order. Within a stage marked `together`, run its checks at once; otherwise run them in the order
+  the command or routing gave them. Run every check of a stage even after one of them fails.
+- When any check in a stage fails, do not start the later stages. The report names each check of a later stage as
+  `not run`.
+- A `not run` check is not passed. Fix the failure, then run the pass again from the first stage.
+
+### Scoped fix rounds
+
+With `checks.stages`, a **full pass** runs every check chosen for the whole task diff (`{base}` is the branch's base).
+Once a full pass has passed every chosen check on a commit, each later pass on the branch is a **fix round**, such as
+the pass for an answer to findings or for an advisory fix:
+
+- Choose the fix round's checks the way the profile chooses any pass, for the fix diff: run `checks.command` with
+  `{base}` set to the commit of that last full pass, or take what `checks.routing` routes for the paths changed since
+  it plus every check it routes for the task's recorded properties. Never add or drop a check by your own judgment of what the fix could affect.
+- Run only those checks, in their stages. Carry every other chosen check's result forward from that full pass.
+- When a fix round's check fails, fix it and run the fix round again from the same full pass.
+
+A commit needs every check chosen for the whole task diff either passed in this pass on the exact tree you commit, or
+carried forward from the last full pass. Run a full pass again, not a fix round, after merging the default branch in, when
+the branch's base changes, or when the profile's stages or checks command change on the branch. Red on base runs as
+above in a fix round too, for the tests the fix diff adds or changes.
+
+Record the commit of the full pass and the checks carried forward on the Evidence section's `Carried forward:` line.
+
 ### Check request
 
 ```text
 branch: <checked-out branch>
 checks: <the commands checks.command prints, or every command the repository routes for the changed paths, in order>
+stages: <with checks.stages, the chosen checks grouped by stage from fast to slow, each stage marked together or in order; or none>
 red on base: <the red-on-base command and paths, or not applicable: <reason>>
 ```
 
-Leave out the task, the brief, the implementer's reply and any expected result.
+In a fix round, `checks` and `stages` hold only the checks chosen for the fix diff; you keep the carried-forward
+results. Leave out the task, the brief, the implementer's reply and any expected result.
 
 ## When a check fails
 

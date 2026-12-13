@@ -20,6 +20,7 @@ Selection: required: code, scope, verifier (final selection output below)
 Checks: final check pass green on <short SHA>; red on base: <result, or not applicable: reason>
 Reviews: code, scope, verifier; <n> rounds
 Check passes: <short SHA> <count>, ...
+Carried forward: <with checks.stages, each fix round's head, the full pass's short SHA and the checks carried from it; or none>
 
 | Reviewer | ID   | Severity | Closure                | Summary                                       |
 | -------- | ---- | -------- | ---------------------- | --------------------------------------------- |

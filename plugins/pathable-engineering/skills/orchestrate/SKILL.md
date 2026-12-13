@@ -90,7 +90,8 @@ follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-
 
 1. **Build.** Implement only the task, as [build.md](build.md) says. Brief the implementer, then run the
    [check pass](build.md#check-pass). If anything fails, see [build.md](build.md#when-a-check-fails). Read and own the
-   diff. Commit only when the check pass reports every check passed on the exact tree you commit, and commit all of it.
+   diff. Commit only when the check pass reports every check passed on the exact tree you commit, apart from checks
+   carried forward from the last full pass as [build.md](build.md#scoped-fix-rounds) allows, and commit all of it.
 2. **Select.** Run the [selection](review.md#selection) on the committed diff and paste its output in the round
    summary. Run every `prepare` command the selected reviewers declare.
 3. **Static review.** Start the code reviewer, the scope reviewer and every selected static reviewer, in parallel,
