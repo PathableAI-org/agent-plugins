@@ -28,7 +28,7 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
   - an **approving review on the named head**: a review by a person on the pull request whose commit is the named
     head SHA and whose state is `APPROVED`; or, because GitHub refuses an approving review from the pull request's
     author (as when agents open pull requests under the person's account), a review, review comment or pull request
-    comment by that author whose whole body, trimmed, is `approve <head SHA>`, with the full SHA or at least its first
+    comment by that author, when the author is a person (`user.type` is `User`), whose whole body, trimmed, is `approve <head SHA>`, with the full SHA or at least its first
     seven characters, naming the named head; or
   - the person's own answer approving that head, given in your session or relayed word for word by a session that
     coordinates you.
@@ -69,9 +69,10 @@ Exactly one session puts each approval question to the person, once:
    Put the request to the person in a session, never on GitHub: no session writes a review, review comment or pull
    request comment, and no session writes the `approve <head SHA>` form anywhere on GitHub.
 3. End the turn and wait. When a pull request event or your one check-in wakes you, read the pull request's reviews
-   (`gh api repos/<owner>/<repo>/pulls/<number>/reviews`: `user.login`, `commit_id`, `state`, `body`), review comments
-   (`.../pulls/<number>/comments`: `user.login`, `commit_id`, `body`) and comments
-   (`.../issues/<number>/comments`: `user.login`, `body`) yourself. No session needs to relay a review: the lead reads
+   (`gh api repos/<owner>/<repo>/pulls/<number>/reviews`: `user.login`, `user.type`, `commit_id`, `state`, `body`),
+   review comments (`.../pulls/<number>/comments`: `user.login`, `user.type`, `commit_id`, `body`) and comments
+   (`.../issues/<number>/comments`: `user.login`, `user.type`, `body`), and the pull request's author
+   (`.../pulls/<number>`: `user.login`, `user.type`), yourself. No session needs to relay a review: the lead reads
    it on GitHub.
 4. Never re-post an unanswered approval question, remind the person or send a second notification for the same head,
    at a check-in or otherwise. Ask again only for a new head that needs a new approval, and then once.
