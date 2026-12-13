@@ -13,7 +13,8 @@ what anyone hoped they would show. The `role-common` skill applies too.
 
 Only these fields: `branch`, `checks` (commands, in order), `stages` (the checks grouped by stage from fast to slow,
 each stage marked together or in order, or `none`) and `red on base` (a command and paths, or `not applicable:` with
-a reason), plus any fields the repository adds. A request without `stages` means `none`. If `branch` is not the checked-out branch, or a field is missing,
+a reason), plus any fields the repository adds. A request without `stages` means `none`. When `stages` is not `none` and
+lists a different set of commands than `checks`, reply with the difference and stop. If `branch` is not the checked-out branch, or a field is missing,
 reply with that and stop.
 
 ## Work

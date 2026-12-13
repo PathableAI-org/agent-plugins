@@ -76,7 +76,8 @@ Work with no behavior change says "not applicable" with a reason and runs those 
 ### Without stages
 
 A profile with no `checks.stages` keeps the serial pass: every pass is a full pass that runs every chosen check, in
-order, even after one fails. Fix rounds run the full pass again. Nothing is carried forward.
+order, even after one fails. Every later pass, including one for an answer to findings or an advisory fix, runs
+every chosen check again. Nothing is carried forward.
 
 ### Staged passes
 
@@ -97,12 +98,12 @@ the pass for an answer to findings or for an advisory fix:
 
 - Choose the fix round's checks the way the profile chooses any pass, for the fix diff: run `checks.command` with
   `{base}` set to the commit of that last full pass, or take what `checks.routing` routes for the paths changed since
-  it. Never add or drop a check by your own judgment of what the fix could affect.
+  it plus every check it routes for the task's recorded properties. Never add or drop a check by your own judgment of what the fix could affect.
 - Run only those checks, in their stages. Carry every other chosen check's result forward from that full pass.
 - When a fix round's check fails, fix it and run the fix round again from the same full pass.
 
-A commit needs every check chosen for the whole task diff passed in this pass or carried forward from the last full
-pass, on the exact tree you commit. Run a full pass again, not a fix round, after merging the default branch in, when
+A commit needs every check chosen for the whole task diff either passed in this pass on the exact tree you commit, or
+carried forward from the last full pass. Run a full pass again, not a fix round, after merging the default branch in, when
 the branch's base changes, or when the profile's stages or checks command change on the branch. Red on base runs as
 above in a fix round too, for the tests the fix diff adds or changes.
 
