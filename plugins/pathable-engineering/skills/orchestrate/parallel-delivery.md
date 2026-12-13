@@ -71,8 +71,9 @@ when the profile's `merge` is `routine-self-merge`:
 
 1. Read the pull request on GitHub.
 2. Confirm the five items in [Approval](merging.md#approval): routine under `merge-rules`, every local review round
-   reported clean with no escalation open, every CI check on the named head SHA passed, no veto, and no
-   `Decided without asking` entry that is a reason to ask.
+   reported clean with no escalation open and, when the verifier is selected, every claim established on the named
+   head SHA, every CI check on that head passed, no veto, and no `Decided without asking` entry that is a reason to
+   ask.
 3. Reply `approved <head SHA>`, or say which item fails.
 
 It never approves a pull request that needs a person, or any pull request under `merge: person`. It relays those to
@@ -96,8 +97,9 @@ When a coordinating session started you, lead the issue with this skill as usual
 1. Take the pull request to [ready](merging.md#ready), apart from approval.
 2. Ask for its [approval](merging.md#approval), naming the head SHA: from the person, routed as your prompt says,
    when it needs a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
-   SHA, its tier or class, that every local review round is clean with no escalation open, and the `Decided without
-   asking` entries. End your turn while you wait.
+   SHA, its tier or class, that every local review round is clean with no escalation open, that every verifier claim
+   is established on that head when the verifier is selected, and the `Decided without asking` entries. End your
+   turn while you wait.
 3. Merge or enqueue it, and follow it until it merges or is dropped, as [merging.md](merging.md#routes) says. Merge
    the default branch in only as [Keeping up to date](merging.md#keeping-up-to-date) says.
 4. Report "merged" to the session that started you, with the pull request URL, a one-line summary and each trivial

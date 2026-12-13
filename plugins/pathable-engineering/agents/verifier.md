@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Verifies the numbered claims of one task against its built or running local head, with a clean context, before any push. Replies with each claim's result and evidence. Pass only the request fields; never describe the change. Read-only on every branch.
+description: Verifies the numbered claims of one task against its built or running head, with a clean context, before the merge approval, citing passed checks where they already show a claim. Replies with each claim's result and evidence. Pass only the request fields; never describe the change. Read-only on every branch.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: medium

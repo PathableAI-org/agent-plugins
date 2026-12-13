@@ -9,17 +9,20 @@ exact commands and anything else they state more specifically.
 A pull request is **ready** when, for its current head:
 
 - every local review round is clean, with no escalation open;
+- when the verifier is selected, its latest reply reports every claim `established` on that head;
 - every CI check has completed and passed, with none pending, cancelled or skipped because another job failed;
 - an [approval](#approval) covers that head;
 - no [veto](#vetoes) applies.
 
 ## Approval
 
-Every pull request is approved for the head it merges or enqueues, before it does. The request for approval names the
-head SHA, lists or links the Evidence section's `Decided without asking` entries, and asks the approver to approve that
-head including those decisions. A decision the approver reverses is a finding: fix it through the loop, then ask again
-for the new head. Record a reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose
-answer changed what shipped, naming the reversed entry's category, such as `merge-approval: reversed wording entry`.
+Every pull request is approved for the head it merges or enqueues, before it does. Ask for approval only once the
+pull request is ready apart from approval, so never before the verifier, when selected, reports every claim
+`established` on the named head. The request for approval names the head SHA, lists or links the Evidence
+section's `Decided without asking` entries, and asks the approver to approve that head including those decisions. A
+decision the approver reverses is a finding: fix it through the loop, then ask again for the new head. Record a
+reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose answer changed what shipped,
+naming the reversed entry's category, such as `merge-approval: reversed wording entry`.
 
 - **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves: an approving review
   by a person on the pull request, or the person's own answer approving it, given in your session or relayed word for
@@ -30,7 +33,8 @@ answer changed what shipped, naming the reversed entry's category, such as `merg
   [parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)). With no coordinating session, you
   approve your own. The approver confirms each of these and otherwise does not approve:
   1. `merge-rules` classes the pull request as routine, and its recorded tier or class says so;
-  2. the lead reports every local review round clean, with no escalation open;
+  2. the lead reports every local review round clean, with no escalation open, and, when the verifier is selected,
+     every claim `established` on the named head SHA;
   3. every CI check on the named head SHA has completed and passed;
   4. no veto applies;
   5. the Evidence section has a `Decided without asking` list, or says none, and no entry is a

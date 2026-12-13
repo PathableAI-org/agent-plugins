@@ -23,8 +23,8 @@ exit code, record its verdict line as that round's evidence for the reviewer and
 
 ## Requests
 
-Pass these fields and nothing else. Reviewers read the local commits with `git diff <base>...<head>`; nothing has been
-pushed. Pass full SHAs from `git rev-parse`.
+Pass these fields and nothing else. Reviewers read the local commits with `git diff <base>...<head>`; only the
+verifier may still be running once the head is pushed. Pass full SHAs from `git rev-parse`.
 
 Every reviewer, static or observer:
 
@@ -40,7 +40,9 @@ Add these per role:
 
 - **Scope reviewer**: `task: <path to the task file, or the issue URL, or the person's task text quoted verbatim>`.
 - **Verifier**: `task` as above, `claims: <the numbered claims, each with its observation and evidence channel>`,
-  `run instructions changed: <what, or none>`.
+  `run instructions changed: <what, or none>`, and `check report: <the latest check pass report covering the head, as
+  the checker wrote it or, when you ran the pass, in the checker's reply format; each carried-forward check marked
+  with the commit of its full pass; or none>`. A report that does not cover the head is `none`.
 - **A repository reviewer**: `task` as above, plus each field in its `extra-fields`.
 - **A core role the profile extends** with `request-extras`: those fields too.
 
@@ -54,16 +56,19 @@ its evidence; a failed or unobserved claim is a blocking finding.
 
 ## Clean loop
 
-The loop is clean when:
+The loop is clean, and you may push, when:
 
 - no finding is open as blocking;
 - every scope finding is answered and every advisory finding is fixed or justified;
-- when a verifier ran, its latest reply reports every claim `established`;
-- every observer ran on the head you will push, or on a head whose later changes it could not affect;
+- every observer other than the verifier ran on the head you will push, or on a head whose later changes it could not
+  affect;
 - every chosen check passed on the head you will push, or was carried forward to it as
   [build.md](build.md#scoped-fix-rounds) allows;
 - every change in the diff that is a [reason to ask](SKILL.md#reasons-to-ask) has the person's answer, and every
   other deleted, moved or changed check, change to protected evidence and new dependency is listed under
   `Decided without asking`, both recorded in the Evidence section.
+
+The verifier does not gate the push. When the verifier is selected, it gates the [ready state](merging.md#ready) and
+the merge approval instead: its latest reply must report every claim `established` on the pull request's head.
 
 A blocking finding, fixed or justified, is closed only when the reviewer that raised it reports it closed.

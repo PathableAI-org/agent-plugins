@@ -9,7 +9,9 @@ and put the **Evidence** section below in it, extended by the profile's `evidenc
 task so a reviewer can read what was accepted. Post no reviewer findings or records on the pull request: the Evidence
 section is where they go.
 
-Open the pull request ready for review, not draft, since all review is done.
+Open the pull request ready for review, not draft, since all static review is done. When the verifier reports after
+the push, bring its claims table and `Verified SHA` current before you ask for the merge approval; `Verified SHA` must
+be the head the approval names.
 
 ## Evidence section
 
