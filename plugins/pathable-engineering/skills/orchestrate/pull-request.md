@@ -36,14 +36,24 @@ Claims (when the verifier ran):
 Verified SHA: <full SHA, when the verifier ran>
 Durable tests added: <each new committed test and the consumer that depends on its claim; or none>
 One-off evidence: <each check run once for this change, with its result; or none>
-Test changes: <each deleted, skipped or loosened check and each change to protected evidence, with the person's
-answer; or none>
-New dependencies: <each package added, why, and the person's answer; or none>
+Test changes: <each deleted, skipped, loosened, moved or stricter check and each change to protected evidence, with
+the person's answer or "decided without asking"; or none>
+New dependencies: <each package added, why, and the person's answer or "decided without asking"; or none>
 Conflicts: <each conflict the implementer reported and how it was settled; or none>
 Step-ups: <role, round, cause, old setting → new setting; or none>
 Lead edits: <each edit you wrote yourself and why; or none>
-Stops for the person: <each stop and its answer; or none>
+Stops for the person: <each stop as category: question → answer, changed what shipped: yes or no; or none>
+
+Decided without asking:
+
+| Category  | Decision                                  | Reason                                 | To reverse                   |
+| --------- | ----------------------------------------- | -------------------------------------- | ---------------------------- |
+| test-move | Moved the parser tests to `parse.test.ts` | The module split; no assertion changed | Move them back in one commit |
+| wording   | Kept "sign in" over "log in"              | The glossary uses "sign in"            | Replace the two strings      |
+
+Or `Decided without asking: none`.
 ````
 
 Put the final selection output in a collapsed `<details>` block under the table. Record each step-up as
-[models-and-effort.md](models-and-effort.md#stepping-up) says.
+[models-and-effort.md](models-and-effort.md#stepping-up) says. Fill `Stops for the person` and `Decided without
+asking` as [Stop points](SKILL.md#stop-points) says, with its categories.

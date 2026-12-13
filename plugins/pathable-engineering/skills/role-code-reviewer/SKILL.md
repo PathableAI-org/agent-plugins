@@ -48,7 +48,11 @@ an existing defect reachable. Scope, verification and repository reviewers have 
 2. Verify each finding before you report it.
 3. Mark each `blocking` (a defect, a broken contract or rule, a test that cannot fail) or `advisory`. A
    `test-integrity` finding is blocking unless the task records a person's approval of that change to the definition.
-   A `dependency` finding is blocking until a person accepts the new package. An `unearned-test` finding is advisory.
+   It is advisory when the change only moves a test, changes its paths, makes it stricter, or regenerates a snapshot
+   or fixture to match output the task's claims predict: the lead answers it and records the decision. A
+   `dependency` finding is blocking until a person accepts the new package, unless it is maintained and widely used
+   and either the task names it or it is a dev dependency: then it is advisory, and the lead answers it and records
+   the decision. An `unearned-test` finding is advisory.
    Removing a test that was added on this branch, and never reached the base, is not a `test-integrity` finding.
    When a test could not fail for some break, ask for a durable fix only if the claim is durable. Otherwise ask for
    the break to be shown once and recorded in the pull request.

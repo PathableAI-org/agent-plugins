@@ -61,7 +61,8 @@ The loop is clean when:
 - when a verifier ran, its latest reply reports every claim `established`;
 - every observer ran on the head you will push, or on a head whose later changes it could not affect;
 - every check passed on the head you will push;
-- every deleted, skipped or loosened check, change to protected evidence and new dependency in the diff has the
-  person's answer, recorded in the Evidence section.
+- every change in the diff that is a [reason to ask](SKILL.md#reasons-to-ask) has the person's answer, and every
+  other deleted, moved or changed check, change to protected evidence and new dependency is listed under
+  `Decided without asking`, both recorded in the Evidence section.
 
 A blocking finding, fixed or justified, is closed only when the reviewer that raised it reports it closed.

@@ -54,7 +54,8 @@ and the concrete reason (for example, the broken implementation it would still p
   changed one; a new `skip`, `only`, `todo` or equivalent tag; fewer assertions in a changed test; a matcher loosened
   (an exact value replaced by "is defined" or "any"); a snapshot or fixture updated in the same change as the code it
   checks; a branch in product code on a test-only value. Each is a finding until the change to the definition is shown
-  to be approved.
+  to be approved. A snapshot or fixture regenerated to match output the task's confirmed claims predict is not a
+  change to the definition: it needs only to be recorded as a decision.
 - When tests are consolidated, the surviving evidence for each claim should be named.
 - Durable tests should not assert logs, spans, metrics or telemetry payloads. Telemetry is observed by people and
   verification agents.

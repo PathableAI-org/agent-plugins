@@ -16,7 +16,10 @@ A pull request is **ready** when, for its current head:
 ## Approval
 
 Every pull request is approved for the head it merges or enqueues, before it does. The request for approval names the
-head SHA.
+head SHA, lists or links the Evidence section's `Decided without asking` entries, and asks the approver to approve that
+head including those decisions. A decision the approver reverses is a finding: fix it through the loop, then ask again
+for the new head. Record a reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose
+answer changed what shipped, naming the reversed entry's category, such as `merge-approval: reversed wording entry`.
 
 - **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves: an approving review
   by a person on the pull request, or the person's own answer approving it, given in your session or relayed word for
@@ -29,7 +32,9 @@ head SHA.
   1. `merge-rules` classes the pull request as routine, and its recorded tier or class says so;
   2. the lead reports every local review round clean, with no escalation open;
   3. every CI check on the named head SHA has completed and passed;
-  4. no veto applies.
+  4. no veto applies;
+  5. the Evidence section has a `Decided without asking` list, or says none, and no entry is a
+     [reason to ask](SKILL.md#reasons-to-ask).
 
   The approver replies `approved <head SHA>`. Record `Approved by <session or person> at <SHA>` in the pull request
   body.

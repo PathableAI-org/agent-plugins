@@ -119,23 +119,89 @@ After the merge, remove any worktree you or your subagents left, and run the pro
 
 ## Stop points
 
-Stop, send the person the open findings or question and your options, and wait, when:
+Stop for the person only when their answer could change what ships and you cannot stand behind one answer. Stop as
+soon as the stop is known, not after the reviews finish: send the person the open findings or question, your options
+and your recommendation, and wait. Work that does not depend on the answer may go on meanwhile.
 
-- the task needs scope, a claim or a decision the person has not confirmed;
+### Reasons to ask
+
+These are the only reasons to stop for a choice you would otherwise make yourself:
+
+- you have no recommendation you would defend, or the options set two documented rules against each other;
+- the change would delete, skip or weaken a test, check or accessibility claim, or change protected evidence in a way
+  that weakens it. Moving a test, changing only its paths, making it stricter, or regenerated output the task's claims
+  predict is not weakening;
+- a confirmed acceptance criterion cannot hold as written;
+- a new runtime dependency the task did not name, or any new dependency that is unmaintained or not widely used;
+- a step that is irreversible or acts outside the repository.
+
+### Stop points that stay
+
+Stop, too, when:
+
+- the task needs scope or a claim the person has not confirmed;
 - the task is above the profile's `size-limit`;
 - a blocking finding is still open at the end of review round three, new or carried (an observer's findings count
   rounds from the first round that observer ran);
-- a blocking finding's fix needs a design trade-off or sets two documented rules against each other (stop when it first
-  appears, instead of trying fixes round by round);
+- a blocking finding's fix needs a design trade-off (stop when it first appears, instead of trying fixes round by
+  round);
 - the implementer reports a conflict between a test, fixture, claim or protected item and the task, and settling it
   would change the confirmed definition;
-- the diff deletes, skips or loosens an existing check, changes protected evidence or adds a dependency, and the person
-  has not answered it;
 - a check still fails after the implementer reached the top of [the ladder](models-and-effort.md#the-ladder) and you
   took the task back;
 - a subagent fails or hits a usage limit twice running, or replies twice running without its core marker;
 - the pull request is ready and the profile's `merge` needs a person;
 - any extra stop point in the profile's `stop-points`.
 
-Scope findings are advisory: they never trigger a stop by count, but each needs an answer. When you stop, send one line
-that leads with what the person must act on, then the open questions.
+A profile may add stop points through `stop-points`; [profile.md](profile.md#what-a-profile-cannot-do) says what it
+cannot remove.
+
+### Decided without asking
+
+Every other choice you make yourself, such as a wording, a moved or stricter test, a maintained, widely used
+dependency the task names, or an edit to a file the confirmed scope names. Record each one under `Decided without
+asking` in the pull request's [Evidence section](pull-request.md#evidence-section), with its category, your reason and
+how to reverse it. The approver reads them once, in the [merge approval](merging.md#approval), which says what
+happens to one it reverses.
+
+Each `Decided without asking` entry takes one of these categories:
+
+| Category | Decision |
+| --- | --- |
+| `test-move` | A test moved, its paths changed, or made stricter |
+| `regenerated-output` | Regenerated output the task's claims predict |
+| `dependency-decided` | A maintained, widely used dependency that the task names or that is a dev dependency |
+| `wording` | A wording or naming choice you have a recommendation for |
+| `scope-file` | An edit to a file the confirmed scope names, such as a guardrail file |
+| `other` | Any other choice you made yourself |
+
+### Question log
+
+Log every stop on the Evidence section's `Stops for the person` line, with its category and whether the person's
+answer changed what shipped. The categories are:
+
+| Category | Stop |
+| --- | --- |
+| `no-recommendation` | No defensible recommendation, or two documented rules in conflict |
+| `weakens-check` | Deleting, skipping or weakening a test, check, accessibility claim or protected evidence |
+| `criterion-cannot-hold` | A confirmed acceptance criterion cannot hold as written |
+| `dependency` | A runtime dependency the task did not name, or one unmaintained or not widely used |
+| `irreversible-or-external` | A step that is irreversible or acts outside the repository |
+| `scope` | Unconfirmed scope or claims |
+| `size` | Above the `size-limit` |
+| `review-round-three` | A blocking finding open at the end of round three |
+| `design-trade-off` | A blocking finding's fix needs a design trade-off |
+| `definition-conflict` | An implementer conflict whose settlement changes the confirmed definition |
+| `ladder` | A check still failing after you took the task back |
+| `subagent` | A subagent failing twice or missing its core marker twice |
+| `merge-approval` | The merge approval |
+| `profile` | A stop point from the profile's `stop-points` |
+
+The line between asking and deciding moves only with evidence, and only by a change to this skill, made through a
+task the person confirms. A lead never moves it on its own. The review rule for that task: a reason to ask with about
+20 logged asks and no changed outcome may become a decided category; a decided category with a decision the person
+reversed at merge may become a reason to ask again, or a new one. The fixed stop points that stay (such as
+`merge-approval`, `size` or `ladder`) never move.
+
+When you stop, send one line that leads with what the person must act on, then the open questions. Scope findings
+are advisory: they never trigger a stop by count, but each needs an answer.
