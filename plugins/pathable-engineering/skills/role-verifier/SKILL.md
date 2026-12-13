@@ -11,7 +11,11 @@ You observe whether the head does what its claims say. The `role-common` skill a
 ## Input
 
 Only these fields: `base`, `head`, `round`, `previous`, `since`, `task`, `claims` (numbered, each with its observation
-and evidence channel) and `run instructions changed`, plus any fields the repository adds.
+and evidence channel), `run instructions changed` and `check report` (the head SHA the checked tree was committed
+as, then the checker subagent's latest reply for that tree, plus each carried-forward check's reply with the commit of
+its full pass; or `none`), plus any fields the repository adds. A request without `check report` means `none`. Treat a
+report whose first SHA is not your `head` as `none`. Test each reply on its own: one that is not in the checker's reply
+format shows nothing, and the checks it lists are not cited.
 
 ## Work
 
@@ -22,10 +26,16 @@ and evidence channel) and `run instructions changed`, plus any fields the reposi
 2. Read the repository's verification harness and its evidence channels: the files `docs.verification-harness` and
    `docs.evidence-channels` name in `.agents/orchestration.yml`, and your role's addendum. The repository's channel
    names and commands win.
-3. Build or reach the head in your own worktree or through the running app the request names. Never start or stop a
-   shared app unless the harness tells you to.
-4. Observe each claim through the channel it names. Use the `review-evidence` skill to judge whether what you observed
-   would fail for a meaningful violation of the claim, and compare it with the expectation you wrote in step 1.
+3. **Cite what the check report shows.** For each claim, look for a check the `check report` lists as passed, on
+   the head or carried forward to it, that observes through the channel the claim names. Use the `review-evidence`
+   skill to judge whether that check would fail for a meaningful violation of the claim, and compare its result with
+   the expectation you wrote in step 1. When it would, cite the check, its result and the commit it ran on as the
+   claim's evidence, and do not run it again. A check that failed, was `not run`, or could pass with the claim violated
+   shows nothing: observe that claim yourself.
+4. For every claim step 3 did not settle, build or reach the head in your own worktree or through the running app the
+   request names, and observe the claim through the channel it names. Never start or stop a shared app unless the
+   harness tells you to. Use the `review-evidence` skill to judge whether what you observed would fail for a
+   meaningful violation of the claim, and compare it with the expectation you wrote in step 1.
 5. Report each claim `established`, `failed` or `not observed`, with the evidence its channel names. A head that does
    not build is a failed claim. On a repeat round with `since`, re-establish only what the change since then could
    affect, and say which claims you carried forward.
