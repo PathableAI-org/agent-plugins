@@ -63,7 +63,8 @@ Exactly one session puts each approval question to the person, once:
    asks the person directly.
 2. The request names the pull request and its head SHA, lists or links the `Decided without asking` entries, and asks
    for an approving review on that head, giving the `approve <head SHA>` form for when GitHub refuses the person's
-   approving review, to be submitted as a review or a comment on the pull request. It states that such a review approves merging or enqueueing that head, including those decisions.
+   approving review, to be submitted as a review or a comment on the pull request. It states that such a review
+   approves merging or enqueueing that head, including those decisions.
    The session that asks sends one push notification with it when it can.
    Put the request to the person in a session, never on GitHub: no session writes a review, review comment or pull
    request comment, and no session writes the `approve <head SHA>` form anywhere on GitHub.
