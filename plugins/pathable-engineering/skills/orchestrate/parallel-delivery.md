@@ -46,8 +46,12 @@ coordinating session that receives that report tells the person and starts no mo
 Two issues may run at once only when:
 
 - neither blocks the other, directly or through other issues; and
-- the coordinating session expects them not to touch the same files, a shared component, the lockfile, or a hot spot
-  the profile lists under `parallel.hot-spots`.
+- the coordinating session expects them not to touch the same files, a shared component or a hot spot the profile
+  lists under `parallel.hot-spots`.
+
+A generated lockfile that both issues change does not on its own keep them apart: a conflict confined to it is
+trivial when resolved as [merging.md](merging.md#approval-across-merges-of-the-default-branch) says. It keeps them
+apart only when the profile lists it under `parallel.hot-spots`.
 
 Otherwise they run one after the other. When it announces the order, the coordinating session states its grouping
 and the reason for each group. Two independent issues are not an ambiguous order to ask the person about; a
