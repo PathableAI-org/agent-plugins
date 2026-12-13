@@ -1,8 +1,9 @@
 # Scenarios
 
-Fixed questions with expected answers, answered from this skill's files alone. Run them when this skill or a core agent
-definition changes: a fresh reader answers each question from the files, quoting the sentence that decides it, and
-the answer must match. A change that alters a rule on purpose updates that scenario's expected answer in the same pull
+Fixed questions with expected answers, answered from this skill's files and the `orchestrate-spec` and
+`orchestrate-milestone` skills alone. Run them when this skill, either of those skills or a core agent definition
+changes: a fresh reader answers each question from the files, quoting the sentence that decides it, and the answer
+must match. A change that alters a rule on purpose updates that scenario's expected answer in the same pull
 request. Never change an expected answer to make a scenario pass when the rule was not meant to change.
 
 | ID | Question | Expected answer |
@@ -52,3 +53,7 @@ request. Never change an expected answer to make a scenario pass when the rule w
 | O-43 | About 20 logged asks in one category changed nothing that shipped. Can the lead start deciding that category itself? | No. The line between asking and deciding moves only by a change to the skill, made through a task the person confirms; a decided category with a decision the person reversed at merge may become a reason to ask again, or a new one, the same way. |
 | O-44 | What does the merge approval request ask the approver to approve? | The named head SHA including the decisions listed under `Decided without asking`; a decision reversed there is fixed through the loop as a finding. |
 | O-45 | What does the `Stops for the person` line record for each stop? | Its category from the skill's fixed list, the question and answer, and whether the answer changed what shipped. |
+| O-46 | In a milestone, a standalone issue is blocked by a spec. Every child of the spec has merged its pull request, but the spec's audit has not finished and the spec is open. Can the milestone session start the issue? | Yes. A spec counts as merged once every one of its children is merged, whether or not its audit has run or the spec is closed. |
+| O-47 | A spec audit reports no gap, no follow-up and no deviation from the spec's wording. What does the spec session do? | Comments on the spec issue with a summary of the audit, closes the spec, and reports its work done. |
+| O-48 | A spec audit reports one gap. What does the spec session do, and what waits on the person's answer? | Relays the audit in full and asks the person how to proceed, leaving the spec open; it reports its work done without waiting, and nothing waits on the answer. |
+| O-49 | A lead delivers a child issue of a spec. How does its pull request body refer to the issue? | It closes it with `Closes #<n>`, never "Contributes to". |

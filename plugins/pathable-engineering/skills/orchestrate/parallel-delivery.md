@@ -6,7 +6,8 @@ those skills owns its arguments, its order of work and the prompts it sends. Thi
 the rules a lead follows when one of them coordinates it.
 
 A **coordinating session** is a spec or milestone session. It coordinates and relays: it never implements, reviews,
-merges or closes anything itself.
+merges or closes anything itself, except that a spec session closes its own spec after a clean audit, as
+`orchestrate-spec` says.
 
 ## Starting a session
 
@@ -51,6 +52,16 @@ Two issues may run at once only when:
 Otherwise they run one after the other. When it announces the order, the coordinating session states its grouping
 and the reason for each group. Two independent issues are not an ambiguous order to ask the person about; a
 dependency cycle or an open blocker outside the spec or milestone is.
+
+## When a blocked issue may start
+
+An issue may start once every issue it is blocked by is **merged**:
+
+- a delivery issue is merged when GitHub shows its pull request merged
+  (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`);
+- a spec is merged when every one of its children is merged, whether or not its audit has run or the spec is closed.
+
+A blocked issue never waits for a spec's audit, its closure, or a person's answer to that audit.
 
 ## Approving a lead's pull request
 
@@ -115,8 +126,8 @@ these cases:
 
 - A spec session archives a lead once it has confirmed on GitHub that the lead's pull request merged and its issue is
   closed, and its audit session once it has relayed the audit to the person.
-- A milestone session archives a standalone issue session once that issue is closed, and a spec session once the
-  person has closed the spec.
+- A milestone session archives a standalone issue session once that issue is closed, and a spec session once it has
+  reported its work done.
 
 It archives only the sessions it started itself, never their children. It never archives a parked session, a session
 waiting on a person, or a failed or stalled one; it reports those to the person instead. Before archiving, read the

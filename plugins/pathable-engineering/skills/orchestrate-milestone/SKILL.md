@@ -77,8 +77,10 @@ lowering its share, never by parking the spec session.
 
 Start the next issue in the order whenever a slot is free and the issue may run beside every issue already running:
 
-1. Confirm every top-level issue its blockers map to is delivered, as step 5 says. Blockers inside the same spec
-   are `orchestrate-spec`'s to order.
+1. Confirm every top-level issue its blockers map to is merged, as
+   [When a blocked issue may start](../orchestrate/parallel-delivery.md#when-a-blocked-issue-may-start) says: a
+   standalone issue's pull request merged, or every child of a spec merged, without waiting for that spec's audit or
+   closure. Blockers inside the same spec are `orchestrate-spec`'s to order.
 2. Start its session.
    - For a spec, the prompt is exactly, filled in, with no `model=` or `effort=` arguments, so its leads take the
      orchestrate-spec defaults:
@@ -93,7 +95,8 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      Run the pathable-engineering:orchestrate skill on <issue URL>, a top-level issue in milestone <milestone URL>.
      If that skill is not available in this session, stop and report
      "pathable-engineering not loaded" to session <this session's ID> with send_message.
-     Its blockers are closed: <each blocker issue, or none>.
+     Its blockers are merged: <each blocker issue and its merged pull request URLs, or none>.
+     Close <issue URL> from the pull request body with "Closes #<issue number>".
      Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
      parallel-delivery.md says, and merge it as its merging.md says.
      Approval, naming the head SHA:
@@ -110,12 +113,15 @@ Start the next issue in the order whenever a slot is free and the issue may run 
 
      ```text
      This session was started by milestone session <this session's ID>, which is delivering milestone <milestone URL>
-     within a session budget and waits for <issue URL> to be closed before starting any issue it blocks.
+     within a session budget and starts any issue that <issue URL> blocks once its pull requests have merged.
      Put questions for a person to the person directly; do not send them to the milestone session. Use send_message to
      session <this session's ID> only to:
-     - report that your work is done: for a spec, once you have relayed the spec audit to the person; for a standalone
-       issue, once its pull request has merged. Include the pull request URLs, a one-line summary and each trivial
-       conflict resolved merging the default branch and its resolution, or none.
+     - report that your work is done: for a spec, once you have closed it after a clean audit, or relayed an audit
+       that is not clean to the person; for a standalone issue, once its pull request has merged. Include the pull
+       request URLs, a one-line summary and each trivial conflict resolved merging the default branch and its
+       resolution, or none.
+     - for a spec: report "children merged", with each child's pull request URL, as soon as every child has merged,
+       before its audit.
      - report that the issue is closed, once the person says so or you see it closed on GitHub.
      - for a standalone issue: ask for approval of a routine pull request, and report "dropped from the queue and not
        recoverable", with the reason.
@@ -127,24 +133,28 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      For a spec, add, filled in:
 
      ```text
-     The person closes <issue URL> after reading the spec audit. Never close it yourself. Milestone session
-     <this session's ID> sets your max-sessions and may change it by message; never ask it for more.
+     Close <issue URL> yourself only after a clean audit, as orchestrate-spec says; after an audit that is not clean,
+     leave it open for the person. Milestone session <this session's ID> sets your max-sessions and may change it by
+     message; never ask it for more.
      ```
 
 3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says. When an issue session
-   reports, or a check-in finds its issue closed, check the issue on GitHub. Pass on any trivial conflicts a report
+   reports, or a check-in finds its issue closed or a spec's children all merged, check the issue on GitHub, and
+   start any issue whose blockers are now all merged. Pass on any trivial conflicts a report
    names, as [Trivial conflicts](../orchestrate/parallel-delivery.md#trivial-conflicts) says.
 4. Answer each standalone issue's approval request as
    [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says. Never
    approve a pull request that needs a person: that session asks the person directly. When a standalone issue session
    reports "dropped from the queue and not recoverable", tell the person.
-5. Count an issue delivered only when GitHub shows it closed and its work is done: for a standalone issue, its pull
-   request merged (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`); for a spec, its session reported
-   its work done. Its slots are then free, and issues it blocks may start. An issue closed before its work is done is
-   not delivered: tell the person, and keep its slots counted until they say how to proceed. Archive its session as
-   [Archiving finished sessions](../orchestrate/parallel-delivery.md#archiving-finished-sessions) says. The person
-   closes a spec; a standalone issue closes when its pull request merges with `Closes #<n>`. Never close an issue, or
-   ask a session to close one. When a session reports its issue closed but it is still open, tell the person and wait.
+5. Count a standalone issue delivered only when GitHub shows it closed and its pull request merged
+   (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`). Count a spec delivered once its session reports
+   its work done and every child is merged; a spec left open after an audit that is not clean is delivered, and
+   nothing waits on the person's answer to that audit. A delivered issue's slots are free. An issue closed before its
+   work is done is not delivered: tell the person, and keep its slots counted until they say how to proceed. Archive
+   its session as [Archiving finished sessions](../orchestrate/parallel-delivery.md#archiving-finished-sessions) says.
+   A standalone issue closes when its pull request merges with `Closes #<n>`; a spec session closes its own spec after
+   a clean audit, and the person closes any other spec. Never close an issue yourself, or ask a session to close one.
+   When a session reports its issue closed but it is still open, tell the person and wait.
 
 ## Asking the person
 
@@ -154,8 +164,9 @@ decide on the person's behalf, even when the answer looks obvious.
 
 ## 3. Review the milestone
 
-1. When every top-level issue is closed, re-read the milestone and confirm every issue in it, top-level and
-   sub-issue, is closed. If any is open, tell the person which and stop.
+1. When every top-level issue is delivered, re-read the milestone and confirm every issue in it, top-level and
+   sub-issue, is closed, apart from a spec left open after an audit that is not clean. If any other is open, tell the
+   person which and stop.
 2. Start the review session with this prompt, filled in:
 
    ```text
@@ -164,7 +175,8 @@ decide on the person's behalf, even when the answer looks obvious.
    The milestone's description holds its requirements. On the latest origin/<default branch>, check each requirement
    in it (its goals, outcomes and any completion or verification criteria) and say whether the default branch
    delivers it in full, with the evidence (files, pull requests, check output). Confirm that every issue in the
-   milestone is closed and that each closed delivery issue has a merged pull request.
+   milestone is closed, apart from <each spec left open after its audit, or none>, and that each closed delivery
+   issue has a merged pull request.
    Run <each command under parallel.audit-checks in .agents/orchestration.yml, or the repository's full lint and test
    commands its guidance names> and report the results.
    Report gaps, follow-ups and any deviation from the milestone's wording.
