@@ -46,7 +46,8 @@ A profile adds to the loop. It cannot:
 
 - remove the code reviewer, the scope reviewer or the check pass;
 - let anything be pushed before the loop is clean;
-- loosen a [stop point](SKILL.md#stop-points) or the [rules every loop keeps](SKILL.md#rules-every-loop-keeps);
+- remove or loosen a [reason to ask](SKILL.md#reasons-to-ask), a [stop point](SKILL.md#stop-points-that-stay) or the
+  [rules every loop keeps](SKILL.md#rules-every-loop-keeps);
 - let a subagent post, commit or push;
 - replace a core role with an agent that does not preload that role's skills, or loosen a role's rules through an
   addendum.

@@ -93,5 +93,8 @@ the implementer's fixes, [step it up](models-and-effort.md#stepping-up). Then ru
 ## When the implementer reports a conflict
 
 A conflict is the implementer doing its job. Read the task text, the test or claim and the line it names. If the brief
-was wrong, rewrite it. If the test, fixture or claim is wrong, or both readings are possible, stop for the person with
-both and your recommendation. Record the answer on the Evidence section's `Test changes:` line.
+was wrong, rewrite it. If the test, fixture or claim is wrong, or both readings are possible, settle it yourself when
+you have a recommendation you would defend and settling it weakens no check and keeps every confirmed criterion as
+written; record it under `Decided without asking`. Otherwise it is a [reason to ask](SKILL.md#reasons-to-ask) or a
+[stop point](SKILL.md#stop-points-that-stay): stop for the person with both readings and your recommendation, and
+record the answer on the Evidence section's `Test changes:` line.
