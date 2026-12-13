@@ -51,7 +51,8 @@ Two issues may run at once only when:
 
 Otherwise they run one after the other. When it announces the order, the coordinating session states its grouping
 and the reason for each group. Two independent issues are not an ambiguous order to ask the person about; a
-dependency cycle or an open blocker outside the spec or milestone is.
+dependency cycle or a blocker outside the spec or milestone that is not
+[merged](#when-a-blocked-issue-may-start) is.
 
 ## When a blocked issue may start
 
@@ -114,8 +115,9 @@ Getting them to the person works the same in every run:
 - The coordinating session that receives a report passes the conflicts and resolutions to the person in its next
   update, each pull request's once, even when a report repeats them. Nothing waits on an answer: each conflict was
   already resolved.
-- The spec session lists every trivial conflict its leads reported again when it relays the spec audit, and the
-  milestone session lists every one reported in the milestone again when it relays the milestone review. The
+- The spec session lists every trivial conflict its leads reported again when it relays the spec audit or comments
+  its summary of a clean audit, and the milestone session lists every one reported in the milestone again when it
+  relays the milestone review. The
   conflicts are not on the pull requests, so after context compaction read a lost report again from the reporting
   session's transcript (`list_events`) before listing them.
 
@@ -125,7 +127,7 @@ A coordinating session archives the sessions it started (`archive_session`) once
 these cases:
 
 - A spec session archives a lead once it has confirmed on GitHub that the lead's pull request merged and its issue is
-  closed, and its audit session once it has relayed the audit to the person.
+  closed, and its audit session once it has read the audit report.
 - A milestone session archives a standalone issue session once that issue is closed, and a spec session once it has
   reported its work done.
 

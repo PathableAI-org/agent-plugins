@@ -9,9 +9,6 @@ and put the **Evidence** section below in it, extended by the profile's `evidenc
 task so a reviewer can read what was accepted. Post no reviewer findings or records on the pull request: the Evidence
 section is where they go.
 
-When the task is an issue, the body closes it with `Closes #<n>`, never "Contributes to" or another word that leaves
-it open.
-
 Open the pull request ready for review, not draft, since all review is done.
 
 ## Evidence section

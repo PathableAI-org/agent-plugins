@@ -96,7 +96,7 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      If that skill is not available in this session, stop and report
      "pathable-engineering not loaded" to session <this session's ID> with send_message.
      Its blockers are merged: <each blocker issue and its merged pull request URLs, or none>.
-     Close <issue URL> from the pull request body with "Closes #<issue number>".
+     Close <issue URL> from the pull request body with "Closes #<issue number>", never "Contributes to".
      Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
      parallel-delivery.md says, and merge it as its merging.md says.
      Approval, naming the head SHA:
@@ -150,10 +150,12 @@ Start the next issue in the order whenever a slot is free and the issue may run 
    (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`). Count a spec delivered once its session reports
    its work done and every child is merged; a spec left open after an audit that is not clean is delivered, and
    nothing waits on the person's answer to that audit. A delivered issue's slots are free. An issue closed before its
-   work is done is not delivered: tell the person, and keep its slots counted until they say how to proceed. Archive
+   work is done is not delivered: tell the person, and keep its slots counted until they say how to proceed. A spec
+   closed with every child merged is not closed early: its session closes it after a clean audit and then reports,
+   so wait for that report. Archive
    its session as [Archiving finished sessions](../orchestrate/parallel-delivery.md#archiving-finished-sessions) says.
    A standalone issue closes when its pull request merges with `Closes #<n>`; a spec session closes its own spec after
-   a clean audit, and the person closes any other spec. Never close an issue yourself, or ask a session to close one.
+   a clean audit, and the person closes any other spec. Never close an issue yourself, and never ask a session to close one beyond what its prompt above says.
    When a session reports its issue closed but it is still open, tell the person and wait.
 
 ## Asking the person
