@@ -25,7 +25,8 @@ The common request fields (`base`, `head`, `round`, `previous`, `since`), plus:
 
 1. Make a detached worktree at `head` in your scratchpad (`git worktree add --detach <dir> <head>`) and read only the
    files there. Remove it before you reply.
-2. For each `scenarios.md`, read the skill folder it sits in and the agent definitions that skill names, at `head`.
+2. For each `scenarios.md`, read the skill folder it sits in, every other skill its preamble says to answer from, and
+   the agent definitions those skills name, at `head`.
 3. For each scenario, cover the expected answer, answer the question from those files alone, and quote the sentence
    that decides it. Then compare your answer with the expected one.
 4. A scenario whose answer differs is a finding. When the diff changed its expected answer, read the task: if the

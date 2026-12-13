@@ -17,6 +17,8 @@ select:
   table:
     - paths:
         - "plugins/pathable-engineering/skills/orchestrate/**"
+        - "plugins/pathable-engineering/skills/orchestrate-spec/**"
+        - "plugins/pathable-engineering/skills/orchestrate-milestone/**"
         - "plugins/pathable-engineering/skills/role-*/**"
         - "plugins/pathable-engineering/agents/**"
       roles: [scenario-reader]

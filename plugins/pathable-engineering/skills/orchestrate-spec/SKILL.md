@@ -33,7 +33,9 @@ starts and their models.
    2.5.
 4. Group the children that may run at once, as
    [When to parallelise](../orchestrate/parallel-delivery.md#when-to-parallelise) says.
-5. For a dependency cycle, or an open blocker outside the spec, ask the person, as
+5. For a dependency cycle, or a blocker outside the spec that is not merged, as
+   [When a blocked issue may start](../orchestrate/parallel-delivery.md#when-a-blocked-issue-may-start) says, ask the
+   person, as
    [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says, with what you see and a
    recommendation. Otherwise tell the person the order, the grouping with its reasons and the budget, and go on.
 
@@ -41,7 +43,8 @@ starts and their models.
 
 Start the next child in the order whenever a slot is free and the child may run beside every child already running:
 
-1. Confirm every blocker is closed and its pull request merged.
+1. Confirm every blocker is merged, as
+   [When a blocked issue may start](../orchestrate/parallel-delivery.md#when-a-blocked-issue-may-start) says.
 2. Start a lead session, as [Starting a session](../orchestrate/parallel-delivery.md#starting-a-session) says, with
    the `model` and `effort` arguments, and this prompt, filled in:
 
@@ -51,6 +54,7 @@ Start the next child in the order whenever a slot is free and the child may run 
    "pathable-engineering not loaded" to session <this session's ID> with send_message.
    Its blockers are merged: <each blocker issue and its merged pull request URL, or none>. Link them in the pull
    request body.
+   Close <child issue URL> from the pull request body with "Closes #<child number>", never "Contributes to".
    Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
    parallel-delivery.md says, and merge it as its merging.md says.
    Approval, naming the head SHA:
@@ -94,8 +98,21 @@ Start the next child in the order whenever a slot is free and the child may run 
    Run <each command under parallel.audit-checks in .agents/orchestration.yml, or the repository's full lint and test
    commands its guidance names> and report the results.
    Report gaps, follow-ups and any deviation from the spec's wording to session <this session's ID> with
-   send_message. Then wait.
+   send_message, and end the report with "Audit clean" when there are none, or "Audit not clean" otherwise. Then
+   wait.
    ```
 
-3. Relay the audit report to the person in full, with every trivial conflict the leads reported. Archive the audit
-   session. Leave the spec issue open, and every gap and follow-up alone, until the person says how to proceed.
+3. Read the report. It is **clean** only when it reports no gap, no follow-up and no deviation from the spec's
+   wording, every audit check passed, and it ends "Audit clean". Any other report is not clean. Archive the audit
+   session.
+4. When the audit is clean:
+   1. Comment on the spec issue with a summary of the audit: each scope item and criterion with the pull request or
+      evidence that delivers it, the audit-check results, and every trivial conflict the leads reported.
+   2. Close the spec issue (`gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed -f
+      state_reason=completed`).
+   3. Tell the person the spec is delivered and closed, with the comment's link, and report your work done to the
+      session that started you, if any.
+5. When the audit is not clean, relay it to the person in full, with every trivial conflict the leads reported, and
+   ask how to proceed, with your recommendation for each gap and follow-up. Report your work done to the session that
+   started you, if any, without waiting for the answer. Leave the spec issue open, and every gap and follow-up alone,
+   until the person says how to proceed.
