@@ -50,8 +50,8 @@ Two issues may run at once only when:
   lists under `parallel.hot-spots`.
 
 A generated lockfile that both issues change does not on its own keep them apart: a conflict confined to it is
-[trivial](merging.md#approval-across-merges-of-the-default-branch). It keeps them apart only when the profile lists it
-under `parallel.hot-spots`.
+trivial when resolved as [merging.md](merging.md#approval-across-merges-of-the-default-branch) says. It keeps them
+apart only when the profile lists it under `parallel.hot-spots`.
 
 Otherwise they run one after the other. When it announces the order, the coordinating session states its grouping
 and the reason for each group. Two independent issues are not an ambiguous order to ask the person about; a

@@ -178,8 +178,9 @@ An approval and the last clean local code review both still cover a later head w
 
 A conflict is **trivial** when its resolution is not about either change's intent, for example ordering two
 paragraphs added at the same place. A conflict confined to a generated lockfile is trivial when the session resolves
-it by taking the default branch's lockfile and regenerating it with the repository's package manager. The session that merged the default branch judges this, and names each trivial
-conflict and its resolution in its report to the session that started it, or to the person, not on the pull request.
+it by taking the default branch's lockfile and regenerating it with the repository's package manager. The session
+that merged the default branch judges this, and names each trivial conflict and its resolution in its report to the
+session that started it, or to the person, not on the pull request.
 
 Any other conflict resolution needs a review round on the resolution alone, pushed only when it is clean, and a new
 approval once CI has passed on the pushed head. A non-merge commit after the approval goes through a review round as usual and needs a new approval. A
