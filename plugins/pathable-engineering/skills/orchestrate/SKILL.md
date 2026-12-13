@@ -159,8 +159,9 @@ cannot remove.
 ### Decided without asking
 
 Every other choice you make yourself, such as a wording, a moved or stricter test, a maintained, widely used
-dependency the task names, or an edit to a file the confirmed scope names. Record each one under `Decided without asking` in the pull request's
-[Evidence section](pull-request.md#evidence-section), with its category, your reason and how to reverse it. The
+dependency the task names, or an edit to a file the confirmed scope names. Record each one under `Decided without
+asking` in the pull request's [Evidence section](pull-request.md#evidence-section), with its category, your reason and
+how to reverse it. The
 approver reads them once, in the [merge approval](merging.md#approval), which says what happens to one it reverses.
 
 Each `Decided without asking` entry takes one of these categories:
