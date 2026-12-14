@@ -27,8 +27,9 @@ its field. Without the section, issues carry no labels and no risk tiers, and us
   can: inline it within that decision and mark it as coming from a prototype.
 - Ordering between issues is a native GitHub blocked-by dependency, and grouping is a native sub-issue. Neither is
   written as prose.
-- Apply only the labels the `## Issues` section names, as it says. With no such field, apply none. Leave labels a
-  person put on an existing issue. Never create a label: if one the section names is missing, say so.
+- Apply only the labels the `## Issues` section names, as it says, and the plan-approval marker as
+  [Plan approval](#plan-approval) says. With no such field, apply no other label. Leave labels a person put on an
+  existing issue. Never create a label: if one the section names, or the marker, is missing, say so.
 - Only `to-milestone` sets, reads or mentions a milestone, unless the person asks.
 - The repository is unchanged: these skills write GitHub issues, links, comments and milestones only, and only after
   the person approves the draft.
@@ -61,6 +62,36 @@ The `## Issues` section may add sections to the spec, child issue, milestone des
 addition names its template, its heading, the heading it follows, and its guidance comment. Insert it there, with its
 comment, and treat it like the template's own sections.
 
+## Plan approval
+
+`to-spec`, `to-tickets` and `to-milestone` are the planning skills that the `orchestrate` skill's rule on the
+plan-approval marker names ([Rules every loop keeps](../orchestrate/SKILL.md#rules-every-loop-keeps)).
+[Plan approval](../orchestrate/merging.md#plan-approval) says what the marker allows a lead to merge.
+
+Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask the question below only when its
+`merge` is `plan-approved` and its `plan-approval.mode` is not `off`. The marker is the profile's
+`plan-approval.marker`, default `merge:agent`. Otherwise ask nothing, and add no marker and no `Plan approval:` line.
+
+1. **When.** Ask once in a run, after the person approves the issue text and before anything is published, as its own
+   question: "Pre-approve merging this work when its evidence holds?"
+2. **Skip.** Do not ask when every issue the answer would mark already carries the marker label. Keep the label and
+   its `Plan approval:` line, carry the line over into any body you replace, and show it in the draft.
+3. **Recommend.** Recommend no when any piece of the work falls in a
+   [person-only class](../orchestrate/merging.md#person-only-classes), including the classes the profile's
+   `plan-approval.person-only` and its `merge-rules` document add; name the piece and its class. Otherwise recommend
+   yes.
+4. **Yes.** Add the marker label to each issue the skill says, and end its body with this line, after any
+   "Original request" block:
+
+   ```text
+   Plan approval: <person's GitHub login> <YYYY-MM-DD> in session <link to this session, or its ID>
+   ```
+
+5. **No.** Add neither the label nor the line, and publish the approved issues. Any answer other than a clear yes is
+   no.
+
+Remove the marker label and the line only when the person asks one of these skills to withdraw the pre-approval.
+
 ## Native relationship commands
 
 `<owner>/<repo>` comes from the URL of the issue or milestone the person names, or the current repository's `origin`.
@@ -77,6 +108,7 @@ comment, and treat it like the template's own sections.
 | Add a blocked-by link | `gh api -X POST repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by -F issue_id=<blocker id>` |
 | Remove a blocked-by link | `gh api -X DELETE repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by/<blocker id>` |
 | Create an issue | `gh api repos/<owner>/<repo>/issues -f title=<title> -F body=@<file>`, plus `-f 'labels[]=<label>'` per label and `-F milestone=<number>` when the skill sets one |
+| Add a label | `gh api repos/<owner>/<repo>/issues/<n>/labels -f 'labels[]=<label>'` |
 | Edit an issue | `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f title=<title> -F body=@<file>`, plus labels as above |
 | Close as not planned | `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed -f state_reason=not_planned` |
 | Comment | `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@<file>` |

@@ -17,7 +17,7 @@ Also:
   title (for a new milestone), description and draft list, shown in full in chat.
 - The milestone description assumes every milestone it depends on is finished. Order between milestones lives only in
   native blocked-by links between issues, never in the description.
-- Drafts carry no label. The risk tier, when the repository has tiers, is only recommended in the body; `to-spec` sets
+- Drafts carry no label other than the plan-approval marker. The risk tier, when the repository has tiers, is only recommended in the body; `to-spec` sets
   the label later.
 - Running this skill is the person's request to create, read and set the milestone.
 
@@ -58,6 +58,9 @@ blocked-by link, and, when re-planning, each existing draft updated in place, ea
 drafts that the new plan drops, to be removed, each existing issue and the draft it moves under, and each issue listed
 for the person. Iterate until the person approves. Apply nothing before that.
 
+Then ask about plan approval as [Plan approval](../to-spec/issue-rules.md#plan-approval) says, judging the
+recommendation from every draft. A yes marks every draft this run creates or updates.
+
 ## 5. Publish
 
 On approval, with the [commands](../to-spec/issue-rules.md#native-relationship-commands):
@@ -66,7 +69,8 @@ On approval, with the [commands](../to-spec/issue-rules.md#native-relationship-c
    `gh api -X POST repos/<owner>/<repo>/milestones -f title=<title> -F description=@<file>`.
    Existing: `gh api -X PATCH repos/<owner>/<repo>/milestones/<number> -F description=@<file>`.
 2. Create the drafts in dependency order, blockers first, each in the milestone, titled `draft: <topic>`, with no
-   labels. Update each existing draft planned in place instead.
+   labels but the plan-approval marker on a yes, and the `Plan approval:` line at the end of each body on a yes.
+   Update each existing draft planned in place instead.
 3. Remove each blocked-by link between drafts that the new plan drops. Then add each planned link that does not exist
    yet.
 4. Move each existing issue under its draft.

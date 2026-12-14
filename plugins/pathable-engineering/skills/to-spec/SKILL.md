@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Turn the current conversation, or an existing issue the person names, into one **spec**
 ([issue rules](issue-rules.md#terms)). Do not interview the person; synthesise what was already discussed. The only
-questions you ask are about verification seams (step 2).
+questions you ask are about verification seams (step 2) and, in step 4, plan approval.
 
 Follow [issue-rules.md](issue-rules.md) throughout, and read the planning file's `## Issues` section first.
 
@@ -38,7 +38,8 @@ When the repository has [risk tiers](issue-rules.md#risk-tiers), recommend one w
 ## 4. Draft and publish
 
 Write the spec with the template below and its [additions](issue-rules.md#template-additions), and show the full draft
-in chat. Wait for the person's yes. Then, with the [commands](issue-rules.md#native-relationship-commands) and the
+in chat. Wait for the person's yes. Then ask about plan approval as [Plan approval](issue-rules.md#plan-approval)
+says; a yes marks the spec. Then, with the [commands](issue-rules.md#native-relationship-commands) and the
 labels the `## Issues` section names:
 
 - **New spec**: create the issue.
