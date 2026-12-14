@@ -46,7 +46,7 @@ Conflicts: <each conflict the implementer reported and how it was settled; or no
 Step-ups: <role, round, cause, old setting → new setting; or none>
 Lead edits: <each edit you wrote yourself and why; or none>
 Stops for the person: <each stop as category: question → answer, changed what shipped: yes or no; or none>
-Plan approval: <under merge: plan-approved in shadow mode, would self-merge yes or no (first failing item), then person changed: yes or no once they answer; in on mode, merged by plan approval; otherwise leave the line out>
+Plan approval: <under merge: plan-approved in shadow mode, would self-merge yes or no (first failing item), then person changed: yes or no once they answer; in on mode, merged by plan approval, or would self-merge no (first failing item) when the person approves instead; in off mode or under any other merge value, leave the line out>
 
 Decided without asking:
 

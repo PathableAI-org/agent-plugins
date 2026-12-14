@@ -70,10 +70,7 @@ A pull request is **plan-approved** only when all six of these hold for its name
    `plan-approval.marker` label, and that issue's body has a `Plan approval:` line naming the person who approved
    the plan, the date and the session where they approved it.
 2. **Not person-only.** No [person-only class](#person-only-classes) covers the pull request.
-3. **Routine checks.** Items 2 to 5 of the routine self-merge list in [Approval](#approval) hold: every local review
-   round clean with no escalation open and every verifier claim `established` on the named head when the verifier is
-   selected, every CI check on that head passed, no veto, and a `Decided without asking` list with no entry that is a
-   reason to ask.
+3. **Routine checks.** Items 2 to 5 of the routine self-merge list in [Approval](#approval) hold for the named head.
 4. **Inside scope.** The scope reviewer reports no work outside the issue's scope on the named head, and no
    outside-scope finding from any round is closed as `justified`.
 5. **Evidence intact.** `Test changes:` names nothing deleted, skipped or loosened, and `New dependencies:` is none or
@@ -107,7 +104,8 @@ A pull request in any of these classes is never plan-approved. A repository adds
   answers, record on the same line whether they changed anything before approving.
 - **`on`.** The approver confirms the six items for the named head. When they all hold, the approver replies
   `approved <head SHA>`; record `Approved by <session> at <SHA>` and `Plan approval: merged by plan approval`, then
-  merge or enqueue. When any item fails, ask the person as under `merge: person`.
+  merge or enqueue. When any item fails, record `Plan approval: would self-merge no` with the first failing item, as
+  in shadow mode, and ask the person as under `merge: person`.
 
 The approver is the session that coordinates you ([parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)),
 or you with no coordinating session, as for routine self-merge. In shadow mode the lead works out the result itself,
