@@ -22,3 +22,4 @@ to change.
 | P-11 | In one conversation, `to-spec` asked and the person answered no; then `to-tickets` runs on that spec. Does it ask again? | No. The person already answered it for the same issue earlier in this conversation. |
 | P-12 | `to-tickets` runs on a spec that already carries the marker, and replaces none of its body. Does it ask? | No. It keeps the marker and the `Plan approval:` line as they are. |
 | P-13 | The person answers yes, but the marker label does not exist in the repository. What does the skill do? | It adds neither the label nor the line, and says so. It never creates the label. |
+| P-14 | In one conversation the person answered yes in `to-spec`; then `to-spec` runs again on that spec and replaces its body. Does it ask again? | Yes. A run that replaces the body of a marked issue always asks again, even when the person answered earlier in the conversation. |

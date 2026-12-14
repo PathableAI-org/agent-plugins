@@ -75,11 +75,11 @@ Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask 
 
 1. **When.** Ask once in a run, after the person approves the issue text and before anything is published, as its own
    question: "Pre-approve merging this work when its evidence holds?"
-2. **Skip.** Do not ask when the person already answered it for the same issues earlier in this conversation, or when
-   every issue the answer would mark already carries the marker label and the run replaces none of their bodies. A
-   skipped question keeps each marker and `Plan approval:` line as it is. A run that replaces the body of a marked
-   issue asks again, because the plan the person approved has changed: a yes writes a new line, and a no removes the
-   label and the line.
+2. **Skip.** Do not ask when the run replaces none of the bodies of the issues the answer would mark, and either each
+   of them already carries the marker label or the person already answered the question for them earlier in this
+   conversation. A skipped question changes no label and no line. A run that replaces the body of a marked issue
+   always asks again, because the plan the person approved has changed: a yes writes a new line at the end of the new
+   body, and a no removes the label and leaves the line out of the new body.
 3. **Recommend.** Recommend no when any piece of the work falls in a
    [person-only class](../orchestrate/merging.md#person-only-classes), including the classes the profile's
    `plan-approval.person-only` and its `merge-rules` document add; name the piece and its class. Otherwise recommend
@@ -94,10 +94,12 @@ Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask 
    The login is the person's in this session; when you cannot tell it, take it from `gh api user --jq .login` only
    when `gh` acts as that person, and otherwise ask. When the marker label does not exist in the repository, add
    neither the label nor the line, and say so.
-5. **No.** Add neither the label nor the line, and publish the approved issues. An answer that reopens the plan sends
+5. **No.** Add neither the label nor the line, remove them from a marked issue whose body the run replaces, and
+   publish the approved issues. An answer that reopens the plan sends
    you back to the draft; any other answer that is not a clear yes is no.
 
-Remove the marker label and the line only when the person asks one of these skills to withdraw the pre-approval.
+Remove the marker label and the line only on a no for a marked issue whose body the run replaces, or when the person
+asks one of these skills to withdraw the pre-approval.
 
 ## Native relationship commands
 
