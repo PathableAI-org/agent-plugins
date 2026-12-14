@@ -15,7 +15,8 @@ reconciled before any new child is created.
 Follow [issue-rules.md](../to-spec/issue-rules.md) throughout, and read the planning file's `## Issues` section first.
 Also:
 
-- Never edit or close the parent spec.
+- Never edit or close the parent spec, except to mark it as [Plan approval](../to-spec/issue-rules.md#plan-approval)
+  says.
 - Never edit the body of another draft spec. To hand it work, leave a comment on it.
 
 ## 1. Gather context
@@ -85,6 +86,9 @@ Present the breakdown as a numbered list, marking each kept or split issue with 
 Ask whether the granularity is right (too coarse or too fine), whether each issue depends only on issues that genuinely
 gate it, whether any should be merged or split, and whether the tiers are right. Iterate until the person approves.
 
+Then ask about plan approval as [Plan approval](../to-spec/issue-rules.md#plan-approval) says, judging the
+recommendation from every child. A yes marks the parent spec, not the children; with no spec issue, it marks each child.
+
 ## 6. Publish
 
 On approval, apply the reconciliation first, with the
@@ -100,6 +104,9 @@ Then publish the new children in dependency order, blockers first:
 1. Create each child with its labels.
 2. Attach it as a sub-issue of the spec.
 3. Add each approved blocked-by link that does not exist yet, on new children and on kept or split issues alike.
+
+On a plan-approval yes, add the marker label to the spec and the `Plan approval:` line to the end of its body, or,
+with no spec issue, to each child as it is created.
 
 Report what the reconciliation changed, the issue URLs and the links. The frontier is every issue whose blockers are
 all done.

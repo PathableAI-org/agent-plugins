@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft spec, into one spec issue, with no interview beyond agreeing the verification seams and whether their checks are durable. Use when a person asks to write up, file or publish a spec or delivery issue; to split a spec into child issues, use to-tickets.
+description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft spec, into one spec issue, with no interview beyond agreeing the verification seams, whether their checks are durable and, where the repository uses it, plan approval. Use when a person asks to write up, file or publish a spec or delivery issue; to split a spec into child issues, use to-tickets.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Turn the current conversation, or an existing issue the person names, into one **spec**
 ([issue rules](issue-rules.md#terms)). Do not interview the person; synthesise what was already discussed. The only
-questions you ask are about verification seams (step 2).
+questions you ask are about verification seams (step 2) and, in step 4, plan approval.
 
 Follow [issue-rules.md](issue-rules.md) throughout, and read the planning file's `## Issues` section first.
 
@@ -29,7 +29,7 @@ Sketch the [seams](issue-rules.md#seams) that will show the outcome. Prefer exis
 possible; the ideal is one. If a new seam is needed, propose it at the highest point you can.
 
 Ask the person whether these seams match their expectations. Then ask, as its own question, whether each seam's check
-is durable or one-off, as the `plan-verification` skill says. These are the only questions you ask.
+is durable or one-off, as the `plan-verification` skill says. These are the only questions you ask before the draft.
 
 ## 3. Recommend a risk tier
 
@@ -38,7 +38,8 @@ When the repository has [risk tiers](issue-rules.md#risk-tiers), recommend one w
 ## 4. Draft and publish
 
 Write the spec with the template below and its [additions](issue-rules.md#template-additions), and show the full draft
-in chat. Wait for the person's yes. Then, with the [commands](issue-rules.md#native-relationship-commands) and the
+in chat. Wait for the person's yes. Then ask about plan approval as [Plan approval](issue-rules.md#plan-approval)
+says; a yes marks the spec. Then, with the [commands](issue-rules.md#native-relationship-commands) and the
 labels the `## Issues` section names:
 
 - **New spec**: create the issue.

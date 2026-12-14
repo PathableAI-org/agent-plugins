@@ -47,7 +47,8 @@ before anything is built.
   argument of the command. Permission hooks and ask rules read the whole command text, so prose that names a guarded
   command can stop the whole command for a person.
 - **The plan-approval marker is the planning skills' alone.** Only a planning skill that asks the person to approve a
-  plan adds or removes the profile's `plan-approval.marker` label or writes an issue's `Plan approval:` line. No lead,
+  plan, as [the planning skills' Plan approval](../to-spec/issue-rules.md#plan-approval) names them, adds or removes the
+  profile's `plan-approval.marker` label or writes an issue's `Plan approval:` line. No lead,
   role or coordinating session adds, removes or edits either. [Plan approval](merging.md#plan-approval) says what they
   allow.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
