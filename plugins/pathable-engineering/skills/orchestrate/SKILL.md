@@ -84,8 +84,11 @@ follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-
    (run once, result in the pull request). Default to one-off, and never plan durable tests for tooling used only as
    part of CI infrastructure.
    Draft claims and protected evidence with the `plan-verification` skill, using the repository's evidence channels
-   (`docs.evidence-channels`). Never build on scope the person has not confirmed. If
-   you wrote or drafted any of it, stop once for the person's confirmation.
+   (`docs.evidence-channels`). Never build on scope the person has not confirmed. A filed issue is confirmed scope:
+   its outcome, scope, exclusions and acceptance criteria as written, and the claims and protected evidence you draft
+   from them, need no confirmation, so start without stopping and list the drafted claims under `Decided without
+   asking` as `drafted-claims`. Stop once for the person's confirmation only when you add an outcome, scope or
+   acceptance criterion the issue or task file does not state, or the argument is prose with no issue or task file.
 2. **Size.** If the task is larger than the profile's `size-limit`, stop and propose a split.
 3. **Branch.** Resume an existing pull request or branch for the task, or branch from the current default branch as
    `docs.git-workflow` says.
@@ -186,6 +189,7 @@ Each `Decided without asking` entry takes one of these categories:
 | `dependency-decided` | A maintained, widely used dependency that the task names or that is a dev dependency |
 | `wording` | A wording or naming choice you have a recommendation for |
 | `scope-file` | An edit to a file the confirmed scope names, such as a guardrail file |
+| `drafted-claims` | Claims and protected evidence drafted from a filed issue's acceptance criteria |
 | `other` | Any other choice you made yourself |
 
 ### Question log
