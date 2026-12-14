@@ -31,7 +31,8 @@ Also read the repository's `AGENTS.md` and anything the drift file's `## Extra r
 - Do not install dependencies, build, start services or reach any host other than GitHub. Verify by reading, tracing,
   searching and Git history.
 - Write to GitHub only issues and issue comments labelled `drift`, through `gh api` REST calls or the GitHub MCP tools.
-  `gh issue` and `gh pr` use GraphQL, which cloud sessions may not reach.
+  `gh issue` and `gh pr` use GraphQL, which cloud sessions do not reach; the REST routes are in the `orchestrate`
+  skill's [cloud-sessions.md](../orchestrate/cloud-sessions.md).
 - Never print or file credentials, tokens, cookies, session references or record data. Never name a client or partner
   in any issue, comment or report.
 - Do not file findings from the tools the drift file's `## Context-only tools` lists. Their output is context only.
