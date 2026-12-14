@@ -46,6 +46,10 @@ before anything is built.
   Write tool and pass the file (`-F body=@<file>`, `git commit -F <file>`); never put that prose in a heredoc or quoted
   argument of the command. Permission hooks and ask rules read the whole command text, so prose that names a guarded
   command can stop the whole command for a person.
+- **The plan-approval marker is the planning skills' alone.** Only a planning skill that asks the person to approve a
+  plan adds or removes the profile's `plan-approval.marker` label or writes an issue's `Plan approval:` line. No lead,
+  role or coordinating session adds, removes or edits either. [Plan approval](merging.md#plan-approval) says what they
+  allow.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
 
 ## Roles
@@ -127,7 +131,8 @@ follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-
    an older head finishes first; then start it on the new head with that reply as `previous` and its head as `since`.
    Bring the Evidence section's claims and `Verified SHA` current each time it reports.
 8. **Merge or hand off.** Once the pull request is [ready](merging.md#ready) apart from approval, get the approval
-   the profile's `merge` requires. Then merge or enqueue by its `merge-route`, as [merging.md](merging.md) says,
+   the profile's `merge` requires, including the [plan approval](merging.md#plan-approval) decision under
+   `merge: plan-approved`. Then merge or enqueue by its `merge-route`, as [merging.md](merging.md) says,
    including when to merge the default branch back in. Never enable auto-merge, never merge with failing or pending CI
    and never merge a release pull request.
 

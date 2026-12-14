@@ -46,6 +46,7 @@ Conflicts: <each conflict the implementer reported and how it was settled; or no
 Step-ups: <role, round, cause, old setting → new setting; or none>
 Lead edits: <each edit you wrote yourself and why; or none>
 Stops for the person: <each stop as category: question → answer, changed what shipped: yes or no; or none>
+Plan approval: <under merge: plan-approved in shadow mode, would self-merge yes or no (first failing item), then person changed: yes or no once they answer; in on mode, merged by plan approval, or would self-merge no (first failing item) when the person approves instead; in off mode or under any other merge value, leave the line out>
 
 Decided without asking:
 
@@ -59,4 +60,7 @@ Or `Decided without asking: none`.
 
 Put the final selection output in a collapsed `<details>` block under the table. Record each step-up as
 [models-and-effort.md](models-and-effort.md#stepping-up) says. Fill `Stops for the person` and `Decided without
-asking` as [Stop points](SKILL.md#stop-points) says, with its categories.
+asking` as [Stop points](SKILL.md#stop-points) says, with its categories. Write the `Plan approval` line in one of
+these forms, as [Modes](merging.md#modes) says: `would self-merge yes`, `would self-merge no (<n>: <reason>)` naming
+the first failing [item](merging.md#the-six-items), either followed by `; person changed: yes` or `; person changed:
+no` once the person answers, or `merged by plan approval`.

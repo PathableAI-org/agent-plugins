@@ -80,6 +80,11 @@ when the profile's `merge` is `routine-self-merge`:
    ask.
 3. Reply `approved <head SHA>`, or say which item fails.
 
+When the profile's `merge` is `plan-approved` and `plan-approval.mode` is `on`, it approves its own leads' pull
+requests by the six items of [Plan approval](merging.md#the-six-items) instead, read on GitHub for the named head, and
+replies `approved <head SHA>` or names the first item that fails. In `shadow` or `off` mode it approves none: the
+person approves each.
+
 It never approves a pull request that needs a person, or any pull request under `merge: person`. It relays those to
 the person, or the lead asks the person directly, as the starting skill says.
 

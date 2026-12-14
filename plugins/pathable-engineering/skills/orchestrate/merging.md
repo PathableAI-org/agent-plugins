@@ -50,9 +50,68 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
 
   The approver replies `approved <head SHA>`. Record `Approved by <session or person> at <SHA>` in the pull request
   body.
+- **A pull request under `merge: plan-approved`.** [Plan approval](#plan-approval) says who approves it, by which
+  items, in each mode.
 
 An approval covers a later head only as [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch)
 says. Otherwise ask again.
+
+## Plan approval
+
+Under `merge: plan-approved`, a person approved the plan before work started, and a pull request whose evidence shows
+the work stayed inside that plan merges without a person's approval at its head. The profile's `plan-approval` block
+sets the mode, the marker label and the repository's extra person-only classes ([profile.md](profile.md#keys)).
+
+### The six items
+
+A pull request is **plan-approved** only when all six of these hold for its named head:
+
+1. **Marked plan.** The issue the pull request closes, or the spec issue it is a sub-issue of, carries the
+   `plan-approval.marker` label, and that issue's body has a `Plan approval:` line naming the person who approved
+   the plan, the date and the session where they approved it.
+2. **Not person-only.** No [person-only class](#person-only-classes) covers the pull request.
+3. **Routine checks.** Items 2 to 5 of the routine self-merge list in [Approval](#approval) hold for the named head.
+4. **Inside scope.** The scope reviewer reports no work outside the issue's scope on the named head, and no
+   outside-scope finding from any round is closed as `justified`.
+5. **Evidence intact.** `Test changes:` names nothing deleted, skipped or loosened, and `New dependencies:` is none or
+   names only dev dependencies.
+6. **No stop.** `Stops for the person` names no stop before the merge approval, and every `Decided without asking` entry is `drafted-claims` or
+   `wording`.
+
+Read the label and the `Plan approval:` line on GitHub when you check item 1, never from memory of an earlier read.
+When an item fails, the pull request needs a person's approval, as under `merge: person`.
+
+### Person-only classes
+
+A pull request in any of these classes is never plan-approved. A repository adds classes through
+`plan-approval.person-only` and through its `merge-rules`, and removes none of these:
+
+- an irreversible change, such as a data migration that drops data or anything sent outside the repository;
+- a change to code that handles protected health or personal data, authentication, tenancy or sessions;
+- a change to a guardrail, CI, hook, permission or check-configuration file;
+- a new runtime dependency;
+- a change to a contract (an API, schema, requirement or published interface) that the issue did not accept;
+- a release pull request.
+
+### Modes
+
+`plan-approval.mode` takes one of three values. Default `shadow`.
+
+- **`off`.** Act as `merge: person`. Record no `Plan approval:` line.
+- **`shadow`.** Work out whether the pull request is plan-approved by the six items, and record the result on the
+  Evidence section's `Plan approval:` line ([pull-request.md](pull-request.md#evidence-section)). Then ask the person
+  for approval exactly as under `merge: person`, and merge or enqueue only as `merge: person` allows. When the person
+  answers, record on the same line whether they changed anything before approving.
+- **`on`.** The approver confirms the six items for the named head. When they all hold, the approver replies
+  `approved <head SHA>`; record `Approved by <session> at <SHA>` and `Plan approval: merged by plan approval`, then
+  merge or enqueue. When any item fails, record `Plan approval: would self-merge no` with the first failing item, as
+  in shadow mode, and ask the person as under `merge: person`.
+
+The approver is the session that coordinates you ([parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)),
+or you with no coordinating session, as for routine self-merge. In shadow mode the lead works out the result itself,
+because the person approves either way.
+
+Who may set the marker label is in [Rules every loop keeps](SKILL.md#rules-every-loop-keeps).
 
 ## Asking a person for approval
 
