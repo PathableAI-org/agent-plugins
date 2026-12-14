@@ -66,7 +66,7 @@ Start the next child in the order whenever a slot is free and the child may run 
    Use send_message to session <this session's ID> for:
    - anything only a person can decide: a stop point, an escalation from review, a guardrail stop, or a pull request
      waiting for a person's approval. Give the question, the options and your recommendation, then wait.
-   - an approval request for a routine pull request.
+   - an approval request for a pull request that merging.md's Approval does not leave to a person.
    - "merged", with the pull request URL, a one-line summary and each trivial conflict and its resolution, or none.
    - "dropped from the queue and not recoverable", with the reason.
    ```

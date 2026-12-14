@@ -127,7 +127,8 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      - for a spec: report "children merged", with each child's pull request URL, as soon as every child has merged,
        before its audit.
      - report that the issue is closed, once the person says so or you see it closed on GitHub.
-     - for a standalone issue: ask for approval of a routine pull request, and report "dropped from the queue and not
+     - for a standalone issue: ask for approval of a pull request that merging.md's Approval does not leave to a
+       person, and report "dropped from the queue and not
        recoverable", with the reason.
      - for a spec: report the slots it frees when its budget is lowered.
      - report "pathable-engineering not loaded" when the pathable-engineering skill this session is asked to run is
