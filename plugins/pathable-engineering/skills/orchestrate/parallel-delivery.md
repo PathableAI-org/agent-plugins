@@ -71,7 +71,8 @@ A blocked issue never waits for a spec's audit, its closure, or a person's answe
 ## Approving a lead's pull request
 
 A coordinating session approves its own leads' routine pull requests, as [merging.md](merging.md#approval) says,
-when the profile's `merge` is `routine-self-merge`:
+when the profile's `merge` is `routine-self-merge`, and when it is `plan-approved` for a pull request `merge-rules`
+classes as routine:
 
 1. Read the pull request on GitHub.
 2. Confirm the five items in [Approval](merging.md#approval): routine under `merge-rules`, every local review round
@@ -80,14 +81,15 @@ when the profile's `merge` is `routine-self-merge`:
    ask.
 3. Reply `approved <head SHA>`, or say which item fails.
 
-When the profile's `merge` is `plan-approved`, it reads `plan-approval.mode` from the profile on the latest
+For any other pull request under `merge: plan-approved`, it reads `plan-approval.mode` from the profile on the latest
 `origin/<default branch>` for each request, as [Modes](merging.md#modes) says, never from its earlier read. When the
 mode is `on`, it approves its own leads' pull requests by the six items of [Plan approval](merging.md#the-six-items)
 instead, read on GitHub for the named head, and replies `approved <head SHA>` or names the first item that fails. In
-`shadow` or `off` mode it approves none: it replies `mode is <mode>`, the lead records the `Plan approval:` line as
+`shadow` or `off` mode it approves none of those: it replies `mode is <mode>`, the lead records the `Plan approval:` line as
 that mode says, and the person approves.
 
-It never approves a pull request that needs a person, or any pull request under `merge: person`. It relays those to
+It never approves a pull request that needs a person under `merge: routine-self-merge`, one that plan approval
+leaves to a person, or any pull request under `merge: person`. It relays those to
 the person, or the lead asks the person directly, as the starting skill says.
 
 ## Relaying to the person
@@ -110,7 +112,7 @@ When a coordinating session started you, lead the issue with this skill as usual
 
 1. Take the pull request to [ready](merging.md#ready), apart from approval.
 2. Ask for its [approval](merging.md#approval), naming the head SHA: from the person, routed as your prompt says,
-   when it needs a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
+   when [Approval](merging.md#approval) leaves it to a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
    SHA, its tier or class, that every local review round is clean with no escalation open, that every verifier claim
    is established on that head when the verifier is selected, and the `Decided without asking` entries. End your
    turn while you wait.

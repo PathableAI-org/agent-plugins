@@ -23,7 +23,8 @@ decision the approver reverses is a finding: fix it through the loop, then ask a
 reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose answer changed what shipped,
 naming the reversed entry's category, such as `merge-approval: reversed wording entry`.
 
-- **`merge: person`, or a pull request `merge-rules` says needs a person.** The person approves. Ask once, as
+- **`merge: person`, or a pull request `merge-rules` says needs a person under `merge: routine-self-merge`.** The
+  person approves. Ask once, as
   [Asking a person for approval](#asking-a-person-for-approval) says. The person's approval is either:
   - an **approving review on the named head**: a review by a person on the pull request whose commit is the named
     head SHA and whose state is `APPROVED`; or, because GitHub refuses an approving review from the pull request's
@@ -37,7 +38,9 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
   `merge: person`, the lead merges or enqueues only when the person also asks it to, after approving the current head.
   An approving review on the named head, given in answer to a request that stated such a review approves merging or
   enqueueing it, is that ask. An approving review left without any such request leaves the merge to the person.
-- **A routine pull request under `merge: routine-self-merge`.** The session that coordinates you approves it (see
+- **A routine pull request under `merge: routine-self-merge` or `merge: plan-approved`.** In every
+  `plan-approval.mode`, a pull request `merge-rules` classes as routine takes this approval and no
+  [Plan approval](#plan-approval). The session that coordinates you approves it (see
   [parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)). With no coordinating session, you
   approve your own. The approver confirms each of these and otherwise does not approve:
   1. `merge-rules` classes the pull request as routine, and its recorded tier or class says so;
@@ -50,8 +53,8 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
 
   The approver replies `approved <head SHA>`. Record `Approved by <session or person> at <SHA>` in the pull request
   body.
-- **A pull request under `merge: plan-approved`.** [Plan approval](#plan-approval) says who approves it, by which
-  items, in each mode.
+- **Any other pull request under `merge: plan-approved`.** [Plan approval](#plan-approval) says who approves it, by
+  which items, in each mode. With no `merge-rules`, that is every pull request.
 
 An approval covers a later head only as [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch)
 says. Otherwise ask again.
@@ -61,6 +64,8 @@ says. Otherwise ask again.
 Under `merge: plan-approved`, a person approved the plan before work started, and a pull request whose evidence shows
 the work stayed inside that plan merges without a person's approval at its head. The profile's `plan-approval` block
 sets the mode, the marker label and the repository's extra person-only classes ([profile.md](profile.md#keys)).
+Plan approval, its six items and its modes decide only a pull request that `merge-rules` does not class as routine;
+a routine one takes routine self-merge, as [Approval](#approval) says.
 
 ### The six items
 
@@ -84,7 +89,9 @@ When an item fails, the pull request needs a person's approval, as under `merge:
 ### Person-only classes
 
 A pull request in any of these classes is never plan-approved. A repository adds classes through
-`plan-approval.person-only` and through its `merge-rules`, and removes none of these:
+`plan-approval.person-only` and through the classes its `merge-rules` names as person-only, and removes none of these.
+A pull request that `merge-rules` says needs a person is not in a person-only class for that reason alone: it goes
+through the six items like any other.
 
 - an irreversible change, such as a data migration that drops data or anything sent outside the repository;
 - a change to code that handles protected health or personal data, authentication, tenancy or sessions;

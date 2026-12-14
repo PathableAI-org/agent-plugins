@@ -31,7 +31,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
 | `models` | No | Overrides a role's model and effort |
 | `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head), `routine-self-merge` or `plan-approved` (a pull request whose plan a person approved before work started, judged by [Plan approval](merging.md#plan-approval)) |
-| `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine, which need a person, and any further vetoes. Optional with `plan-approved` |
+| `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine, which need a person, any classes it names as person-only under plan approval, and any further vetoes. Optional with `plan-approved`, where the pull requests it classes as routine keep routine self-merge ([Approval](merging.md#approval)) |
 | `plan-approval.mode` | No | With `plan-approved`: `off`, `shadow` or `on`, as [Modes](merging.md#modes) says. Default `shadow` |
 | `plan-approval.marker` | No | With `plan-approved`: the issue label that marks a plan the person approved. Default `merge:agent` |
 | `plan-approval.person-only` | No | With `plan-approved`: extra [person-only classes](merging.md#person-only-classes), each one line, added to the defaults |
