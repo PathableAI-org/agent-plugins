@@ -189,6 +189,23 @@ decide on the person's behalf, even when the answer looks obvious.
    Report gaps, follow-ups and any deviation from the milestone's wording.
    ```
 
+   When the profile sets `merge: plan-approved`, add these paragraphs to the prompt before "Report gaps", filled in
+   with the profile's `plan-approval.marker` (default `merge:agent`). Include the second paragraph only when the
+   profile's `plan-approval.mode` (default `shadow`) is `shadow`:
+
+   ```text
+   Under "Merged by plan approval", list each pull request that closed an issue in the milestone, top-level or
+   sub-issue, and whose body's Plan approval: line says "merged by plan approval": the pull request, its merged head SHA
+   and the issue it closed, or "none".
+
+   Report one agreement line, "Shadow agreement: <a> of <w>". Of the pull requests that closed an issue in the
+   milestone, top-level or sub-issue, <w> counts those whose Plan approval: line says "would self-merge yes", and <a>
+   counts those of them whose line also says "person changed: no".
+
+   Read every issue in the milestone on GitHub, top-level and sub-issue. Report as a gap each one that carries the
+   <marker> label and whose body has no Plan approval: line.
+   ```
+
    And this `append_system_prompt`, filled in:
 
    ```text

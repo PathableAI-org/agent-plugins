@@ -113,6 +113,16 @@ because the person approves either way.
 
 Who may set the marker label is in [Rules every loop keeps](SKILL.md#rules-every-loop-keeps).
 
+### Reverting a plan-approved pull request
+
+A pull request whose Evidence section says `Plan approval: merged by plan approval` and that is later reverted on the
+default branch, in whole or in part, is a defect that plan approval let through:
+
+1. File the defect as the repository says, naming the reverted pull request, its merged head and the issue it closed.
+2. The change that reverts it also sets the profile's `plan-approval.mode` to `shadow` when it is `on`, in the same
+   pull request, so that no later pull request merges by plan approval until a person sets the mode back. A mode of
+   `shadow` or `off` stays as it is.
+
 ## Asking a person for approval
 
 Exactly one session puts each approval question to the person, once:
