@@ -41,6 +41,11 @@ before anything is built.
 - **The oracle comes first.** The confirmed claims and the protected evidence are fixed before anything is built. Only
   the person changes what they mean. A loop that retries until green rewards whatever gets it green, so make the honest
   route the cheapest: answer a conflict the implementer reports, never press it for a passing run.
+- **Small commands for writes that leave the tree.** Run each `git push`, pull request or issue edit, and merge or
+  queue request as its own Bash call. Write pull request bodies, comments and commit messages to a file with the
+  Write tool and pass the file (`-F body=@<file>`, `git commit -F <file>`); never put that prose in a heredoc or quoted
+  argument of the command. Permission hooks and ask rules read the whole command text, so prose that names a guarded
+  command can stop the whole command for a person.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
 
 ## Roles
@@ -79,8 +84,11 @@ follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-
    (run once, result in the pull request). Default to one-off, and never plan durable tests for tooling used only as
    part of CI infrastructure.
    Draft claims and protected evidence with the `plan-verification` skill, using the repository's evidence channels
-   (`docs.evidence-channels`). Never build on scope the person has not confirmed. If
-   you wrote or drafted any of it, stop once for the person's confirmation.
+   (`docs.evidence-channels`). Never build on scope the person has not confirmed. A filed issue is confirmed scope:
+   its outcome, scope, exclusions and acceptance criteria as written, and the claims and protected evidence you draft
+   from them, need no confirmation, so start without stopping and list the drafted claims under `Decided without
+   asking` as `drafted-claims`. Stop once for the person's confirmation only when you add an outcome, scope or
+   acceptance criterion the issue or task file does not state, or the argument is prose with no issue or task file.
 2. **Size.** If the task is larger than the profile's `size-limit`, stop and propose a split.
 3. **Branch.** Resume an existing pull request or branch for the task, or branch from the current default branch as
    `docs.git-workflow` says.
@@ -181,6 +189,7 @@ Each `Decided without asking` entry takes one of these categories:
 | `dependency-decided` | A maintained, widely used dependency that the task names or that is a dev dependency |
 | `wording` | A wording or naming choice you have a recommendation for |
 | `scope-file` | An edit to a file the confirmed scope names, such as a guardrail file |
+| `drafted-claims` | Claims and protected evidence drafted from a filed issue's acceptance criteria |
 | `other` | Any other choice you made yourself |
 
 ### Question log

@@ -87,7 +87,9 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      orchestrate-spec defaults:
 
      ```text
-     /pathable-engineering:orchestrate-spec <spec issue URL> max-sessions=<K>
+     Run the pathable-engineering:orchestrate-spec skill with the arguments: <spec issue URL> max-sessions=<K>
+     If that skill is not available in this session, stop and report
+     "pathable-engineering not loaded" to session <this session's ID> with send_message.
      ```
 
    - For a standalone issue, the prompt is, filled in:
