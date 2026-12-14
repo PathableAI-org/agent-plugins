@@ -1,8 +1,7 @@
 ---
 name: orchestrate-spec
-description: Deliver a spec issue's sub-issues, independent ones in parallel within a session budget, each led in its own cloud session by the orchestrate skill, then audit main against the spec. Use only when a person runs it on a spec issue in a repository with an orchestration profile.
+description: Deliver a spec issue's sub-issues, independent ones in parallel within a session budget, each led in its own cloud session by the orchestrate skill, then audit main against the spec. Use only when a person, or an orchestrate-milestone session for a spec issue in its milestone, runs it on a spec issue in a repository with an orchestration profile.
 argument-hint: <spec-issue-url> [model=<lead model>] [effort=<lead effort>] [max-sessions=3]
-disable-model-invocation: true
 ---
 
 # Orchestrate a spec

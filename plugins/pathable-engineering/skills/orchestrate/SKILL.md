@@ -41,6 +41,11 @@ before anything is built.
 - **The oracle comes first.** The confirmed claims and the protected evidence are fixed before anything is built. Only
   the person changes what they mean. A loop that retries until green rewards whatever gets it green, so make the honest
   route the cheapest: answer a conflict the implementer reports, never press it for a passing run.
+- **Small commands for writes that leave the tree.** Run each `git push`, pull request or issue edit, and merge or
+  queue request as its own Bash call. Write pull request bodies, comments and commit messages to a file with the
+  Write tool and pass the file (`-F body=@<file>`, `git commit -F <file>`); never put that prose in a heredoc or quoted
+  argument of the command. Permission hooks and ask rules read the whole command text, so prose that names a guarded
+  command can stop the whole command for a person.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
 
 ## Roles
