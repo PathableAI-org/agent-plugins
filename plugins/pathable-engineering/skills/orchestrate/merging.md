@@ -102,16 +102,27 @@ A pull request in any of these classes is never plan-approved. A repository adds
   Evidence section's `Plan approval:` line ([pull-request.md](pull-request.md#evidence-section)). Then ask the person
   for approval exactly as under `merge: person`, and merge or enqueue only as `merge: person` allows. When the person
   answers, record on the same line whether they changed anything before approving.
-- **`on`.** The approver confirms the six items for the named head. When they all hold, the approver replies
-  `approved <head SHA>`; record `Approved by <session> at <SHA>` and `Plan approval: merged by plan approval`, then
-  merge or enqueue. When any item fails, record `Plan approval: would self-merge no` with the first failing item, as
-  in shadow mode, and ask the person as under `merge: person`.
+- **`on`.** The approver reads `plan-approval.mode` from the profile on the latest `origin/<default branch>`; when it is
+  no longer `on`, act as that mode says. Then the approver confirms the six items for the named head. When they all
+  hold, the approver replies `approved <head SHA>`; record `Approved by <session> at <SHA>` and `Plan approval: merged
+  by plan approval`, then merge or enqueue. When any item fails, record `Plan approval: would self-merge no` with the
+  first failing item, as in shadow mode, and ask the person as under `merge: person`.
 
 The approver is the session that coordinates you ([parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)),
 or you with no coordinating session, as for routine self-merge. In shadow mode the lead works out the result itself,
 because the person approves either way.
 
 Who may set the marker label is in [Rules every loop keeps](SKILL.md#rules-every-loop-keeps).
+
+### Reverting a plan-approved pull request
+
+When a change reverts, in whole or in part, a pull request whose Evidence section says `Plan approval: merged by plan
+approval`:
+
+1. File the revert as a defect as the repository says, naming the reverted pull request, its merged head and the
+   issue it closed. When an open issue already records that defect, add those to it instead of filing another.
+2. When the profile's `plan-approval.mode` is `on`, the change that reverts it sets the mode to `shadow`, in the same
+   pull request. A mode of `shadow` or `off` stays as it is. Only a person sets the mode back to `on`.
 
 ## Asking a person for approval
 

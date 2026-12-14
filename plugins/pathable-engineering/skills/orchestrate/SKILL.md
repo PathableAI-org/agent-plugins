@@ -95,6 +95,8 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
    from them, need no confirmation, so start without stopping and list the drafted claims under `Decided without
    asking` as `drafted-claims`. Stop once for the person's confirmation only when you add an outcome, scope or
    acceptance criterion the issue or task file does not state, or the argument is prose with no issue or task file.
+   When the task reverts a pull request, read
+   [Reverting a plan-approved pull request](merging.md#reverting-a-plan-approved-pull-request) before you build.
 2. **Size.** If the task is larger than the profile's `size-limit`, stop and propose a split.
 3. **Branch.** Resume an existing pull request or branch for the task, or branch from the current default branch as
    `docs.git-workflow` says.

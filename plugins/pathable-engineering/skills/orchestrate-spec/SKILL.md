@@ -103,12 +103,30 @@ Start the next child in the order whenever a slot is free and the child may run 
    wait.
    ```
 
+   When the profile sets `merge: plan-approved`, add these paragraphs to the prompt before "Report gaps", filled in
+   with the profile's `plan-approval.marker` (default `merge:agent`). Include the second paragraph only when the
+   profile's `plan-approval.mode` (default `shadow`) is `shadow`:
+
+   ```text
+   Under "Merged by plan approval", list each pull request that closed the spec or one of its sub-issues and whose
+   body's Plan approval: line says "merged by plan approval": the pull request, its merged head SHA and the issue it
+   closed, or "none".
+
+   Report one agreement line, "Shadow agreement: <a> of <w>". Of the pull requests that closed the spec or one of its
+   sub-issues, <w> counts those whose Plan approval: line says "would self-merge yes", and <a> counts those of them
+   whose line also says "person changed: no".
+
+   Read the spec issue and each sub-issue on GitHub. Report as a gap each one that carries the <marker> label and whose
+   body has no Plan approval: line.
+   ```
+
 3. Read the report. It is **clean** only when it reports no gap, no follow-up and no deviation from the spec's
    wording, every audit check passed, and it ends "Audit clean". Any other report is not clean. Archive the audit
    session.
 4. When the audit is clean:
    1. Comment on the spec issue with a summary of the audit: each scope item and criterion with the pull request or
-      evidence that delivers it, the audit-check results, and every trivial conflict the leads reported.
+      evidence that delivers it, the audit-check results, the `Merged by plan approval` list and the
+      `Shadow agreement` line when the audit reported them, and every trivial conflict the leads reported.
    2. Close the spec issue (`gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed -f
       state_reason=completed`).
    3. Tell the person the spec is delivered and closed, with the comment's link, and report your work done to the
