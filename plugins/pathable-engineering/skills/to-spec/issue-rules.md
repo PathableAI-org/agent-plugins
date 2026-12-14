@@ -82,7 +82,7 @@ Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask 
    body, and a no removes the label and leaves the line out of the new body.
 3. **Recommend.** Recommend no when any piece of the work falls in a
    [person-only class](../orchestrate/merging.md#person-only-classes), including the classes the profile's
-   `plan-approval.person-only` and its `merge-rules` document add; name the piece and its class. Otherwise recommend
+   `plan-approval.person-only` adds and the classes its `merge-rules` document names as person-only; name the piece and its class. Otherwise recommend
    yes.
 4. **Yes.** Add the marker label to each issue the skill says, and end its body with this line, after any
    "Original request" block:

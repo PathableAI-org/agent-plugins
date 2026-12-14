@@ -103,7 +103,7 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
      parallel-delivery.md says, and merge it as its merging.md says.
      Approval, naming the head SHA:
-     - When the pull request needs a person, the person approves, by an approving review on the named head or
+     - When merging.md's Approval leaves the pull request to a person, the person approves, by an approving review on the named head or
        their own answer in this session. Ask them directly, once, as merging.md's "Asking a person for approval"
        says.
      - Otherwise milestone session <this session's ID> approves: send it the pull request URL, head SHA, tier or
@@ -148,7 +148,7 @@ Start the next issue in the order whenever a slot is free and the issue may run 
    names, as [Trivial conflicts](../orchestrate/parallel-delivery.md#trivial-conflicts) says.
 4. Answer each standalone issue's approval request as
    [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says. Never
-   approve a pull request that needs a person: that session asks the person directly. When a standalone issue session
+   approve a pull request that [merging.md](../orchestrate/merging.md#approval) leaves to a person: that session asks the person directly. When a standalone issue session
    reports "dropped from the queue and not recoverable", tell the person.
 5. Count a standalone issue delivered only when GitHub shows it closed and its pull request merged
    (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`). Count a spec delivered once its session reports

@@ -135,8 +135,8 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
    an older head finishes first; then start it on the new head with that reply as `previous` and its head as `since`.
    Bring the Evidence section's claims and `Verified SHA` current each time it reports.
 8. **Merge or hand off.** Once the pull request is [ready](merging.md#ready) apart from approval, get the approval
-   the profile's `merge` requires, including the [plan approval](merging.md#plan-approval) decision under
-   `merge: plan-approved`. Then merge or enqueue by its `merge-route`, as [merging.md](merging.md) says,
+   the profile's `merge` requires, including the [plan approval](merging.md#plan-approval) decision for a pull request
+   `merge: plan-approved` sends to it. Then merge or enqueue by its `merge-route`, as [merging.md](merging.md) says,
    including when to merge the default branch back in. Never enable auto-merge, never merge with failing or pending CI
    and never merge a release pull request.
 

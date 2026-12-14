@@ -112,7 +112,7 @@ When a coordinating session started you, lead the issue with this skill as usual
 
 1. Take the pull request to [ready](merging.md#ready), apart from approval.
 2. Ask for its [approval](merging.md#approval), naming the head SHA: from the person, routed as your prompt says,
-   when it needs a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
+   when [Approval](merging.md#approval) leaves it to a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
    SHA, its tier or class, that every local review round is clean with no escalation open, that every verifier claim
    is established on that head when the verifier is selected, and the `Decided without asking` entries. End your
    turn while you wait.
