@@ -78,7 +78,8 @@ is a legacy copy that may not preload the role skills: skip the marker check for
 that it runs without the current core rules.
 
 Models and effort: [models-and-effort.md](models-and-effort.md). When a spec or milestone session started you, also
-follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-session).
+follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-session). When a `gh pr` or `gh issue`
+command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-sessions.md](cloud-sessions.md).
 
 ## Start
 
