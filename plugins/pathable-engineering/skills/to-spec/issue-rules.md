@@ -64,8 +64,9 @@ comment, and treat it like the template's own sections.
 
 ## Plan approval
 
-`to-spec`, `to-tickets` and `to-milestone` are the planning skills that the `orchestrate` skill's rule on the
-plan-approval marker names ([Rules every loop keeps](../orchestrate/SKILL.md#rules-every-loop-keeps)).
+The planning skills that ask the person to approve a plan are `to-spec`, `to-tickets` and `to-milestone`. They alone
+add or remove the plan-approval marker, as the `orchestrate` skill's
+[Rules every loop keeps](../orchestrate/SKILL.md#rules-every-loop-keeps) says.
 [Plan approval](../orchestrate/merging.md#plan-approval) says what the marker allows a lead to merge.
 
 Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask the question below only when its
@@ -74,8 +75,11 @@ Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask 
 
 1. **When.** Ask once in a run, after the person approves the issue text and before anything is published, as its own
    question: "Pre-approve merging this work when its evidence holds?"
-2. **Skip.** Do not ask when every issue the answer would mark already carries the marker label. Keep the label and
-   its `Plan approval:` line, carry the line over into any body you replace, and show it in the draft.
+2. **Skip.** Do not ask when the person already answered it for the same issues earlier in this conversation, or when
+   every issue the answer would mark already carries the marker label and the run replaces none of their bodies. A
+   skipped question keeps each marker and `Plan approval:` line as it is. A run that replaces the body of a marked
+   issue asks again, because the plan the person approved has changed: a yes writes a new line, and a no removes the
+   label and the line.
 3. **Recommend.** Recommend no when any piece of the work falls in a
    [person-only class](../orchestrate/merging.md#person-only-classes), including the classes the profile's
    `plan-approval.person-only` and its `merge-rules` document add; name the piece and its class. Otherwise recommend
@@ -87,8 +91,11 @@ Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask 
    Plan approval: <person's GitHub login> <YYYY-MM-DD> in session <link to this session, or its ID>
    ```
 
-5. **No.** Add neither the label nor the line, and publish the approved issues. Any answer other than a clear yes is
-   no.
+   The login is the person's in this session; when you cannot tell it, take it from `gh api user --jq .login` only
+   when `gh` acts as that person, and otherwise ask. When the marker label does not exist in the repository, add
+   neither the label nor the line, and say so.
+5. **No.** Add neither the label nor the line, and publish the approved issues. An answer that reopens the plan sends
+   you back to the draft; any other answer that is not a clear yes is no.
 
 Remove the marker label and the line only when the person asks one of these skills to withdraw the pre-approval.
 

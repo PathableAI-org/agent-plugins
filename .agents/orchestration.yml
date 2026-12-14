@@ -21,6 +21,9 @@ select:
         - "plugins/pathable-engineering/skills/orchestrate-milestone/**"
         - "plugins/pathable-engineering/skills/role-*/**"
         - "plugins/pathable-engineering/agents/**"
+        - "plugins/pathable-engineering/skills/to-spec/**"
+        - "plugins/pathable-engineering/skills/to-tickets/**"
+        - "plugins/pathable-engineering/skills/to-milestone/**"
       roles: [scenario-reader]
 
 roles:

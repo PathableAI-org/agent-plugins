@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft spec, into one spec issue, with no interview beyond agreeing the verification seams and whether their checks are durable. Use when a person asks to write up, file or publish a spec or delivery issue; to split a spec into child issues, use to-tickets.
+description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft spec, into one spec issue, with no interview beyond agreeing the verification seams, whether their checks are durable and, where the repository uses it, plan approval. Use when a person asks to write up, file or publish a spec or delivery issue; to split a spec into child issues, use to-tickets.
 disable-model-invocation: true
 ---
 
@@ -29,7 +29,7 @@ Sketch the [seams](issue-rules.md#seams) that will show the outcome. Prefer exis
 possible; the ideal is one. If a new seam is needed, propose it at the highest point you can.
 
 Ask the person whether these seams match their expectations. Then ask, as its own question, whether each seam's check
-is durable or one-off, as the `plan-verification` skill says. These are the only questions you ask.
+is durable or one-off, as the `plan-verification` skill says. These are the only questions you ask before the draft.
 
 ## 3. Recommend a risk tier
 

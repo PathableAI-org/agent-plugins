@@ -87,7 +87,7 @@ Ask whether the granularity is right (too coarse or too fine), whether each issu
 gate it, whether any should be merged or split, and whether the tiers are right. Iterate until the person approves.
 
 Then ask about plan approval as [Plan approval](../to-spec/issue-rules.md#plan-approval) says, judging the
-recommendation from every child. A yes marks the parent spec, not the children. With no spec issue, ask nothing.
+recommendation from every child. A yes marks the parent spec, not the children; with no spec issue, it marks each child.
 
 ## 6. Publish
 
@@ -105,7 +105,8 @@ Then publish the new children in dependency order, blockers first:
 2. Attach it as a sub-issue of the spec.
 3. Add each approved blocked-by link that does not exist yet, on new children and on kept or split issues alike.
 
-On a plan-approval yes, add the marker label to the spec and the `Plan approval:` line to the end of its body.
+On a plan-approval yes, add the marker label to the spec and the `Plan approval:` line to the end of its body, or,
+with no spec issue, to each child as it is created.
 
 Report what the reconciliation changed, the issue URLs and the links. The frontier is every issue whose blockers are
 all done.
