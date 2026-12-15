@@ -37,4 +37,15 @@ The requirement sections apply, with these differences.
 | Limits | Optional. Each named value a criterion uses, such as "Rollback time: 15 minutes" |
 | Verification Plan | The categories under [Verification](SKILL.md#verification) |
 
-Title, Rationale, Sources and Open questions are as for a requirement.
+Title, Rationale and Open questions are as for a requirement.
+
+## Sources
+
+Every expectation has a Sources section that says where the need comes from, attributed.
+
+- Regulations, research, client discovery, contracts and internal product decisions are legitimate sources. Naming the
+  regulation may be enough; don't demand section citations or legal interpretation.
+- Link repository sources with relative links and external sources with full URLs, and name the section or decision.
+- If a source can't be reached, keep its attribution and say what limits access. Supplied material can still support a
+  draft.
+- The never-invent and confidentiality rules in `formal-specs:requirement-writing`'s sources apply.

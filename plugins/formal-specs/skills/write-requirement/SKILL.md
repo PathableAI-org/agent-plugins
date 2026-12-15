@@ -21,11 +21,12 @@ passes an issue, a source or notes, read them as seed: questions to put to the p
    whether this refines an existing contract (same ID) or is a new obligation (new ID).
 2. **Grill.** Run `grilling`. When the planning file has a `### Requirement` plan under `## Plans`, seed the design tree
    from it; otherwise seed it with: who depends on this, under which conditions, what success and failure look like,
-   and where the obligation comes from. Use `domain-modeling` for the words. A need that only operators would notice
+   why the obligation exists, and any regulation, architecture decision record or further reading a reader needs. Use `domain-modeling` for the words. A need that only operators would notice
    is an operations expectation, not part of this requirement: note it for
    `write-operations-expectation`.
 3. **Draft.** Following `requirement-writing`, draft one contract per requirement, in the repository's template, and
-   show the drafts to the person. Don't write to an accepted requirement yet.
+   show the drafts to the person. Don't write to an accepted requirement yet. Don't ask for or record the history of a
+   decision; the pull request body holds the decisions the person makes.
 4. **Decide.** **Stop for the person** on a conflict with an accepted requirement, a material ambiguity, a failure
    policy, a scope or condition the sources don't settle, or any change to an established obligation. Settle editorial
    points yourself. Keep drafting what doesn't depend on the answer.
