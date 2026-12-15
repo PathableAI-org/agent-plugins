@@ -26,7 +26,8 @@ and extra rules, and its `## Requirements` section for the requirements root.
 ## What to look for
 
 Work through the `operations-writing` review checklist for each file, and the `requirement-writing` checklist items
-for IDs, sources, verification plans and status fields. Then:
+for IDs, verification plans and status fields. Check Sources against the `operations-writing` format's Sources
+section, not the requirement rule. Then:
 
 - **Who notices:** a statement a user, API client or auditor would notice is a missing requirement. Report it as a
   finding, and put writing the requirement to the person under Questions.

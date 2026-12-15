@@ -1,23 +1,27 @@
 # Sources
 
-Every requirement says why it exists and where the obligation comes from.
+Sources is an optional section. It holds only links a reader needs: an architecture decision record, a regulation, or
+further reading. Leave it out when there is none.
 
-## Legitimate sources
+## What it holds
 
-Regulations, research, client discovery, contracts and internal product decisions are all legitimate, when attributed.
-Naming the regulation (for example HIPAA, FERPA or WIOA) may be enough; don't demand section citations or legal
-interpretation. Tell apart:
+- Each entry is a link with a label that names the document and, where useful, its section.
+- A requirement classified Regulatory links its regulation. Naming the regulation (for example HIPAA, FERPA or WIOA)
+  with a link to it is enough; don't demand section citations or legal interpretation.
+- Link repository documents with relative links and external documents with full URLs.
+- If a linked document can't be reached, keep the link and say what limits access.
 
-- a **direct regulatory duty** (the regulation requires it);
-- a **product decision informed by regulation** (we chose it because of the regulation);
-- a **client practice** (what a client does, not necessarily a legal obligation).
+## What it never holds
 
-## Attribution
+- The history of a decision: who decided, when, what was weighed or what changed. That stays in Git, issues and pull
+  requests.
+- Why the obligation exists. That is the Rationale, which also tells apart a direct regulatory duty, a product decision
+  informed by a regulation and a client practice.
+- An obligation, a condition or an exception. No obligation, or exception to one, appears only in Sources or only in a
+  shared context document the requirement links to; the Description and the acceptance criteria state the whole
+  contract.
 
-- Link repository sources with relative links and external sources with full URLs, and name the section or decision.
-- If a source can't be reached, keep its attribution and say what limits access. Supplied material can still support a
-  draft.
-- Never invent legal authority, a source, an approval or an attribution.
+Never invent legal authority, a source, an approval or an attribution.
 
 ## Confidentiality
 

@@ -36,10 +36,6 @@ members ask for overlapping slots at the same time, at most one succeeds.
 Members plan meetings around a booking. Two active bookings for one room at one time send two groups to the same room,
 and the member who booked second has no warning.
 
-## Sources
-
-- Internal product decision, booking scope, 2026-11-30: one room, one group at a time.
-
 ## Acceptance criteria
 
 1. A current member who asks for a free, valid slot in a team room gets a booking that holds that room for that slot.
@@ -81,10 +77,6 @@ longer book that team's rooms.
 A removed member who keeps future bookings blocks rooms they no longer have a right to, and can still see when the
 team meets.
 
-## Sources
-
-- Internal product decision, membership and access, 2026-11-30.
-
 ## Acceptance criteria
 
 1. A request from someone who is not a current member of a room's team to book that room is refused.
@@ -101,4 +93,6 @@ Reason: membership removal is not built yet; the plan will be written with the f
 
 Points to notice: criterion 3 of REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes an outsider would notice, so
 they belong here. How the design guarantees them (one atomic step, the order of removal and cancellation) belongs in the
-spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never supplies one.
+spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never supplies one. Neither requirement has a
+Sources section: no architecture decision record, regulation or further reading is needed to read them, and the
+decisions behind them stay in the pull requests that merged them.

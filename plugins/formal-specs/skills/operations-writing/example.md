@@ -32,7 +32,7 @@ busy room from an outage.
 
 ## Sources
 
-- Internal product decision, booking scope, 2026-11-30, recorded with REQ-BOOK-002.
+- Internal product decision, booking scope, 2026-11-30.
 
 ## Acceptance criteria
 

@@ -13,7 +13,7 @@ the expectation.
 
 An expectation is a requirement in everything but its consumer. It uses the requirement format and lifecycle, with its
 own ID area and folder. Follow the `formal-specs:requirement-writing` skill for authority by merge, one contract per
-file, IDs, discovery, dependencies, retiring, sources, confidentiality, verification plans and the human waiver. This
+file, IDs, discovery, dependencies, retiring, confidentiality, verification plans and the human waiver. This
 skill holds only what differs.
 
 **The repository wins.** Read the `## Operations` section of the repository's planning file (`.agents/planning.md`)
@@ -89,5 +89,6 @@ Evidence cites an expectation's ID the way it cites a requirement's, as `formal-
 - [ ] No criterion names a signal, span, attribute, log field, metric, dashboard, tool or test seam.
 - [ ] No criterion embeds a number; each limit is a named term with its value under Limits.
 - [ ] No regulatory or audit duty is stated as an expectation.
-- [ ] ID, sources, verification plan and lifecycle meet the `formal-specs:requirement-writing` checklist.
+- [ ] ID, verification plan and lifecycle meet the `formal-specs:requirement-writing` checklist.
+- [ ] Sources meets [Sources](format.md#sources).
 - [ ] No status fields, evidence inventories or test steps.

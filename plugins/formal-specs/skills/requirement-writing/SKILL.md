@@ -52,12 +52,16 @@ a new ID; a refinement of the same contract keeps its ID.
 
 ## Sections
 
-Every requirement has a title, Description, Rationale, Sources, Acceptance criteria and Verification Plan, plus
-optional Open questions. [format.md](format.md) says what goes in each. A repository's template may add sections; it
+Every requirement has a title, Description, Rationale, Acceptance criteria and Verification Plan, plus optional
+Sources and Open questions. [format.md](format.md) says what goes in each. A repository's template may add sections; it
 never drops the Verification Plan, and it holds no section for operator needs.
 
-- **Sources:** where the obligation comes from, attributed. [sources.md](sources.md) has the rules, including never
-  naming a client or partner in a public file.
+- **The whole contract:** the Description and the acceptance criteria state every obligation and every exception. No
+  obligation, or exception to one, appears only in Sources or only in a shared context document.
+- **Rationale:** why the obligation exists and what a failure means to its consumer.
+- **Sources:** optional, and links only: an architecture decision record, a regulation, or further reading. A
+  requirement classified Regulatory links its regulation. The history of a decision stays in Git, issues and pull
+  requests. [sources.md](sources.md) has the rules, including never naming a client or partner in a public file.
 - **Verification Plan:** what external evidence would show the contract holds.
   [verification-plans.md](verification-plans.md) has the rules and the human waiver.
 
@@ -102,7 +106,11 @@ skill covers writing and judging evidence that cites a requirement.
 - [ ] A criterion with several conditions lists them under "the following" with a threshold (any, all, exactly one).
 - [ ] ID follows the planning file's format, is unique across active and retired requirements and is never reused.
 - [ ] Dependencies are hard prerequisites only, with none missing, circular or retired.
-- [ ] Every source is attributed, regulatory duties are told apart from product decisions, and nothing is invented.
+- [ ] Every obligation and exception is in the Description or the acceptance criteria, never only in Sources or a
+      shared context document.
+- [ ] Sources, when present, holds only links a reader needs, with no decision history; a Regulatory requirement links
+      its regulation; nothing is invented.
+- [ ] The Rationale says why the obligation exists and tells a regulatory duty apart from a product decision.
 - [ ] No client or partner is named anywhere in the file, its links or its filename.
 - [ ] No operator need is stated in the requirement; each is an operations expectation.
 - [ ] The Verification Plan names external evidence categories, claims and limits, or records a person's waiver.
