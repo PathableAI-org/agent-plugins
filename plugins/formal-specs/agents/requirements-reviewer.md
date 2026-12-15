@@ -35,8 +35,8 @@ Work through the `requirement-writing` review checklist for each file, then:
 - **Waivers:** a recorded human waiver of a verification plan is respected, not re-flagged. A waiver with no
   person's reason is a finding.
 - **Authority:** status fields, evidence inventories, invented sources or approvals are findings.
-- **Sources:** a missing Sources section is not a finding, except on a requirement classified Regulatory, which links
-  its regulation. A Sources entry that is not a link a reader needs, such as decision history, is a finding. An
+- **Sources:** a missing Sources section is not a finding, except on a requirement that the `sources.md` rules require
+  to link its regulation. A Sources entry that is not a link a reader needs, such as decision history, is a finding. An
   obligation, condition or exception stated only in Sources, or only in a shared context document, is a blocking
   finding: name the rule and suggest the Description or the acceptance criterion that states it.
 - **Operator needs:** a statement only an operator, on-call or the team shipping a change would notice, in any section,

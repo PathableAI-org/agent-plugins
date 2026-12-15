@@ -1,6 +1,6 @@
 ---
 name: operations-reviewer
-description: Reviews new or changed operations expectations read-only, with a clean context - who notices a break, served requirements that are missing or retired, criteria that name signals or embed numbers, regulatory duties written as expectations, needs that are missing requirements, and the shared requirement checks (IDs, sources, verification plans, lifecycle). Pass only the request fields (files, root, base); never describe the change or what you expect.
+description: Reviews new or changed operations expectations read-only, with a clean context - who notices a break, served requirements that are missing or retired, criteria that name signals or embed numbers, regulatory duties written as expectations, needs that are missing requirements, and the shared requirement checks (IDs, verification plans, lifecycle) and its own sources rule. Pass only the request fields (files, root, base); never describe the change or what you expect.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high

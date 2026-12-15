@@ -58,10 +58,11 @@ never drops the Verification Plan, and it holds no section for operator needs.
 
 - **The whole contract:** the Description and the acceptance criteria state every obligation and every exception. No
   obligation, or exception to one, appears only in Sources or only in a shared context document.
-- **Rationale:** why the obligation exists and what a failure means to its consumer.
-- **Sources:** optional, and links only: an architecture decision record, a regulation, or further reading. A
-  requirement classified Regulatory links its regulation. The history of a decision stays in Git, issues and pull
-  requests. [sources.md](sources.md) has the rules, including never naming a client or partner in a public file.
+- **Rationale:** why the obligation exists and what a failure means to its consumer. When the obligation involves a
+  regulation, the Rationale says whether it is a direct regulatory duty, a product decision informed by the regulation
+  or a client practice.
+- **Sources:** optional, and links only. [sources.md](sources.md) has the rules, including which requirements link
+  their regulation and never naming a client or partner in a public file.
 - **Verification Plan:** what external evidence would show the contract holds.
   [verification-plans.md](verification-plans.md) has the rules and the human waiver.
 
@@ -108,9 +109,10 @@ skill covers writing and judging evidence that cites a requirement.
 - [ ] Dependencies are hard prerequisites only, with none missing, circular or retired.
 - [ ] Every obligation and exception is in the Description or the acceptance criteria, never only in Sources or a
       shared context document.
-- [ ] Sources, when present, holds only links a reader needs, with no decision history; a Regulatory requirement links
-      its regulation; nothing is invented.
-- [ ] The Rationale says why the obligation exists and tells a regulatory duty apart from a product decision.
+- [ ] Sources meets [sources.md](sources.md): links only, no decision history, a regulatory duty links its regulation,
+      nothing invented.
+- [ ] The Rationale says why the obligation exists and, when a regulation is involved, whether it is a direct duty, a
+      product decision informed by the regulation or a client practice.
 - [ ] No client or partner is named anywhere in the file, its links or its filename.
 - [ ] No operator need is stated in the requirement; each is an operations expectation.
 - [ ] The Verification Plan names external evidence categories, claims and limits, or records a person's waiver.

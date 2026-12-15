@@ -6,8 +6,9 @@ further reading. Leave it out when there is none.
 ## What it holds
 
 - Each entry is a link with a label that names the document and, where useful, its section.
-- A requirement classified Regulatory links its regulation. Naming the regulation (for example HIPAA, FERPA or WIOA)
-  with a link to it is enough; don't demand section citations or legal interpretation.
+- A requirement classified Regulatory, or any requirement whose obligation is a direct regulatory duty, links its
+  regulation. Naming the regulation (for example HIPAA, FERPA or WIOA) with a link to it is enough; don't demand
+  section citations or legal interpretation.
 - Link repository documents with relative links and external documents with full URLs.
 - If a linked document can't be reached, keep the link and say what limits access.
 
@@ -15,11 +16,9 @@ further reading. Leave it out when there is none.
 
 - The history of a decision: who decided, when, what was weighed or what changed. That stays in Git, issues and pull
   requests.
-- Why the obligation exists. That is the Rationale, which also tells apart a direct regulatory duty, a product decision
-  informed by a regulation and a client practice.
-- An obligation, a condition or an exception. No obligation, or exception to one, appears only in Sources or only in a
-  shared context document the requirement links to; the Description and the acceptance criteria state the whole
-  contract.
+- Why the obligation exists. That is the Rationale ([Sections](SKILL.md#sections)).
+- An obligation, a condition or an exception. The Description and the acceptance criteria state the whole contract
+  ([Sections](SKILL.md#sections)).
 
 Never invent legal authority, a source, an approval or an attribution.
 

@@ -11,10 +11,10 @@ system. A requirement says what users, API clients and auditors rely on; a spec 
 to meet either. An accepted expectation may be unimplemented and have no evidence yet; that is a gap, not a defect in
 the expectation.
 
-An expectation is a requirement in everything but its consumer. It uses the requirement format and lifecycle, with its
-own ID area and folder. Follow the `formal-specs:requirement-writing` skill for authority by merge, one contract per
-file, IDs, discovery, dependencies, retiring, confidentiality, verification plans and the human waiver. This
-skill holds only what differs.
+An expectation is a requirement in everything but its consumer and its sources. It uses the requirement format and
+lifecycle, with its own ID area and folder, and its own [Sources](format.md#sources) rule. Follow the
+`formal-specs:requirement-writing` skill for authority by merge, one contract per file, IDs, discovery, dependencies,
+retiring, confidentiality, verification plans and the human waiver. This skill holds only what differs.
 
 **The repository wins.** Read the `## Operations` section of the repository's planning file (`.agents/planning.md`)
 before writing anything. It names the root folder, the ID format, the areas in use, the template, the retired folder

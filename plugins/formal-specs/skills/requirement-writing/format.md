@@ -19,8 +19,8 @@ dependencies:
 ```
 
 **Classifications** describe the nature of the obligation, such as Functional, Security, Regulatory, Contractual or
-Product. Use the values the planning file allows. A requirement may have several. A requirement classified Regulatory
-links its regulation under Sources.
+Product. Use the values the planning file allows. A requirement may have several. Classification is not a source:
+[sources.md](sources.md) says which requirements link their regulation.
 
 **Dependencies** list only hard prerequisites: requirements that must hold for this one to make sense. Related
 behaviour, replacements and open product questions are not dependencies.
@@ -31,7 +31,7 @@ behaviour, replacements and open product questions are not dependencies.
 | --- | --- | --- |
 | Title | A human-readable name for the contract | The ID alone |
 | Description | The consumer, the expected behaviour, the conditions, the scope, and success and failure outcomes | How it is built |
-| Rationale | Why the obligation exists and what a failure means to its consumer | A restatement of the description, decision history |
+| Rationale | Why the obligation exists and what a failure means to its consumer ([SKILL.md](SKILL.md#sections)) | A restatement of the description, decision history |
 | Sources | Optional: links a reader needs, such as an architecture decision record, a regulation or further reading ([sources.md](sources.md)) | Decision history, obligations, conditions, exceptions, classifications |
 | Acceptance criteria | Numbered, externally meaningful outcomes under named conditions, including failure and boundary outcomes | Test steps, internal checks, operator needs |
 | Verification Plan | The external evidence expected: what must be shown, the evidence category, the claim, assumptions, limits and open questions | Unit tests, test steps, internal strategies |
