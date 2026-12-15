@@ -45,7 +45,6 @@ Every expectation has a Sources section that says where the need comes from, att
 
 - Regulations, research, client discovery, contracts and internal product decisions are legitimate sources. Naming the
   regulation may be enough; don't demand section citations or legal interpretation.
-- Tell apart a direct regulatory duty, a product decision informed by a regulation and a client practice.
 - Link repository sources with relative links and external sources with full URLs, and name the section or decision.
 - If a source can't be reached, keep its attribution and say what limits access. Supplied material can still support a
   draft.
