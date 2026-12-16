@@ -132,13 +132,15 @@ For a large area, review in parts, so the reading of one part never crowds out t
 1. Take the parts the drift file names for the area (its `- Parts:` list). If it names none, split the area's paths
    yourself into parts. Measure each part as above, and split any part over the threshold, named or not, until each
    is within it: whole pathspecs where they fit, otherwise the directories under a large one, keeping a directory's
-   source with its tests and stories.
+   source with its tests and stories. A directory with no subdirectories left to split is split into groups of its
+   files, in path order. A single file over the threshold is a part of its own, reviewed as it is.
 2. Review the parts one at a time. For each part, either read it yourself and write down its candidate findings
    before you start the next, or hand the reading to a read-only subagent, one part per subagent. Its request holds
    only the reviewed commit, the part's paths, the paths of the owning documents and of the `AGENTS.md` or README of
    each package the part touches, the categories with their checks below and the drift file's, the "Do not report"
    rules below, and the finding fields; never what you expect it to find or where. It replies with candidate
-   findings in the finding fields and nothing else.
+   findings in the finding fields and the names of the helpers, constants, types and schemas the part defines, and
+   nothing else.
 3. Between parts, keep only: the owning documents' promises, the candidate findings so far, and the names of the
    helpers, constants, types and schemas each part defines, so `duplication` can be checked across parts. Drop
    everything else you read.

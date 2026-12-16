@@ -10,7 +10,7 @@ milestones it depends on, as finished.
 
 **Never decides**, and parks for its owner:
 
-- behaviour a user, API client or auditor would notice: a requirement;
+- behaviour a user, API client or auditor would have to be told about before it changed: a requirement;
 - a need an operator or the team shipping a change would have to be told about: an operations expectation;
 - a design claim, when the repository keeps specs: a spec;
 - one epic's implementation plan: that epic's delivery, as a question in its draft.

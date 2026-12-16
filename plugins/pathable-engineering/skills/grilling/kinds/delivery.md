@@ -9,7 +9,7 @@ migration and rollback), the verification seams and the completion evidence.
 
 **Never decides**, and parks for its owner:
 
-- behaviour a user, API client or auditor would notice: a requirement;
+- behaviour a user, API client or auditor would have to be told about before it changed: a requirement;
 - a need an operator or the team shipping a change would have to be told about: an operations expectation;
 - a property the design must keep that nobody outside the team relies on, when the repository keeps specs: a spec.
 

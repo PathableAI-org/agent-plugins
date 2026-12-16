@@ -30,7 +30,8 @@ for IDs, verification plans and status fields. Check Sources against the `operat
 section, not the requirement rule. Then:
 
 - **Who must be told:** a statement a user, API client or auditor would have to be told about is a missing
-  requirement. Report it as a finding, and put writing the requirement to the person under Questions.
+  requirement. Put it under Questions for the person, not under Findings: name it and suggest the requirement that
+  would state it.
 - **Boundary:** a criterion the checklist's boundary-test item fails, because nobody in the test's first two rows would
   have to be told, or because it states a mechanism, goes under Questions for the person, not under Findings: name the
   criterion, who would have to be told, and the outcome stated without the mechanism. A citation of a spec file, a claim

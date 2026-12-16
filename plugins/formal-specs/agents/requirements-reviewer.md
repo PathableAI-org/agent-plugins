@@ -44,7 +44,8 @@ Work through the `requirement-writing` review checklist for each file, then:
   name the criterion, who would have to be told, and the outcome stated without the mechanism. Only the person says
   what is promised. A citation of a spec file, a claim ID or spec work is a blocking finding.
 - **Operator needs:** a statement only an operator, on-call or the team shipping a change would have to be told about, in any section,
-  is a finding: it belongs in an operations expectation, not in the requirement.
+  goes under Questions for the person, not under Findings: name it and suggest the operations expectation that would
+  state it.
 
 Missing implementation or evidence is not by itself a defect in a clear contract. Missing optional sections are not
 findings.
