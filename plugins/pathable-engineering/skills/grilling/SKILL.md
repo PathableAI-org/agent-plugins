@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a requirement, operations expectation, spec, delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase, with or without an issue URL. Writes nothing itself.
+description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a requirement, operations expectation, spec, delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase, with or without an issue URL. A person who asks to write a requirement, operations expectation or spec runs that formal-specs workflow, which runs this skill. Writes nothing itself.
 ---
 
 # Grilling
@@ -22,7 +22,7 @@ session's kind.
 
 Take the kind from the arguments or from the workflow skill that runs this one. Otherwise ask for it as the only
 question, before any round, with your recommended kind. "Another plan" is an answer: the session then has no kind file
-and parks nothing, and the planning file's subsection for that plan seeds the tree, when it has one.
+and parks nothing.
 
 The first round opens with the kind, what it settles and what it treats as fixed, as its file says.
 
@@ -70,18 +70,20 @@ When an answer states a rule, ask what it leaves open: at least one, exactly one
 this actor or anyone; only at that moment or at all times. When the `formal-specs` plugin is installed, its
 `rule-writing` skill has the full set of checks behind these questions.
 
-Each answer reshapes the tree: settled decisions push the frontier outward. Recompute the frontier and ask the next
+Each round the person answers reshapes the tree: settled decisions push the frontier outward and unblock questions that
+depended on them. Recompute the frontier and ask the next
 round. A question whose answer depends on another question still open in this round belongs to a later round.
 
 ## Facts and decisions
 
 Finding facts is your job, never the person's. When a frontier question needs a fact from the repository or its tools,
 dispatch a read-only subagent (the `Explore` or `general-purpose` agent type) with a narrow question, on the model the
-lookup row of the `orchestrate` skill's [models and effort](../orchestrate/models-and-effort.md) table sets. Do not
-hand it the plan or ask it to judge anything. Do not ask the person for anything you could look up.
+lookup row of the `orchestrate` skill's [models and effort](../orchestrate/models-and-effort.md) table sets. Ask it
+something like "which accepted documents mention the idle timeout, and which of them name a warning?". Do not hand it
+the plan or ask it to judge anything. Do not ask the person for anything you could look up.
 
-A running lookup is an unsettled prerequisite: only the questions downstream of it wait; ask the rest of the frontier
-now. The decisions are the person's: put each to them and wait.
+Do not block on it. A running lookup is an unsettled prerequisite, so only the questions downstream of it wait for the
+subagent to report; ask the rest of the frontier now. The decisions are the person's: put each to them and wait.
 
 Never name a client or partner in a question, a recommendation or anything the person may record. Use a generic
 description, such as "a source provider" or "a client-supplied form".
@@ -89,7 +91,9 @@ description, such as "a source provider" or "a client-supplied form".
 ## Seeding the tree
 
 When the planning file's `## Plans` section has a subsection for the kind, seed the design tree from its branches, in
-the order given. Otherwise seed it from the kind file's default tree. Each branch depends on the ones before it. Read
+the order given. Otherwise seed it from the kind file's default tree. For another plan with no subsection, build the
+tree from the plan: its outcome and who it is for first, then scope and exclusions, dependencies, risk, and
+verification. Each branch depends on the ones before it. Read
 the documents a branch names before you recommend an answer for it. Link those documents; do not restate their rules.
 
 When the plan includes verification, take these two decisions in order, after the evidence for each claim is agreed:
@@ -111,8 +115,7 @@ the planning file's `## Decisions` section names.
 A decision the kind file says the kind never decides is **parked**. Record it in the parked list with its owner (a
 kind, or engineering guidance) and the question as the person would be asked it. Write nothing from a parked decision
 and plan nothing around a guessed answer. Go on with the branches that do not depend on it, and say which branches
-wait. When the repository keeps no documents of the owning kind (the planning file has no `## Requirements`,
-`## Operations` or `## Specs` section for it), the decision is not parked: ask it here.
+wait.
 
 ## Ending
 
@@ -122,7 +125,8 @@ silently assumed. Do not act on the plan until the person confirms that you have
 Then end with:
 
 1. **The next step for the kind**: as the planning file's `## After grilling` section names it, or else the kind file's
-   default. When a workflow skill ran this one, its next step is that workflow's. When a parked decision blocks a
+   default. When a workflow skill ran this one, its next step is that workflow's. When there is no next step, or it
+   names a skill that is not installed, summarise what was settled instead. When a parked decision blocks a
    branch, the owner's session comes first, and this plan resumes once it is accepted.
 2. **The parked list, grouped by owner**, each entry with its question and the branches it blocks, so the person can
    start the next grill from it. Write "Parked: none" when it is empty.

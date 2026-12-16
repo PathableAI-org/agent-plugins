@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # To milestone
 
-Turn the current conversation, normally a grilling session that followed the planning file's `### Milestone` plan,
+Turn the current conversation, normally a grilling session for a milestone,
 into a **milestone**: a settled description plus one **draft epic** per planned epic
 ([issue rules](../to-epic/issue-rules.md#terms)). Do not interview the person; synthesise what was already discussed.
 
@@ -109,7 +109,7 @@ Title: `draft: <topic>`. Leave out Recommended risk tier when the repository has
 
 ```markdown
 > [!NOTE]
-> Draft epic. This body only seeds a grilling session, and its sub-issues are prior data, not decisions. Run `/pathable-engineering:grill-me` on this issue's URL to take it to an epic.
+> Draft epic. This body only seeds a grilling session, and its sub-issues are prior data, not decisions. Run `/pathable-engineering:grill-me delivery <this issue's URL>` to take it to an epic.
 
 ## Purpose
 

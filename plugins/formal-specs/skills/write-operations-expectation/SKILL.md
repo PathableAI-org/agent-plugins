@@ -19,8 +19,7 @@ and the template.
 
 - **Step 1, Search.** Search the active and retired expectations under the `## Operations` root. Also search the
   requirements root for each requirement the expectation would serve, and confirm each exists and is not retired.
-- **Step 2, Grill.** Run `grilling` for the kind `operations expectation`. A need a user, API client or auditor would
-  have to be told about is parked for a requirement, and the person writes it with `formal-specs:write-requirement`.
+- **Step 2, Grill.** Run `grilling` for the kind `operations expectation`.
 - **Step 3, Draft.** Draft with `operations-writing` and the repository's template.
 - **Step 7, Review.** Start the `formal-specs:operations-reviewer` agent with only the request below.
 

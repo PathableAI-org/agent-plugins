@@ -10,7 +10,7 @@ passes through, what must never happen and how the design behaves at its edges.
 
 **Never decides**, and parks for its owner:
 
-- an outcome a user, API client or auditor would notice: a requirement. Write no claim from it;
+- an outcome a user, API client or auditor would notice: a requirement;
 - a need an operator or the team shipping a change would have to be told about: an operations expectation;
 - module division, interfaces between modules, libraries or code layout: a delivery.
 

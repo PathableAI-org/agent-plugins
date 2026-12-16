@@ -62,7 +62,7 @@ Put the text given below for each in `append_system_prompt`, not in `prompt`.
 3. Start the draft session. The prompt is exactly:
 
    ```text
-   /pathable-engineering:grill-me <draft URL>
+   /pathable-engineering:grill-me delivery <draft URL>
    ```
 
    The `append_system_prompt` is, filled in:

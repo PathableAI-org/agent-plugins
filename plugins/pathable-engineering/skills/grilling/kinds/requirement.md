@@ -13,7 +13,8 @@ change.
 
 - a need only an operator, on-call or the team shipping a change would have to be told about: an operations
   expectation;
-- how an outcome is reached, where the outcome alone would do: a design claim in a spec;
+- how an outcome is reached, where the outcome alone would do: a design claim in a spec, when the
+  repository keeps specs;
 - module division, interfaces, libraries or test seams: a delivery.
 
 ## Default design tree
