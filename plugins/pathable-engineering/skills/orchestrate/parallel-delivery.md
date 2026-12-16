@@ -126,13 +126,13 @@ When a coordinating session started you, lead the issue with this skill as usual
 ## Lead prompt
 
 A coordinating session starts a lead for one issue with this prompt. The starting skill gives the value of each
-named slot; fill in the rest from the issue:
+named slot; fill in the rest from the issue, its blockers' merged pull requests and this session's ID:
 
 ```text
 Run the pathable-engineering:orchestrate skill on <issue URL>, <place>.
 If that skill is not available in this session, stop and report
 "pathable-engineering not loaded" to session <this session's ID> with send_message.
-Its blockers are merged: <each blocker issue and its merged pull request URL, or none>.<blocker links>
+Its blockers are merged: <each blocker issue and its merged pull request URL or URLs, or none>.<blocker links>
 Close <issue URL> from the pull request body with "Closes #<issue number>", never "Contributes to".
 Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
 parallel-delivery.md says, and merge it as its merging.md says.
@@ -161,8 +161,8 @@ starting skill's `<closed issue>` and `<issues to read>`. Include the second par
 `plan-approval.mode` (default `shadow`) is `shadow`:
 
 ```text
-Under "Merged by plan approval", list each pull request that closed <closed issue> and whose body's Plan approval:
-line says "merged by plan approval": the pull request, its merged head SHA and the issue it closed, or "none".
+Under "Merged by plan approval", list each pull request whose body's Plan approval: line says "merged by plan
+approval" and that closed <closed issue>: the pull request, its merged head SHA and the issue it closed, or "none".
 
 Report one agreement line, "Shadow agreement: <a> of <w>". Of the pull requests that closed <closed issue>, <w>
 counts those whose Plan approval: line says "would self-merge yes", and <a> counts those of them whose line also says
