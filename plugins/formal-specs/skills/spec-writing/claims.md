@@ -22,9 +22,23 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 - **Shape:** one of data, order, computation or actors. "Data, then several actors" marks a structure claim that also
   needs a behaviour model (see below).
 - **Serves:** the requirement and operations-expectation IDs it supports, when the repository keeps them. A claim
-  that serves none is a design claim: write `design`. A claim that contradicts a requirement or expectation it serves
-  is a stop point: the requirement or expectation changes first, or in the same pull request.
+  that serves none is a design claim: write `design`, or `design, visible` ([design claims](#design-claims)). A claim
+  that contradicts a requirement or expectation it serves is a stop point: the requirement or expectation changes
+  first, or in the same pull request.
 - **Held by:** the files that hold it. A claim with no file yet is open, and Limits says so.
+
+## Design claims
+
+A design claim is where a design decision lives, so it needs no requirement to be written down.
+
+- **It gives its reason.** Beside the check that holds it, one sentence in the present tense says why the design needs
+  the claim, as the [decision table example](decision-tables.md#checks) does for BOOK-006.
+- **Visible ones are decided.** Apply [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) to the
+  claim, and to anything Limits or a rule calls a design choice. When someone in its first two rows would have to be
+  told before it changed, the person picks one of two answers:
+  - **promise it:** a requirement or operations expectation states it first, and the claim serves that ID;
+  - **keep it free to change:** `Serves` reads `design, visible`, and the reason also says why it is not promised.
+- **`design` alone** means nobody in those rows would have to be told.
 
 ## Is it a claim?
 

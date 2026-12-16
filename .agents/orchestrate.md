@@ -43,9 +43,9 @@ other task records `red on base: not applicable: no behaviour tests`.
 ## Scenarios
 
 `plugins/pathable-engineering/skills/orchestrate/scenarios.md` is the loop's regression set, and
-`plugins/pathable-engineering/skills/to-spec/scenarios.md` is the planning skills'. The selection runs the
-`scenario-reader` reviewer when the orchestrate skill, the `orchestrate-spec` or `orchestrate-milestone` skill, a role
-skill, a core agent, or the `to-spec`, `to-tickets` or `to-milestone` skill changes. Pass it as `scenarios` the
+`plugins/pathable-engineering/skills/to-epic/scenarios.md` is the planning skills'. The selection runs the
+`scenario-reader` reviewer when the orchestrate skill, the `orchestrate-epic` or `orchestrate-milestone` skill, a role
+skill, a core agent, or the `to-epic`, `to-tickets` or `to-milestone` skill changes. Pass it as `scenarios` the
 path of every `scenarios.md` under `plugins/`, and the task file. A mismatch it reports is blocking; fix the rule
 text, or, when the task changes that rule on purpose, the expected answer.
 
@@ -70,6 +70,16 @@ Besides the skill's stop points, stop for the person when:
 - the change adds or changes a check in `scripts/check-plugins.mjs`, or adds any CI workflow (a person approves new
   checks);
 - the change names another repository, a Notion page or a file outside its plugin from plugin content.
+
+## Changing what a lead asks or decides
+
+The orchestrate skill's stop points and `Decided without asking` categories set the line between what a lead asks
+the person and what it decides itself. That line moves only with evidence, and only by a change to the skill made
+through a task the person confirms. A lead never moves it on its own. The review rule for that task:
+
+- a reason to ask with about 20 logged asks and no changed outcome may become a decided category;
+- a decided category with a decision the person reversed at merge may become a reason to ask again, or a new one;
+- the fixed stop points that stay (such as `merge-approval`, `size` or `ladder`) never move.
 
 ## After the merge
 

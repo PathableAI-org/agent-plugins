@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a spec issue, or the current conversation, into tracer-bullet child issues, each exactly one pull request, linked as sub-issues of the spec with native blocked-by links, after reconciling the spec's existing sub-issues. Use when a person asks to split a spec into issues or tickets, or after to-spec says one pull request is not enough.
+description: Break an epic, or the current conversation, into tracer-bullet child issues, each exactly one pull request, linked as sub-issues of the epic with native blocked-by links, after reconciling the epic's existing sub-issues. Use when a person asks to split an epic into issues or tickets, or after to-epic says one pull request is not enough.
 disable-model-invocation: true
 ---
 
@@ -8,42 +8,42 @@ disable-model-invocation: true
 
 <!-- Adapted from mattpocock/skills skills/engineering/to-tickets/SKILL.md @ v1.3.1. MIT License, Copyright (c) 2026 Matt Pocock. -->
 
-Break a spec into **child issues** ([issue rules](../to-spec/issue-rules.md#terms)): tracer-bullet vertical slices,
-each declaring the issues that **block** it. One child issue is one pull request. A spec's existing sub-issues are
+Break an epic into **child issues** ([issue rules](../to-epic/issue-rules.md#terms)): tracer-bullet vertical slices,
+each declaring the issues that **block** it. One child issue is one pull request. An epic's existing sub-issues are
 reconciled before any new child is created.
 
-Follow [issue-rules.md](../to-spec/issue-rules.md) throughout, and read the planning file's `## Issues` section first.
+Follow [issue-rules.md](../to-epic/issue-rules.md) throughout, and read the planning file's `## Issues` section first.
 Also:
 
-- Never edit or close the parent spec, except to mark it as [Plan approval](../to-spec/issue-rules.md#plan-approval)
+- Never edit or close the parent epic, except to mark it as [Plan approval](../to-epic/issue-rules.md#plan-approval)
   says.
-- Never edit the body of another draft spec. To hand it work, leave a comment on it.
+- Never edit the body of another draft epic. To hand it work, leave a comment on it.
 
 ## 1. Gather context
 
-Work from the conversation. If the person passes a spec issue, fetch its body and comments with read-only `gh api`,
+Work from the conversation. If the person passes an epic, fetch its body and comments with read-only `gh api`,
 and its existing sub-issues with the blocked-by links of each and the issues each blocks. When the conversation was a grilling session on a draft
-spec, it already settled each sub-issue's fate; carry those decisions over.
+epic, it already settled each sub-issue's fate; carry those decisions over.
 
 ## 2. Explore
 
-Look facts up about the current state as [Looking facts up](../to-spec/issue-rules.md#looking-facts-up) says, with
+Look facts up about the current state as [Looking facts up](../to-epic/issue-rules.md#looking-facts-up) says, with
 narrow questions; do not hand the lookup the plan.
 
 Look for prefactoring that makes the change easy, and put it first: "make the change easy, then make the easy change."
 
 ## 3. Reconcile existing sub-issues
 
-Give every existing sub-issue of the spec exactly one fate:
+Give every existing sub-issue of the epic exactly one fate:
 
-- **Keep**: it stays a child of this spec, and its body is rewritten to the child issue template below.
-- **Move**: it becomes a sub-issue of another spec or draft spec. When it moves to a draft spec, leave it a short hand-off comment
+- **Keep**: it stays a child of this epic, and its body is rewritten to the child issue template below.
+- **Move**: it becomes a sub-issue of another epic or draft epic. When it moves to a draft epic, leave it a short hand-off comment
   saying what moved and why.
-- **Close**: close it as not planned, with a comment linking the spec, and detach it from the spec so no delivery
+- **Close**: close it as not planned, with a comment linking the epic, and detach it from the epic so no delivery
   counts it as a child.
 - **Split**: rewrite it as one of the new slices, and create the others as new children.
 
-Then list the blocked-by links on the spec's sub-issues that no longer hold after the reconciliation; they are
+Then list the blocked-by links on the epic's sub-issues that no longer hold after the reconciliation; they are
 removed. For a split issue, list each issue it blocks that needs the new slices too; those get blocked-by links to
 them.
 
@@ -52,7 +52,7 @@ them.
 Each slice cuts a narrow but complete path through every layer it touches (the `## Issues` section's layers, or the
 layers the repository's guidance describes): vertical, not a horizontal slice of one layer.
 
-- A completed slice is verifiable on its own through the spec's agreed seams.
+- A completed slice is verifiable on its own through the epic's agreed seams.
 - Each slice fits in one fresh context window and is exactly one pull request.
 - Any prefactoring comes first.
 
@@ -66,7 +66,7 @@ form beside the old so nothing breaks. Then migrate the call sites in batches si
 issue blocked by the expand, keeping checks green batch to batch because the old form still exists. Finally contract:
 remove the old form once no caller remains, in an issue blocked by every migrate batch.
 
-If the spec fits one pull request, say so and create nothing: the spec is itself the issue `orchestrate` runs. Its
+If the epic fits one pull request, say so and create nothing: the epic is itself the issue `orchestrate` runs. Its
 existing sub-issues are still moved or closed as step 3 decided.
 
 ## 5. Quiz the person
@@ -81,32 +81,32 @@ Present the breakdown as a numbered list, marking each kept or split issue with 
 - **What it delivers**: the end-to-end behaviour it makes work.
 - each section the `## Issues` section adds to the child issue template, such as the part of the parent's contract
   impact it delivers;
-- **Proposed risk tier**, when the repository has [risk tiers](../to-spec/issue-rules.md#risk-tiers).
+- **Proposed risk tier**, when the repository has [risk tiers](../to-epic/issue-rules.md#risk-tiers).
 
 Ask whether the granularity is right (too coarse or too fine), whether each issue depends only on issues that genuinely
 gate it, whether any should be merged or split, and whether the tiers are right. Iterate until the person approves.
 
-Then ask about plan approval as [Plan approval](../to-spec/issue-rules.md#plan-approval) says, judging the
-recommendation from every child. A yes marks the parent spec, not the children; with no spec issue, it marks each child.
+Then ask about plan approval as [Plan approval](../to-epic/issue-rules.md#plan-approval) says, judging the
+recommendation from every child. A yes marks the parent epic, not the children; with no epic, it marks each child.
 
 ## 6. Publish
 
 On approval, apply the reconciliation first, with the
-[commands](../to-spec/issue-rules.md#native-relationship-commands):
+[commands](../to-epic/issue-rules.md#native-relationship-commands):
 
 1. **Keep** and **split**: replace the issue's body with the child template, and set its labels.
-2. **Move**: move it under the other spec, update its `## Parent` link when it has one, then leave the hand-off comment when the new parent is a draft spec.
-3. **Close**: comment with a link to the spec, close it as not planned, then detach it from the spec.
+2. **Move**: move it under the other epic, update its `## Parent` link when it has one, then leave the hand-off comment when the new parent is a draft epic.
+3. **Close**: comment with a link to the epic, close it as not planned, then detach it from the epic.
 4. Remove each blocked-by link that no longer holds.
 
 Then publish the new children in dependency order, blockers first:
 
 1. Create each child with its labels.
-2. Attach it as a sub-issue of the spec.
+2. Attach it as a sub-issue of the epic.
 3. Add each approved blocked-by link that does not exist yet, on new children and on kept or split issues alike.
 
-On a plan-approval yes, add the marker label to the spec and the `Plan approval:` line to the end of its body, or,
-with no spec issue, to each child as it is created.
+On a plan-approval yes, add the marker label to the epic and the `Plan approval:` line to the end of its body, or,
+with no epic, to each child as it is created.
 
 Report what the reconciliation changed, the issue URLs and the links. The frontier is every issue whose blockers are
 all done.
@@ -119,7 +119,7 @@ repository has no risk tiers.
 ```markdown
 ## Parent
 
-<!-- Link to the spec issue. -->
+<!-- Link to the epic. -->
 
 ## What to build
 

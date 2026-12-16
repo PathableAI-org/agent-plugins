@@ -4,6 +4,8 @@ Each repository that uses this skill keeps one profile at `.agents/orchestration
 adds its own reviewers and checks, and extends the core roles, without changing the loop. Paths in it are relative to
 the repository root.
 
+[profile-example.md](profile-example.md) shows a whole profile.
+
 Every file a profile names is read by agents, so point it at guidance written for agents, such as files under
 `.agents/`, not at documentation written for people. Agents read human documentation only when a task or a person asks.
 
@@ -24,20 +26,20 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `select.predict` | No | The command for a prediction from expected paths at intake |
 | `roles.<role>.addendum` | No | A file of repository rules a core role (`implementer`, `checker`, `code-reviewer`, `scope-reviewer`, `verifier`) reads beside its role skill. See [Extending a core role](#extending-a-core-role) |
 | `roles.<role>.agent` | No | A repository agent that plays a core role in place of the plugin's agent. It preloads the same role skills |
-| `agents` | No | Deprecated: the same as `roles.<role>.agent` for each role it maps. Still read; removed in a later minor version |
+| `agents` | No | Deprecated: the same as `roles.<role>.agent` for each role it maps. Still read; removed in a later minor version. A role it maps is a legacy copy that may not preload the role skills: skip the [core marker](SKILL.md#roles) check for it, and say in each round summary that it runs without the current core rules |
 | `reviewers` | No | Repository reviewers: each with `agent`, `kind` (`static` or `observer`), and optional `extra-fields`, `prepare` and `skip` |
 | `request-extras` | No | Extra request fields for a core role, by role |
 | `brief-extras` | No | Extra implementer brief fields |
 | `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
 | `models` | No | Overrides a role's model and effort |
-| `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head), `routine-self-merge` or `plan-approved` (a pull request whose plan a person approved before work started, judged by [Plan approval](merging.md#plan-approval)) |
+| `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head), `routine-self-merge` or `plan-approved` (a pull request whose plan a person approved before work started, judged by [Plan approval](plan-approval.md)) |
 | `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine, which need a person, any classes it names as person-only under plan approval, and any further vetoes. Optional with `plan-approved`, where the pull requests it classes as routine keep routine self-merge ([Approval](merging.md#approval)) |
-| `plan-approval.mode` | No | With `plan-approved`: `off`, `shadow` or `on`, as [Modes](merging.md#modes) says. Default `shadow` |
+| `plan-approval.mode` | No | With `plan-approved`: `off`, `shadow` or `on`, as [Modes](plan-approval.md#modes) says. Default `shadow` |
 | `plan-approval.marker` | No | With `plan-approved`: the issue label that marks a plan the person approved. Default `merge:agent` |
-| `plan-approval.person-only` | No | With `plan-approved`: extra [person-only classes](merging.md#person-only-classes), each one line, added to the defaults |
-| `merge-route` | No | `queue` (the default branch requires GitHub's merge queue; each lead enqueues its own) or `direct` (a merge pinned to the head SHA). Default `direct`. See [merging.md](merging.md#routes) |
+| `plan-approval.person-only` | No | With `plan-approved`: extra [person-only classes](plan-approval.md#person-only-classes), each one line, added to the defaults |
+| `merge-route` | No | `queue` (the default branch requires GitHub's merge queue; each lead enqueues its own) or `direct` (a merge pinned to the head SHA). Default `direct`. See [merging.md](merging.md#routes) and, for `queue`, [merge-queue.md](merge-queue.md) |
 | `parallel.hot-spots` | No | Paths or globs that two issues delivered at once must not both change. See [parallel-delivery.md](parallel-delivery.md#when-to-parallelise) |
-| `parallel.audit-checks` | No | Commands a spec audit or milestone review runs on the default branch |
+| `parallel.audit-checks` | No | Commands an epic audit or milestone review runs on the default branch |
 | `size-limit` | Yes | When to stop and propose a split, such as `20 counted files` |
 | `stop-points` | No | Extra stop points, each one line, with a document link where it has one |
 | `evidence-extras` | No | Extra lines the Evidence section carries |
@@ -55,8 +57,8 @@ A profile adds to the loop. It cannot:
 - let a subagent post, commit or push;
 - replace a core role with an agent that does not preload that role's skills, or loosen a role's rules through an
   addendum.
-- remove a default [person-only class](merging.md#person-only-classes) or an item of
-  [plan approval](merging.md#the-six-items).
+- remove a default [person-only class](plan-approval.md#person-only-classes) or an item of
+  [plan approval](plan-approval.md#the-six-items).
 
 ## Extending a core role
 
@@ -124,47 +126,3 @@ printing command or with routing.
 Setting `checks.stages` also states that `checks.command` or `checks.routing` chooses the right checks for any
 `{base}` on the branch, which [scoped fix rounds](build.md#scoped-fix-rounds) rely on. Without the key, every pass
 runs every chosen check in order, even after one fails, as [build.md](build.md#without-stages) says.
-
-## Example
-
-```yaml
-intake:
-  input: issue
-  guide: .agents/skills/orchestrate/SKILL.md
-checks:
-  runner: checker
-  command: node scripts/task-checks.mjs --base {base} --print
-  red-on-base: node scripts/red-on-base.mjs --base {base}
-  stages:
-    - checks: [pnpm lint, pnpm typecheck]
-      together: true
-    - checks: [pnpm build]
-    - checks: ["pnpm test*", "pnpm --filter * test:*"]
-      together: true
-select:
-  command: node scripts/select-reviewers.mjs --base {base} --head {head}
-roles:
-  code-reviewer:
-    addendum: .agents/roles/code-reviewer.md
-  implementer:
-    agent: implementer
-    addendum: .agents/roles/implementer.md
-reviewers:
-  - agent: visual-reviewer
-    kind: observer
-    extra-fields: [capture, previous capture]
-    prepare: node scripts/visual-capture.mjs --base {base} --head {head} --classify
-    skip: 3
-merge: routine-self-merge
-merge-rules: .agents/git-workflow.md#merge-timing
-merge-route: queue
-parallel:
-  hot-spots: [AGENTS.md, package.json, pnpm-lock.yaml]
-  audit-checks: [pnpm lint, pnpm test]
-size-limit: one reviewable pull request
-docs:
-  git-workflow: .agents/git-workflow.md
-  pr-template: .github/pull_request_template.md
-  verification-harness: .agents/verification-harness.md
-  evidence-channels: .agents/verification-harness.md
-```

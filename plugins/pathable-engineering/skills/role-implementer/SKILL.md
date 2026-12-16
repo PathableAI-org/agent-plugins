@@ -1,6 +1,6 @@
 ---
 name: role-implementer
-description: Core rules for the implementer role of the orchestrate loop. Preloaded by implementer agents through their skills field, with role-common. Load it yourself only when you are running as the orchestrate implementer and these rules are not already in your context.
+description: Orchestrate implementer rules, preloaded by the implementer agent; load only when playing it.
 user-invocable: false
 ---
 

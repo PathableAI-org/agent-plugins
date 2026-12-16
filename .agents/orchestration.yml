@@ -17,11 +17,11 @@ select:
   table:
     - paths:
         - "plugins/pathable-engineering/skills/orchestrate/**"
-        - "plugins/pathable-engineering/skills/orchestrate-spec/**"
+        - "plugins/pathable-engineering/skills/orchestrate-epic/**"
         - "plugins/pathable-engineering/skills/orchestrate-milestone/**"
         - "plugins/pathable-engineering/skills/role-*/**"
         - "plugins/pathable-engineering/agents/**"
-        - "plugins/pathable-engineering/skills/to-spec/**"
+        - "plugins/pathable-engineering/skills/to-epic/**"
         - "plugins/pathable-engineering/skills/to-tickets/**"
         - "plugins/pathable-engineering/skills/to-milestone/**"
       roles: [scenario-reader]

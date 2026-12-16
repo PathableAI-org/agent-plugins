@@ -1,7 +1,7 @@
 # Reviewing Effect v4 code
 
-Walk this list for your own change before you finish, and when reviewing someone else's. Report a finding only when
-you can point at the line and say what goes wrong; the project's own rules come first.
+Walk this list when reviewing Effect code. Report a finding only when you can point at the line and say what goes
+wrong; the project's own rules come first.
 
 ## Version and APIs
 

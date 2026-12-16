@@ -22,8 +22,8 @@ says so. Pass a pull request body, comment or other prose as a file (`-F body=@<
 | `gh pr ready` | `gh api -X POST repos/{owner}/{repo}/pulls/N/ccr/ready_for_review`. |
 | `gh pr ready --undo` | `gh api -X POST repos/{owner}/{repo}/pulls/N/ccr/convert_to_draft`. |
 | Resolving a review thread | `gh api -X POST repos/<owner>/<repo>/pulls/N/ccr/comments/<comment_id>/resolve`, or `/unresolve`, with an ID from the thread's `comment_ids`. Write owner, repo, number and ID literally, one call per thread. |
-| `gh pr merge` | None needed: the commands in [Routes](merging.md#routes) are already REST. |
+| `gh pr merge` | None needed: the commands in [Routes](merging.md#routes) and [merge-queue.md](merge-queue.md) are already REST. |
 | Stacks | List with `gh api repos/{owner}/{repo}/stacks`, or find a pull request's stack with `gh api "repos/{owner}/{repo}/stacks?pull_request=N"`. Create one with `gh api -X POST repos/{owner}/{repo}/stacks --input <file>`, the file holding `{"pull_requests":[<bottom>, ..., <top>]}`; add pull requests to an open stack with `POST .../stacks/<n>/add`, listing only the new ones. After a create or add, read the stack back with the `?pull_request=N` route before relying on it. |
 | `gh issue view` | `gh api repos/{owner}/{repo}/issues/N`. Comments at `.../issues/N/comments`, sub-issues at `.../issues/N/sub_issues`, blockers at `.../issues/N/dependencies/blocked_by`. |
 | `gh issue close` | `gh api -X PATCH repos/{owner}/{repo}/issues/N -f state=closed`, which closes it as completed. Add `-f state_reason=not_planned` to close it as not planned. |
-| `gh issue create`, `edit`, `comment` | The REST commands in the `to-spec` skill's [Native relationship commands](../to-spec/issue-rules.md#native-relationship-commands). |
+| `gh issue create`, `edit`, `comment` | The REST commands in the `to-epic` skill's [Native relationship commands](../to-epic/issue-rules.md#native-relationship-commands). |

@@ -55,7 +55,7 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | BOOK-003 | A slot starts before it ends, lasts at most 4 hours and sits on 15-minute boundaries | Computation | REQ-BOOK-002 | rules.md |
 | BOOK-004 | Cancelling a booking twice has the same effect as cancelling it once | Computation | REQ-BOOK-004 | rules.md |
 | BOOK-005 | A user who is not a current member of a room's team never cancels a booking for it | Computation | REQ-BOOK-004 | cancel.md |
-| BOOK-006 | Whether a requester is refused never depends on whether the booking is already cancelled | Computation | design | cancel.md |
+| BOOK-006 | Whether a requester is refused never depends on whether the booking is already cancelled | Computation | design, visible | cancel.md |
 
 ## Limits
 
