@@ -43,5 +43,5 @@ This chain of check-ins is the one exception to the single two-hour check-in of
 [No polling](SKILL.md#rules-every-loop-keeps): at most one check-in is scheduled at a time, and the chain ends when
 the pull request merges or is reported dropped.
 
-When GitHub reports that the default branch does not require a merge queue, use the direct route instead, under the
-same rules for when a pull request is ready.
+When GitHub reports that the default branch does not require a merge queue, use the direct route in
+[Routes](merging.md#routes) instead, under the same rules for when a pull request is ready.

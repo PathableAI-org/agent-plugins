@@ -2,9 +2,9 @@
 
 Read this at [Round](SKILL.md#round) step 8. The profile's `merge` says who approves; its `merge-route` says how the
 pull request reaches the default branch. Read [plan-approval.md](plan-approval.md) as well only under
-`merge: plan-approved`, and [merge-queue.md](merge-queue.md) only under `merge-route: queue`. The repository's
-`merge-rules` document and `docs.git-workflow` win for the exact commands and anything else they state more
-specifically.
+`merge: plan-approved` or when the task reverts a pull request, and [merge-queue.md](merge-queue.md) only under
+`merge-route: queue`. The repository's `merge-rules` document and `docs.git-workflow` win for the exact commands and
+anything else they state more specifically.
 
 ## Ready
 
