@@ -33,6 +33,21 @@ Apply these to every file under `plugins/`.
   it plays an orchestrate role.
 - A new skill, agent or plugin gets its `README.md` row updated in the same pull request.
 
+### Size budget
+
+The budget is in bytes as a stand-in for tokens, at about four bytes a token. After compaction Claude Code keeps only
+the first 5,000 tokens of each skill it re-attaches, and a file read with Read is not re-attached at all.
+
+- A `SKILL.md` is at most 16 KB (16,384 bytes), about 4,000 tokens.
+- A reference file, any file a skill's Markdown links, is at most 20 KB (20,480 bytes). Under its title it has one
+  line that says when to read it.
+- A `SKILL.md` holds what every run of the skill needs. What only some runs need goes in a reference file that the
+  step, or the profile value, that needs it links.
+- A skill links into another skill's folder only for a file that says it is shared. Where it needs one fact from
+  another skill, it names that skill and the heading.
+- A skill that only an agent preloads has a `description` of one short sentence.
+- A file that no skill links, such as a `scenarios.md`, has no budget.
+
 ## Plugin manifests
 
 - Every plugin folder has `.claude-plugin/plugin.json` with a `name` equal to its folder and a `version`, and an entry
