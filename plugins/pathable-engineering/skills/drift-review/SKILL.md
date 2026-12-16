@@ -101,7 +101,7 @@ One run reports at most five findings, highest severity and confidence first. A 
 
    ```bash
    doc=.agents/drift-review.md
-   paths_of() { awk -v a="### \`$1\`" '$0==a{f=1;next} /^##/{f=0} f && /^  - `/{gsub(/^  - `|`$/,"");print}' "$doc"; }
+   paths_of() { awk -v a="### \`$1\`" '$0==a{f=1;next} /^##/{f=0;p=0} f && /^- Paths:/{p=1;next} f && /^- /{p=0} p && /^  - `/{gsub(/^  - `|`$/,"");print}' "$doc"; }
    mapfile -t p < <(paths_of "$area")
    git rev-list --count "$last..$SHA" -- "${p[@]}"          # reviewed before, by commit
    git rev-list --count --since="$date" "$SHA" -- "${p[@]}" # reviewed before, commit gone
@@ -113,12 +113,39 @@ One run reports at most five findings, highest severity and confidence first. A 
    step 6 and record that no area changed.
 4. List the commits since the last review that touch the area (`git log --format='%h %s' <range> -- "${p[@]}"`). They
    show where drift is likely, but review the area as it stands at `SHA`, not only the diff.
+5. Measure the area at `SHA`: the number of text files under its paths and their total lines.
+
+   ```bash
+   git grep -I -c '' "$SHA" -- "${p[@]}" | awk -F: '{n++; l+=$NF} END {print n+0" files, "l+0" lines"}'
+   ```
+
+   The area is **large** when it has more files or more lines than the threshold: the drift file's `## Threshold`, or
+   by default 150 files or 15,000 lines. A large area is reviewed in parts ([Review](#3-review)).
 
 ### 3. Review
 
-Read the area's owning documents in full, every source file, story and test under its paths, and the `AGENTS.md` or
-README of each package or workspace it touches. Then look for each category. Use the drift file's checks for its own
-categories, and these for the core ones:
+Read the area's owning documents in full and the `AGENTS.md` or README of each package or workspace it touches. Then,
+for an area within the threshold, read every source file, story and test under its paths and look for each category.
+
+For a large area, review in parts, so the reading of one part never crowds out the next:
+
+1. Take the parts the drift file names for the area (its `- Parts:` list). If it names none, split the area's paths
+   yourself into parts. Measure each part as above, and split any part over the threshold, named or not, until each
+   is within it: whole pathspecs where they fit, otherwise the directories under a large one, keeping a directory's
+   source with its tests and stories.
+2. Review the parts one at a time. For each part, either read it yourself and write down its candidate findings
+   before you start the next, or hand the reading to a read-only subagent, one part per subagent. Its request holds
+   only the reviewed commit, the part's paths, the paths of the owning documents and of the `AGENTS.md` or README of
+   each package the part touches, the categories with their checks below and the drift file's, the "Do not report"
+   rules below, and the finding fields; never what you expect it to find or where. It replies with candidate
+   findings in the finding fields and nothing else.
+3. Between parts, keep only: the owning documents' promises, the candidate findings so far, and the names of the
+   helpers, constants, types and schemas each part defines, so `duplication` can be checked across parts. Drop
+   everything else you read.
+4. After the last part, search the whole area for the names in that list, to find duplication that crosses parts.
+
+Every candidate, from you or a subagent, goes through [Verify and cap](#4-verify-and-cap). Use the drift file's checks for its own categories, and
+these for the core ones:
 
 - **contract-drift**: take each concrete promise in the owning document (an outcome, status, name, export, ordering,
   ownership statement or keyboard behaviour) and find the code that keeps it. Check that the names, paths and
@@ -212,5 +239,6 @@ When no finding survives, say `No verified findings.` in place of the issue list
 
 ### 7. Report
 
-End with: the area and why it was chosen (the churn table), the reviewed commit, links to issues filed and updated, the
+End with: the area and why it was chosen (the churn table), the reviewed commit, its size and, for a large area,
+the parts reviewed, links to issues filed and updated, the
 tracking comment's link, and how many candidates were dropped and why, in one line each. Remove any temporary worktree.
