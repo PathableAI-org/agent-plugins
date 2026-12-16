@@ -42,8 +42,9 @@ A repository overrides a kind in two places only:
 - **Its tree**: a `## Plans` subsection named after the kind replaces the default tree.
 - **Its next step**: an entry in `## After grilling` replaces the default next step.
 
-What a kind settles, treats as fixed and never decides does not change per repository; whether a decision is parked
-follows [Sorting and parking](SKILL.md#sorting-and-parking). A `## Plans` subsection for any other plan seeds a session
+What a kind settles, treats as fixed and never decides does not change per repository, apart from the conditions on
+whether the repository keeps specs; that test and whether a decision is parked follow
+[Sorting and parking](SKILL.md#sorting-and-parking). A `## Plans` subsection for any other plan seeds a session
 the person starts as "another plan".
 
 ## Example

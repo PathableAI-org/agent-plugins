@@ -115,7 +115,7 @@ the planning file's `## Decisions` section names.
 A decision the kind file says the kind never decides is **parked**. Record it in the parked list with its owner (a
 kind, or engineering guidance) and the question as the person would be asked it. Write nothing from a parked decision
 and plan nothing around a guessed answer. Go on with the branches that do not depend on it, and say which branches
-wait.
+wait. A repository keeps specs when its planning file has a `## Specs` section.
 
 ## Ending
 
