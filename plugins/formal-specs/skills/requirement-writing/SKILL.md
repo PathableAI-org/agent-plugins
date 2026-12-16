@@ -27,8 +27,9 @@ engineering guidance. Ask: **who would have to be told before this changed?**
 
 A user or API client observes almost every detail, such as a status code, a field order or a timing. Observing a detail
 is not the test. A detail is a promise when changing it would break someone in the table's first two rows who is
-entitled to rely on it, so they would have to be told first. "The team shipping a change" is in the second row; the
-third row is everyone else who works on the system.
+entitled to rely on it, so they would have to be told first. "The team shipping a change" is in the second row for what
+it relies on in the running system, such as a deploy, a rollback or an environment; a detail only the code relies on,
+such as a storage choice or a CI gate, is in the third row.
 
 - **Each statement passes by itself.** The test applies to each acceptance criterion and each spec claim, not only to a
   file as a whole. A criterion that nobody in the first two rows would have to be told about is a design claim. A
