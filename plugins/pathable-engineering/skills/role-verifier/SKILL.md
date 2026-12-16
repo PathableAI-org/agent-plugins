@@ -1,6 +1,6 @@
 ---
 name: role-verifier
-description: Core rules for the verifier role of the orchestrate loop. Preloaded by verifier agents through their skills field, with role-common. Load it yourself only when you are running as the orchestrate verifier and these rules are not already in your context.
+description: Orchestrate verifier rules, preloaded by the verifier agent; load only when playing it.
 user-invocable: false
 ---
 
