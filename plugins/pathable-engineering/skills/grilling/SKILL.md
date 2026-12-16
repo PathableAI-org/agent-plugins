@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase. Writes nothing itself.
+description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a requirement, operations expectation, spec, delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase, with or without an issue URL. A person who asks to write a requirement, operations expectation or spec runs that formal-specs workflow, which runs this skill. Writes nothing itself.
 ---
 
 # Grilling
@@ -13,14 +13,35 @@ decision branches into the decisions that hang off it.
 This skill writes nothing: no file, issue, branch or comment. Recording what was settled belongs to the skill that
 invoked it, or to the workflow the person runs next, and only after the person agrees.
 
+## The kind of plan
+
+A session works toward one **kind** of plan. The plugin defines five, each in its own file:
+[requirement](kinds/requirement.md), [operations expectation](kinds/operations-expectation.md),
+[spec](kinds/spec.md), [delivery](kinds/delivery.md) and [milestone](kinds/milestone.md). Read only the file for the
+session's kind.
+
+Take the kind from the arguments or from the workflow skill that runs this one. Otherwise ask for it as the only
+question, before any round, with your recommended kind. "Another plan" is an answer: the session then has no kind file
+and parks nothing.
+
+The first round opens with the kind, what it settles and what it treats as fixed, as its file says.
+
 ## Read the planning file first
 
 Before the first round, read the repository's planning file at `.agents/planning.md`.
-[planning-file.md](planning-file.md) says what each of its sections means. It tells you which design tree to seed for
-each kind of plan, which documents to read before recommending, and any extra rules. The documents it names win on any
-conflict with this skill, for their topic.
+[planning-file.md](planning-file.md) says what each of its sections means. The documents it names win on any conflict
+with this skill, for their topic. If the repository has no planning file, say so in one line and go on.
 
-If the repository has no planning file, say so in one line and grill with a tree you build from the plan itself.
+## Seeding from an issue
+
+When the person names an issue, read with read-only `gh api` its body and comments, its sub-issues, and the blocked-by
+links of the issue and of each sub-issue, plus anything the planning file's `## Seeding from an issue` section adds.
+When the issue is a draft epic, also follow
+[Grilling a draft epic](../to-epic/issue-rules.md#grilling-a-draft-epic).
+
+The issue's body and sub-issues are seed: questions to put to the person, not answers. Where a comment disagrees with
+the body, start from the comment. Treat as fixed whatever that section, or the kind file, names as fixed. A plan that
+would contradict it is a question for the person, not a silent change.
 
 ## Rounds
 
@@ -50,8 +71,8 @@ this actor or anyone; only at that moment or at all times. When the `formal-spec
 `rule-writing` skill has the full set of checks behind these questions.
 
 Each round the person answers reshapes the tree: settled decisions push the frontier outward and unblock questions that
-depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question
-still open in this round belongs to a later round.
+depended on them. Recompute the frontier and ask the next
+round. A question whose answer depends on another question still open in this round belongs to a later round.
 
 ## Facts and decisions
 
@@ -69,13 +90,13 @@ description, such as "a source provider" or "a client-supplied form".
 
 ## Seeding the tree
 
-When the plan is of a kind the planning file lists under `## Plans` (for example a delivery or a milestone), seed the
-design tree from that subsection's branches, in the order given: each branch depends on the ones before it. Read the documents each branch
-names before you recommend an answer for it, and look up facts as above. Link those documents; do not restate their
-rules.
+When the planning file's `## Plans` section has a subsection for the kind, seed the design tree from its branches, in
+the order given. Otherwise seed it from the kind file's default tree. For another plan with no subsection, build the
+tree from the plan: its outcome and who it is for first, then scope and exclusions, dependencies, risk, and
+verification. Each branch depends on the ones before it. Read
+the documents a branch names before you recommend an answer for it. Link those documents; do not restate their rules.
 
-Whatever the kind of plan, when it includes verification, take these two decisions in order, after the evidence for
-each claim is agreed:
+When the plan includes verification, take these two decisions in order, after the evidence for each claim is agreed:
 
 1. **What shows each claim**: the seams or checks that will show the outcome, as the planning file's verification
    branch describes. Follow the `plan-verification` skill.
@@ -84,15 +105,28 @@ each claim is agreed:
    consumer that depends on the claim continuing. Tooling used only as part of CI infrastructure gets one-off evidence,
    never durable tests. The `plan-verification` skill holds the rule.
 
-When grilling shows that the plan needs new or changed behaviour that no accepted requirement covers, and the
-repository keeps requirements, say so: the next step is a requirement first (`write-requirement`, when the
-`formal-specs` plugin is installed), and the plan waits for it to merge. This does not apply when the plan is that
-requirement itself, as when `write-requirement` runs this skill to draft it.
+## Sorting and parking
 
-When the plan's kind is not in the planning file, build the tree from the plan: its outcome and who it is for first,
-then scope and exclusions, dependencies, risk, and verification as above.
+Sort each decision that comes up by who would notice it break, with the boundary test in
+`formal-specs:requirement-writing`. A decision that test gives to engineering guidance, which only developers rely on
+in code, belongs to a delivery or to the repository's engineering guidance. Without `formal-specs`, sort by the owners
+the planning file's `## Decisions` section names.
+
+A decision the kind file says the kind never decides is **parked**. Record it in the parked list with its owner (a
+kind, or engineering guidance) and the question as the person would be asked it. Write nothing from a parked decision
+and plan nothing around a guessed answer. Go on with the branches that do not depend on it, and say which branches
+wait. A repository keeps specs when its planning file has a `## Specs` section.
 
 ## Ending
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed.
-Do not act on the plan until the person confirms that you have reached a shared understanding.
+The session is done when the frontier is empty: every branch visited or waiting on a parked decision, nothing left
+silently assumed. Do not act on the plan until the person confirms that you have reached a shared understanding.
+
+Then end with:
+
+1. **The next step for the kind**: as the planning file's `## After grilling` section names it, or else the kind file's
+   default. When a workflow skill ran this one, its next step is that workflow's. When there is no next step, or it
+   names a skill that is not installed, summarise what was settled instead. When a parked decision blocks a
+   branch, the owner's session comes first, and this plan resumes once it is accepted.
+2. **The parked list, grouped by owner**, each entry with its question and the branches it blocks, so the person can
+   start the next grill from it. Write "Parked: none" when it is empty.

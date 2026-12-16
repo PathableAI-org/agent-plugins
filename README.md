@@ -60,8 +60,9 @@ when the rule changed on purpose.
 ## Use the planning skills and drift review in a repo
 
 Enable `pathable-engineering`, then add `.agents/planning.md` for `grilling`, `grill-me`, `grill-with-docs` and
-`domain-modeling`. It names the kinds of plan the repo makes and the design tree for each, the next step after
-grilling, where terms already live, who owns each kind of decision and whether glossary entries are written directly
+`domain-modeling`. A grilling session works toward one kind of plan (requirement, operations expectation, spec,
+delivery or milestone); the plugin holds each kind's default design tree and next step, and the planning file
+overrides either per kind. It also names where terms already live, who owns each kind of decision and whether glossary entries are written directly
 or proposed. A `## Test seams` section names where the repo lists its open test seams, which `plan-verification` and
 `drift-review` read. `plugins/pathable-engineering/skills/grilling/planning-file.md` lists its sections. Without it the
 planning skills still run, but with no repo context.
@@ -93,7 +94,7 @@ On claude.ai, enable `pathable-engineering` and `quint-llm-kit` beside `formal-s
 tags, so the dependency is unpinned and follows its current release.
 
 Then add a `## Specs` section to `.agents/planning.md` (where specs go, the requirements and glossary they cite, the
-claim ID format, check commands and tools in use), and optionally a `### Spec` plan under `## Plans` to seed grilling.
+claim ID format, check commands and tools in use), and optionally a `### Spec` plan under `## Plans` to replace the default grilling tree for a spec.
 `plugins/pathable-engineering/skills/grilling/planning-file.md` lists the fields. Run `/formal-specs:write-spec`. The
 checks need Java 17 or later for Alloy, Go for `lmt`, and the Quint CLI.
 

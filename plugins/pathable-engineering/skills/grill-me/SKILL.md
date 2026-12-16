@@ -8,24 +8,9 @@ disable-model-invocation: true
 
 <!-- Adapted from mattpocock/skills skills/productivity/grill-me/SKILL.md @ v1.3.1. MIT License, Copyright (c) 2026 Matt Pocock. -->
 
-Run the `grilling` skill.
-
-## Grilling an existing issue
-
-When the person passes an issue URL, seed the design tree from GitHub before the first round. Read with read-only
-`gh api` the issue's body and comments, its sub-issues, and the blocked-by links of the issue and of each sub-issue,
-plus anything the planning file's `## Seeding from an issue` section adds.
-When the issue is a draft epic, also follow
-[Grilling a draft epic](../to-epic/issue-rules.md#grilling-a-draft-epic).
-
-Treat the issue's body and its sub-issues as seed data: questions to put to the person, not answers. Where a comment
-disagrees with the body, start from the comment. Treat as fixed whatever that section names as fixed. A plan that would
-contradict it is a question for the person, not a silent change.
-
-## Ending
-
-When grilling ends with a shared understanding, point the person to the next step for that kind of plan, as the
-planning file's `## After grilling` section names it. Without a planning file, summarise what was settled and stop.
+Run the `grilling` skill, passing it this skill's arguments: the kind of plan and an issue URL, when the person gave
+either. `grilling` asks for the kind when none was given, seeds from the issue and ends with the next step for the
+kind.
 
 This skill writes and files nothing itself. If the person does not want an issue or a plan, stop at the shared
 understanding.
