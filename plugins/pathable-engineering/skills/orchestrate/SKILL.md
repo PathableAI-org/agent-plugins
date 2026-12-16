@@ -9,7 +9,8 @@ argument-hint: <task file path | issue number or URL | "prose goal">
 You are the **lead**. You decide; subagents build, check, review and observe. This skill owns the loop. The
 repository owns everything specific to it, through its **profile** at `.agents/orchestration.yml`.
 
-Read the profile first, then only the entries in [profile.md](profile.md) for the keys it sets. If the repository has no
+Read the profile first, then only the entries in [profile.md](profile.md) for the keys it sets and for each required
+key or default it leaves unset. If the repository has no
 profile, stop and tell the person: this skill does not guess a repository's checks, reviewers or merge policy. Where
 the profile names a repository document, that document wins for its topic. Where this skill and the profile disagree,
 the profile wins only for the keys [profile.md](profile.md) lets it set.
@@ -47,8 +48,8 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
   plan ([the planning skills' Plan approval](../to-epic/issue-rules.md#plan-approval)) adds or removes the profile's
   `plan-approval.marker` label or writes an issue's `Plan approval:` line. No lead, role or coordinating session
   adds, removes or edits either. [Plan approval](plan-approval.md) says what they allow.
-- **Reread after compaction.** After context compaction, read again the reference file for the step you are on, the
-  one that step links, before you act on it. Its rules are not kept through compaction.
+- **Reread after compaction.** After context compaction, read again each reference file the step you are on links,
+  before you act on it. Its rules are not kept through compaction.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
 
 ## Roles
@@ -63,7 +64,7 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
 | Repository reviewers | When selected | Static or observer | As the profile's `reviewers` names them |
 
 Each core role's rules live in its role skill, such as `role-checker`, plus `role-common`, which every role agent
-preloads. A repository extends a role only through its profile's `roles` entry
+preloads. A repository extends a role through its profile's `roles` entry
 ([profile.md](profile.md#extending-a-core-role)); the role still takes the same request fields, plus any the profile
 adds, and replies in the same format. No profile removes the code reviewer, the scope reviewer or the check pass.
 
@@ -107,8 +108,8 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
 3. **Static review.** Start the code reviewer, the scope reviewer and every selected static reviewer, in parallel,
    each with only its [request fields](review.md#requests).
 4. **Observe.** Start the verifier and every selected observer only in the first round in which every static review
-   leaves no blocking finding open once step 5 has answered it. Observers run on the head step 5 leaves. Pass the
-   verifier the [check report](review.md#requests) for that head. Only the verifier may still run after the push.
+   leaves no blocking finding open once step 5 has answered it. Observers run on the head step 5 leaves. Only the
+   verifier may still run after the push.
 5. **Answer.** Read every reply and answer every finding. Put accepted fixes in one batch, through step 1, and take
    each back to review as [Answering findings](review.md#answering-findings) says. Repeat steps 2 to 5 until
    [the loop is clean](review.md#clean-loop).
@@ -168,8 +169,7 @@ Stop, too, when:
 ### Decided without asking
 
 You make every other choice yourself. Record each under `Decided without asking` in the pull request's
-[Evidence section](pull-request.md#evidence-section), with its category, your reason and how to reverse it. The
-approver reads them once, in the [merge approval](merging.md#approval), which says what happens to one it reverses.
+[Evidence section](pull-request.md#evidence-section), with its category, your reason and how to reverse it.
 The categories are:
 
 - `test-move`: a test moved, its paths changed, or made stricter;
@@ -183,4 +183,5 @@ The categories are:
 ### Question log
 
 Log every stop on the Evidence section's `Stops for the person` line, with its category and whether the person's
-answer changed what shipped.
+answer changed what shipped. Only a change to this skill, made through a task the person confirms, moves a stop or
+a category between asking and deciding, either way; a lead never moves one on its own.
