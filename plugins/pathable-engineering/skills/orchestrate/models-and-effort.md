@@ -16,11 +16,11 @@ frontmatter. A profile may override a row with `models`; a repository agent that
 | Code, scope and repository static reviewers | `opus` | `high` | No |
 | Verifier and repository observers | `opus` | `medium` | When a run did too little, once, to `high` |
 | Lookups | `haiku`, or `sonnet` when the lookup needs judgment | `low` | No |
-| Spec session started by a milestone ([parallel delivery](parallel-delivery.md)) | `sonnet` | `medium` | No |
+| Epic session started by a milestone ([parallel delivery](parallel-delivery.md)) | `sonnet` | `medium` | No |
 | Milestone review | `opus` | `high` | No |
-| Spec-milestone session ([`spec-milestone`](../spec-milestone/SKILL.md)) | `sonnet` | `medium` | No; a person sets it |
-| Draft session started by `spec-milestone` | `opus` | `high` | No |
-| Milestone spec review | `opus` | `high` | No |
+| Epic-milestone session ([`epic-milestone`](../epic-milestone/SKILL.md)) | `sonnet` | `medium` | No; a person sets it |
+| Draft session started by `epic-milestone` | `opus` | `high` | No |
+| Milestone epic review | `opus` | `high` | No |
 
 Set effort explicitly. A person starts the lead session at its row, for example
 `claude --model claude-opus-5-5 --effort medium`.

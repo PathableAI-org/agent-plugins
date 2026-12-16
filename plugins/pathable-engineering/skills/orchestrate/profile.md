@@ -37,7 +37,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `plan-approval.person-only` | No | With `plan-approved`: extra [person-only classes](merging.md#person-only-classes), each one line, added to the defaults |
 | `merge-route` | No | `queue` (the default branch requires GitHub's merge queue; each lead enqueues its own) or `direct` (a merge pinned to the head SHA). Default `direct`. See [merging.md](merging.md#routes) |
 | `parallel.hot-spots` | No | Paths or globs that two issues delivered at once must not both change. See [parallel-delivery.md](parallel-delivery.md#when-to-parallelise) |
-| `parallel.audit-checks` | No | Commands a spec audit or milestone review runs on the default branch |
+| `parallel.audit-checks` | No | Commands an epic audit or milestone review runs on the default branch |
 | `size-limit` | Yes | When to stop and propose a split, such as `20 counted files` |
 | `stop-points` | No | Extra stop points, each one line, with a document link where it has one |
 | `evidence-extras` | No | Extra lines the Evidence section carries |
