@@ -1,14 +1,14 @@
 ---
-name: to-spec
-description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft spec, into one spec issue, with no interview beyond agreeing the verification seams, whether their checks are durable and, where the repository uses it, plan approval. Use when a person asks to write up, file or publish a spec or delivery issue; to split a spec into child issues, use to-tickets.
+name: to-epic
+description: Turn the current conversation, often a grill-me session, or an existing issue such as a request or a draft epic, into one epic, with no interview beyond agreeing the verification seams, whether their checks are durable and, where the repository uses it, plan approval. Use when a person asks to write up, file or publish an epic or delivery issue; to split an epic into child issues, use to-tickets.
 disable-model-invocation: true
 ---
 
-# To spec
+# To epic
 
 <!-- Adapted from mattpocock/skills skills/engineering/to-spec/SKILL.md @ v1.3.1. MIT License, Copyright (c) 2026 Matt Pocock. -->
 
-Turn the current conversation, or an existing issue the person names, into one **spec**
+Turn the current conversation, or an existing issue the person names, into one **epic**
 ([issue rules](issue-rules.md#terms)). Do not interview the person; synthesise what was already discussed. The only
 questions you ask are about verification seams (step 2) and, in step 4, plan approval.
 
@@ -18,7 +18,7 @@ Follow [issue-rules.md](issue-rules.md) throughout, and read the planning file's
 
 Work from the conversation. If the person names an issue, fetch its body and comments with read-only `gh api`.
 
-If the issue is a **draft spec**, the grilling conversation is the source: its body was only seed, so carry nothing
+If the issue is a **draft epic**, the grilling conversation is the source: its body was only seed, so carry nothing
 over from the body that the conversation did not settle.
 
 Look facts up as [Looking facts up](issue-rules.md#looking-facts-up) says.
@@ -37,26 +37,26 @@ When the repository has [risk tiers](issue-rules.md#risk-tiers), recommend one w
 
 ## 4. Draft and publish
 
-Write the spec with the template below and its [additions](issue-rules.md#template-additions), and show the full draft
+Write the epic with the template below and its [additions](issue-rules.md#template-additions), and show the full draft
 in chat. Wait for the person's yes. Then ask about plan approval as [Plan approval](issue-rules.md#plan-approval)
-says; a yes marks the spec. Then, with the [commands](issue-rules.md#native-relationship-commands) and the
+says; a yes marks the epic. Then, with the [commands](issue-rules.md#native-relationship-commands) and the
 labels the `## Issues` section names:
 
-- **New spec**: create the issue.
-- **Existing issue**: replace its body with the spec. Keep the requester's original text verbatim in a
+- **New epic**: create the issue.
+- **Existing issue**: replace its body with the epic. Keep the requester's original text verbatim in a
   `<details><summary>Original request</summary>` block at the end of the new body.
-- **Draft spec**: edit the draft in place. Retitle it with a real outcome title, without the `draft:` prefix, replace
-  its whole body with the spec, and add the labels. Add no "Original request" block: an agent wrote the draft. Leave
+- **Draft epic**: edit the draft in place. Retitle it with a real outcome title, without the `draft:` prefix, replace
+  its whole body with the epic, and add the labels. Add no "Original request" block: an agent wrote the draft. Leave
   its sub-issues as they are; `to-tickets` reconciles them.
 
 Report the issue URL.
 
 ## 5. Say when one pull request is not enough
 
-If the spec clearly needs more than one pull request, or it has existing sub-issues, say so and suggest
+If the epic clearly needs more than one pull request, or it has existing sub-issues, say so and suggest
 `/pathable-engineering:to-tickets <issue URL>` as the next step. Do not break it down or change its sub-issues here.
 
-## Spec template
+## Epic template
 
 Carry every section over, in this order. Leave out Risk tier when the repository has no risk tiers.
 

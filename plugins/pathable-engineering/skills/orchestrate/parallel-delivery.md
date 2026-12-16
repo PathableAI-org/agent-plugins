@@ -1,13 +1,13 @@
 # Parallel delivery
 
-The `pathable-engineering:orchestrate-spec` and `pathable-engineering:orchestrate-milestone` skills deliver several
+The `pathable-engineering:orchestrate-epic` and `pathable-engineering:orchestrate-milestone` skills deliver several
 issues at once, each led in its own cloud session by this skill, within a session budget, `max-sessions=N`. Each of
 those skills owns its arguments, its order of work and the prompts it sends. This file owns the rules both follow, and
 the rules a lead follows when one of them coordinates it.
 
-A **coordinating session** is a spec or milestone session. It coordinates and relays: it never implements, reviews,
-merges or closes anything itself, except that a spec session closes its own spec after a clean audit, as
-`orchestrate-spec` says.
+A **coordinating session** is an epic or milestone session. It coordinates and relays: it never implements, reviews,
+merges or closes anything itself, except that an epic session closes its own epic after a clean audit, as
+`orchestrate-epic` says.
 
 ## Starting a session
 
@@ -18,7 +18,7 @@ Start every session with `create_session`, and pass:
   omitted, so a lead started without them runs on the coordinator's lighter model.
 - `source_url`: the repository URL, `https://github.com/<owner>/<repo>` of the issue. A session started without it
   has no checkout and blocks.
-- `title`: `Issue #<n>: <title>`, `Spec #<n>: <title>`, or the audit or review title the starting skill gives.
+- `title`: `Issue #<n>: <title>`, `Epic #<n>: <title>`, or the audit or review title the starting skill gives.
 
 Tell the person each session's title and ID when it starts.
 
@@ -34,7 +34,7 @@ coordinating session that receives that report tells the person and starts no mo
 - A coordinating session may **park** a lead so other work can go first, but only before its pull request is
   enqueued, never while it is in the queue. A parked lead ends its turn and leaves its branch as it is, and stops
   counting even when its pull request is open. Resuming it takes a free slot, like starting a new session.
-- A milestone frees a spec's slots by lowering the spec's budget, never by parking the spec session. A spec session
+- A milestone frees an epic's slots by lowering the epic's budget, never by parking the epic session. An epic session
   whose budget drops below its working leads parks the not-yet-enqueued leads furthest from merging until it is within
   the new budget, waits for enqueued ones to merge or be dropped when that is not enough, and reports the freed slots
   to the milestone.
@@ -55,7 +55,7 @@ apart only when the profile lists it under `parallel.hot-spots`.
 
 Otherwise they run one after the other. When it announces the order, the coordinating session states its grouping
 and the reason for each group. Two independent issues are not an ambiguous order to ask the person about; a
-dependency cycle or a blocker outside the spec or milestone that is not
+dependency cycle or a blocker outside the epic or milestone that is not
 [merged](#when-a-blocked-issue-may-start) is.
 
 ## When a blocked issue may start
@@ -64,9 +64,9 @@ An issue may start once every issue it is blocked by is **merged**:
 
 - a delivery issue is merged when GitHub shows its pull request merged
   (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`);
-- a spec is merged when every one of its children is merged, whether or not its audit has run or the spec is closed.
+- an epic is merged when every one of its children is merged, whether or not its audit has run or the epic is closed.
 
-A blocked issue never waits for a spec's audit, its closure, or a person's answer to that audit.
+A blocked issue never waits for an epic's audit, its closure, or a person's answer to that audit.
 
 ## Approving a lead's pull request
 
@@ -129,11 +129,11 @@ A lead judges and resolves trivial conflicts as
 Getting them to the person works the same in every run:
 
 - Every "merged" report names each trivial conflict resolved while merging the default branch, with its resolution,
-  or says there were none. A spec session's report that its work is done carries its leads'.
+  or says there were none. An epic session's report that its work is done carries its leads'.
 - The coordinating session that receives a report passes the conflicts and resolutions to the person in its next
   update, each pull request's once, even when a report repeats them. Nothing waits on an answer: each conflict was
   already resolved.
-- The spec session lists every trivial conflict its leads reported again when it relays the spec audit or comments
+- The epic session lists every trivial conflict its leads reported again when it relays the epic audit or comments
   its summary of a clean audit, and the milestone session lists every one reported in the milestone again when it
   relays the milestone review. The
   conflicts are not on the pull requests, so after context compaction read a lost report again from the reporting
@@ -144,9 +144,9 @@ Getting them to the person works the same in every run:
 A coordinating session archives the sessions it started (`archive_session`) once their work is done, and only in
 these cases:
 
-- A spec session archives a lead once it has confirmed on GitHub that the lead's pull request merged and its issue is
+- An epic session archives a lead once it has confirmed on GitHub that the lead's pull request merged and its issue is
   closed, and its audit session once it has read the audit report.
-- A milestone session archives a standalone issue session once that issue is closed, and a spec session once it has
+- A milestone session archives a standalone issue session once that issue is closed, and an epic session once it has
   reported its work done.
 
 It archives only the sessions it started itself, never their children. It never archives a parked session, a session

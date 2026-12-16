@@ -43,9 +43,9 @@ other task records `red on base: not applicable: no behaviour tests`.
 ## Scenarios
 
 `plugins/pathable-engineering/skills/orchestrate/scenarios.md` is the loop's regression set, and
-`plugins/pathable-engineering/skills/to-spec/scenarios.md` is the planning skills'. The selection runs the
-`scenario-reader` reviewer when the orchestrate skill, the `orchestrate-spec` or `orchestrate-milestone` skill, a role
-skill, a core agent, or the `to-spec`, `to-tickets` or `to-milestone` skill changes. Pass it as `scenarios` the
+`plugins/pathable-engineering/skills/to-epic/scenarios.md` is the planning skills'. The selection runs the
+`scenario-reader` reviewer when the orchestrate skill, the `orchestrate-epic` or `orchestrate-milestone` skill, a role
+skill, a core agent, or the `to-epic`, `to-tickets` or `to-milestone` skill changes. Pass it as `scenarios` the
 path of every `scenarios.md` under `plugins/`, and the task file. A mismatch it reports is blocking; fix the rule
 text, or, when the task changes that rule on purpose, the expected answer.
 

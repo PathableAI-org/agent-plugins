@@ -1,24 +1,25 @@
 # Issue rules
 
-The rules `to-spec`, `to-tickets`, `to-milestone` and `spec-milestone` share. Each skill links here rather than restate
+The rules `to-epic`, `to-tickets`, `to-milestone` and `epic-milestone` share. Each skill links here rather than restate
 them. The repository adds to them through the `## Issues` section of its planning file at `.agents/planning.md`
 ([planning-file.md](../grilling/planning-file.md)); where that section and this file disagree, the section wins for
 its field. Without the section, issues carry no labels and no risk tiers, and use the base templates.
 
 ## Terms
 
-- **Spec**: a GitHub issue that states one deliverable outcome, its scope and how it is verified, written from the
-  spec template by `to-spec`. An issue is a spec when it has no parent, its title does not start with `draft:`, and its
-  body has the template's `## Outcome` and `## Verification` headings. A spec that fits one pull request has no child
-  issues and is itself the issue the `orchestrate` skill runs. A larger one is split into child issues by `to-tickets`.
-- **Child issue**: a sub-issue of a spec that delivers exactly one pull request, ordered against its siblings by native
+- **Epic**: a GitHub issue that states one deliverable outcome, its scope and how it is verified, written from the
+  epic template by `to-epic`. An issue is an epic when it has no parent, its title does not start with `draft:`, and its
+  body has the template's `## Outcome` and `## Verification` headings. An epic that fits one pull request is still an
+  epic: it has no child issues and is itself the issue the `orchestrate` skill runs. A larger one is split into child
+  issues by `to-tickets`.
+- **Child issue**: a sub-issue of an epic that delivers exactly one pull request, ordered against its siblings by native
   blocked-by links. Not "ticket" or "slice" in prose.
-- **Draft spec**: an issue with no parent whose title starts with `draft:`, filed by `to-milestone`. Its body only seeds a grilling session, and its
+- **Draft epic**: an issue with no parent whose title starts with `draft:`, filed by `to-milestone`. Its body only seeds a grilling session, and its
   sub-issues are earlier thinking, not decisions. Comments on a draft outrank its body. No delivery runs on a draft. It
-  stops being a draft when `to-spec` retitles it.
+  stops being a draft when `to-epic` retitles it.
 - **Milestone**: a GitHub milestone used as a planned release. Its description holds its settled goal, outcomes,
   guarantees and boundaries. Agents act on a milestone only when a person asks.
-- **Seam**: a place where a spec's outcome is observed, through one of the repository's evidence channels.
+- **Seam**: a place where an epic's outcome is observed, through one of the repository's evidence channels.
 
 ## Writing issues
 
@@ -45,7 +46,7 @@ section name, and use their vocabulary.
 
 ## Risk tiers
 
-When the `## Issues` section names a risk-tier document, every spec, child issue and draft carries a risk tier:
+When the `## Issues` section names a risk-tier document, every epic, child issue and draft carries a risk tier:
 recommend one with every trigger that matched, and the higher tier when it is unclear whether a trigger matches. The
 maintainer sets the tier, and only the maintainer lowers it, with the reason recorded in the issue. With no risk-tier
 document, leave out every Risk tier section and the tier lines below.
@@ -58,13 +59,13 @@ orchestration profile's `docs.evidence-channels`. Whether a seam's check is dura
 
 ## Template additions
 
-The `## Issues` section may add sections to the spec, child issue, milestone description and draft templates. Each
+The `## Issues` section may add sections to the epic, child issue, milestone description and draft templates. Each
 addition names its template, its heading, the heading it follows, and its guidance comment. Insert it there, with its
 comment, and treat it like the template's own sections.
 
 ## Plan approval
 
-The planning skills that ask the person to approve a plan are `to-spec`, `to-tickets` and `to-milestone`. They alone
+The planning skills that ask the person to approve a plan are `to-epic`, `to-tickets` and `to-milestone`. They alone
 add or remove the plan-approval marker, as the `orchestrate` skill's
 [Rules every loop keeps](../orchestrate/SKILL.md#rules-every-loop-keeps) says.
 [Plan approval](../orchestrate/merging.md#plan-approval) says what the marker allows a lead to merge.
@@ -124,9 +125,9 @@ asks one of these skills to withdraw the pre-approval.
 
 Create issues in dependency order, blockers first, so every link can reference a real issue.
 
-## Grilling a draft spec
+## Grilling a draft epic
 
-When `grill-me` runs on a draft spec, also read the description of the draft's milestone and the specs in that
+When `grill-me` runs on a draft epic, also read the description of the draft's milestone and the epics in that
 milestone whose titles no longer start with `draft:`, leaving out any closed as not planned, and treat both as fixed. Before grilling ends, settle with the
-person the fate of each of the draft's existing sub-issues: **keep**, **move** to another spec, **close** as not
+person the fate of each of the draft's existing sub-issues: **keep**, **move** to another epic, **close** as not
 planned, or **split**. `to-tickets` applies those decisions.

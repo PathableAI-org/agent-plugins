@@ -71,7 +71,7 @@ a routine one takes routine self-merge, as [Approval](#approval) says.
 
 A pull request is **plan-approved** only when all six of these hold for its named head:
 
-1. **Marked plan.** The issue the pull request closes, or the spec issue it is a sub-issue of, carries the
+1. **Marked plan.** The issue the pull request closes, or the epic it is a sub-issue of, carries the
    `plan-approval.marker` label, and that issue's body has a `Plan approval:` line naming the person who approved
    the plan, the date and the session where they approved it.
 2. **Not person-only.** No [person-only class](#person-only-classes) covers the pull request.

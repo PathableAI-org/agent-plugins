@@ -47,7 +47,7 @@ before anything is built.
   argument of the command. Permission hooks and ask rules read the whole command text, so prose that names a guarded
   command can stop the whole command for a person.
 - **The plan-approval marker is the planning skills' alone.** Only a planning skill that asks the person to approve a
-  plan, as [the planning skills' Plan approval](../to-spec/issue-rules.md#plan-approval) names them, adds or removes the
+  plan, as [the planning skills' Plan approval](../to-epic/issue-rules.md#plan-approval) names them, adds or removes the
   profile's `plan-approval.marker` label or writes an issue's `Plan approval:` line. No lead,
   role or coordinating session adds, removes or edits either. [Plan approval](merging.md#plan-approval) says what they
   allow.
@@ -78,7 +78,7 @@ once more; if the marker is missing again, stop. A role played by an agent mappe
 is a legacy copy that may not preload the role skills: skip the marker check for it, and say in each round summary
 that it runs without the current core rules.
 
-Models and effort: [models-and-effort.md](models-and-effort.md). When a spec or milestone session started you, also
+Models and effort: [models-and-effort.md](models-and-effort.md). When an epic or milestone session started you, also
 follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-session). When a `gh pr` or `gh issue`
 command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-sessions.md](cloud-sessions.md).
 
