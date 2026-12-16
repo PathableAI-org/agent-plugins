@@ -18,7 +18,7 @@ skill before writing it. If you see v3 shapes (`Context.Tag`, `Effect.Service`, 
 tests (`effect-testing`).
 
 `patterns.md` has a complete worked example of each section below. `review.md` is the checklist for reviewing Effect
-code, yours or someone else's.
+code.
 
 ## Writing effects
 
@@ -157,4 +157,4 @@ you do, start from its `ai-docs` example (see `effect-lookup`).
 
 Type-check against the installed version. If the project has the Effect language service, run its diagnostics too
 (`effect-language-service diagnostics --project tsconfig.json`, or the project's script for it): plain `tsc` does
-not report them. Fix findings; do not suppress them. Then walk `review.md`.
+not report them. Fix findings; do not suppress them.

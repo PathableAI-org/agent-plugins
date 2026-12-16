@@ -1,6 +1,6 @@
 ---
 name: role-code-reviewer
-description: Core rules for the code-reviewer role of the orchestrate loop. Preloaded by code-reviewer agents through their skills field, with role-common. Load it yourself only when you are running as the orchestrate code reviewer and these rules are not already in your context.
+description: Orchestrate code reviewer rules, preloaded by the code-reviewer agent; load only when playing it.
 user-invocable: false
 ---
 
