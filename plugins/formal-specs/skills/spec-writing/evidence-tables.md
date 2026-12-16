@@ -61,7 +61,7 @@ fun flow: Evidence -> Evidence { ~needs.gives }
 assert authBeforeTenant { TenantScoped not in Raw.^(flow - (Evidence -> Authenticated)) }
 check authBeforeTenant
 
--- PIPE-002
+-- PIPE-002. Design: a handler whose evidence no path produces is code no request reaches.
 assert handlersReachable { all h: Handler | h.accepts in Raw.^flow }
 check handlersReachable
 ```

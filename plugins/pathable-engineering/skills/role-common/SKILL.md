@@ -1,6 +1,6 @@
 ---
 name: role-common
-description: Rules every role of the orchestrate loop keeps (implementer, checker, reviewers, verifier). Preloaded by role agents through their skills field. Load it yourself only when you are running as an orchestrate role and these rules are not already in your context.
+description: Rules every orchestrate role keeps, preloaded by each role agent; load only when playing a role.
 user-invocable: false
 ---
 

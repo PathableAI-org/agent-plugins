@@ -109,6 +109,9 @@ Stop and ask the person when:
 - a claim needs to be added, dropped or given a different meaning;
 - a claim contradicts an accepted requirement or operations expectation. It changes first, or in the same pull
   request; a spec never merges in disagreement with either;
+- a design claim, or anything Limits or a rule calls a design choice, is one someone in the boundary test's first two
+  rows would have to be told about before it changed. Offer the two answers in
+  [design claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
 - a check fails and the fix is a design choice;
 - a reviewer finding would change a claim's meaning, a decision or a limit;
 - the spec goes over the size budget. Offer two options: move something to a follow-up issue, or split the pull

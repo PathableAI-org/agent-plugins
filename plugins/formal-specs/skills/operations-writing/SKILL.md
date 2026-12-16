@@ -20,16 +20,17 @@ retiring, confidentiality, verification plans and the human waiver. This skill h
 before writing anything. It names the root folder, the ID format, the areas in use, the template, the retired folder
 and any extra rules. Without that section, ask the person where expectations go before writing a file.
 
-## Who notices
+## Who must be told
 
-The boundary test in `formal-specs:requirement-writing` sorts a statement into a requirement, an operations
-expectation, a spec claim or engineering guidance by who notices when it breaks. A statement belongs here when only
-operators, on-call or the team shipping a change would notice it. These cases are specific to expectations:
+Sort each statement with [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) in
+`formal-specs:requirement-writing`, and apply it to each criterion by itself. A statement belongs here when only
+operators, on-call or the team shipping a change would have to be told before it changed. These cases are specific to
+expectations:
 
 - A duty that answers to an auditor stays a requirement, as that test says. An expectation may add how operators see
   that the duty is met, such as an alert when a backup fails.
-- A statement a user, API client or auditor would notice is a missing requirement: raise it with the person and write
-  it with `formal-specs:write-requirement`.
+- A statement a user, API client or auditor would have to be told about is a missing requirement: raise it with the
+  person and write it with `formal-specs:write-requirement`.
 - CI quality gates such as lint, tests and review protect the code, not a running system, and stay engineering
   guidance.
 
@@ -82,7 +83,11 @@ Evidence cites an expectation's ID the way it cites a requirement's, as `formal-
 
 ## Review checklist
 
-- [ ] An operator, on-call or a developer running the system notices a break; no user, API client or auditor does.
+- [ ] Only an operator, on-call or the team shipping a change would have to be told before it changed; no user, API
+      client or auditor would.
+- [ ] Each new or changed criterion passes
+      [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) by itself, and nothing cites a spec, as
+      the `requirement-writing` checklist says for criteria.
 - [ ] One coherent contract, in one area the planning file allows.
 - [ ] Every `serves` ID exists and is not retired; an empty `serves` list is a cross-cutting need.
 - [ ] Every criterion names the outcomes the operator tells apart, or the state they rely on, and a violation.

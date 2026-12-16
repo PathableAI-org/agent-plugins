@@ -1,6 +1,6 @@
 ---
 name: spec-reviewer
-description: Reviews one feature's spec read-only, with a clean context, against the spec-writing checklist - claims with two shapes or no violation named, claims that restate the design or contradict a cited requirement or operations expectation, served IDs that are missing or retired, words missing from the glossary, vacuous or bent models, claims no file holds, checks that cite no claim, history and implementation detail in the spec, and requirements the claims miss. Pass only the request fields; never describe the design or what you expect.
+description: Reviews one feature's spec read-only with a clean context against the spec-writing checklist; start it with only the request fields once the spec files are written or changed.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -34,6 +34,9 @@ Work through the `spec-writing` review checklist, then these, each with the file
 
 - **Claims:** two shapes in one sentence, no violation named, words not in the glossary or the evidence table,
   implementation nouns, a claim that restates the design ("outcome X exactly when <the table's rows>").
+- **Design claims:** a claim the checklist's design-claim item fails because someone would have to be told, such as
+  one that fixes a response an API client receives, goes under Questions for the person, not under Findings, with both
+  answers from `spec-writing`'s design claims. A design claim with no reason beside its check is blocking.
 - **Requirements:** a claim that contradicts a requirement or operations expectation it cites. Always blocking: the
   requirement or expectation changes first, or in the same pull request. A served ID that exists under neither the
   requirements root nor the operations root the planning file names, or that is retired, is blocking.

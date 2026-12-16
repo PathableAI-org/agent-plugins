@@ -91,8 +91,8 @@ Omitted by explicit maintainer decision.
 Reason: membership removal is not built yet; the plan will be written with the first delivery that touches it.
 ````
 
-Points to notice: criterion 3 of REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes an outsider would notice, so
-they belong here. How the design guarantees them (one atomic step, the order of removal and cancellation) belongs in the
-spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never supplies one. Neither requirement has a
+Points to notice: criterion 3 of REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes a member would have to be
+told about before they changed, so they belong here. How the design guarantees them (one atomic step, the order of
+removal and cancellation) belongs in the spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never supplies one. Neither requirement has a
 Sources section: no architecture decision record, regulation or further reading is needed to read them, and the
 decisions behind them stay in the pull requests that merged them.
