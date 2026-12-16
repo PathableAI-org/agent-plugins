@@ -25,17 +25,8 @@ engineering guidance. Ask: **who would have to be told before this changed?**
 | An operator, on-call or the team shipping a change | An operations expectation |
 | Nobody in the rows above | A design claim in a spec (`spec-writing`), or engineering guidance |
 
-| Statement | Who must be told | It is |
-| --- | --- | --- |
-| An unknown tenant's request is refused | Users and API clients | Requirement |
-| Protected data is recoverable from backups | An auditor | Requirement |
-| The session check runs in under 50 ms | Clients, if they were promised it; otherwise nobody | Requirement, or engineering guidance |
-| An operator tells an unknown tenant apart from a failed configuration load | Operators | Operations expectation |
-| The cache read and the session check are one atomic step | Nobody; it carries one of the above | Design claim in a spec |
-| Sessions are stored in Redis with a TTL | Nobody | Engineering guidance or code |
-
-A user or API client observes almost every detail, such as a status code, a field order or a timing. Observing a
-detail is not the test. A detail is a promise when changing it would break someone in the first two rows who is
+A user or API client observes almost every detail, such as a status code, a field order or a timing. Observing a detail
+is not the test. A detail is a promise when changing it would break someone in the table's first two rows who is
 entitled to rely on it, so they would have to be told first. "The team shipping a change" is in the second row; the
 third row is everyone else who works on the system.
 
@@ -52,6 +43,17 @@ third row is everyone else who works on the system.
 A duty that answers to an auditor or a regulator stays a requirement even when operators carry it out. A need that only
 operators, on-call or the team shipping a change would have to be told about is an operations expectation, never a
 requirement section: write it with `write-operations-expectation`.
+
+Examples:
+
+| Statement | Who must be told | It is |
+| --- | --- | --- |
+| An unknown tenant's request is refused | Users and API clients | Requirement |
+| Protected data is recoverable from backups | An auditor | Requirement |
+| The session check runs in under 50 ms | Clients, if they were promised it; otherwise nobody | Requirement, or engineering guidance |
+| An operator tells an unknown tenant apart from a failed configuration load | Operators | Operations expectation |
+| The cache read and the session check are one atomic step | Nobody; it carries one of the above | Design claim in a spec |
+| Sessions are stored in Redis with a TTL | Nobody | Engineering guidance or code |
 
 ## Authority
 
