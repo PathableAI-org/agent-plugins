@@ -32,7 +32,7 @@ before anything is built.
   pull request's [Evidence section](pull-request.md#evidence-section).
 - **No polling.** Run long commands and subagents in the background and end your turn. While waiting on CI or a person,
   schedule at most one check-in about two hours out, never a loop. The one exception is a pull request in the merge
-  queue, which [merging.md](merging.md#routes) follows with one 30-minute check-in at a time. A reminder about uncommitted work while a subagent
+  queue, which [merge-queue.md](merge-queue.md) follows with one 30-minute check-in at a time. A reminder about uncommitted work while a subagent
   runs is no reason to commit early.
 - **Unrelated defects** become their own issues, filed as the repository says. Name each in your round summary. Never
   add one to the pull request's scope.
@@ -49,7 +49,7 @@ before anything is built.
 - **The plan-approval marker is the planning skills' alone.** Only a planning skill that asks the person to approve a
   plan, as [the planning skills' Plan approval](../to-epic/issue-rules.md#plan-approval) names them, adds or removes the
   profile's `plan-approval.marker` label or writes an issue's `Plan approval:` line. No lead,
-  role or coordinating session adds, removes or edits either. [Plan approval](merging.md#plan-approval) says what they
+  role or coordinating session adds, removes or edits either. [Plan approval](plan-approval.md) says what they
   allow.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
 
@@ -96,7 +96,7 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
    asking` as `drafted-claims`. Stop once for the person's confirmation only when you add an outcome, scope or
    acceptance criterion the issue or task file does not state, or the argument is prose with no issue or task file.
    When the task reverts a pull request, read
-   [Reverting a plan-approved pull request](merging.md#reverting-a-plan-approved-pull-request) before you build.
+   [Reverting a plan-approved pull request](plan-approval.md#reverting-a-plan-approved-pull-request) before you build.
 2. **Size.** If the task is larger than the profile's `size-limit`, stop and propose a split.
 3. **Branch.** Resume an existing pull request or branch for the task, or branch from the current default branch as
    `docs.git-workflow` says.
@@ -135,7 +135,7 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
    an older head finishes first; then start it on the new head with that reply as `previous` and its head as `since`.
    Bring the Evidence section's claims and `Verified SHA` current each time it reports.
 8. **Merge or hand off.** Once the pull request is [ready](merging.md#ready) apart from approval, get the approval
-   the profile's `merge` requires, including the [plan approval](merging.md#plan-approval) decision for a pull request
+   the profile's `merge` requires, including the [plan approval](plan-approval.md) decision for a pull request
    `merge: plan-approved` sends to it. Then merge or enqueue by its `merge-route`, as [merging.md](merging.md) says,
    including when to merge the default branch back in. Never enable auto-merge, never merge with failing or pending CI
    and never merge a release pull request.

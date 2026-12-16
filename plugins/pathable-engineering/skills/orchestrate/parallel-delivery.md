@@ -82,8 +82,8 @@ classes as routine:
 3. Reply `approved <head SHA>`, or say which item fails.
 
 For any other pull request under `merge: plan-approved`, it reads `plan-approval.mode` from the profile on the latest
-`origin/<default branch>` for each request, as [Modes](merging.md#modes) says, never from its earlier read. When the
-mode is `on`, it approves its own leads' pull requests by the six items of [Plan approval](merging.md#the-six-items)
+`origin/<default branch>` for each request, as [Modes](plan-approval.md#modes) says, never from its earlier read. When the
+mode is `on`, it approves its own leads' pull requests by the six items of [Plan approval](plan-approval.md#the-six-items)
 instead, read on GitHub for the named head, and replies `approved <head SHA>` or names the first item that fails. In
 `shadow` or `off` mode it approves none of those: it replies `mode is <mode>`, the lead records the `Plan approval:` line as
 that mode says, and the person approves.
@@ -116,8 +116,9 @@ When a coordinating session started you, lead the issue with this skill as usual
    SHA, its tier or class, that every local review round is clean with no escalation open, that every verifier claim
    is established on that head when the verifier is selected, and the `Decided without asking` entries. End your
    turn while you wait.
-3. Merge or enqueue it, and follow it until it merges or is dropped, as [merging.md](merging.md#routes) says. Merge
-   the default branch in only as [Keeping up to date](merging.md#keeping-up-to-date) says.
+3. Merge or enqueue it, and follow it until it merges or is dropped, as [merging.md](merging.md#routes) and, under
+   `merge-route: queue`, [merge-queue.md](merge-queue.md) say. Merge the default branch in only as
+   [Keeping up to date](merging.md#keeping-up-to-date) says.
 4. Report "merged" to the session that started you, with the pull request URL, a one-line summary and each trivial
    conflict you resolved with its resolution, or none. Report "dropped from the queue and not recoverable", with the
    reason, to the same session.

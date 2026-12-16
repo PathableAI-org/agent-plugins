@@ -68,7 +68,7 @@ comment, and treat it like the template's own sections.
 The planning skills that ask the person to approve a plan are `to-epic`, `to-tickets` and `to-milestone`. They alone
 add or remove the plan-approval marker, as the `orchestrate` skill's
 [Rules every loop keeps](../orchestrate/SKILL.md#rules-every-loop-keeps) says.
-[Plan approval](../orchestrate/merging.md#plan-approval) says what the marker allows a lead to merge.
+[Plan approval](../orchestrate/plan-approval.md) says what the marker allows a lead to merge.
 
 Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask the question below only when its
 `merge` is `plan-approved` and its `plan-approval.mode` is not `off`. The marker is the profile's
@@ -82,7 +82,7 @@ Read the repository's orchestration profile at `.agents/orchestration.yml`. Ask 
    always asks again, because the plan the person approved has changed: a yes writes a new line at the end of the new
    body, and a no removes the label and leaves the line out of the new body.
 3. **Recommend.** Recommend no when any piece of the work falls in a
-   [person-only class](../orchestrate/merging.md#person-only-classes), including the classes the profile's
+   [person-only class](../orchestrate/plan-approval.md#person-only-classes), including the classes the profile's
    `plan-approval.person-only` adds and the classes its `merge-rules` document names as person-only; name the piece and its class. Otherwise recommend
    yes.
 4. **Yes.** Add the marker label to each issue the skill says, and end its body with this line, after any
