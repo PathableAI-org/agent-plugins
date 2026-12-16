@@ -22,7 +22,7 @@ and the template.
 - **Step 2, Grill.** When the planning file has an `### Operations expectation` plan under `## Plans`, seed the design
   tree from it; otherwise seed it with: who runs the system and what they rely on, what they must tell apart, what a
   deploy or a rollback must preserve, which requirements this serves, and where the obligation comes from. A need a
-  user, API client or auditor would notice is a requirement: stop and offer `formal-specs:write-requirement` for it.
+  user, API client or auditor would have to be told about is a requirement: stop and offer `formal-specs:write-requirement` for it.
 - **Step 3, Draft.** Draft with `operations-writing` and the repository's template.
 - **Step 7, Review.** Start the `formal-specs:operations-reviewer` agent with only the request below.
 

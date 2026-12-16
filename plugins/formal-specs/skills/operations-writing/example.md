@@ -95,6 +95,6 @@ not prove production has the same capacity.
 
 Points to notice: no criterion names a span, a metric or a dashboard, and the rollback time is a named term with its
 value under Limits. Criterion 3 of OPS-001 limits this diagnosis only; a rule that no signal carries member data would
-be a requirement. So would "bookings made after a release survive a rollback", since a member notices a lost booking;
+be a requirement. So would "bookings made after a release survive a rollback", since a member would have to be told before bookings could be lost;
 OPS-002 would then serve it. The operator need for member removals in REQ-BOOK-001 would be a third expectation, in
 its own file.

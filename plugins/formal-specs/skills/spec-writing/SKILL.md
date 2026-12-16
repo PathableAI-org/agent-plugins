@@ -39,18 +39,17 @@ Each feature has a folder with a `README.md` (scope, actors, the claim map and l
 own. Things many features rely on, such as the core domain, the request pipeline and shared components, are written
 once as shared models and opened or imported, never copied. The claim map is the index: it links each claim to the
 requirement or operations expectation it serves and the file that holds it. The spec cites requirements and
-operations expectations; neither links to the spec, unless the planning file says otherwise. Cite requirements in the
+operations expectations; neither cites the spec, as the boundary test's one-way reference rule says. Cite requirements in the
 ID format the planning file's `## Requirements` section names, or as `## Specs` says when there is no such section, and
 operations expectations in the format its `## Operations` section names. Cite only what is merged to the default
 branch.
 
-A claim that a user, API client or auditor would notice being broken is a requirement, not only a spec claim. When a
-spec claim turns out to be one, and no accepted requirement states it, raise it with the person as a missing
-requirement (`write-requirement`). A claim that an operator, on-call or
-the team shipping a change would notice being broken is an operations expectation in the same way: with no accepted
-expectation behind it, raise it as a missing expectation (`write-operations-expectation`). A claim that contradicts an accepted requirement or operations expectation is a stop point: the
-requirement or expectation changes first, or in the same pull request. A spec never merges in disagreement with
-either.
+Sort each claim with [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) in `requirement-writing`.
+A claim the test sends to a requirement or operations expectation, with none accepted behind it, is a missing one:
+raise it with the person (`write-requirement`, `write-operations-expectation`). A design claim gives its reason, and
+the person decides each visible one ([design claims](claims.md#design-claims)). A claim that contradicts an accepted
+requirement or operations expectation is a stop point: the requirement or expectation changes first, or in the same
+pull request. A spec never merges in disagreement with either.
 
 [layout.md](layout.md) has the layout for a project of any size and the paths the tools need. [example.md](example.md)
 is a complete small spec, one feature folder and the shared pipeline, to copy from.
@@ -175,6 +174,9 @@ and each file uses one tool. Files link to each other by claim ID.
 - [ ] Every claim is one sentence with one shape, uses glossary words only and says what a violation looks like.
 - [ ] Every claim states intent and could fail if the design were wrong; none contradicts a requirement or operations
       expectation it cites.
+- [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
+      Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody outside
+      the team to tell, or is marked `design, visible` with a reason that says why it is not promised.
 - [ ] Every claim in the map is held by a file, and every fact, assertion, invariant and property cites a claim.
 - [ ] Each claim's sentence is written only in the claim map; other files cite its ID.
 - [ ] Every domain noun in a claim is in the glossary, or is a stage, evidence or handler name the evidence table

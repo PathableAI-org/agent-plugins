@@ -1,6 +1,6 @@
 ---
 name: operations-reviewer
-description: Reviews new or changed operations expectations read-only, with a clean context - who notices a break, served requirements that are missing or retired, criteria that name signals or embed numbers, regulatory duties written as expectations, needs that are missing requirements, and the shared requirement checks (IDs, verification plans, lifecycle) and its own sources rule. Pass only the request fields (files, root, base); never describe the change or what you expect.
+description: Reviews new or changed operations expectations read-only with a clean context; start it with only the request fields (files, root, base) once expectation files are drafted or changed.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -29,8 +29,12 @@ Work through the `operations-writing` review checklist for each file, and the `r
 for IDs, verification plans and status fields. Check Sources against the `operations-writing` format's Sources
 section, not the requirement rule. Then:
 
-- **Who notices:** a statement a user, API client or auditor would notice is a missing requirement. Report it as a
-  finding, and put writing the requirement to the person under Questions.
+- **Who must be told:** a statement a user, API client or auditor would have to be told about is a missing
+  requirement. Report it as a finding, and put writing the requirement to the person under Questions.
+- **Boundary:** a criterion the checklist's boundary-test item fails, because no one outside the team would have to be
+  told, or because it states a mechanism, goes under Questions for the person, not under Findings: name the criterion,
+  who would have to be told, and the outcome stated without the mechanism. A citation of a spec file, a claim ID or
+  spec work is a blocking finding.
 - **Serves:** every `serves` ID exists under the requirements root and is not retired. Name each expectation with no
   `serves` list as cross-cutting, which is not by itself a finding.
 - **Signals:** a criterion that names a span, attribute, log field, metric, dashboard or tool is a finding. So is an

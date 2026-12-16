@@ -16,22 +16,40 @@ the person where requirements go before writing a file.
 
 ## The boundary test
 
-Sort a statement by who notices when it breaks, and where. A statement belongs in a requirement when a user, API
-client or auditor would notice it being violated.
+This is the one copy of the test that sorts a statement between a requirement, an operations expectation, a spec and
+engineering guidance. Ask: **who would have to be told before this changed?**
 
-| Statement | Who notices a break | Belongs in |
+| Who must be told | It is |
+| --- | --- |
+| A user, API client or auditor | A requirement |
+| An operator, on-call or the team shipping a change | An operations expectation |
+| Nobody outside the team | A design claim in a spec (`spec-writing`), or engineering guidance |
+
+| Statement | Who must be told | It is |
 | --- | --- | --- |
-| An unknown tenant's request is refused | A user or API client | Requirement |
+| An unknown tenant's request is refused | Users and API clients | Requirement |
 | Protected data is recoverable from backups | An auditor | Requirement |
-| The session check runs in under 50 ms | A user or client, if one relies on it; otherwise developers | Requirement, or engineering guidance |
-| An operator tells an unknown tenant apart from a failed configuration load | An operator | Operations expectation |
-| The cache read and the session check are one atomic step | Nobody directly; it carries one of the above | Spec (a design claim; `spec-writing` in `formal-specs`) |
-| Sessions are stored in Redis with a TTL | Developers, in code | Engineering guidance or code |
+| The session check runs in under 50 ms | Clients, if one relies on it; otherwise nobody | Requirement, or engineering guidance |
+| An operator tells an unknown tenant apart from a failed configuration load | Operators | Operations expectation |
+| The cache read and the session check are one atomic step | Nobody; it carries one of the above | Design claim in a spec |
+| Sessions are stored in Redis with a TTL | Nobody | Engineering guidance or code |
 
-A design claim that someone outside the team comes to rely on is a missing requirement: raise it with the person. A
-duty that answers to an auditor or a regulator stays a requirement even when operators carry it out. A need that only
-operators, on-call or the team shipping a change would notice is an operations expectation, never a requirement
-section: write it with `write-operations-expectation`.
+Someone outside the team observes almost every detail, such as a status code, a field order or a timing. Observing a
+detail is not the test. A detail is a promise when changing it would break someone outside the team who is entitled to
+rely on it, so they would have to be told first.
+
+- **Each statement passes by itself.** The test applies to each acceptance criterion and each spec claim, not only to
+  a file as a whole. A criterion that no user, API client or auditor would have to be told about is a design claim. A
+  criterion that states how an outcome is reached, where the outcome alone would do, holds a design claim inside it.
+- **A visible design claim is decided, not assumed.** A design claim that someone outside the team would have to be
+  told about is a missing requirement or operations expectation, until the person decides to promise it or to keep it
+  free to change (`spec-writing`'s [claims](../spec-writing/claims.md#design-claims) says how a spec records each).
+- **References run one way.** A spec cites the requirements and expectations it serves. A requirement or expectation
+  never cites a spec file, a claim ID or the spec work that led to it.
+
+A duty that answers to an auditor or a regulator stays a requirement even when operators carry it out. A need that only
+operators, on-call or the team shipping a change would have to be told about is an operations expectation, never a
+requirement section: write it with `write-operations-expectation`.
 
 ## Authority
 
@@ -100,7 +118,11 @@ skill covers writing and judging evidence that cites a requirement.
 
 ## Review checklist
 
-- [ ] Passes the boundary test; no design detail, implementation or test seam.
+- [ ] Each new or changed criterion names who would have to be told before it changed ([the boundary
+      test](#the-boundary-test)). A criterion with no one is a design claim; one that states how an outcome is reached,
+      where the outcome alone would do, holds a mechanism.
+- [ ] No design detail, implementation or test seam.
+- [ ] No spec file, claim ID or spec work is cited.
 - [ ] One coherent contract; any split is independently adoptable.
 - [ ] Consumer, conditions, and success and failure outcomes are stated; every criterion names a meaningful violation.
 - [ ] No criterion embeds a threshold value or an unnamed condition; each is a named term.
