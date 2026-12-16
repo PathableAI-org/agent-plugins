@@ -49,7 +49,7 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
   `plan-approval.marker` label or writes an issue's `Plan approval:` line. No lead, role or coordinating session
   adds, removes or edits either. [Plan approval](plan-approval.md) says what they allow.
 - **Reread after compaction.** After context compaction, read again each reference file the step you are on links,
-  before you act on it. Its rules are not kept through compaction.
+  before you act on it. Their rules are not kept through compaction.
 - Never set `CLAUDE_CODE_EFFORT_LEVEL` in your shell: it overrides every role's effort.
 
 ## Roles
@@ -68,7 +68,7 @@ preloads. A repository extends a role through its profile's `roles` entry
 ([profile.md](profile.md#extending-a-core-role)); the role still takes the same request fields, plus any the profile
 adds, and replies in the same format. No profile removes the code reviewer, the scope reviewer or the check pass.
 
-**Core marker.** Every core role's reply ends with `core: <role skill>`, such as `core: role-code-reviewer`. When a
+**Core marker.** Every core role's reply ends with `core: <role skill>`. When a
 reply lacks it, or names another role's skill, the core rules were not loaded: do not use the reply. Start that role
 once more; if the marker is missing again, stop. The deprecated `agents` key's entry in [profile.md](profile.md) says
 how a role mapped through it is treated.
@@ -107,9 +107,9 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
    summary. Run every `prepare` command the selected reviewers declare.
 3. **Static review.** Start the code reviewer, the scope reviewer and every selected static reviewer, in parallel,
    each with only its [request fields](review.md#requests).
-4. **Observe.** Start the verifier and every selected observer only in the first round in which every static review
-   leaves no blocking finding open once step 5 has answered it. Observers run on the head step 5 leaves. Only the
-   verifier may still run after the push.
+4. **Observe.** Start the verifier and each selected observer, with its [request fields](review.md#requests), only in
+   the first round in which no static review leaves a blocking finding open once step 5 has answered it. Observers run
+   on the head step 5 leaves.
 5. **Answer.** Read every reply and answer every finding. Put accepted fixes in one batch, through step 1, and take
    each back to review as [Answering findings](review.md#answering-findings) says. Repeat steps 2 to 5 until
    [the loop is clean](review.md#clean-loop).
