@@ -1,6 +1,6 @@
 ---
 name: requirements-reviewer
-description: Reviews new or changed durable requirements read-only, with a clean context - contract clarity, failure outcomes, the boundary test, operator needs stated in a requirement, sources (optional, links only) and confidentiality, rules stated only in Sources, duplicates, conflicts and dependencies, verification plans, IDs and lifecycle, and evidence the change may invalidate. Pass only the request fields (files, root, base); never describe the change or what you expect.
+description: Reviews new or changed durable requirements read-only with a clean context; start it with only the request fields (files, root, base) once requirement files are drafted or changed.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -39,7 +39,11 @@ Work through the `requirement-writing` review checklist for each file, then:
   to link its regulation. A Sources entry that is not a link a reader needs, such as decision history, is a finding. An
   obligation, condition or exception stated only in Sources, or only in a shared context document, is a blocking
   finding: name the rule and suggest the Description or the acceptance criterion that states it.
-- **Operator needs:** a statement only an operator, on-call or the team shipping a change would notice, in any section,
+- **Boundary:** a criterion the checklist's boundary-test item fails, because nobody in the test's first two rows
+  would have to be told, or because it states a mechanism, goes under Questions for the person, not under Findings:
+  name the criterion, who would have to be told, and the outcome stated without the mechanism. Only the person says
+  what is promised. A citation of a spec file, a claim ID or spec work is a blocking finding.
+- **Operator needs:** a statement only an operator, on-call or the team shipping a change would have to be told about, in any section,
   is a finding: it belongs in an operations expectation, not in the requirement.
 
 Missing implementation or evidence is not by itself a defect in a clear contract. Missing optional sections are not
