@@ -47,8 +47,8 @@ its command line.
            | [.number, .state, .sub_issues_summary.total, .title] | @tsv'
    ```
 
-   An issue with sub-issues (`sub_issues_summary.total` above 0) is a **epic**; one with none is a **standalone
-   issue**.
+   In this skill, an issue with sub-issues (`sub_issues_summary.total` above 0) is an **epic**; one with none,
+   including an epic that fits one pull request, is a **standalone issue**.
 
 3. For each open top-level issue and each of its open sub-issues
    (`gh api --paginate repos/<owner>/<repo>/issues/<n>/sub_issues`), read its blocked-by dependencies
