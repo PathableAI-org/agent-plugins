@@ -76,8 +76,8 @@ assert outsidersNeverCancel { all r: Requester - currentMembers, s: BookingState
 check outsidersNeverCancel
 
 -- BOOK-006: the two columns refuse the same requesters.
--- Design, visible: one refusal for every state keeps the table to one row per requester; not promised, so
--- the refusal may later name the state.
+-- Design, visible: a refused requester learns nothing about the booking's state; not promised, because no
+-- requirement says what a refused requester learns.
 assert refusalIgnoresState {
   all r: Requester | Cancel.outcome[r][Active] = Refused iff Cancel.outcome[r][AlreadyCancelled] = Refused
 }

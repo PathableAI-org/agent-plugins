@@ -39,7 +39,7 @@ Work through the `requirement-writing` review checklist for each file, then:
   to link its regulation. A Sources entry that is not a link a reader needs, such as decision history, is a finding. An
   obligation, condition or exception stated only in Sources, or only in a shared context document, is a blocking
   finding: name the rule and suggest the Description or the acceptance criterion that states it.
-- **Boundary:** a criterion the checklist's boundary-test item fails, because no one or only someone inside the team
+- **Boundary:** a criterion the checklist's boundary-test item fails, because nobody in the test's first two rows
   would have to be told, or because it states a mechanism, goes under Questions for the person, not under Findings:
   name the criterion, who would have to be told, and the outcome stated without the mechanism. Only the person says
   what is promised. A citation of a spec file, a claim ID or spec work is a blocking finding.

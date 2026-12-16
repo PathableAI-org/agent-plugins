@@ -31,10 +31,10 @@ section, not the requirement rule. Then:
 
 - **Who must be told:** a statement a user, API client or auditor would have to be told about is a missing
   requirement. Report it as a finding, and put writing the requirement to the person under Questions.
-- **Boundary:** a criterion the checklist's boundary-test item fails, because no one outside the team would have to be
-  told, or because it states a mechanism, goes under Questions for the person, not under Findings: name the criterion,
-  who would have to be told, and the outcome stated without the mechanism. A citation of a spec file, a claim ID or
-  spec work is a blocking finding.
+- **Boundary:** a criterion the checklist's boundary-test item fails, because nobody in the test's first two rows would
+  have to be told, or because it states a mechanism, goes under Questions for the person, not under Findings: name the
+  criterion, who would have to be told, and the outcome stated without the mechanism. A citation of a spec file, a claim
+  ID or spec work is a blocking finding.
 - **Serves:** every `serves` ID exists under the requirements root and is not retired. Name each expectation with no
   `serves` list as cross-cutting, which is not by itself a finding.
 - **Signals:** a criterion that names a span, attribute, log field, metric, dashboard or tool is a finding. So is an

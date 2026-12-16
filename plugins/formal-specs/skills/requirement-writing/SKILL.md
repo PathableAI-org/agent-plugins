@@ -23,25 +23,27 @@ engineering guidance. Ask: **who would have to be told before this changed?**
 | --- | --- |
 | A user, API client or auditor | A requirement |
 | An operator, on-call or the team shipping a change | An operations expectation |
-| Nobody outside the team | A design claim in a spec (`spec-writing`), or engineering guidance |
+| Nobody in the rows above | A design claim in a spec (`spec-writing`), or engineering guidance |
 
 | Statement | Who must be told | It is |
 | --- | --- | --- |
 | An unknown tenant's request is refused | Users and API clients | Requirement |
 | Protected data is recoverable from backups | An auditor | Requirement |
-| The session check runs in under 50 ms | Clients, if one relies on it; otherwise nobody | Requirement, or engineering guidance |
+| The session check runs in under 50 ms | Clients, if they were promised it; otherwise nobody | Requirement, or engineering guidance |
 | An operator tells an unknown tenant apart from a failed configuration load | Operators | Operations expectation |
 | The cache read and the session check are one atomic step | Nobody; it carries one of the above | Design claim in a spec |
 | Sessions are stored in Redis with a TTL | Nobody | Engineering guidance or code |
 
-Someone outside the team observes almost every detail, such as a status code, a field order or a timing. Observing a
-detail is not the test. A detail is a promise when changing it would break someone outside the team who is entitled to
-rely on it, so they would have to be told first.
+A user or API client observes almost every detail, such as a status code, a field order or a timing. Observing a
+detail is not the test. A detail is a promise when changing it would break someone in the first two rows who is
+entitled to rely on it, so they would have to be told first. "The team shipping a change" is in the second row; the
+third row is everyone else who works on the system.
 
-- **Each statement passes by itself.** The test applies to each acceptance criterion and each spec claim, not only to
-  a file as a whole. A criterion that no user, API client or auditor would have to be told about is a design claim. A
-  criterion that states how an outcome is reached, where the outcome alone would do, holds a design claim inside it.
-- **A visible design claim is decided, not assumed.** A design claim that someone outside the team would have to be
+- **Each statement passes by itself.** The test applies to each acceptance criterion and each spec claim, not only to a
+  file as a whole. A criterion that nobody in the first two rows would have to be told about is a design claim. A
+  criterion that states how an outcome is reached, where the outcome alone would do, states a mechanism, which is a
+  design claim.
+- **A visible design claim is decided, not assumed.** A design claim that someone in the first two rows would have to be
   told about is a missing requirement or operations expectation, until the person decides to promise it or to keep it
   free to change (`spec-writing`'s [claims](../spec-writing/claims.md#design-claims) says how a spec records each).
 - **References run one way.** A spec cites the requirements and expectations it serves. A requirement or expectation
@@ -118,9 +120,8 @@ skill covers writing and judging evidence that cites a requirement.
 
 ## Review checklist
 
-- [ ] Each new or changed criterion names who would have to be told before it changed ([the boundary
-      test](#the-boundary-test)). A criterion with no one is a design claim; one that states how an outcome is reached,
-      where the outcome alone would do, holds a mechanism.
+- [ ] Each new or changed criterion passes [the boundary test](#the-boundary-test) by itself: the review names who
+      would have to be told before it changed, and finds no criterion that states a mechanism.
 - [ ] No design detail, implementation or test seam.
 - [ ] No spec file, claim ID or spec work is cited.
 - [ ] One coherent contract; any split is independently adoptable.

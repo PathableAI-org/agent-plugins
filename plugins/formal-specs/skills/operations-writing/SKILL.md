@@ -85,9 +85,9 @@ Evidence cites an expectation's ID the way it cites a requirement's, as `formal-
 
 - [ ] Only an operator, on-call or the team shipping a change would have to be told before it changed; no user, API
       client or auditor would.
-- [ ] Each new or changed criterion names who would have to be told before it changed. A criterion with no one is a
-      design claim; one that states how an outcome is reached, where the outcome alone would do, holds a mechanism.
-- [ ] No spec file, claim ID or spec work is cited.
+- [ ] Each new or changed criterion passes
+      [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) by itself, and nothing cites a spec, as
+      the `requirement-writing` checklist says for criteria.
 - [ ] One coherent contract, in one area the planning file allows.
 - [ ] Every `serves` ID exists and is not retired; an empty `serves` list is a cross-cutting need.
 - [ ] Every criterion names the outcomes the operator tells apart, or the state they rely on, and a violation.

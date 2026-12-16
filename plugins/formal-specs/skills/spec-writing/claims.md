@@ -34,11 +34,11 @@ A design claim is where a design decision lives, so it needs no requirement to b
 - **It gives its reason.** Beside the check that holds it, one sentence in the present tense says why the design needs
   the claim, as the [decision table example](decision-tables.md#checks) does for BOOK-006.
 - **Visible ones are decided.** Apply [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) to the
-  claim, and to anything Limits or a rule calls a design choice. When a user, API client, auditor, operator, on-call or
-  the team shipping a change would have to be told before it changed, the person picks one of two answers:
+  claim, and to anything Limits or a rule calls a design choice. When someone in its first two rows would have to be
+  told before it changed, the person picks one of two answers:
   - **promise it:** a requirement or operations expectation states it first, and the claim serves that ID;
   - **keep it free to change:** `Serves` reads `design, visible`, and the reason also says why it is not promised.
-- **`design` alone** means nobody outside the team would have to be told.
+- **`design` alone** means nobody in those rows would have to be told.
 
 ## Is it a claim?
 

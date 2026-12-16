@@ -175,8 +175,8 @@ and each file uses one tool. Files link to each other by claim ID.
 - [ ] Every claim states intent and could fail if the design were wrong; none contradicts a requirement or operations
       expectation it cites.
 - [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
-      Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody outside
-      the team to tell, or is marked `design, visible` with a reason that says why it is not promised.
+      Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody in its
+      first two rows to tell, or is marked `design, visible` with a reason that says why it is not promised.
 - [ ] Every claim in the map is held by a file, and every fact, assertion, invariant and property cites a claim.
 - [ ] Each claim's sentence is written only in the claim map; other files cite its ID.
 - [ ] Every domain noun in a claim is in the glossary, or is a stage, evidence or handler name the evidence table

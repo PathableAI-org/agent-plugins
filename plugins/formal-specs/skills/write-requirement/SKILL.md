@@ -26,13 +26,13 @@ passes an issue, a source or notes, read them as seed: questions to put to the p
    `write-operations-expectation`.
 3. **Draft.** Following `requirement-writing`, draft one contract per requirement, in the repository's template. Don't write to an accepted requirement yet. Don't ask for or record the history of a
    decision; the pull request body holds the decisions the person makes.
-4. **Decide.** Before the person sees the drafts, apply
-   [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) to each criterion: name who would have to be
-   told before it changed, restate a criterion that holds a mechanism as its outcome, and put one that nobody outside the
-   team would have to be told about to the person as a design claim for a spec. Then show the drafts.
-   **Stop for the person** on a conflict with an accepted requirement, a material ambiguity, a failure
-   policy, a scope or condition the sources don't settle, or any change to an established obligation. Settle editorial
-   points yourself. Keep drafting what doesn't depend on the answer.
+4. **Decide.** Before the person sees the drafts, apply [the boundary
+   test](../requirement-writing/SKILL.md#the-boundary-test) to each criterion: name who would have to be told before it
+   changed, restate a criterion that states a mechanism as its outcome, and put one that nobody in the test's first two
+   rows would have to be told about to the person as a design claim for a spec. Then show the drafts. **Stop for the
+   person** on a conflict with an accepted requirement, a material ambiguity, a failure policy, a scope or condition the
+   sources don't settle, or any change to an established obligation. Settle editorial points yourself. Keep drafting
+   what doesn't depend on the answer.
 5. **Impact.** For a change to an accepted requirement, tell the person its effect on dependents, the operations
    expectations that serve it, the verification plan, the evidence that cites it and other areas, before you edit it.
 6. **Write.** Once the person has reviewed the drafts and settled every decision, write the files: one per contract,
