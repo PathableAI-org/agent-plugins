@@ -4,6 +4,8 @@ Each repository that uses this skill keeps one profile at `.agents/orchestration
 adds its own reviewers and checks, and extends the core roles, without changing the loop. Paths in it are relative to
 the repository root.
 
+[profile-example.md](profile-example.md) shows a whole profile.
+
 Every file a profile names is read by agents, so point it at guidance written for agents, such as files under
 `.agents/`, not at documentation written for people. Agents read human documentation only when a task or a person asks.
 
@@ -24,7 +26,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `select.predict` | No | The command for a prediction from expected paths at intake |
 | `roles.<role>.addendum` | No | A file of repository rules a core role (`implementer`, `checker`, `code-reviewer`, `scope-reviewer`, `verifier`) reads beside its role skill. See [Extending a core role](#extending-a-core-role) |
 | `roles.<role>.agent` | No | A repository agent that plays a core role in place of the plugin's agent. It preloads the same role skills |
-| `agents` | No | Deprecated: the same as `roles.<role>.agent` for each role it maps. Still read; removed in a later minor version |
+| `agents` | No | Deprecated: the same as `roles.<role>.agent` for each role it maps. Still read; removed in a later minor version. A role it maps is a legacy copy that may not preload the role skills: skip the [core marker](SKILL.md#roles) check for it, and say in each round summary that it runs without the current core rules |
 | `reviewers` | No | Repository reviewers: each with `agent`, `kind` (`static` or `observer`), and optional `extra-fields`, `prepare` and `skip` |
 | `request-extras` | No | Extra request fields for a core role, by role |
 | `brief-extras` | No | Extra implementer brief fields |
@@ -124,47 +126,3 @@ printing command or with routing.
 Setting `checks.stages` also states that `checks.command` or `checks.routing` chooses the right checks for any
 `{base}` on the branch, which [scoped fix rounds](build.md#scoped-fix-rounds) rely on. Without the key, every pass
 runs every chosen check in order, even after one fails, as [build.md](build.md#without-stages) says.
-
-## Example
-
-```yaml
-intake:
-  input: issue
-  guide: .agents/skills/orchestrate/SKILL.md
-checks:
-  runner: checker
-  command: node scripts/task-checks.mjs --base {base} --print
-  red-on-base: node scripts/red-on-base.mjs --base {base}
-  stages:
-    - checks: [pnpm lint, pnpm typecheck]
-      together: true
-    - checks: [pnpm build]
-    - checks: ["pnpm test*", "pnpm --filter * test:*"]
-      together: true
-select:
-  command: node scripts/select-reviewers.mjs --base {base} --head {head}
-roles:
-  code-reviewer:
-    addendum: .agents/roles/code-reviewer.md
-  implementer:
-    agent: implementer
-    addendum: .agents/roles/implementer.md
-reviewers:
-  - agent: visual-reviewer
-    kind: observer
-    extra-fields: [capture, previous capture]
-    prepare: node scripts/visual-capture.mjs --base {base} --head {head} --classify
-    skip: 3
-merge: routine-self-merge
-merge-rules: .agents/git-workflow.md#merge-timing
-merge-route: queue
-parallel:
-  hot-spots: [AGENTS.md, package.json, pnpm-lock.yaml]
-  audit-checks: [pnpm lint, pnpm test]
-size-limit: one reviewable pull request
-docs:
-  git-workflow: .agents/git-workflow.md
-  pr-template: .github/pull_request_template.md
-  verification-harness: .agents/verification-harness.md
-  evidence-channels: .agents/verification-harness.md
-```

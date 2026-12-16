@@ -71,6 +71,16 @@ Besides the skill's stop points, stop for the person when:
   checks);
 - the change names another repository, a Notion page or a file outside its plugin from plugin content.
 
+## Changing what a lead asks or decides
+
+The orchestrate skill's stop points and `Decided without asking` categories set the line between what a lead asks
+the person and what it decides itself. That line moves only with evidence, and only by a change to the skill made
+through a task the person confirms. A lead never moves it on its own. The review rule for that task:
+
+- a reason to ask with about 20 logged asks and no changed outcome may become a decided category;
+- a decided category with a decision the person reversed at merge may become a reason to ask again, or a new one;
+- the fixed stop points that stay (such as `merge-approval`, `size` or `ladder`) never move.
+
 ## After the merge
 
 1. Remove any worktree you or your subagents left.

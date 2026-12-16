@@ -47,13 +47,26 @@ Add these per role:
 - **A repository reviewer**: `task` as above, plus each field in its `extra-fields`.
 - **A core role the profile extends** with `request-extras`: those fields too.
 
+## Answering findings
+
+After [Round](SKILL.md#round) step 5 batches the accepted fixes through step 1:
+
+- An **advisory** fix is committed after its check pass with no new review round. Record it `fixed, not re-reviewed`.
+- A **blocking** fix, or a blocking finding you justify, goes back to the reviewer that raised it, plus each role the
+  selection requires for the fix diff alone that has not yet reviewed those paths. Pass each reviewer its own
+  `previous` findings with your answers and `since:`, the commit it reviewed last.
+- A fix on a head an observer has seen takes that observer again on the new head, once static review of the fix is
+  clean. It re-establishes only what the change could affect.
+- Rerun the selection on the new head. A role the list gains reviews the whole diff.
+
 ## Findings format
 
 Every reviewer replies in the findings format of the `role-common` skill
 ([its Findings section](../role-common/SKILL.md#findings)), then its [core marker](SKILL.md#roles).
 
-Scope findings are always advisory. A verifier reports each claim as `established`, `failed` or `not observed`, with
-its evidence; a failed or unobserved claim is a blocking finding.
+Scope findings are always advisory: they never trigger a stop by count, but each needs an answer. A verifier reports
+each claim as `established`, `failed` or `not observed`, with its evidence; a failed or unobserved claim is a blocking
+finding.
 
 ## Clean loop
 
