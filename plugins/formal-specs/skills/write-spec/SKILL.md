@@ -22,9 +22,8 @@ system to be built.
 
 1. **Grill.** First ask how much the person wants to review in one pull request, as a number of claims and a number
    of models, and record that size budget. Propose slices of the feature that each fit it; the spec covers one slice.
-   Then run `grilling`. When the planning file has a `### Spec` plan under `## Plans`, seed the design tree from it;
-   otherwise seed it with the actors, what is stored, the steps a request or job passes through, what must never
-   happen, and the edge cases. Stop when you and the person share an understanding. Then, before drafting claims,
+   Then run `grilling` for the kind `spec`; it seeds the tree and parks each decision a spec never decides. Stop when
+   you and the person share an understanding. Draft no claim from a parked decision. Then, before drafting claims,
    search the spec root for every concept the feature needs. A concept that a sibling feature's file declares is a stop
    point: propose the refactor pull request that moves it to a shared model first, as
    [layout](../spec-writing/layout.md#moving-a-model-to-the-shared-level) says, and stop for the person.
@@ -48,8 +47,9 @@ system to be built.
    that model, directly or through another model, and the composition file when there is one. After the first check, show the person each runnable model's constants, the reason
    its header gives and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
-   `spec-check` lists: change the design, add a constraint the real system has, or correct the claim. **Stop for the
-   person.** Change the spec to the chosen design, with the reason beside what changed and the counterexample kept as
+   `spec-check` lists: change the design, add a constraint the real system has, correct the claim, or treat it as a
+   product decision. **Stop for the person.** A claim held by a product decision goes in the pull request body as an
+   open question. Change the spec to the chosen design, with the reason beside what changed and the counterexample kept as
    a witness or named example of the settled outcome. Keep the choice, who made it and the trace for the pull request
    body, not the spec. Then go back to step 5. Never edit a model to make a check pass without the person's choice.
 7. **Review, at most two rounds.** Before each round, commit the spec files on a branch, as the repository's branch and
@@ -112,7 +112,7 @@ Stop and ask the person when:
 - a design claim, or anything Limits or a rule calls a design choice, is one someone in the boundary test's first two
   rows would have to be told about before it changed. Offer the two answers in
   [design claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
-- a check fails and the fix is a design choice;
+- a check fails and the fix is a design choice or a product decision;
 - a reviewer finding would change a claim's meaning, a decision or a limit;
 - the spec goes over the size budget. Offer two options: move something to a follow-up issue, or split the pull
   request. A decision the run raises that is not about the slice, such as retiring a requirement, goes to its own pull

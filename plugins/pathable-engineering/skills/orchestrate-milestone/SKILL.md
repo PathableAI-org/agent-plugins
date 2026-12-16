@@ -92,26 +92,26 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      "pathable-engineering not loaded" to session <this session's ID> with send_message.
      ```
 
-   - For a standalone issue, the prompt is, filled in:
+   - For a standalone issue, the prompt is the
+     [lead prompt](../orchestrate/parallel-delivery.md#lead-prompt), filled in with these slot values:
 
-     ```text
-     Run the pathable-engineering:orchestrate skill on <issue URL>, a top-level issue in milestone <milestone URL>.
-     If that skill is not available in this session, stop and report
-     "pathable-engineering not loaded" to session <this session's ID> with send_message.
-     Its blockers are merged: <each blocker issue and its merged pull request URLs, or none>.
-     Close <issue URL> from the pull request body with "Closes #<issue number>", never "Contributes to".
-     Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
-     parallel-delivery.md says, and merge it as its merging.md says.
-     Approval, naming the head SHA:
-     - When merging.md's Approval leaves the pull request to a person, the person approves, by an approving review on the named head or
-       their own answer in this session. Ask them directly, once, as merging.md's "Asking a person for approval"
-       says.
-     - Otherwise milestone session <this session's ID> approves: send it the pull request URL, head SHA, tier or
-       class, and that every local review round is clean with no escalation open. It replies "approved <head SHA>".
-     Put anything only a person can decide (a stop point, an escalation from review, a guardrail stop, or a pull
-     request waiting for a person's approval) to the person directly in this session, with the options and your
-     recommendation, and wait for the answer.
-     ```
+     - `<place>`: `a top-level issue in milestone <milestone URL>`
+     - `<blocker links>`: nothing
+     - `<approver>`: `milestone session`
+     - `<person approval>`:
+
+       ```text
+       the person approves, by an approving review on the named head or their own answer in this session. Ask them
+         directly, once, as merging.md's "Asking a person for approval" says.
+       ```
+
+     - `<questions and reports>`:
+
+       ```text
+       Put anything only a person can decide (a stop point, an escalation from review, a guardrail stop, or a pull
+       request waiting for a person's approval) to the person directly in this session, with the options and your
+       recommendation, and wait for the answer.
+       ```
 
    - The `append_system_prompt` for either is, filled in:
 
@@ -190,22 +190,9 @@ decide on the person's behalf, even when the answer looks obvious.
    Report gaps, follow-ups and any deviation from the milestone's wording.
    ```
 
-   When the profile sets `merge: plan-approved`, add these paragraphs to the prompt before "Report gaps", filled in
-   with the profile's `plan-approval.marker` (default `merge:agent`). Include the second paragraph only when the
-   profile's `plan-approval.mode` (default `shadow`) is `shadow`:
-
-   ```text
-   Under "Merged by plan approval", list each pull request that closed an issue in the milestone, top-level or
-   sub-issue, and whose body's Plan approval: line says "merged by plan approval": the pull request, its merged head SHA
-   and the issue it closed, or "none".
-
-   Report one agreement line, "Shadow agreement: <a> of <w>". Of the pull requests that closed an issue in the
-   milestone, top-level or sub-issue, <w> counts those whose Plan approval: line says "would self-merge yes", and <a>
-   counts those of them whose line also says "person changed: no".
-
-   Read every issue in the milestone on GitHub, top-level and sub-issue. Report as a gap each one that carries the
-   <marker> label and whose body has no Plan approval: line.
-   ```
+   Add the [plan-approval audit paragraphs](../orchestrate/parallel-delivery.md#plan-approval-audit-paragraphs) as
+   that section says, with `<closed issue>` as `an issue in the milestone, top-level or sub-issue` and
+   `<issues to read>` as `every issue in the milestone, top-level and sub-issue`.
 
    And this `append_system_prompt`, filled in:
 

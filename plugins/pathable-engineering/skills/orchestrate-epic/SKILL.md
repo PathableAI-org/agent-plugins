@@ -45,31 +45,30 @@ Start the next child in the order whenever a slot is free and the child may run 
 1. Confirm every blocker is merged, as
    [When a blocked issue may start](../orchestrate/parallel-delivery.md#when-a-blocked-issue-may-start) says.
 2. Start a lead session, as [Starting a session](../orchestrate/parallel-delivery.md#starting-a-session) says, with
-   the `model` and `effort` arguments, and this prompt, filled in:
+   the `model` and `effort` arguments, and the
+   [lead prompt](../orchestrate/parallel-delivery.md#lead-prompt), filled in with these slot values:
 
-   ```text
-   Run the pathable-engineering:orchestrate skill on <child issue URL>, a child of epic <epic URL>.
-   If that skill is not available in this session, stop and report
-   "pathable-engineering not loaded" to session <this session's ID> with send_message.
-   Its blockers are merged: <each blocker issue and its merged pull request URL, or none>. Link them in the pull
-   request body.
-   Close <child issue URL> from the pull request body with "Closes #<child number>", never "Contributes to".
-   Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
-   parallel-delivery.md says, and merge it as its merging.md says.
-   Approval, naming the head SHA:
-   - When merging.md's Approval leaves the pull request to a person, the person approves, by an approving review on the named head, which you
-     read yourself on GitHub, or their own answer, relayed to you word for word by this session. This session puts
-     your request to the person once, as merging.md's "Asking a person for approval" says; never ask the person as
-     well.
-   - Otherwise session <this session's ID> approves: send it the pull request URL, head SHA, tier or class, and that
-     every local review round is clean with no escalation open. It replies "approved <head SHA>".
-   Use send_message to session <this session's ID> for:
-   - anything only a person can decide: a stop point, an escalation from review, a guardrail stop, or a pull request
-     waiting for a person's approval. Give the question, the options and your recommendation, then wait.
-   - an approval request for a pull request that merging.md's Approval does not leave to a person.
-   - "merged", with the pull request URL, a one-line summary and each trivial conflict and its resolution, or none.
-   - "dropped from the queue and not recoverable", with the reason.
-   ```
+   - `<place>`: `a child of epic <epic URL>`
+   - `<blocker links>`: ` Link them in the pull request body.`
+   - `<approver>`: `session`
+   - `<person approval>`:
+
+     ```text
+     the person approves, by an approving review on the named head, which you read yourself on GitHub, or their own
+       answer, relayed to you word for word by this session. This session puts your request to the person once, as
+       merging.md's "Asking a person for approval" says; never ask the person as well.
+     ```
+
+   - `<questions and reports>`:
+
+     ```text
+     Use send_message to session <this session's ID> for:
+     - anything only a person can decide: a stop point, an escalation from review, a guardrail stop, or a pull request
+       waiting for a person's approval. Give the question, the options and your recommendation, then wait.
+     - an approval request for a pull request that merging.md's Approval does not leave to a person.
+     - "merged", with the pull request URL, a one-line summary and each trivial conflict and its resolution, or none.
+     - "dropped from the queue and not recoverable", with the reason.
+     ```
 
 3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says.
 4. Answer each approval request as
@@ -103,22 +102,9 @@ Start the next child in the order whenever a slot is free and the child may run 
    wait.
    ```
 
-   When the profile sets `merge: plan-approved`, add these paragraphs to the prompt before "Report gaps", filled in
-   with the profile's `plan-approval.marker` (default `merge:agent`). Include the second paragraph only when the
-   profile's `plan-approval.mode` (default `shadow`) is `shadow`:
-
-   ```text
-   Under "Merged by plan approval", list each pull request that closed the epic or one of its sub-issues and whose
-   body's Plan approval: line says "merged by plan approval": the pull request, its merged head SHA and the issue it
-   closed, or "none".
-
-   Report one agreement line, "Shadow agreement: <a> of <w>". Of the pull requests that closed the epic or one of its
-   sub-issues, <w> counts those whose Plan approval: line says "would self-merge yes", and <a> counts those of them
-   whose line also says "person changed: no".
-
-   Read the epic and each sub-issue on GitHub. Report as a gap each one that carries the <marker> label and whose
-   body has no Plan approval: line.
-   ```
+   Add the [plan-approval audit paragraphs](../orchestrate/parallel-delivery.md#plan-approval-audit-paragraphs) as
+   that section says, with `<closed issue>` as `the epic or one of its sub-issues` and `<issues to read>` as
+   `the epic and each sub-issue`.
 
 3. Read the report. It is **clean** only when it reports no gap, no follow-up and no deviation from the epic's
    wording, every audit check passed, and it ends "Audit clean". Any other report is not clean. Archive the audit

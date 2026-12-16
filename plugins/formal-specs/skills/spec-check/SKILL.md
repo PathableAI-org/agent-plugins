@@ -63,6 +63,8 @@ members both saw 9:00 free, then both saved a booking". Then it is a question fo
   pull request body.
 - **Add a missing fact or guard** the real system has, and write down why it holds.
 - **Correct the claim**, if the claim itself was wrong.
+- **Make it a product decision**, when the outcome the trace forces is one the boundary test in `requirement-writing`
+  gives to a requirement or operations expectation. That contract changes first; the claim waits for it to merge.
 
 Never add a guard, shrink a scope, drop an invariant or reword a claim to make a check pass without that choice.
 

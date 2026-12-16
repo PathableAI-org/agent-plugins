@@ -14,4 +14,4 @@ Run the `grilling` and `domain-modeling` skills together: grill in rounds, and a
 Terms land in the root `GLOSSARY.md`. Decisions land in the document that owns their topic, as the planning file's
 `## Decisions` section assigns it. Create no ADR directory unless that section names one.
 
-When grilling ends with a shared understanding, point the person onward as the `grill-me` skill does.
+End as `grilling`'s [Ending](../grilling/SKILL.md#ending) says.

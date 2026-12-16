@@ -127,7 +127,7 @@ Create issues in dependency order, blockers first, so every link can reference a
 
 ## Grilling a draft epic
 
-When `grill-me` runs on a draft epic, also read the description of the draft's milestone and the epics in that
+When a grilling session seeds from a draft epic, also read the description of the draft's milestone and the epics in that
 milestone whose titles no longer start with `draft:`, leaving out any closed as not planned, and treat both as fixed. Before grilling ends, settle with the
 person the fate of each of the draft's existing sub-issues: **keep**, **move** to another epic, **close** as not
 planned, or **split**. `to-tickets` applies those decisions.
