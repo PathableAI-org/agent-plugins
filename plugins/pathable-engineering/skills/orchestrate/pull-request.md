@@ -61,6 +61,6 @@ Or `Decided without asking: none`.
 Put the final selection output in a collapsed `<details>` block under the table. Record each step-up as
 [models-and-effort.md](models-and-effort.md#stepping-up) says. Fill `Stops for the person` and `Decided without
 asking` as [Stop points](SKILL.md#stop-points) says, with its categories. Write the `Plan approval` line in one of
-these forms, as [Modes](merging.md#modes) says: `would self-merge yes`, `would self-merge no (<n>: <reason>)` naming
-the first failing [item](merging.md#the-six-items), either followed by `; person changed: yes` or `; person changed:
+these forms, as [Modes](plan-approval.md#modes) says: `would self-merge yes`, `would self-merge no (<n>: <reason>)` naming
+the first failing [item](plan-approval.md#the-six-items), either followed by `; person changed: yes` or `; person changed:
 no` once the person answers, or `merged by plan approval`.

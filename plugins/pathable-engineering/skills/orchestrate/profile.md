@@ -30,12 +30,12 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `brief-extras` | No | Extra implementer brief fields |
 | `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
 | `models` | No | Overrides a role's model and effort |
-| `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head), `routine-self-merge` or `plan-approved` (a pull request whose plan a person approved before work started, judged by [Plan approval](merging.md#plan-approval)) |
+| `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head), `routine-self-merge` or `plan-approved` (a pull request whose plan a person approved before work started, judged by [Plan approval](plan-approval.md)) |
 | `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine, which need a person, any classes it names as person-only under plan approval, and any further vetoes. Optional with `plan-approved`, where the pull requests it classes as routine keep routine self-merge ([Approval](merging.md#approval)) |
-| `plan-approval.mode` | No | With `plan-approved`: `off`, `shadow` or `on`, as [Modes](merging.md#modes) says. Default `shadow` |
+| `plan-approval.mode` | No | With `plan-approved`: `off`, `shadow` or `on`, as [Modes](plan-approval.md#modes) says. Default `shadow` |
 | `plan-approval.marker` | No | With `plan-approved`: the issue label that marks a plan the person approved. Default `merge:agent` |
-| `plan-approval.person-only` | No | With `plan-approved`: extra [person-only classes](merging.md#person-only-classes), each one line, added to the defaults |
-| `merge-route` | No | `queue` (the default branch requires GitHub's merge queue; each lead enqueues its own) or `direct` (a merge pinned to the head SHA). Default `direct`. See [merging.md](merging.md#routes) |
+| `plan-approval.person-only` | No | With `plan-approved`: extra [person-only classes](plan-approval.md#person-only-classes), each one line, added to the defaults |
+| `merge-route` | No | `queue` (the default branch requires GitHub's merge queue; each lead enqueues its own) or `direct` (a merge pinned to the head SHA). Default `direct`. See [merging.md](merging.md#routes) and, for `queue`, [merge-queue.md](merge-queue.md) |
 | `parallel.hot-spots` | No | Paths or globs that two issues delivered at once must not both change. See [parallel-delivery.md](parallel-delivery.md#when-to-parallelise) |
 | `parallel.audit-checks` | No | Commands an epic audit or milestone review runs on the default branch |
 | `size-limit` | Yes | When to stop and propose a split, such as `20 counted files` |
@@ -55,8 +55,8 @@ A profile adds to the loop. It cannot:
 - let a subagent post, commit or push;
 - replace a core role with an agent that does not preload that role's skills, or loosen a role's rules through an
   addendum.
-- remove a default [person-only class](merging.md#person-only-classes) or an item of
-  [plan approval](merging.md#the-six-items).
+- remove a default [person-only class](plan-approval.md#person-only-classes) or an item of
+  [plan approval](plan-approval.md#the-six-items).
 
 ## Extending a core role
 
