@@ -15,7 +15,7 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 
 - **ID:** in the format the planning file's `## Specs` section names. Without one, use an area token and a three-digit
   number. IDs become stable at merge: before it, renumber without leaving a gap; after it, an ID is never reused. A
-  retired claim is deleted from the map; git and the pull request that retired it hold the record.
+  retired claim leaves the map and gets a row in the Retired claims table ([Retired claims](#retired-claims)).
 - **Claim:** one sentence, in glossary words, with "every", "never" or "always", that says what a violation looks like.
   This is the only place the sentence is written: the files that hold the claim cite its ID, and the pull request links
   the map.
@@ -26,6 +26,31 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
   that contradicts a requirement or expectation it serves is a stop point: the requirement or expectation changes
   first, or in the same pull request.
 - **Held by:** the files that hold it. A claim with no file yet is open, and Limits says so.
+
+## Retired claims
+
+A merged claim is retired when it is dropped or when its meaning changes; a claim with a new meaning takes a new ID.
+Its row leaves the claim map, and the README that held it keeps a Retired claims table below the claim map. A claim
+reworded before its first merge keeps its ID; one dropped before it is not retired, and the rest are renumbered to
+close the gap, as the ID bullet above says.
+
+```markdown
+## Retired claims
+
+| Retired | Replaced by |
+| --- | --- |
+| BOOK-002 | BOOK-007 |
+| BOOK-003 | BOOK-008, BOOK-009 |
+| BOOK-004 | none |
+```
+
+- **Two columns only.** The retired ID, and the IDs that replaced it, separated by commas, or `none`. The table holds no reason, date,
+  earlier wording or pull request; those go in the pull request that retires the claim.
+- **It is not history.** The table says which IDs are taken and where each one's meaning went now, so a reader who
+  finds a retired ID in code, an issue or a pull request can follow it. A claim's earlier wording anywhere in the spec
+  is still history.
+- **IDs stay taken.** A retired ID is never reused, and its row never leaves the table.
+- A README with no retired claims has no table.
 
 ## Design claims
 

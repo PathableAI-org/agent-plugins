@@ -6,8 +6,8 @@ becomes a type with one constructor, so the compiler enforces the order ("parse,
 
 ## Format
 
-Two tables in the pipeline file, the one file at the spec root that every feature adds its rows to
-([layout.md](layout.md)). The table defines its stage, evidence and handler names, so they need no glossary
+Two tables in each pipeline's file, at the spec root, that every feature adds its rows to. A system has one pipeline
+per kind of run, as [layout.md](layout.md#pipelines) says. The table defines its stage, evidence and handler names, so they need no glossary
 entry, and claims may use them.
 
 | Stage | Needs | Gives |

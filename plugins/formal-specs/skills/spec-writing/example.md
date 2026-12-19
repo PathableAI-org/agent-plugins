@@ -4,8 +4,9 @@ A small spec to copy from. The app books meeting rooms: teams have members and r
 slot, the booker or a team admin can cancel, and an admin can remove a member. Two members can book the same room at
 once, which is what makes it worth a behaviour model.
 
-The spec root, in the location the planning file names, holds the one pipeline, which every feature shares from the
-first, and the booking feature's folder:
+The spec root, in the location the planning file names, holds the request pipeline, which every feature shares from
+the first, and the booking feature's folder. The app has one kind of run, a request, so it has one pipeline
+([layout.md](layout.md#pipelines)):
 
 ```text
 <spec root>/
@@ -123,6 +124,8 @@ run twoTeams { some u: User, disj b1, b2: Booking |
 ## pipeline.md
 
 The evidence tables and their Alloy check, exactly as in [evidence-tables.md](evidence-tables.md), under a YAML header.
+Above the tables, one line names the root evidence, Raw request, and the final evidence, Tenant-scoped and Signed
+webhook, as [layout.md](layout.md#pipelines) asks.
 
 ## booking/cancel.md
 

@@ -48,9 +48,10 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Wrong part:** a claim the behaviour model holds that fails the interleaving test in `spec-writing`.
 - **Bent models:** a guard that rules out the bug the claim exists to catch, a collaborator stubbed to always succeed,
   an atomic step hiding a race the claim is about, a model that mirrors code instead of the claim.
-- **History:** a decision, trace, who or when, planted bugs or check results, a retired claim or a claim's earlier
-  wording, a link to an issue, or a plan for later work in a spec file. The reason belongs beside what it explains, in
-  the present tense; the rest belongs in the pull request body or an issue.
+- **History:** a decision, trace, who or when, planted bugs or check results, a claim's earlier wording, a reason,
+  date or pull request beside a retired ID, a link to an issue, or a plan for later work in a spec file. A Retired
+  claims table row, as `spec-writing`'s claims reference defines it, is not history. The reason belongs
+  beside what it explains, in the present tense; the rest belongs in the pull request body or an issue.
 - **Limits:** limits that leave out the bounds used, say a sampled result proved something, or list a check that
   restates the model instead of rewriting or deleting it.
 - **Completeness:** an accepted claim that no model, rule or table encodes and Limits does not list.

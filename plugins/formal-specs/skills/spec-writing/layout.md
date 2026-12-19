@@ -6,10 +6,10 @@ names the spec root. Everything below is relative to it.
 
 ## Shapes
 
-**Small project, or the first feature.** One feature folder holds everything but the pipeline, as in
-[example.md](example.md). There is only ever one pipeline, so it sits at the spec root from the first feature. Move a
-domain or behaviour model out to the shared level the first time a second feature needs it, not before, in its own
-pull request ([Moving a model to the shared level](#moving-a-model-to-the-shared-level)).
+**Small project, or the first feature.** One feature folder holds everything but the pipelines, as in
+[example.md](example.md). Every pipeline sits at the spec root from the first feature that adds a row to it
+([Pipelines](#pipelines)). Move a domain or behaviour model out to the shared level the first time a second feature
+needs it, not before, in its own pull request ([Moving a model to the shared level](#moving-a-model-to-the-shared-level)).
 
 **Larger project.** Shared models sit at the spec root, grouped by what they describe. Feature folders hold only what
 is theirs.
@@ -20,7 +20,8 @@ is theirs.
   domain/              Alloy: the persistent state, split by concept
     tenancy.md         tenants, users, membership
     scheduling.md      opens domain/tenancy
-  pipeline.md          Alloy: the one evidence table every request or job passes through
+  pipeline.md          Alloy: the evidence table every request or job passes through
+  startup.md           Alloy: the evidence table each process start passes through
   system.md            Alloy: the composition file; opens every feature's decision tables
   components/          Quint: one behaviour model per component, composed by import
     cache.md
@@ -45,15 +46,30 @@ thing is described in one place.
   section of the root README). A feature claim that depends on a shared claim cites it by ID.
 - **Feature folders reference, never redefine.** A feature's claim map may point at a check in a shared file as the
   file that holds a claim, when the shared model already checks it.
-- **One pipeline.** The evidence table covers every entry point of the system and sits at the spec root from the first
-  feature. A feature adds rows to it, in the same pull request as the feature's spec, and the whole table is checked
-  again.
+- **One table per kind of run.** Each pipeline's evidence table covers every entry point of its kind of run, as
+  [Pipelines](#pipelines) says. A feature adds rows to it, in the same pull request as the feature's spec, and the
+  whole table is checked again.
 - **Composition is explicit.** Each behaviour model's header says which models it imports and what it assumes of them,
   and what it guarantees to its importers. Review holds the two sides to each other.
 - **Feature files name what they set.** A feature file that opens a shared model states in prose, beside the `open`,
   which fields of the shared model its decision table constrains.
 - **Grow by splitting, not by nesting deeper.** When a shared file answers two questions, split it in two at the same
   level. Folders more than two levels below the spec root are a sign that the grouping is wrong.
+
+## Pipelines
+
+A system has one pipeline for each kind of run, such as one that runs once per process start and one that runs once
+per request. Each pipeline is one file at the spec root with its own evidence table
+([evidence-tables.md](evidence-tables.md)), and every entry point of that kind of run is reviewed against that one
+table.
+
+- **Root and final evidence.** Each pipeline's file names its root evidence, the evidence a run of its kind starts
+  with, and its final evidence, the evidence a completed run gives.
+- **A later pipeline takes an earlier one's final evidence as given.** That evidence is the later pipeline's root
+  evidence: it appears under Needs, no stage in the later table gives it, and the later file names the pipeline that
+  gives it. The stages that give it are written only in the earlier pipeline's table, never repeated.
+- **A new kind of run is a new pipeline.** Stages that run on another schedule than the existing table's, such as once
+  per process instead of once per request, go in a pipeline of their own, never in the existing table.
 
 ## Composition file
 
@@ -73,6 +89,10 @@ before the pull request of the feature that needs it. The refactor pull request 
 every check and witness gives the same result before and after it. Claims the moved model holds move with it to the
 shared claim map, with their IDs and sentences unchanged; only the file that holds each one changes. A feature spec never copies a sibling's signature,
 enum or evidence row, including to stay inside its size budget.
+
+A moved claim that also needs a new meaning changes in two steps. The refactor pull request moves it with its ID and
+sentence unchanged. A later step, a commit in the feature's pull request or a pull request of its own, retires that
+ID and gives the new meaning a new ID, as [claims.md](claims.md#retired-claims) says.
 
 ## Shared models
 
