@@ -30,6 +30,7 @@ feature may have only claims and a rules file.
 | Glossary | What do the words mean? | Term and one-line definition, in the repository's glossary | Review | Always |
 | Domain model | What exists, how it relates and what is stored | Literate Alloy: signatures, facts, assertions | Alloy | Any stored data or permission rule |
 | Pipelines | What must happen before what? | Evidence tables, with Alloy once the pipeline branches | Review, then Alloy | A request or job passes through stages |
+| Run over time | What stays true across one run? | Temporal Alloy beside the evidence table | Alloy | A claim about one run over time |
 | Behaviour model | What happens when actors act at once? | Literate Quint: state, actions, invariants | Quint | A claim names two actors whose steps can interleave |
 | Decision tables | Which outcome does each case give? | Literate Alloy: the table as a fact, checked for one outcome per case and for intent | Alloy | A computation over a few inputs, each with a few values |
 | Rules | What does each calculation return? | Properties in plain words and a table of named examples | Review; property tests later | A pure calculation or validation |
@@ -62,6 +63,7 @@ Write the claim first, then pick its part by shape. A sentence that fits two sha
 | --- | --- | --- |
 | Structure of data | "every booking's holder is a member of the room's team" | Domain model (Alloy) |
 | Order in one flow | "no request reaches a handler without a session" | Pipelines (evidence table) |
+| One run over time | "once the configuration is established it never changes", "after a failure nothing more is established" | Run over time (temporal Alloy beside the evidence table) |
 | One computation | "a slot lasts at most 4 hours" | Rules (properties and examples), or a decision table when every input has a few values |
 | Several actors | "two members booking at once never both succeed" | Behaviour model (Quint) |
 
@@ -69,11 +71,21 @@ A structure claim that only holds because operations are careful, rather than be
 also a several-actors claim: write it in both parts. [claims.md](claims.md) has the claim format and worked splits, and
 [decision-tables.md](decision-tables.md) the decision-table pattern.
 
-**The interleaving test.** Before a claim goes in the behaviour model, ask: could a different ordering of the same
+**The interleaving test.** Before a claim goes in the behaviour model, ask who chooses the order of steps
+([Temporal Alloy or Quint](#temporal-alloy-or-quint)), then ask: could a different ordering of the same
 steps, by actors acting at once, break it? The behaviour model holds only the claims where the answer is yes. A claim
 where the answer is no stays out of it: it goes to the part its other shape names, or, when it has none, it is a rule
 for the code, stated in the rules file. When a behaviour-model check holds by construction, move its claim out the same
 way; adding state to the model so that a planted bug can break the check is the wrong fix.
+
+### Temporal Alloy or Quint
+
+Ask who chooses the order of steps. When the design fixes it, as in a pipeline that moves between states in a defined
+sequence, the claim goes in Alloy: an order claim in the evidence table, which has no step bound, and a claim about one
+run over time in a temporal Alloy model beside it ([evidence-tables.md](evidence-tables.md#one-run-over-time)). When
+the participants choose it, as in a protocol whose actions happen in almost any order, the claim goes in Quint if it
+passes the interleaving test. A pipeline that runs beside another actor, such as a reload while requests are served, is
+a several-actors claim.
 
 ## Writing rules
 
@@ -103,6 +115,8 @@ way; adding state to the model so that a planted bug can break the check is the 
 - **Show reachability, then break it on purpose.** Each model has a witness for every outcome that matters, and
   `spec-check` plants a bug for each check to catch. The checker reports the bugs; the spec does not list them.
 - **Cite the claim ID** in a comment beside the fact, assertion, invariant or property that holds it.
+- **Givens and gives.** Every model states in its prose what it takes as given and what it gives. A validating step
+  says what it hands on to later steps, not only when its input is accepted.
 
 ### Pipelines
 
@@ -172,30 +186,4 @@ and each file uses one tool. Files link to each other by claim ID.
 
 ## Review checklist
 
-- [ ] Every claim is one sentence with one shape, uses glossary words only and says what a violation looks like.
-- [ ] Every claim states intent and could fail if the design were wrong; none contradicts a requirement or operations
-      expectation it cites.
-- [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
-      Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody in its
-      first two rows to tell, or is marked `design, visible` with a reason that says why it is not promised.
-- [ ] Every claim in the map is held by a file, and every fact, assertion, invariant and property cites a claim.
-- [ ] Each claim's sentence is written only in the claim map; other files cite its ID.
-- [ ] Every domain noun in a claim is in the glossary, or is a stage, evidence or handler name the evidence table
-      defines.
-- [ ] Every Alloy fact maps to a database constraint or a named operation that keeps it.
-- [ ] Every ordering rule is an evidence table, and each piece of evidence has exactly one stage that gives it.
-- [ ] Every claim a behaviour model holds passes [the interleaving test](#sort-each-claim-by-shape).
-- [ ] Each model has a witness for every outcome that matters.
-- [ ] Each decision table has a check that every case has exactly one outcome.
-- [ ] Every accepted claim is encoded or listed under Limits; no check cites nothing; no check restates the model.
-- [ ] Each runnable model's constants follow the constants rule under [Meaningful checks](#meaningful-checks), with the
-      reason stated. Review judges the sizes and the reason; whether every planted bug is caught is the checker's
-      report.
-- [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied, and the
-      composition file and modelling devices follow [layout.md](layout.md#composition-file) and its
-      [shared models](layout.md#shared-models) rules.
-- [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
-      decisions, traces, planted bugs, check results, a claim's earlier wording, issue links or plans for later. A row
-      of a Retired claims table is not history.
-- [ ] Limits list what is out of scope and the sizes the checks used, and say which results were sampled.
-- [ ] Nothing in the spec is implementation code or names a table, endpoint, library, framework or test seam.
+When reviewing a spec, work through [review-checklist.md](review-checklist.md), item by item.

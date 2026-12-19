@@ -46,6 +46,7 @@ Say which method every result came from. The method sets what a pass means:
 | Method | A pass means |
 | --- | --- |
 | Alloy `check ... for N` | No counterexample exists up to N atoms of each signature, and within the integer bit width |
+| Alloy `check ... for N but 1..M steps` (temporal) | As above, for every trace of up to M steps |
 | Quint `run` (random simulation) | No violation in the traces sampled. It proves nothing |
 | Quint `verify` (bounded model checking) | Every behaviour up to the step bound satisfies it, for these constants |
 | Quint `verify --inductive-invariant` | It holds for behaviours of any length, for these constants |
@@ -76,7 +77,7 @@ Typecheck: <passed | failed, with the first error>
 Witnesses:
   - <run or witness name> (<claim IDs or outcome>): found | not found, with the trace count for a Quint witness
 Claims:
-  - <claim ID> <check name>: passed | failed — <method and bounds: "Alloy for 4", "simulated 5000 x 10 steps", "verify 12 steps">
+  - <claim ID> <check name>: passed | failed — <method and bounds: "Alloy for 4", "Alloy for 3, 1..5 steps", "simulated 5000 x 10 steps", "verify 12 steps">
     <for a failure, the counterexample in domain words, then the raw trace or instance>
 Planted bugs:
   - <claim ID> <bug planted>: caught by <check> | not caught
