@@ -31,7 +31,8 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 
 A merged claim is retired when it is dropped or when its meaning changes; a claim with a new meaning takes a new ID.
 Its row leaves the claim map, and the README that held it keeps a Retired claims table below the claim map. A claim
-dropped or reworded before its first merge is not retired: renumber instead, as the ID bullet above says.
+reworded before its first merge keeps its ID; one dropped before it is not retired, and the rest are renumbered to
+close the gap, as the ID bullet above says.
 
 ```markdown
 ## Retired claims
