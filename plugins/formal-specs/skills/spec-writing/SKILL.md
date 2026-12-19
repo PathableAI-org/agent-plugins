@@ -5,9 +5,9 @@ description: Use when writing, changing or reviewing a feature spec that defines
 
 # Writing a spec
 
-A spec is a set of Markdown files that formally define a feature's claims before development starts. Prose explains,
-and fenced blocks hold what the tools check. The tools check the plan itself, so a broken invariant shows a hole in the
-plan before any code exists. The code, its types included, is derived from the spec, never the other way round.
+A spec is a set of Markdown files that formally define a feature's claims before development starts. The tools check
+the plan itself, so a broken invariant shows a hole in the plan before any code exists. The code, its types included,
+is derived from the spec, never the other way round.
 
 **The repository wins.** Read the `## Specs` section of the repository's planning file (`.agents/planning.md`, the
 file the `grilling` skill reads) before writing anything. It says where specs live, where requirements live (unless a `## Requirements` section does), which
@@ -30,6 +30,7 @@ feature may have only claims and a rules file.
 | Glossary | What do the words mean? | Term and one-line definition, in the repository's glossary | Review | Always |
 | Domain model | What exists, how it relates and what is stored | Literate Alloy: signatures, facts, assertions | Alloy | Any stored data or permission rule |
 | Pipelines | What must happen before what? | Evidence tables, with Alloy once the pipeline branches | Review, then Alloy | A request or job passes through stages |
+| Run over time | What stays true across one run? | Temporal Alloy beside the evidence table | Alloy | A claim about one run over time |
 | Behaviour model | What happens when actors act at once? | Literate Quint: state, actions, invariants | Quint | A claim names two actors whose steps can interleave |
 | Decision tables | Which outcome does each case give? | Literate Alloy: the table as a fact, checked for one outcome per case and for intent | Alloy | A computation over a few inputs, each with a few values |
 | Rules | What does each calculation return? | Properties in plain words and a table of named examples | Review; property tests later | A pure calculation or validation |
@@ -62,6 +63,7 @@ Write the claim first, then pick its part by shape. A sentence that fits two sha
 | --- | --- | --- |
 | Structure of data | "every booking's holder is a member of the room's team" | Domain model (Alloy) |
 | Order in one flow | "no request reaches a handler without a session" | Pipelines (evidence table) |
+| One run over time | "after a failure nothing more is established" | Run over time (temporal Alloy) |
 | One computation | "a slot lasts at most 4 hours" | Rules (properties and examples), or a decision table when every input has a few values |
 | Several actors | "two members booking at once never both succeed" | Behaviour model (Quint) |
 
@@ -74,6 +76,15 @@ steps, by actors acting at once, break it? The behaviour model holds only the cl
 where the answer is no stays out of it: it goes to the part its other shape names, or, when it has none, it is a rule
 for the code, stated in the rules file. When a behaviour-model check holds by construction, move its claim out the same
 way; adding state to the model so that a planted bug can break the check is the wrong fix.
+
+### Temporal Alloy or Quint
+
+Ask who chooses the order of steps. When the design fixes it, as in a pipeline that moves between states in a defined
+sequence, the claim goes in Alloy: an order claim in the evidence table, which has no step bound, and a claim about one
+run over time in a temporal Alloy model beside it ([evidence-tables.md](evidence-tables.md#one-run-over-time)). When
+the participants choose it, as in a protocol whose actions happen in almost any order, the claim goes in Quint if it
+passes the interleaving test. A pipeline that runs beside another actor, such as a reload while requests are served, is
+a several-actors claim.
 
 ## Writing rules
 
@@ -101,8 +112,10 @@ way; adding state to the model so that a planted bug can break the check is the 
   database will hold, or to a named operation that keeps it.
 - **Every collaborator is a choice:** "payment succeeds or fails", never a stub that always succeeds.
 - **Show reachability, then break it on purpose.** Each model has a witness for every outcome that matters, and
-  `spec-check` plants a bug for each check to catch. The checker reports the bugs; the spec does not list them.
+  `spec-check` plants a bug for each check to catch.
 - **Cite the claim ID** in a comment beside the fact, assertion, invariant or property that holds it.
+- **Givens and gives.** Every model states what it takes as given and what it gives. A validating step says what it
+  hands on to later steps, not only when its input is accepted.
 
 ### Pipelines
 
@@ -138,8 +151,7 @@ and still be needed, if the spec had been written this way from the start? A Ret
 
 ## Meaningful checks
 
-The goal is a spec that encodes everything that must be true of the system, and nothing else. It is not a coverage
-target: a check counts only for what it says about a claim.
+The goal is a spec that encodes everything that must be true of the system, and nothing else.
 
 - **Complete.** Every accepted claim is encoded in a model, a decision table, a rule or an evidence table, or is listed
   under Limits with the reason it isn't yet. A claim held only in prose, when its shape has a tool, is a gap. A
@@ -166,9 +178,8 @@ target: a check counts only for what it says about a claim.
 
 ## File format
 
-[file-format.md](file-format.md) covers literate Alloy and literate Quint. In short: every spec file is Markdown, Alloy
-files have a YAML header and `alloy` blocks, Quint blocks are labelled `quint <file>.qnt +=` and extracted with `lmt`,
-and each file uses one tool. Files link to each other by claim ID.
+[file-format.md](file-format.md) covers literate Alloy and literate Quint. Every spec file is Markdown and uses one
+tool.
 
 ## Review checklist
 
@@ -184,6 +195,8 @@ and each file uses one tool. Files link to each other by claim ID.
       defines.
 - [ ] Every Alloy fact maps to a database constraint or a named operation that keeps it.
 - [ ] Every ordering rule is an evidence table, and each piece of evidence has exactly one stage that gives it.
+- [ ] Every claim about one run over time is in a temporal Alloy model beside its evidence table, and Limits gives
+      its step bound.
 - [ ] Every claim a behaviour model holds passes [the interleaving test](#sort-each-claim-by-shape).
 - [ ] Each model has a witness for every outcome that matters.
 - [ ] Each decision table has a check that every case has exactly one outcome.
