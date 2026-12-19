@@ -115,8 +115,7 @@ run someBooked { eventually some Booked } for 2
 - `for ... but 1..N steps` bounds the trace length. Traces are lassos: they end in a loop, so include a `skip` step or
   there may be no instances at all.
 - `steps` is a keyword; don't use it as a name.
-- Temporal Alloy holds a claim about one run whose order the design fixes, such as "after a failure nothing more is
-  established". A claim whose order the participants choose goes in Quint. `spec-writing` states the rule in
+- Which claims temporal Alloy holds, and which go in Quint instead, is `spec-writing`'s rule in
   [Temporal Alloy or Quint](../spec-writing/SKILL.md#temporal-alloy-or-quint).
 - The step bound is above the number of stages in the pipeline's longest run, so that the longest run finishes and
   loops, and the spec lists it under Limits.

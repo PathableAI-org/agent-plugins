@@ -1,0 +1,34 @@
+# Spec review checklist
+
+Read when reviewing a spec, your own draft or another's, against `spec-writing`.
+
+- [ ] Every claim is one sentence with one shape, uses glossary words only and says what a violation looks like.
+- [ ] Every claim states intent and could fail if the design were wrong; none contradicts a requirement or operations
+      expectation it cites.
+- [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
+      Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody in its
+      first two rows to tell, or is marked `design, visible` with a reason that says why it is not promised.
+- [ ] Every claim in the map is held by a file, and every fact, assertion, invariant and property cites a claim.
+- [ ] Each claim's sentence is written only in the claim map; other files cite its ID.
+- [ ] Every domain noun in a claim is in the glossary, or is a stage, evidence or handler name the evidence table
+      defines.
+- [ ] Every Alloy fact maps to a database constraint or a named operation that keeps it.
+- [ ] Every ordering rule is an evidence table, and each piece of evidence has exactly one stage that gives it.
+- [ ] Every claim about one run over time is in a temporal Alloy model beside its evidence table, and Limits gives
+      its step bound.
+- [ ] Every model states what it takes as given and what it gives, and each validating step says what it hands on.
+- [ ] Every claim a behaviour model holds passes [the interleaving test](SKILL.md#sort-each-claim-by-shape).
+- [ ] Each model has a witness for every outcome that matters.
+- [ ] Each decision table has a check that every case has exactly one outcome.
+- [ ] Every accepted claim is encoded or listed under Limits; no check cites nothing; no check restates the model.
+- [ ] Each runnable model's constants follow the constants rule under [Meaningful checks](SKILL.md#meaningful-checks), with the
+      reason stated. Review judges the sizes and the reason; whether every planted bug is caught is the checker's
+      report.
+- [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied, and the
+      composition file and modelling devices follow [layout.md](layout.md#composition-file) and its
+      [shared models](layout.md#shared-models) rules.
+- [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
+      decisions, traces, planted bugs, check results, a claim's earlier wording, issue links or plans for later. A row
+      of a Retired claims table is not history.
+- [ ] Limits list what is out of scope and the sizes the checks used, and say which results were sampled.
+- [ ] Nothing in the spec is implementation code or names a table, endpoint, library, framework or test seam.

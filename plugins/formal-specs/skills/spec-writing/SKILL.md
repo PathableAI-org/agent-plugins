@@ -5,9 +5,9 @@ description: Use when writing, changing or reviewing a feature spec that defines
 
 # Writing a spec
 
-A spec is a set of Markdown files that formally define a feature's claims before development starts. The tools check
-the plan itself, so a broken invariant shows a hole in the plan before any code exists. The code, its types included,
-is derived from the spec, never the other way round.
+A spec is a set of Markdown files that formally define a feature's claims before development starts. Prose explains,
+and fenced blocks hold what the tools check. The tools check the plan itself, so a broken invariant shows a hole in the
+plan before any code exists. The code, its types included, is derived from the spec, never the other way round.
 
 **The repository wins.** Read the `## Specs` section of the repository's planning file (`.agents/planning.md`, the
 file the `grilling` skill reads) before writing anything. It says where specs live, where requirements live (unless a `## Requirements` section does), which
@@ -63,7 +63,7 @@ Write the claim first, then pick its part by shape. A sentence that fits two sha
 | --- | --- | --- |
 | Structure of data | "every booking's holder is a member of the room's team" | Domain model (Alloy) |
 | Order in one flow | "no request reaches a handler without a session" | Pipelines (evidence table) |
-| One run over time | "after a failure nothing more is established" | Run over time (temporal Alloy) |
+| One run over time | "once the configuration is established it never changes", "after a failure nothing more is established" | Run over time (temporal Alloy beside the evidence table) |
 | One computation | "a slot lasts at most 4 hours" | Rules (properties and examples), or a decision table when every input has a few values |
 | Several actors | "two members booking at once never both succeed" | Behaviour model (Quint) |
 
@@ -71,7 +71,8 @@ A structure claim that only holds because operations are careful, rather than be
 also a several-actors claim: write it in both parts. [claims.md](claims.md) has the claim format and worked splits, and
 [decision-tables.md](decision-tables.md) the decision-table pattern.
 
-**The interleaving test.** Before a claim goes in the behaviour model, ask: could a different ordering of the same
+**The interleaving test.** Before a claim goes in the behaviour model, ask who chooses the order of steps
+([Temporal Alloy or Quint](#temporal-alloy-or-quint)), then ask: could a different ordering of the same
 steps, by actors acting at once, break it? The behaviour model holds only the claims where the answer is yes. A claim
 where the answer is no stays out of it: it goes to the part its other shape names, or, when it has none, it is a rule
 for the code, stated in the rules file. When a behaviour-model check holds by construction, move its claim out the same
@@ -112,10 +113,10 @@ a several-actors claim.
   database will hold, or to a named operation that keeps it.
 - **Every collaborator is a choice:** "payment succeeds or fails", never a stub that always succeeds.
 - **Show reachability, then break it on purpose.** Each model has a witness for every outcome that matters, and
-  `spec-check` plants a bug for each check to catch.
+  `spec-check` plants a bug for each check to catch. The checker reports the bugs; the spec does not list them.
 - **Cite the claim ID** in a comment beside the fact, assertion, invariant or property that holds it.
-- **Givens and gives.** Every model states what it takes as given and what it gives. A validating step says what it
-  hands on to later steps, not only when its input is accepted.
+- **Givens and gives.** Every model states in its prose what it takes as given and what it gives. A validating step
+  says what it hands on to later steps, not only when its input is accepted.
 
 ### Pipelines
 
@@ -151,7 +152,8 @@ and still be needed, if the spec had been written this way from the start? A Ret
 
 ## Meaningful checks
 
-The goal is a spec that encodes everything that must be true of the system, and nothing else.
+The goal is a spec that encodes everything that must be true of the system, and nothing else. It is not a coverage
+target: a check counts only for what it says about a claim.
 
 - **Complete.** Every accepted claim is encoded in a model, a decision table, a rule or an evidence table, or is listed
   under Limits with the reason it isn't yet. A claim held only in prose, when its shape has a tool, is a gap. A
@@ -178,37 +180,10 @@ The goal is a spec that encodes everything that must be true of the system, and 
 
 ## File format
 
-[file-format.md](file-format.md) covers literate Alloy and literate Quint. Every spec file is Markdown and uses one
-tool.
+[file-format.md](file-format.md) covers literate Alloy and literate Quint. In short: every spec file is Markdown, Alloy
+files have a YAML header and `alloy` blocks, Quint blocks are labelled `quint <file>.qnt +=` and extracted with `lmt`,
+and each file uses one tool. Files link to each other by claim ID.
 
 ## Review checklist
 
-- [ ] Every claim is one sentence with one shape, uses glossary words only and says what a violation looks like.
-- [ ] Every claim states intent and could fail if the design were wrong; none contradicts a requirement or operations
-      expectation it cites.
-- [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
-      Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody in its
-      first two rows to tell, or is marked `design, visible` with a reason that says why it is not promised.
-- [ ] Every claim in the map is held by a file, and every fact, assertion, invariant and property cites a claim.
-- [ ] Each claim's sentence is written only in the claim map; other files cite its ID.
-- [ ] Every domain noun in a claim is in the glossary, or is a stage, evidence or handler name the evidence table
-      defines.
-- [ ] Every Alloy fact maps to a database constraint or a named operation that keeps it.
-- [ ] Every ordering rule is an evidence table, and each piece of evidence has exactly one stage that gives it.
-- [ ] Every claim about one run over time is in a temporal Alloy model beside its evidence table, and Limits gives
-      its step bound.
-- [ ] Every claim a behaviour model holds passes [the interleaving test](#sort-each-claim-by-shape).
-- [ ] Each model has a witness for every outcome that matters.
-- [ ] Each decision table has a check that every case has exactly one outcome.
-- [ ] Every accepted claim is encoded or listed under Limits; no check cites nothing; no check restates the model.
-- [ ] Each runnable model's constants follow the constants rule under [Meaningful checks](#meaningful-checks), with the
-      reason stated. Review judges the sizes and the reason; whether every planted bug is caught is the checker's
-      report.
-- [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied, and the
-      composition file and modelling devices follow [layout.md](layout.md#composition-file) and its
-      [shared models](layout.md#shared-models) rules.
-- [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
-      decisions, traces, planted bugs, check results, a claim's earlier wording, issue links or plans for later. A row
-      of a Retired claims table is not history.
-- [ ] Limits list what is out of scope and the sizes the checks used, and say which results were sampled.
-- [ ] Nothing in the spec is implementation code or names a table, endpoint, library, framework or test seam.
+When reviewing a spec, work through [review-checklist.md](review-checklist.md), item by item.

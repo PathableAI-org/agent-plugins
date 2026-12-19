@@ -123,7 +123,8 @@ run twoTeams { some u: User, disj b1, b2: Booking |
 
 ## pipeline.md
 
-The evidence tables and their Alloy check, exactly as in [evidence-tables.md](evidence-tables.md), under a YAML header.
+The evidence tables, their failure policy and their Alloy check, exactly as in [evidence-tables.md](evidence-tables.md),
+under a YAML header.
 Above the tables, one line names the root evidence, Raw request, and the final evidence, Tenant-scoped and Signed
 webhook, as [layout.md](layout.md#pipelines) asks.
 

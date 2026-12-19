@@ -13,11 +13,13 @@ Two tables in each pipeline's file, at the spec root, that every feature adds it
 per kind of run, as [layout.md](layout.md#pipelines) says. The table defines its stage, evidence and handler names, so they need no glossary
 entry, and claims may use them.
 
-| Stage | Needs | Gives |
-| --- | --- | --- |
-| Authenticate | Raw request | Authenticated |
-| Resolve tenant | Authenticated | Tenant-scoped |
-| Verify signature | Raw request | Signed webhook |
+| Stage | Needs | Gives | Fails with |
+| --- | --- | --- | --- |
+| Authenticate | Raw request | Authenticated | Not signed in |
+| Resolve tenant | Authenticated | Tenant-scoped | Unknown tenant, naming the host |
+| Verify signature | Raw request | Signed webhook | Bad signature, naming the sender |
+
+Failure policy: first failure.
 
 | Handler | Accepts |
 | --- | --- |
@@ -39,8 +41,9 @@ The order claims the tables hold, here PIPE-001 and PIPE-002, are rows of the cl
 
 ## Stages and failures
 
-Each stage also lists its failure outcomes, in a `Fails with` column, each with what it names. A pipeline that runs
-once per process start:
+Each stage lists its failure outcomes in the `Fails with` column, each with what it names, and the pipeline's file
+states one failure policy under the table. A pipeline that runs once per process start, with a `Note` column for
+reasons:
 
 | Stage | Needs | Gives | Fails with | Note |
 | --- | --- | --- | --- | --- |
@@ -107,8 +110,9 @@ never changes once the container has started". The table cannot state them. A te
 holds them: the table's stages become steps of one run, with `var` fields for what the run holds, and each claim is an
 assertion under `always`. Order claims stay in the table, which is simpler and has no step bound.
 
-The step bound is above the number of stages in the pipeline's longest run, here 3, and the spec lists it under
-Limits. A stuttering step lets a finished run loop.
+The model takes Settings as given at the start of a run, and gives a started container with one configuration that
+never changes. Its step bound follows `alloy-lang`'s Mutable state and time section: 5, above the 3 stages of the
+longest run. A stuttering step lets a finished run loop.
 
 ```alloy
 abstract sig Evidence {}
