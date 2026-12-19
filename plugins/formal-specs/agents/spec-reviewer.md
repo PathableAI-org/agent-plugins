@@ -37,9 +37,20 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Design claims:** a claim the checklist's design-claim item fails because someone would have to be told, such as
   one that fixes a response an API client receives, goes under Questions for the person, not under Findings, with both
   answers from `spec-writing`'s design claims. A design claim with no reason beside its check is blocking.
+- **Served sentences:** for each ID in a claim's Serves, read the accepted sentence in that requirement or
+  operations expectation beside the claim, as `spec-writing`'s [claims](../skills/spec-writing/claims.md#design-claims)
+  reference says. What the claim says beyond the sentence goes under Questions for the person as a visible design
+  claim, with both answers. A reason that says a choice is promised, required or guaranteed while Serves cites
+  nothing that promises it is blocking.
 - **Requirements:** a claim that contradicts a requirement or operations expectation it cites. Always blocking: the
   requirement or expectation changes first, or in the same pull request. A served ID that exists under neither the
   requirements root nor the operations root the planning file names, or that is retired, is blocking.
+- **Uncited contracts:** list the kinds of value the slice emits, prints, logs or stores, such as addresses,
+  credentials, identifiers and log content, from its claims, rules, reasons and Limits. Find the requirements root in
+  the `## Requirements` section of the planning file (`.agents/planning.md`), or in `## Specs` when it has no such
+  section, and the operations root in its `## Operations` section. Search every active requirement and operations expectation under both for each kind, not only the files in
+  `requirements`. A claim, rule, reason or limit that contradicts one the spec does not cite is blocking; cite both
+  places. Without a planning file, or without a root, say so under Findings and read only the files you were given.
 - **Coverage:** a claim no file holds, a check that cites no claim, a requirement the claims don't cover.
 - **Vacuous models:** an invariant that restates a guard or a fact, an assertion that regroups a decision table's
   rows, a decision table with no exactly-one-outcome check, a check with no witness beside it, a scope that allows an

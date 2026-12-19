@@ -64,6 +64,13 @@ A design claim is where a design decision lives, so it needs no requirement to b
   - **promise it:** a requirement or operations expectation states it first, and the claim serves that ID;
   - **keep it free to change:** `Serves` reads `design, visible`, and the reason also says why it is not promised.
 - **`design` alone** means nobody in those rows would have to be told.
+- **A served sentence bounds the claim.** For each ID in Serves, read the accepted sentence of that requirement or
+  operations expectation beside the claim, and ask whether the sentence promises what the claim says, not only
+  which ID the claim serves. What the claim says beyond the sentence is a visible design claim: the person picks
+  one of the two answers above for that part.
+- **"Promised" needs a promise.** A reason says a choice is promised, required or guaranteed only when Serves
+  cites the requirement or operations expectation that promises it. A reason for a design claim says why the design
+  needs it, never that someone was promised it.
 
 ## Is it a claim?
 

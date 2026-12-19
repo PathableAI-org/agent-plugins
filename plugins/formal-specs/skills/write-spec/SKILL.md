@@ -48,6 +48,9 @@ system to be built.
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
    sentence stays in the claim map, and each reason sits beside what it explains, with no history.
+   Then search the spec text, glossary terms included, for each decision grilling parked, and check that no claim,
+   definition, rule, reason or limit answers it. Take out an answer the spec does not need. When the spec needs one,
+   **stop for the person** and put the parked decision to them.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
    agents](#requests-to-the-agents). When the slice changes a shared model, its `files` include every file that opens
    that model, directly or through another model, and the composition file when there is one. After the first check, show the person each runnable model's constants, the reason
@@ -118,6 +121,7 @@ Stop and ask the person when:
 - a design claim, or anything Limits or a rule calls a design choice, is one someone in the boundary test's first two
   rows would have to be told about before it changed. Offer the two answers in
   [design claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
+- the spec needs an answer to a decision grilling parked;
 - a check fails and the fix is a design choice or a product decision;
 - a reviewer finding would change a claim's meaning, a decision or a limit;
 - the size budget names no model and an accepted claim has a shape a tool could check. Ask whether it stays

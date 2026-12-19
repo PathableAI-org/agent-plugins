@@ -28,15 +28,20 @@ Run the steps in order for every spec file you were given. Run all of them even 
 4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
    confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
    add a shortcut stage to an evidence table, or change one row of a decision table. When you were given requirement
-   files, which may include operations expectations, also read the sentences each claim serves (the claim map, in the spec folder's `README.md`, links
-   them), and for each "never", "only" and "whatever" in them plant the design that does the opposite. When you were
-   given `planted`, plant each of those bugs again too, so the report compares the same bugs. A check no realistic bug
-   breaks is vacuous: report it. The planted bugs go in your report, and the lead lists them in the pull request body,
-   never in a spec file.
+   files, which may include operations expectations, also read the sentences each claim serves (the claim map, in the
+   spec folder's `README.md`, links them), and for each "never", "only" and "whatever" in them plant the design that
+   does the opposite. When you were given `planted`, plant each of those bugs again too, so the report compares the
+   same bugs. When a planted bug that drops a fact or clause is not caught, first test whether the other facts imply
+   that clause: in a scratch copy without it, check the clause as an assertion from the remaining facts. When that
+   check passes, the clause is redundant: report the bug as not caught, redundant fact, with the facts that imply it,
+   and plant another bug for that check. A check no realistic bug breaks is vacuous: report it. The planted bugs go in
+   your report, and the lead lists them in the pull request body, never in a spec file.
 5. **Judge what the checks are worth.** Report any check that cites no claim or outcome, any invariant that restates
    a guard or a fact, any assertion that regroups a decision table's rows, and any accepted claim that no check,
    evidence table or rules file holds. A computation claim a rules file holds as properties and named examples is not a
-   gap. Never add a check to raise a count; a missing check is a gap for the lead to put to the person.
+   gap, but no tool checked it: name each claim that only a rules file holds as reviewed, not tool-checked, so a pass
+   is not read as evidence for it. Never add a check to raise a count; a missing check is a gap for the lead to put
+   to the person.
 6. **Clean up.** Delete the scratch copies. Leave the spec files exactly as you found them.
 
 ## Exhaustive or sampled
@@ -80,9 +85,10 @@ Claims:
   - <claim ID> <check name>: passed | failed — <method and bounds: "Alloy for 4", "Alloy for 3, 1..5 steps", "simulated 5000 x 10 steps", "verify 12 steps">
     <for a failure, the counterexample in domain words, then the raw trace or instance>
 Planted bugs:
-  - <claim ID> <bug planted>: caught by <check> | not caught
+  - <claim ID> <bug planted>: caught by <check> | not caught | not caught, redundant fact: <the facts that imply it>
     <for a bug planted from requirement text: from <requirement ID>: "<the sentence>">
 Constants: <each runnable model's constants, and whether its header says why they suffice>
 Worth: <checks that cite nothing or restate the model, and claims no check, table or rules file holds; or none>
+  Reviewed, not tool-checked: <each claim only a rules file holds, or none>
 Not run: <anything you could not run and why, or none>
 ```
