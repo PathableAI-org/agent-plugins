@@ -122,7 +122,7 @@ Stop and ask the person when:
 - a design claim, or anything Limits or a rule calls a design choice, is one someone in the boundary test's first two
   rows would have to be told about before it changed. Offer the two answers in
   [design claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
-- the spec needs an answer to a decision grilling parked;
+- a decision grilling parked is answered in a claim or a glossary definition, or the spec needs an answer to it;
 - a check fails and the fix is a design choice or a product decision;
 - a reviewer finding would change a claim's meaning, a decision or a limit;
 - the size budget names no model and an accepted claim has a shape a tool could check. Ask whether it stays
