@@ -49,8 +49,9 @@ system to be built.
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
    sentence stays in the claim map, and each reason sits beside what it explains, with no history.
    Then search the spec text, glossary terms included, for each decision grilling parked, and check that no claim,
-   definition, rule, reason or limit answers it. Take out an answer the spec does not need. When the spec needs one,
-   **stop for the person** and put the parked decision to them.
+   definition, rule, reason or limit answers it. Take out an answer a rule, reason or limit gives when the spec does
+   not need it. When the answer is in a claim or a glossary definition, or the spec needs it, **stop for the
+   person** and put the parked decision to them.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
    agents](#requests-to-the-agents). When the slice changes a shared model, its `files` include every file that opens
    that model, directly or through another model, and the composition file when there is one. After the first check, show the person each runnable model's constants, the reason

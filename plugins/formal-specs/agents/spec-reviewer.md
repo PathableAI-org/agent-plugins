@@ -37,11 +37,11 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Design claims:** a claim the checklist's design-claim item fails because someone would have to be told, such as
   one that fixes a response an API client receives, goes under Questions for the person, not under Findings, with both
   answers from `spec-writing`'s design claims. A design claim with no reason beside its check is blocking.
-- **Served sentences:** for each ID in a claim's Serves, read the accepted sentence in that requirement or
-  operations expectation beside the claim, as `spec-writing`'s [claims](../skills/spec-writing/claims.md#design-claims)
-  reference says. What the claim says beyond the sentence goes under Questions for the person as a visible design
-  claim, with both answers. A reason that says a choice is promised, required or guaranteed while Serves cites
-  nothing that promises it is blocking.
+- **Served sentences:** for each ID in a claim's Serves, read the accepted text of that requirement or operations
+  expectation, its description and acceptance criteria, beside the claim, as `spec-writing`'s
+  [claims](../skills/spec-writing/claims.md#design-claims) reference says. What the claim says beyond that text goes
+  under Questions for the person as a visible design claim to split off, with both answers. A reason that says a
+  choice is promised, required or guaranteed while Serves cites nothing that promises it is blocking.
 - **Requirements:** a claim that contradicts a requirement or operations expectation it cites. Always blocking: the
   requirement or expectation changes first, or in the same pull request. A served ID that exists under neither the
   requirements root nor the operations root the planning file names, or that is retired, is blocking.

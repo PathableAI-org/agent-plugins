@@ -33,9 +33,10 @@ Run the steps in order for every spec file you were given. Run all of them even 
    does the opposite. When you were given `planted`, plant each of those bugs again too, so the report compares the
    same bugs. When a planted bug that drops a fact or clause is not caught, first test whether the other facts imply
    that clause: in a scratch copy without it, check the clause as an assertion from the remaining facts. When that
-   check passes, the clause is redundant: report the bug as not caught, redundant fact, with the facts that imply it,
-   and plant another bug for that check. A check no realistic bug breaks is vacuous: report it. The planted bugs go in
-   your report, and the lead lists them in the pull request body, never in a spec file.
+   check passes, the clause is redundant: report the bug as not caught, redundant fact, with the facts that imply it
+   and the scope of that check, and plant another bug for that check. A check no realistic bug breaks is vacuous:
+   report it. The planted bugs go in your report, and the lead lists them in the pull request body, never in a spec
+   file.
 5. **Judge what the checks are worth.** Report any check that cites no claim or outcome, any invariant that restates
    a guard or a fact, any assertion that regroups a decision table's rows, and any accepted claim that no check,
    evidence table or rules file holds. A computation claim a rules file holds as properties and named examples is not a
@@ -85,7 +86,7 @@ Claims:
   - <claim ID> <check name>: passed | failed — <method and bounds: "Alloy for 4", "Alloy for 3, 1..5 steps", "simulated 5000 x 10 steps", "verify 12 steps">
     <for a failure, the counterexample in domain words, then the raw trace or instance>
 Planted bugs:
-  - <claim ID> <bug planted>: caught by <check> | not caught | not caught, redundant fact: <the facts that imply it>
+  - <claim ID> <bug planted>: caught by <check> | not caught | not caught, redundant fact: <the facts that imply it>, <scope>
     <for a bug planted from requirement text: from <requirement ID>: "<the sentence>">
 Constants: <each runnable model's constants, and whether its header says why they suffice>
 Worth: <checks that cite nothing or restate the model, and claims no check, table or rules file holds; or none>
