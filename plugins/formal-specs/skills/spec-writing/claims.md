@@ -29,8 +29,9 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 
 ## Retired claims
 
-A claim is retired when it is dropped or when its meaning changes; a claim with a new meaning takes a new ID. Its row
-leaves the claim map, and the README that held it keeps a Retired claims table below the claim map:
+A merged claim is retired when it is dropped or when its meaning changes; a claim with a new meaning takes a new ID.
+Its row leaves the claim map, and the README that held it keeps a Retired claims table below the claim map. A claim
+dropped or reworded before its first merge is not retired: renumber instead, as the ID bullet above says.
 
 ```markdown
 ## Retired claims
@@ -38,10 +39,11 @@ leaves the claim map, and the README that held it keeps a Retired claims table b
 | Retired | Replaced by |
 | --- | --- |
 | BOOK-002 | BOOK-007 |
+| BOOK-003 | BOOK-008, BOOK-009 |
 | BOOK-004 | none |
 ```
 
-- **Two columns only.** The retired ID, and the ID that replaced it or `none`. The table holds no reason, date,
+- **Two columns only.** The retired ID, and the IDs that replaced it, separated by commas, or `none`. The table holds no reason, date,
   earlier wording or pull request; those go in the pull request that retires the claim.
 - **It is not history.** The table says which IDs are taken and where each one's meaning went now, so a reader who
   finds a retired ID in code, an issue or a pull request can follow it. A claim's earlier wording anywhere in the spec

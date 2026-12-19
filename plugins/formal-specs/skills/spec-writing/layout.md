@@ -20,7 +20,7 @@ is theirs.
   domain/              Alloy: the persistent state, split by concept
     tenancy.md         tenants, users, membership
     scheduling.md      opens domain/tenancy
-  pipeline.md          Alloy: the evidence table every request passes through
+  pipeline.md          Alloy: the evidence table every request or job passes through
   startup.md           Alloy: the evidence table each process start passes through
   system.md            Alloy: the composition file; opens every feature's decision tables
   components/          Quint: one behaviour model per component, composed by import
@@ -65,8 +65,9 @@ table.
 
 - **Root and final evidence.** Each pipeline's file names its root evidence, the evidence a run of its kind starts
   with, and its final evidence, the evidence a completed run gives.
-- **A later pipeline takes an earlier one's final evidence as given.** It names that evidence and the pipeline that
-  gives it, and never declares it again, so the stages that give it stay in one table.
+- **A later pipeline takes an earlier one's final evidence as given.** That evidence is the later pipeline's root
+  evidence: it appears under Needs, no stage in the later table gives it, and the later file names the pipeline that
+  gives it. The stages that give it are written only in the earlier pipeline's table, never repeated.
 - **A new kind of run is a new pipeline.** Stages that run on another schedule than the existing table's, such as once
   per process instead of once per request, go in a pipeline of their own, never in the existing table.
 
@@ -91,8 +92,7 @@ enum or evidence row, including to stay inside its size budget.
 
 A moved claim that also needs a new meaning changes in two steps. The refactor pull request moves it with its ID and
 sentence unchanged. A later step, a commit in the feature's pull request or a pull request of its own, retires that
-ID and gives the new meaning a new ID, as [claims.md](claims.md#retired-claims) says. An ID never survives a change of
-meaning.
+ID and gives the new meaning a new ID, as [claims.md](claims.md#retired-claims) says.
 
 ## Shared models
 

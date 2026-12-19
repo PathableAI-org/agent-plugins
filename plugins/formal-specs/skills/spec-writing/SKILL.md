@@ -90,8 +90,7 @@ way; adding state to the model so that a planted bug can break the check is the 
   the design read aloud, not a claim.
 - **One place for the sentence: the claim map.** Model, table and rules files cite the ID and explain the encoding.
 - **IDs are stable from merge.** Before merge, renumber without leaving a gap. After it, never reuse an ID: a retired
-  claim moves to the Retired claims table ([claims.md](claims.md#retired-claims)), and a claim with a new meaning takes
-  a new ID.
+  claim moves to the Retired claims table ([claims.md](claims.md#retired-claims)).
 - **Claims before models.** A model is written only for claims the person has accepted.
 
 ### Models
@@ -114,7 +113,8 @@ each handler accepts one. [evidence-tables.md](evidence-tables.md) has the forma
 
 A spec says what the plan is and why it is right, in the present tense. It never says when, by whom or in what order
 something was decided, what a claim used to say, or what a check run showed. Test each sentence: would it still be true,
-and still be needed, if the spec had been written this way from the start?
+and still be needed, if the spec had been written this way from the start? A Retired claims table
+([claims.md](claims.md#retired-claims)) is the one exception to this test.
 
 - **Give the reason beside the thing it explains,** in one sentence next to the table row, fact, action or rule, such as
   "checking the slot and storing the booking are one step, so two requests cannot both find a slot free".
