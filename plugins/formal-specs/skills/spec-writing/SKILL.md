@@ -90,7 +90,8 @@ way; adding state to the model so that a planted bug can break the check is the 
   the design read aloud, not a claim.
 - **One place for the sentence: the claim map.** Model, table and rules files cite the ID and explain the encoding.
 - **IDs are stable from merge.** Before merge, renumber without leaving a gap. After it, never reuse an ID: a retired
-  claim is deleted, and a claim with a new meaning takes a new ID.
+  claim moves to the Retired claims table ([claims.md](claims.md#retired-claims)), and a claim with a new meaning takes
+  a new ID.
 - **Claims before models.** A model is written only for claims the person has accepted.
 
 ### Models
@@ -194,6 +195,7 @@ and each file uses one tool. Files link to each other by claim ID.
       composition file and modelling devices follow [layout.md](layout.md#composition-file) and its
       [shared models](layout.md#shared-models) rules.
 - [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
-      decisions, traces, planted bugs, check results, retired claims, issue links or plans for later.
+      decisions, traces, planted bugs, check results, a claim's earlier wording, issue links or plans for later. A row
+      of a Retired claims table is not history.
 - [ ] Limits list what is out of scope and the sizes the checks used, and say which results were sampled.
 - [ ] Nothing in the spec is implementation code or names a table, endpoint, library, framework or test seam.

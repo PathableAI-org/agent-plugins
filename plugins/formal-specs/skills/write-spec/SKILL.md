@@ -20,8 +20,10 @@ system to be built.
 
 ## Steps
 
-1. **Grill.** First ask how much the person wants to review in one pull request, as a number of claims and a number
-   of models, and record that size budget. Propose slices of the feature that each fit it; the spec covers one slice.
+1. **Grill.** First ask how much the person wants to review in one pull request, as a number of new claims, a number
+   of replacing claims and a number of models, and record that size budget. A replacing claim takes a new ID for a
+   claim it retires ([retired claims](../spec-writing/claims.md#retired-claims)); a new claim replaces none. Propose
+   slices of the feature that each fit it; the spec covers one slice.
    Then run `grilling` for the kind `spec`; it seeds the tree and parks each decision a spec never decides. Stop when
    you and the person share an understanding. Draft no claim from a parked decision. Then, before drafting claims,
    search the spec root for every concept the feature needs. A concept that a sibling feature's file declares is a stop
@@ -30,13 +32,17 @@ system to be built.
 2. **Draft claims.** Following `spec-writing` and its [claims](../spec-writing/claims.md) reference, turn the answers
    into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
    list and ask the person to accept, reword or drop each. Nothing is modelled before this. **Stop for the person.**
-   Then compare the accepted claims with the size budget.
+   Then compare the accepted claims with the size budget. When the budget names no model and an accepted claim has a
+   shape a tool could check, ask the person whether that claim stays unchecked this slice. A claim has such a shape
+   when its part in `spec-writing`'s parts table is checked by Alloy or Quint: a domain model, a branching pipeline, a
+   decision table or a behaviour model. **Stop for the person.** Limits lists each claim they leave unchecked as
+   checked by review only.
 3. **Settle terms.** Run `domain-modeling` on every domain noun the claims use, except the stage, evidence and handler
    names the evidence table defines. New terms go to the glossary the planning file names, the way its
    `## Glossary writes` says.
 4. **Write the spec files.** Following `spec-writing` and its [layout](../spec-writing/layout.md), change a shared
-   model where the feature relies on one, rather than copying it, and add the feature's rows to the one pipeline at
-   the spec root. Add the feature's decision tables to the
+   model where the feature relies on one, rather than copying it, and add the feature's rows to the pipeline for each
+   kind of run it takes part in ([pipelines](../spec-writing/layout.md#pipelines)). Add the feature's decision tables to the
    [composition file](../spec-writing/layout.md#composition-file)'s `open` lines, and put a claim that names another
    feature's outcomes there. Then: the README with the claim map, then the domain model, decision tables and evidence tables in
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
@@ -114,6 +120,8 @@ Stop and ask the person when:
   [design claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
 - a check fails and the fix is a design choice or a product decision;
 - a reviewer finding would change a claim's meaning, a decision or a limit;
+- the size budget names no model and an accepted claim has a shape a tool could check. Ask whether it stays
+  unchecked; Limits lists each claim that does;
 - the spec goes over the size budget. Offer two options: move something to a follow-up issue, or split the pull
   request. A decision the run raises that is not about the slice, such as retiring a requirement, goes to its own pull
   request;
