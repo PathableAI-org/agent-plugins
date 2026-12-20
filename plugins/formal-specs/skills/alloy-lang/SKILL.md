@@ -139,8 +139,9 @@ java -jar alloy.jar exec -q -t text -o - -c noDoubleBooking <file>.md   # soluti
 
 - Without `-c`, every command runs. `-c` takes a name, a wildcard or an index.
 - `-f` clears the output directory first. `-r N` asks for up to N solutions. `-n` excludes overflowing instances.
-- Output is one summary line per command, such as `00. check noDoubleBooking  0  UNSAT` or
-  `01. run twoTeams  0  1/1  SAT`, plus one `<command>-solution-<n>.md` per solution and a `receipt.json`.
+- Output is one summary line per command, such as `00. check noDoubleBooking  0  1/1  SAT` (a counterexample),
+  `00. check bookedAfterBook  0  UNSAT` (none) or `01. run twoTeams  0  1/1  SAT`, plus one
+  `<command>-solution-<n>.md` per solution and a `receipt.json`.
 - A syntax or type error stops the run before any command, with a line and column.
 
 ## Reading an instance
