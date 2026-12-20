@@ -2,8 +2,8 @@
 
 A planned release: a goal, the guarantees every epic in it keeps, and the epics that reach it, in order.
 
-**Settles**: the goal and who it is for, the outcomes, the guarantees, the epics and the order between them, and the
-completion boundary.
+**Settles**: the goal and who it is for, the outcomes, the guarantees, the epics and the order between them, the
+completion boundary, and any decision below whose owner the repository does not keep.
 
 **Treats as fixed**: the accepted requirements, operations expectations and merged specs it builds on, and the
 milestones it depends on, as finished.

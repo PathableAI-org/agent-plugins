@@ -1,9 +1,11 @@
 # Kind: delivery
 
-The plan for one epic: how a change is built and shown to be done. It never changes behaviour.
+The plan for one epic: how a change is built and shown to be done. It never changes behaviour an accepted
+document owns.
 
 **Settles**: the scope, the implementation plan (module division, interfaces between modules, what is reused, order,
-migration and rollback), the verification seams and the completion evidence.
+migration and rollback), the verification seams and the completion evidence, plus any decision below whose owner
+the repository does not keep.
 
 **Treats as fixed**: the accepted requirements, accepted operations expectations and merged specs the delivery meets.
 

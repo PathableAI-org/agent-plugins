@@ -117,10 +117,13 @@ kind, or engineering guidance) and the question as the person would be asked it.
 and plan nothing around a guessed answer. Go on with the branches that do not depend on it, and say which branches
 wait.
 
-Some owners exist only in some repositories. A repository keeps requirements when its planning file has a
-`## Requirements` section, operations expectations when it has an `## Operations` section, and specs when it has a
-`## Specs` section. A decision whose owner the repository does not keep is not parked: put it to the person as a
-frontier question like any other, and the plan records the answer, in the epic or milestone its next step files.
+Some owners exist only in some repositories, and a kind file parks for them only when the repository keeps them. A
+repository keeps requirements when its planning file has a `## Requirements` section, says where accepted
+requirements live, or names requirements as an owner under `## Decisions`. It keeps operations expectations when the
+file has an `## Operations` section or names them as an owner under `## Decisions`, and specs when it has a
+`## Specs` section. A decision the kind file parks only on such a condition, in a repository that does not keep that
+owner, is not parked: put it to the person as a frontier question like any other, and record the answer where the
+kind file says.
 
 ## Ending
 
