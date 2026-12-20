@@ -120,6 +120,22 @@ run someBooked { eventually some Booked } for 2
 - The step bound is above the number of stages in the pipeline's longest run, so that the longest run finishes and
   loops, and the spec lists it under Limits.
 
+### Producers and consumers
+
+For a model that other files contribute to, as `spec-writing`'s producers reference describes it:
+
+- **`extends` from the consumer's file.** `one sig ModeSetting extends Setting {}` in a file that opens the producer
+  adds to the producer's abstract signature. Files that open the producer, directly or through each other, share its
+  signatures, so a composition that opens two consumers sees one `Configuration`. Children of one parent are disjoint,
+  so two consumers' settings are never the same atom, and renaming a producer's signature stops the consumer compiling.
+- **Not `in`.** A subset signature (`sig ModeSetting in Setting {}`) lets two consumers' atoms be the same atom.
+- **Not a parameterized module.** `module config[S]` opened by two consumers gives each its own copy of the producer's
+  signatures, so the composition cannot name one configuration.
+- **A file sees only what it opens.** Checked alone, a consumer's abstract signature holds only its own children, so a
+  claim about every child passes there and fails in a file that opens more consumers.
+- **One scope for every child.** The children of an abstract signature share its scope, so a command that opens several
+  consumers sets it explicitly (`for 3 but 5 Value`).
+
 ## Literate Markdown
 
 Alloy reads `.md` files directly. The file must start with a YAML header between `---` lines (at least one key, such

@@ -42,9 +42,11 @@ system to be built.
    `## Glossary writes` says.
 4. **Write the spec files.** Following `spec-writing` and its [layout](../spec-writing/layout.md), change a shared
    model where the feature relies on one, rather than copying it, and add the feature's rows to the pipeline for each
-   kind of run it takes part in ([pipelines](../spec-writing/layout.md#pipelines)). Add the feature's decision tables to the
-   [composition file](../spec-writing/layout.md#composition-file)'s `open` lines, and put a claim that names another
-   feature's outcomes there. Then: the README with the claim map, then the domain model, decision tables and evidence tables in
+   kind of run it takes part in ([pipelines](../spec-writing/layout.md#pipelines)). Where the feature consumes a
+   mechanism, write its contribution in its own file and read each produced value through the producer, as
+   `spec-writing`'s producers reference says. Add the feature's files to the `open` lines of each
+   [composition file](../spec-writing/layout.md#composition-files) whose hand-over it takes part in, with a bridge claim
+   for each need, and put a claim that names another feature's outcomes, or the whole contributed set, there. Then: the README with the claim map, then the domain model, decision tables and evidence tables in
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
    sentence stays in the claim map, and each reason sits beside what it explains, with no history.
@@ -54,7 +56,7 @@ system to be built.
    person** and put the parked decision to them.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
    agents](#requests-to-the-agents). When the slice changes a shared model, its `files` include every file that opens
-   that model, directly or through another model, and the composition file when there is one. After the first check, show the person each runnable model's constants, the reason
+   that model, directly or through another model, and every composition file that opens it. After the first check, show the person each runnable model's constants, the reason
    its header gives and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, correct the claim, or treat it as a

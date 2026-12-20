@@ -1,8 +1,26 @@
 # Layout
 
-A spec has two kinds of files: **shared models**, which describe things many features rely on, and **feature
-folders**, which say what one feature claims and how it uses the shared models. The planning file's `## Specs` section
-names the spec root. Everything below is relative to it.
+The planning file's `## Specs` section names the spec root. Everything below is relative to it.
+
+## Kinds of file
+
+A spec has four kinds of file:
+
+| Kind | What it says | In the tree below |
+| --- | --- | --- |
+| Object | What exists and which states are legal | `domain/` |
+| Mechanism | A shared model that consumers contribute to: its extension points and the claims over every contribution | `config.md`, `pipeline.md`, `startup.md` |
+| Feature | What one feature decides or does | `features/booking/` |
+| Composition | That each hand-over between a producer and its consumers holds | `system/` |
+
+Objects and mechanisms are **shared models**. [producers.md](producers.md) says how a mechanism, its consumers and the
+composition that joins them are written.
+
+**No consumer in a shared model.** A shared model names no feature and no consumer: it reads and checks with only the
+files it opens. A consumer is named only in a design reason, and the rule beside that reason reads without following
+it. A pipeline's stage and handler rows are the content of its evidence table ([Pipelines](#pipelines)), not named
+consumers. To place a fact, ask whether it would still be true if the feature did not exist: a fact that would is the
+shared model's, and a fact that would not is the feature's.
 
 ## Shapes
 
@@ -20,9 +38,12 @@ is theirs.
   domain/              Alloy: the persistent state, split by concept
     tenancy.md         tenants, users, membership
     scheduling.md      opens domain/tenancy
+  config.md            Alloy: a mechanism; features contribute their settings to it
   pipeline.md          Alloy: the evidence table every request or job passes through
   startup.md           Alloy: the evidence table each process start passes through
-  system.md            Alloy: the composition file; opens every feature's decision tables
+  system/              Alloy: composition files, one per hand-over or scope
+    start.md           opens config, startup and each feature's settings
+    request.md         opens pipeline and each feature's decision tables
   components/          Quint: one behaviour model per component, composed by import
     cache.md
     session.md         imports components/cache
@@ -31,6 +52,7 @@ is theirs.
     booking/
       README.md        claim map and limits for this feature
       rules.md         properties and named examples
+      settings.md      the feature's contribution to config
       booking.md       only a model no other feature needs
 ```
 
@@ -71,16 +93,30 @@ table.
 - **A new kind of run is a new pipeline.** Stages that run on another schedule than the existing table's, such as once
   per process instead of once per request, go in a pipeline of their own, never in the existing table.
 
-## Composition file
+## Composition files
 
-A project with more than one feature has one composition file at the spec root (`system.md` in the tree above). It is literate Alloy that
-opens every feature's decision tables and holds every claim that names the outcomes of more than one feature. A claim
-that names another feature's outcomes goes in the composition file, never in a feature folder. The composition file's
-claims take a claim-ID area of their own, in the ID format the planning file's `## Specs` section names, and its claim
-map is a section of the root README. Each claim it holds has a check and a witness like any other.
+A project with more than one feature has composition files at the spec root, one for each hand-over or scope, such as
+process start and the request level (`system/start.md` and `system/request.md` in the tree above). Each is literate
+Alloy that opens the shared models and the feature files of its hand-over, and holds:
 
-A project with one feature has no composition file; add it with the second feature. Each new feature adds its decision
-tables to the composition file's `open` lines in the feature's own pull request. Quint behaviour models compose by import, as [Rules](#rules) says, and have no composition file.
+- every claim that names the outcomes of more than one feature of its scope;
+- a bridge claim for each consumer need in its hand-over ([producers.md](producers.md#bridge-claims));
+- every claim about the whole set contributed to a mechanism, such as which settings exist. No feature file and no
+  mechanism holds such a claim.
+
+A claim that names another feature's outcomes goes in a composition file, never in a feature folder. The composition
+files' claims take a claim-ID area of their own, in the ID format the planning file's `## Specs` section names, and
+their claim map is a section of the root README. Each claim a composition file holds has a check and a witness like any
+other.
+
+**Explicit scopes.** Every command in a composition file gives an explicit scope for each signature its consumers
+extend (`for 3 but 2 Configuration, 5 Value`), large enough for every consumer's atoms at once. All consumers'
+contributions share that signature's one scope, so a witness that passes in each consumer's file can fail in the
+composition at a smaller scope.
+
+A project with one feature has no composition file; add the first with the second feature. Each new feature adds its
+files to the `open` lines of each composition file whose hand-over it takes part in, in the feature's own pull request.
+Quint behaviour models compose by import, as [Rules](#rules) says, and have no composition file.
 
 ## Moving a model to the shared level
 
