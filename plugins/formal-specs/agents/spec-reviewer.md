@@ -74,6 +74,11 @@ Work through the `spec-writing` review checklist, then these, each with the file
   in the `## Specs` section of the planning file (`.agents/planning.md`), and search it for each signature, enum and
   evidence row the slice declares. A declaration that also appears elsewhere under the root is blocking; cite both
   places. Without a planning file or a `## Specs` section, say so under the finding and search only `files`.
+- **Producers:** two checks, each blocking, as `spec-writing`'s [layout](../skills/spec-writing/layout.md#kinds-of-file)
+  and [producers](../skills/spec-writing/producers.md#consumer) references define them. A shared model that names a feature or a
+  consumer outside a design reason; a pipeline's stage and handler rows do not count. A consumer that holds a free field
+  for a value a producer gives instead of reading it through the producer. Read every shared model the slice opens, not
+  only `files`.
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 

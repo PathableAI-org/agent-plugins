@@ -25,8 +25,10 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
       reason stated. Review judges the sizes and the reason; whether every planted bug is caught is the checker's
       report.
 - [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied, and the
-      composition file and modelling devices follow [layout.md](layout.md#composition-file) and its
+      composition files and modelling devices follow [layout.md](layout.md#composition-files) and its
       [shared models](layout.md#shared-models) rules.
+- [ ] No shared model names a feature or a consumer, and no consumer holds a free field for a value a producer gives
+      ([producers.md](producers.md#consumer)). Each hand-over has a bridge claim in a composition file.
 - [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
       decisions, traces, planted bugs, check results, a claim's earlier wording, issue links or plans for later. A row
       of a Retired claims table is not history.

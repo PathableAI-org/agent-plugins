@@ -52,7 +52,8 @@ the person decides each visible one ([design claims](claims.md#design-claims)). 
 requirement or operations expectation is a stop point: the requirement or expectation changes first, or in the same
 pull request. A spec never merges in disagreement with either.
 
-[layout.md](layout.md) has the layout for a project of any size and the paths the tools need. [example.md](example.md)
+[layout.md](layout.md) has the layout for a project of any size and the paths the tools need, and
+[producers.md](producers.md) how a shared model that features contribute to is written. [example.md](example.md)
 is a complete small spec, one feature folder and the shared pipeline, to copy from.
 
 ## Sort each claim by shape

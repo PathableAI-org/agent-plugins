@@ -27,8 +27,8 @@ sig Slot in Booking {}                       -- subset signature
 ```
 
 - Multiplicities on a field: `one` (exactly one), `lone` (zero or one), `some` (one or more), `set` (any number).
-- Signature multiplicities: `one sig`, `lone sig`, `some sig`. `abstract sig` has no atoms of its own, only those of
-  its `extends` children. Children of one parent are disjoint.
+- Signature multiplicities: `one sig`, `lone sig`, `some sig`. An `abstract sig` with `extends` children has only their
+  atoms; one with no children has atoms of its own, like any signature. Children of one parent are disjoint.
 - A field `f: A -> B` on `sig S` is a ternary relation `S -> A -> B`.
 - An appended fact block after a signature applies to every atom: `sig Room {} { some team.members }`.
 
@@ -122,6 +122,22 @@ run someBooked { eventually some Booked } for 2 expect 1
   [Temporal Alloy or Quint](../spec-writing/SKILL.md#temporal-alloy-or-quint).
 - The step bound is above the number of stages in the pipeline's longest run, so that the longest run finishes and
   loops, and the spec lists it under Limits.
+
+### Producers and consumers
+
+For a model that other files contribute to, as `spec-writing`'s producers reference describes it:
+
+- **`extends` from the consumer's file.** `one sig ModeSetting extends Setting {}` in a file that opens the producer
+  adds to the producer's abstract signature. Files that open the producer, directly or through each other, share its
+  signatures, so a composition that opens two consumers sees one `Configuration`. Children of one parent are disjoint,
+  so two consumers' settings are never the same atom, and renaming a producer's signature stops the consumer compiling.
+- **Not `in`.** A subset signature (`sig ModeSetting in Setting {}`) lets two consumers' atoms be the same atom.
+- **Not a parameterized module.** `module config[S]` opened by two consumers gives each its own copy of the producer's
+  signatures, so the composition cannot name one configuration.
+- **A file sees only what it opens.** Checked alone, a consumer's abstract signature holds only its own children, so a
+  claim about every child passes there and fails in a file that opens more consumers.
+- **One scope for every child.** The children of an abstract signature share its scope (`for 3 but 5 Value`), so the
+  atoms of every consumer a file opens count against one bound.
 
 ## Literate Markdown
 
