@@ -72,10 +72,13 @@ Several lines in a block are joined with `and`. Comments are `--`, `//` or `/* *
 
 ```alloy
 run twoTeams { some disj t1, t2: Team | some t1.members & t2.members } for 3
-check noDoubleBooking for 4
-check noDoubleBooking for 4 but exactly 2 Room, 5 Int
+check noDoubleBooking for 4 expect 1
+check noDoubleBooking for 4 but exactly 2 Room, 5 Int expect 1
 run {} for 3 but 2 Team expect 1
 ```
+
+These two checks are meant to find a counterexample: no fact in the [Paragraphs](#paragraphs) example rules out
+two overlapping bookings for one room, so `noDoubleBooking` does not hold, and `expect 1` records that.
 
 - `for N` caps every top-level signature at N atoms. Scopes are **upper bounds**: an instance with zero atoms is
   allowed. Use `exactly N` or a `some` constraint in the command when an empty world would make a check vacuous.
@@ -107,8 +110,8 @@ pred skip { Booked' = Booked }
 fact init { no Booked }
 fact transitions { always (skip or some r: Room | book[r] or cancel[r]) }
 
-check neverAllBooked { always Booked != Room } for 2 but 1..4 steps
-run someBooked { eventually some Booked } for 2
+check bookedAfterBook { always all r: Booked | once book[r] } for 2 but 1..4 steps expect 0
+run someBooked { eventually some Booked } for 2 expect 1
 ```
 
 - Future: `always`, `eventually`, `after`, `until`, `releases`. Past: `historically`, `once`, `before`, `since`.
