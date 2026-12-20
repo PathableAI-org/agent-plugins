@@ -10,10 +10,16 @@ milestones it depends on, as finished.
 
 **Never decides**, and parks for its owner:
 
-- behaviour a user, API client or auditor would have to be told about before it changed: a requirement;
-- a need an operator or the team shipping a change would have to be told about: an operations expectation;
+- behaviour a user, API client or auditor would have to be told about before it changed, when the repository keeps
+  requirements: a requirement;
+- a need an operator or the team shipping a change would have to be told about, when the repository keeps operations
+  expectations: an operations expectation;
 - a design claim, when the repository keeps specs: a spec;
 - one epic's implementation plan: that epic's delivery, as a question in its draft.
+
+When the repository does not keep the requirement, operations expectation or spec owner, the milestone settles the
+decision with the person and the milestone description records it, as
+[Sorting and parking](../SKILL.md#sorting-and-parking) says.
 
 ## Default design tree
 
