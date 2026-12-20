@@ -1,17 +1,24 @@
 # Kind: delivery
 
-The plan for one epic: how a change is built and shown to be done. It never changes behaviour.
+The plan for one epic: how a change is built and shown to be done. It never changes behaviour an accepted
+document owns.
 
 **Settles**: the scope, the implementation plan (module division, interfaces between modules, what is reused, order,
-migration and rollback), the verification seams and the completion evidence.
+migration and rollback), the verification seams and the completion evidence, plus any decision below whose owner
+the repository does not keep.
 
 **Treats as fixed**: the accepted requirements, accepted operations expectations and merged specs the delivery meets.
 
 **Never decides**, and parks for its owner:
 
-- behaviour a user, API client or auditor would have to be told about before it changed: a requirement;
-- a need an operator or the team shipping a change would have to be told about: an operations expectation;
+- behaviour a user, API client or auditor would have to be told about before it changed, when the repository keeps
+  requirements: a requirement;
+- a need an operator or the team shipping a change would have to be told about, when the repository keeps operations
+  expectations: an operations expectation;
 - a property the design must keep that nobody outside the team relies on, when the repository keeps specs: a spec.
+
+When the repository does not keep that owner, the delivery settles the decision with the person and the epic records
+it, as [Sorting and parking](../SKILL.md#sorting-and-parking) says.
 
 ## Default design tree
 
