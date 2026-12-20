@@ -27,8 +27,8 @@ sig Slot in Booking {}                       -- subset signature
 ```
 
 - Multiplicities on a field: `one` (exactly one), `lone` (zero or one), `some` (one or more), `set` (any number).
-- Signature multiplicities: `one sig`, `lone sig`, `some sig`. `abstract sig` has no atoms of its own, only those of
-  its `extends` children. Children of one parent are disjoint.
+- Signature multiplicities: `one sig`, `lone sig`, `some sig`. An `abstract sig` with `extends` children has only their
+  atoms; one with no children has atoms of its own, like any signature. Children of one parent are disjoint.
 - A field `f: A -> B` on `sig S` is a ternary relation `S -> A -> B`.
 - An appended fact block after a signature applies to every atom: `sig Room {} { some team.members }`.
 
@@ -133,8 +133,8 @@ For a model that other files contribute to, as `spec-writing`'s producers refere
   signatures, so the composition cannot name one configuration.
 - **A file sees only what it opens.** Checked alone, a consumer's abstract signature holds only its own children, so a
   claim about every child passes there and fails in a file that opens more consumers.
-- **One scope for every child.** The children of an abstract signature share its scope, so a command that opens several
-  consumers sets it explicitly (`for 3 but 5 Value`).
+- **One scope for every child.** The children of an abstract signature share its scope (`for 3 but 5 Value`), so the
+  atoms of every consumer a file opens count against one bound.
 
 ## Literate Markdown
 

@@ -17,8 +17,8 @@ configuration or telemetry, whose contributions sit in their consumers' files.
 - **Extension points.** A mechanism declares abstract signatures for consumers to extend, such as `Setting` and
   `Value`, and the claims that hold for any contribution, such as "a valid configuration gives a value for every
   required setting".
-- **No consumer.** It names no feature and no consumer, and its own witnesses show its facts are satisfiable with no
-  contribution at all.
+- **No consumer.** It follows [No consumer in a shared model](layout.md#kinds-of-file), and its own witnesses show its
+  facts are satisfiable with no contribution at all.
 
 ## Consumer
 
@@ -34,8 +34,8 @@ configuration or telemetry, whose contributions sit in their consumers' files.
 - **A new shape changes the producer.** A consumer changes the mechanism only when it brings a shape the extension
   points cannot express. A new instance of an existing shape is a contribution in the consumer's own file.
 - **No claim about the whole set.** A consumer checked alone sees only its own contributions, so a claim such as "every
-  setting is the mode" passes there and fails once a second consumer is opened. Such a claim lives only in a
-  composition file.
+  setting is the mode" passes there and fails once a second consumer is opened. Such a claim goes in a
+  [composition file](layout.md#composition-files).
 
 ## Bridge claims
 
@@ -53,10 +53,10 @@ A process starts with a configuration. Tenancy needs a resolution mode; sign-in 
 Four files, at paths from the spec root:
 
 ```text
-config.md            mechanism
-tenancy/settings.md  consumer
-signin/settings.md   consumer
-system/start.md      composition file for process start
+config.md                     mechanism
+features/tenancy/settings.md  consumer
+features/signin/settings.md   consumer
+system/start.md               composition file for process start
 ```
 
 ### config.md
@@ -100,7 +100,7 @@ run someInvalid { some c: Configuration | not valid[c] } for 4
 ```
 ````
 
-### tenancy/settings.md
+### features/tenancy/settings.md
 
 ````markdown
 ---
@@ -109,10 +109,11 @@ title: Tenancy settings
 
 # Tenancy: which resolution mode does a process start with?
 
-Tenancy contributes one required setting whose value is a resolution mode, and takes one mode as given.
+Tenancy contributes one required setting whose value is a resolution mode, and takes one mode as given. It opens
+`config` and constrains its `required` and `given` fields for that setting only.
 
 ```alloy
-module tenancy/settings
+module features/tenancy/settings
 open config
 
 one sig ModeSetting extends Setting {}
@@ -131,7 +132,7 @@ run staticMode { some c: Configuration | mode[c] = StaticMode } for 4
 ```
 ````
 
-### signin/settings.md
+### features/signin/settings.md
 
 ````markdown
 ---
@@ -141,9 +142,10 @@ title: Sign-in settings
 # Sign-in: how long does a session last?
 
 Sign-in contributes an optional setting whose value is a duration, and takes a lifetime as given when it is supplied.
+It opens `config` and constrains its `given` field for that setting only.
 
 ```alloy
-module signin/settings
+module features/signin/settings
 open config
 
 one sig LifetimeSetting extends Setting {}
@@ -174,8 +176,8 @@ resolution modes and the durations together, since every consumer's values share
 ```alloy
 module system/start
 open config
-open tenancy/settings
-open signin/settings
+open features/tenancy/settings
+open features/signin/settings
 
 -- SYS-001
 assert startGivesMode { all c: Configuration | valid[c] implies hasMode[c] }
