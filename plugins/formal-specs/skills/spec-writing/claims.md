@@ -18,8 +18,7 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 
 - **ID:** in the format the planning file's `## Specs` section names. Without one, use an area token and a three-digit
   number. IDs become stable at merge: before it, renumber without leaving a gap; after it, an ID is never reused
-  ([The next free ID](#the-next-free-id)). A retired claim leaves the map, and the pull request that retires it records
-  the old ID, its wording, the reason and any replacements ([Retiring a claim](#retiring-a-claim)).
+  ([The next free ID](#the-next-free-id)). A retired claim leaves the map ([Retiring a claim](#retiring-a-claim)).
 - **Claim:** one sentence, in glossary words, with "every", "never" or "always", that says what a violation looks like.
   This is the only place the sentence is written: the files that hold the claim cite its ID, and the pull request links
   the map.
@@ -50,14 +49,19 @@ are renumbered to close the gap.
 
 A merged ID is never reused. A new claim takes the number after the highest ID its area has ever used, which the
 claim map alone does not show. Find that number in the git history of the default branch, over the whole spec root,
-since a claim can move between folders. For the area token `BOOK`:
+since a claim can move between folders. For the area token `BOOK`, where the default branch is `main`:
 
 ```sh
-git log -p --format= origin/main -- <spec root> | grep -oE '[A-Z][A-Z-]*-[0-9]+' | grep -xE 'BOOK-[0-9]+' | sort -V | tail -1
+git fetch origin main
+git log -p --format= origin/main -- <spec root> | grep -oE '[A-Z][A-Z0-9-]*-[0-9]+' | grep -xE 'BOOK-[0-9]+' | sort -V | tail -1
 ```
 
-The second `grep` leaves out longer IDs that end the same way, such as `REQ-BOOK-002`. A shallow clone lacks part of
-the history: run `git fetch --unshallow` first.
+The second `grep` leaves out longer IDs that end the same way, such as `REQ-BOOK-002`. The search
+reports no error when it misses IDs:
+
+- **A shallow clone** lacks part of the history. Run `git fetch --unshallow` first.
+- **A spec root that has moved** keeps its earlier history under its old path. Add each earlier path after `--`.
+- **A wrong path or area token** gives an empty result. Only a new area has no used ID.
 
 ## Design claims
 
