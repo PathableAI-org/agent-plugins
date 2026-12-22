@@ -49,13 +49,22 @@ only the scratch copy.
 ## Request to the reviewer
 
 Pass only these fields, never your reasoning, the conversation or what you expect.
+[reviewer-request](../reviewer-request/SKILL.md#request) defines them.
 
 ```text
 requirements-reviewer
-files: <the new or changed requirement files, as paths, or the scratch copies>
-root: <the requirements root from the planning file>
 base: <the default-branch commit to compare against>
+head: none
+round: 1
+previous: none
+since: none
+task: <the issue the person passed, or none>
+files: <the new or changed requirement files, as paths, moved and retired ones included, or the scratch copies>
+locations: <the roots, ID format and template the person gave when the planning file does not say; or none>
 ```
+
+Its findings carry an ID and a severity. Each question marked `for the person` under `escalation` goes to the person as
+written.
 
 ## Stop points
 

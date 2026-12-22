@@ -6,7 +6,7 @@ PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its
 | --- | --- |
 | `pathable-context` | When to read PathAble's Notion entry page ("PathAble: context for agents"), how to choose between project and company memory, and how to keep company knowledge up to date. The knowledge itself lives in Notion; this plugin only holds the rules for using it. |
 | `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs, and the rules that keep test seams temporary and out of every contract), `property-testing` (when a rule should be checked over generated inputs or operation sequences, and how), `design-models` (when a design is worth a formal model checked across every interleaving, how to scope it and what a pass proves), `review-evidence` (whether a test or a pull request's evidence means anything), `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request, and how it merges, by GitHub's merge queue or a pinned merge), `to-epic`, `to-tickets` and `to-milestone` (person-run skills that turn a settled plan into an epic, split an epic into one-pull-request child issues, and plan a milestone as draft epics, with native sub-issue and blocked-by links), `epic-milestone` (takes a milestone's draft epics to epics one cloud session at a time, then reviews them for consistency), `orchestrate-epic` and `orchestrate-milestone` (skills that deliver an epic's sub-issues or a milestone's issues in parallel within a session budget, each in its own cloud session, then audit the result; a person runs `orchestrate-milestone`, and a person or a milestone session runs `orchestrate-epic`), with the loop's five core subagents and the role skills (`role-common` plus one per role) that hold their rules, the planning skills `grilling`, `grill-me`, `grill-with-docs` and `domain-modeling` (planning by interview and sharpening a repository's vocabulary), and `drift-review` (finding slow drift in one area of a repository). |
-| `formal-specs` | Planning a change before development: what users rely on, what operators rely on and how the design meets both. Requirements: `write-requirement` (the workflow a person runs: search, grill, draft, settle product decisions, explain impact, review, open the pull request), `requirement-writing` (the style guide: the boundary test, "who would have to be told before this changed?", applied to each criterion and claim, against operations expectations, specs and engineering guidance, authority by merge, one contract per file, IDs and retiring, sources and confidentiality, verification plans, an example), `acceptance-evidence` (writing and judging evidence that cites a requirement or operations expectation, whatever the tool), and the clean-context `requirements-reviewer` and `acceptance-reviewer` agents. Operations expectations, the durable contracts with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills): `write-operations-expectation` (the `write-requirement` steps with operator questions), `operations-writing` (the style guide: who must be told before a change, areas, the `serves` list, criteria that name the need and never the signal, the format as differences from a requirement, an example), and the clean-context `operations-reviewer` agent. Specs: `write-spec` (grill, draft claims, settle terms, write the spec files, check, resolve counterexamples, review, open the pull request), `spec-writing` (the style guide: parts of a spec, claim shapes, design claims with their reason and visible ones the person decides, evidence tables, literate Alloy and Quint, the five kinds of file, a phase for each kind of run with the environment it assumes and the result it gives, mechanisms that consumers contribute to, and the boundaries that prove one phase builds what the next assumes, what each part becomes in code, a worked example), `spec-check` (run order, witnesses, planted bugs, what a result proves), `alloy-lang` (Alloy 6 reference), and the clean-context `spec-checker` and `spec-reviewer` agents. `rule-writing` (sentence forms and a named before-and-after check for each way a rule goes ambiguous) serves requirements, expectations, spec claims, the glossary and grilling. Depends on `pathable-engineering` and on `quint-llm-kit` from Informal's marketplace. |
+| `formal-specs` | Planning a change before development: what users rely on, what operators rely on and how the design meets both. Requirements: `write-requirement` (the workflow a person runs: search, grill, draft, settle product decisions, explain impact, review, open the pull request), `requirement-writing` (the style guide: the boundary test, "who would have to be told before this changed?", applied to each criterion and claim, against operations expectations, specs and engineering guidance, authority by merge, one contract per file, IDs and retiring, sources and confidentiality, verification plans, an example), `acceptance-evidence` (writing and judging evidence that cites a requirement or operations expectation, whatever the tool), and the clean-context `requirements-reviewer` and `acceptance-reviewer` agents. Operations expectations, the durable contracts with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills): `write-operations-expectation` (the `write-requirement` steps with operator questions), `operations-writing` (the style guide: who must be told before a change, areas, the `serves` list, criteria that name the need and never the signal, the format as differences from a requirement, an example), and the clean-context `operations-reviewer` agent. Specs: `write-spec` (grill, draft claims, settle terms, write the spec files, check, resolve counterexamples, review, open the pull request), `spec-writing` (the style guide: parts of a spec, claim shapes, design claims with their reason and visible ones the person decides, evidence tables, literate Alloy and Quint, the five kinds of file, a phase for each kind of run with the environment it assumes and the result it gives, mechanisms that consumers contribute to, and the boundaries that prove one phase builds what the next assumes, what each part becomes in code, a worked example), `spec-check` (run order, witnesses, planted bugs, what a result proves), `alloy-lang` (Alloy 6 reference), and the clean-context `spec-checker` and `spec-reviewer` agents. All five agents share `reviewer-request` (the request they take and the reply they give, the same as any reviewer in the `orchestrate` loop), so a repo can list them in its orchestration profile. `rule-writing` (sentence forms and a named before-and-after check for each way a rule goes ambiguous) serves requirements, expectations, spec claims, the glossary and grilling. Depends on `pathable-engineering` and on `quint-llm-kit` from Informal's marketplace. |
 | `effect` | Skills for Effect v4 TypeScript code: `effect-lookup` (finding the API that matches the installed version: the package's own agent guide, examples and source, the Effect repository at the matching tag, effect.website and the language-service CLI), `effect-v4` (idioms, worked patterns and a review checklist), `effect-schema` and `effect-testing`. Examples are type-checked against the Effect version named in each file. |
 
 ## Rules for plugin content
@@ -112,6 +112,45 @@ For operations expectations, add a `## Operations` section: the operations root 
 areas in use, the template and any extra rules. Requirements keep no Observability section; an operator need goes in an
 operations expectation that lists the requirements it serves. Run `/formal-specs:write-operations-expectation`.
 `plugins/pathable-engineering/skills/grilling/planning-file.md` lists the fields of both sections.
+
+## Run the formal-specs reviewers from the orchestration loop
+
+The five `formal-specs` agents take the loop's own reviewer request, so a repo that uses both plugins can list them in
+`.agents/orchestration.yml`. A change to a spec, requirement, expectation or evidence file then gets its specialist
+review, and its builder loads the matching style guide. Copy the entries the repo needs, replace each `<...>` with the
+repo's own folder, and keep the planning file's sections current, since the agents read their locations there:
+
+```yaml
+builders:
+  - paths: ["<spec root>/**/*.md"]
+    skills: [formal-specs:spec-writing, formal-specs:spec-check]
+  - paths: ["<requirements root>/**"]
+    skills: [formal-specs:requirement-writing]
+  - paths: ["<operations root>/**"]
+    skills: [formal-specs:operations-writing]
+  - paths: ["<evidence folder>/**"]
+    skills: [formal-specs:acceptance-evidence]
+reviewers:
+  - agent: formal-specs:spec-reviewer
+    kind: static
+    paths: ["<spec root>/**/*.md"]
+  - agent: formal-specs:requirements-reviewer
+    kind: static
+    paths: ["<requirements root>/**"]
+  - agent: formal-specs:operations-reviewer
+    kind: static
+    paths: ["<operations root>/**"]
+  - agent: formal-specs:acceptance-reviewer
+    kind: static
+    paths: ["<evidence folder>/**"]
+  - agent: formal-specs:spec-checker
+    kind: observer
+    paths: ["<spec root>/**/*.md"]
+```
+
+`spec-checker` is an `observer`, so its slower run starts once static review is clean. It repeats checks the repo's own
+check command may already run. What it adds is the planted bugs and the judgement of what each check is worth, so a repo
+can leave it out.
 
 ## Pointer for each repo
 

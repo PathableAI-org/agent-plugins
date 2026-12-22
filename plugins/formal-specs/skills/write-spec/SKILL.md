@@ -63,10 +63,10 @@ system to be built.
    not need it. When the answer is in a claim or a glossary definition, or the spec needs it, **stop for the
    person** and put the parked decision to them.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
-   agents](#requests-to-the-agents). Its `files` are every file the slice changes and every
-   file that opens one of them, directly or through another file, composition files and boundaries included. After the
-   first check, show the person each runnable model's constants, the reason its header gives and the planted bugs that
-   need them. The constants the person accepts are limits of the spec.
+   agents](#requests-to-the-agents). The files are not committed yet, so its `files` are every file the slice changes
+   and every file that opens one of them, directly or through another file, composition files and boundaries included.
+   After the first check, show the person each runnable model's constants, the reason its header gives and the planted
+   bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, correct the claim, or treat it as a
    product decision. **Stop for the person.** A claim held by a product decision goes in the pull request body as an
@@ -76,10 +76,11 @@ system to be built.
 7. **Review, at most two rounds.** Before each round, commit the spec files on a branch, as the repository's branch and
    commit rules say, so a later round has a base. Round 1 starts the `formal-specs:spec-reviewer` agent with the
    first-round fields and reviews the whole slice. Fix what is clearly a slip; put anything that changes a claim's
-   meaning, a decision or a limit to the person, passing the reviewer's questions as written. Where the reviewer offers
-   a stronger wording for a restating check, show it to the person as an option: a restating check is rewritten or
-   deleted, never moved to Limits. If a claim or model changed, go back to step 5, then run round 2 with `previous` and
-   `since` added, so it closes round 1's findings and reviews only what changed. Answer round 2's findings the same way,
+   meaning, a decision or a limit to the person, passing on as written each question marked `for the person` under
+   `escalation`. Where the reviewer offers a stronger wording for a restating check, show it to the person as an
+   option: a restating check is rewritten or deleted, never moved to Limits. If a claim or model changed, go
+   back to step 5, then run round 2 with `previous` and `since` added, so it closes round 1's findings and reviews only
+   what changed. Answer round 2's findings the same way,
    and run step 5 again if a claim or model changed, but start no third round. Every finding still open after the last
    round that ran, whether round 1 or round 2, goes to the pull request body as an open question for the person who
    reviews it. Compare the spec with the size budget after each round.
@@ -104,24 +105,34 @@ the person instead of asking more.
 ## Requests to the agents
 
 Pass only these fields, never your reasoning, the design history or what you expect.
+[reviewer-request](../reviewer-request/SKILL.md#request) defines them. In both requests, `base` is the default-branch
+commit to compare against, `task` is the issue the person passed, or `none`, and
+`locations` holds the roots, glossary and check commands the person gave when the planning file does not say, or `none`.
 
 ```text
 spec-checker
+base: <as above>
+head: none
+round: <n>
+previous: <the findings and questions of the checker's last report, each with the answer; or none>
+since: none
+task: <as above>
 files: <spec files, as paths>
-claims: <claim IDs to check>
-commands: <the planning file's check commands, or "standard">
-requirements: <requirement and operations-expectation files the claims cite, or none>
+locations: <as above>
 planted: <for a constant change only: the planted bugs from the checker's earlier report, or none>
 ```
 
+`since` stays `none`, so each check covers the whole slice.
+
 ```text
 spec-reviewer
-claim map: <path to the README holding the claim map>
-files: <spec files, as paths>
-requirements: <requirement and operations-expectation files the claims cite, or none>
-glossary: <path to the glossary>
-previous: <round 2 only: round 1's findings, each with your answer>
-since: <round 2 only: the commit round 1 reviewed>
+base: <as above>
+head: <the commit step 7 made for this round>
+round: <1 or 2>
+previous: <round 2 only: round 1's findings and questions, each with the answer; else none>
+since: <round 2 only: the commit round 1 reviewed; else none>
+task: <as above>
+locations: <as above>
 ```
 
 ## Stop points
