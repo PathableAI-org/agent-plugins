@@ -139,6 +139,19 @@ For a model that other files contribute to, as `spec-writing`'s producers refere
 - **One scope for every child.** The children of an abstract signature share its scope (`for 3 but 5 Value`), so the
   atoms of every consumer a file opens count against one bound.
 
+### Assumed in one file, proved in another
+
+For a phase's environment and the boundary that builds it, as `spec-writing`'s producers reference describes them:
+
+- **A predicate, not a fact.** `pred wellFormed[e: Environment]` is assumed where a claim uses it
+  (`all e: Environment | wellFormed[e] implies ...`) and asserted in the file that proves it
+  (`builds[r, e] implies wellFormed[e]`). A fact holds in every file that opens it, so the assertion proves nothing.
+  `sig Environment { mode: one Mode }` is such a fact; declare the field `lone`.
+- **Not `var`.** An environment is fixed for a run, so in a temporal model none of its fields is `var`.
+- **No `some` over atoms a result needs.** `check { all r: Result | some e: Environment | builds[r, e] }` fails at any
+  scope, `exactly` included, because an instance may lack that environment. Write what `r` builds as a function
+  and check that its value fits the field (`all r: Result, s: Slot | lone built[r][s]`).
+
 ## Literate Markdown
 
 Alloy reads `.md` files directly. The file must start with a YAML header between `---` lines (at least one key, such

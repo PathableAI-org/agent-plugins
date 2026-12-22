@@ -30,6 +30,7 @@ feature may have only claims and a rules file.
 | Glossary | What do the words mean? | Term and one-line definition, in the repository's glossary | Review | Always |
 | Domain model | What exists, how it relates and what is stored | Literate Alloy: signatures, facts, assertions | Alloy | Any stored data or permission rule |
 | Pipelines | What must happen before what? | Evidence tables, with Alloy once the pipeline branches | Review, then Alloy | A request or job passes through stages |
+| Phases | What does each kind of run assume, and what gives it? | Literate Alloy: an environment, a result and a boundary per hand-over | Alloy | A second kind of run |
 | Run over time | What stays true across one run? | Temporal Alloy beside the evidence table | Alloy | A claim about one run over time |
 | Behaviour model | What happens when actors act at once? | Literate Quint: state, actions, invariants | Quint | A claim names two actors whose steps can interleave |
 | Decision tables | Which outcome does each case give? | Literate Alloy: the table as a fact, checked for one outcome per case and for intent | Alloy | A computation over a few inputs, each with a few values |
@@ -53,7 +54,8 @@ requirement or operations expectation is a stop point: the requirement or expect
 pull request. A spec never merges in disagreement with either.
 
 [layout.md](layout.md) has the layout for a project of any size and the paths the tools need, and
-[producers.md](producers.md) how a shared model that features contribute to is written. [example.md](example.md)
+[producers.md](producers.md) how a shared model that features contribute to, a phase's environment and result, and a
+boundary are written. [example.md](example.md)
 is a complete small spec, one feature folder and the shared pipeline, to copy from.
 
 ## Sort each claim by shape
@@ -123,6 +125,12 @@ a several-actors claim.
 
 Write "x before y" as evidence: y needs something only x can give. Each stage needs one piece of evidence and gives one;
 each handler accepts one. [evidence-tables.md](evidence-tables.md) has the format and when to check a table in Alloy.
+
+### Phases
+
+A project with more than one kind of run has a folder for each, a phase, and no phase opens another's files
+([Phases](layout.md#phases)). Claims assume the phase's environment, and a boundary proves that the phase before it
+builds that environment ([producers.md](producers.md#environment)).
 
 ### No history
 

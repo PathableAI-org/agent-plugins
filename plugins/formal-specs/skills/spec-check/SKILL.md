@@ -60,6 +60,24 @@ Say which method every result came from. The method sets what a pass means:
 Prefer an exhaustive method once a model settles. When only simulation could run, say so, give the sample count and
 step bound, and never call the result a proof.
 
+## Phases and boundaries
+
+When the spec has [phases](../spec-writing/SKILL.md#phases), the place of a failure says what broke:
+
+- **In a phase,** its own files or a feature file that opens it: the phase is wrong under its own assumptions.
+- **In a boundary:** each phase holds alone, and the hand-over between them does not.
+
+Report each result under its phase or boundary. A file is checked with every file it opens, so a boundary runs again
+when either side changes. To check one phase alone, select by reverse dependency: its files and every file that opens
+one of them, directly or through another file, boundaries included. Never select by folder, which skips the boundaries
+and the feature files.
+
+Alloy does not notice a file that opens the wrong phase. A repository may add two structural checks over the `open`
+lines, followed through every file they open:
+
+1. No file outside `system/` reaches the files of two phases.
+2. Every boundary reaches the result of one phase and the environment of the next.
+
 ## When a check fails
 
 A failure comes with a counterexample. Read it before changing anything, and describe it in domain words: "two
@@ -78,12 +96,12 @@ Never add a guard, shrink a scope, drop an invariant or reword a claim to make a
 ## Report
 
 ```text
-Files: <each spec file, and each .qnt it tangled to>
+Files: <each spec file, and each .qnt it tangled to; with phases, grouped by phase or boundary, a feature file under the phase it opens>
 Typecheck: <passed | failed, with the first error>
 Witnesses:
   - <run or witness name> (<claim IDs or outcome>): found | not found, with the trace count for a Quint witness
 Claims:
-  - <claim ID> <check name>: passed | failed — <method and bounds: "Alloy for 4", "Alloy for 3, 1..5 steps", "simulated 5000 x 10 steps", "verify 12 steps">
+  - <with phases: [<phase or boundary>]> <claim ID> <check name>: passed | failed — <method and bounds: "Alloy for 4", "Alloy for 3, 1..5 steps", "simulated 5000 x 10 steps", "verify 12 steps">
     <for a failure, the counterexample in domain words, then the raw trace or instance>
 Planted bugs:
   - <claim ID> <bug planted>: caught by <check> | not caught | not caught, redundant fact: <the facts that imply it>, <scope>
