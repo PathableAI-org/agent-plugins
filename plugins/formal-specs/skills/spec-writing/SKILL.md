@@ -104,8 +104,8 @@ a several-actors claim.
 - **State intent.** A claim must be able to fail if the design is wrong. "Outcome X exactly when <the table's rows>" is
   the design read aloud, not a claim.
 - **One place for the sentence: the claim map.** Model, table and rules files cite the ID and explain the encoding.
-- **IDs are stable from merge.** Before merge, renumber without leaving a gap. After it, never reuse an ID: a retired
-  claim moves to the Retired claims table ([claims.md](claims.md#retired-claims)).
+- **IDs are stable from merge.** Before merge, renumber without leaving a gap. After it, never reuse an ID. A retired
+  claim leaves the spec, and its pull request keeps the record ([claims.md](claims.md#retiring-a-claim)).
 - **Claims before models.** A model is written only for claims the person has accepted.
 
 ### Models
@@ -136,8 +136,7 @@ builds that environment ([producers.md](producers.md#environment)).
 
 A spec says what the plan is and why it is right, in the present tense. It never says when, by whom or in what order
 something was decided, what a claim used to say, or what a check run showed. Test each sentence: would it still be true,
-and still be needed, if the spec had been written this way from the start? A Retired claims table
-([claims.md](claims.md#retired-claims)) is the one exception to this test.
+and still be needed, if the spec had been written this way from the start?
 
 - **Give the reason beside the thing it explains,** in one sentence next to the table row, fact, action or rule, such as
   "checking the slot and storing the booking are one step, so two requests cannot both find a slot free".
