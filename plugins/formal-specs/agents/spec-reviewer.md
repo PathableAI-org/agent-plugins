@@ -79,6 +79,17 @@ Work through the `spec-writing` review checklist, then these, each with the file
   consumer outside a design reason; a pipeline's stage and handler rows do not count. A consumer that holds a free field
   for a value a producer gives instead of reading it through the producer. Read every shared model the slice opens, not
   only `files`.
+- **Phases:** when the spec has more than one kind of run, five checks, each blocking, as `spec-writing`'s
+  [phases](../skills/spec-writing/layout.md#phases), [environment](../skills/spec-writing/producers.md#environment) and
+  [boundary](../skills/spec-writing/producers.md#boundary) references define them. Follow each `open` line through the
+  files it opens, not only `files`.
+  - A file outside `system/` that reaches two phases, a feature file included.
+  - A claim that reads the environment without assuming `wellFormed`, or a fact or field multiplicity that states part of
+    `wellFormed`. Every check passes over such a fact, so only this review finds it.
+  - An `environment.md` with no `run` that finds a well-formed environment.
+  - A boundary with no check that every result builds one environment, or one written as `some e: Environment`.
+  - A hand-over between phases with no boundary, or a boundary with no bridge claim or no `run` that builds a
+    well-formed environment.
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 

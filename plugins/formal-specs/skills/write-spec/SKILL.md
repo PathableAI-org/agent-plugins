@@ -29,6 +29,10 @@ system to be built.
    search the spec root for every concept the feature needs. A concept that a sibling feature's file declares is a stop
    point: propose the refactor pull request that moves it to a shared model first, as
    [layout](../spec-writing/layout.md#moving-a-model-to-the-shared-level) says, and stop for the person.
+   Ask, too, whether the slice brings a new kind of run. If it does, start a [phase](../spec-writing/layout.md#phases)
+   for it. Two pull requests may come before this feature's, in this order, and each is a stop point: one that splits
+   each shared model that [belongs to two phases](../spec-writing/layout.md#splitting-a-model-that-belongs-to-two-phases),
+   and one that moves the first kind of run into its phase folder.
 2. **Draft claims.** Following `spec-writing` and its [claims](../spec-writing/claims.md) reference, turn the answers
    into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
    list and ask the person to accept, reword or drop each. Nothing is modelled before this. **Stop for the person.**
@@ -43,10 +47,11 @@ system to be built.
 4. **Write the spec files.** Following `spec-writing` and its [layout](../spec-writing/layout.md), change a shared
    model where the feature relies on one, rather than copying it, and add the feature's rows to the pipeline for each
    kind of run it takes part in ([pipelines](../spec-writing/layout.md#pipelines)). Where the feature consumes a
-   mechanism, write its contribution in its own file and read each produced value through the producer, as
-   `spec-writing`'s producers reference says. Add the feature's files to the `open` lines of each
-   [composition file](../spec-writing/layout.md#composition-files) whose hand-over it takes part in, with a bridge claim
-   for each need, and put a claim that names another feature's outcomes, or the whole contributed set, there. Then: the README with the claim map, then the domain model, decision tables and evidence tables in
+   mechanism, write its contribution in its own file, one file for each phase it touches, and read each produced value through the producer, as
+   `spec-writing`'s producers reference says. Add the feature's files to the `open` lines of the
+   [composition file](../spec-writing/layout.md#composition-files) of each kind of run it takes part in, and put a
+   claim that names another feature's outcomes, or the whole contributed set, there. Where it contributes to either
+   side of a [boundary](../spec-writing/layout.md#boundaries), add its files and its part of the mapping there too. Then: the README with the claim map, then the domain model, decision tables and evidence tables in
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
    sentence stays in the claim map, and each reason sits beside what it explains, with no history.
@@ -56,7 +61,7 @@ system to be built.
    person** and put the parked decision to them.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
    agents](#requests-to-the-agents). When the slice changes a shared model, its `files` include every file that opens
-   that model, directly or through another model, and every composition file that opens it. After the first check, show the person each runnable model's constants, the reason
+   that model, directly or through another model, and every composition file and boundary that opens it. After the first check, show the person each runnable model's constants, the reason
    its header gives and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, correct the claim, or treat it as a
@@ -137,6 +142,8 @@ Stop and ask the person when:
   still caught is not by itself a reason, since a smaller value can miss a bug nobody planted; the person decides;
 - a concept the feature needs is declared in a sibling feature's file. Propose the refactor pull request that moves it
   to a shared model, before this feature's spec;
+- a shared model turns out to belong to two phases, or the slice brings the second kind of run. Propose the split, then
+  the move into phase folders, each in its own pull request, before this feature's spec;
 - the planning file is missing or a tool it names cannot run here. Say what could not run; never report a check you
   did not run.
 

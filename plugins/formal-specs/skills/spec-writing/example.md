@@ -5,8 +5,8 @@ slot, the booker or a team admin can cancel, and an admin can remove a member. T
 once, which is what makes it worth a behaviour model.
 
 The spec root, in the location the planning file names, holds the request pipeline, which every feature shares from
-the first, and the booking feature's folder. The app has one kind of run, a request, so it has one pipeline
-([layout.md](layout.md#pipelines)):
+the first, and the booking feature's folder. The app has one kind of run, a request, so it has one pipeline,
+at the spec root, and no phase folders ([layout.md](layout.md#shapes)):
 
 ```text
 <spec root>/
@@ -125,8 +125,8 @@ run twoTeams { some u: User, disj b1, b2: Booking |
 
 The evidence tables, their failure policy and their Alloy check, exactly as in [evidence-tables.md](evidence-tables.md),
 under a YAML header.
-Above the tables, one line names the root evidence, Raw request, and the final evidence, Tenant-scoped and Signed
-webhook, as [layout.md](layout.md#pipelines) asks.
+Above the tables, one line names the subject, Raw request, and the result, Tenant-scoped or Signed webhook, as
+[layout.md](layout.md#pipelines) asks.
 
 ## booking/cancel.md
 
@@ -213,3 +213,14 @@ reached each `observation`.
 | 09:00 to 13:15 | No | Over 4 hours |
 | 09:10 to 10:00 | No | Not on a 15-minute boundary |
 ````
+
+## Growing a second phase
+
+The app then checks its settings once at each process start, which is a second kind of run. Two pull requests bring it
+in, as [layout.md](layout.md#phases) says:
+
+1. A refactor moves `pipeline.md` to `request/pipeline.md`, adds `request/README.md` with the PIPE claims, and changes
+   no claim. `booking/` stays where it is.
+2. The feature adds `startup/`, `request/environment.md` for what a request now assumes, and the boundary
+   `system/startup_request.md`, whose claims go in the root README. [producers.md](producers.md#example) shows these
+   files.

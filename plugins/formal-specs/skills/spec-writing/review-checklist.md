@@ -27,8 +27,14 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] Shared things (domain, pipeline, components) are written once and opened or imported, never copied, and the
       composition files and modelling devices follow [layout.md](layout.md#composition-files) and its
       [shared models](layout.md#shared-models) rules.
+- [ ] Each kind of run is a phase once there is more than one. No phase opens another phase's files, directly or
+      through another file, and no feature file opens two phases ([the dependency rule](layout.md#phases)).
+- [ ] Every claim that reads a phase's environment assumes `wellFormed`, no fact or field multiplicity states any part
+      of `wellFormed`, and a `run` finds a well-formed environment ([environment](producers.md#environment)).
+- [ ] Each hand-over between phases has a boundary with its bridge claim, the check that every result builds one
+      environment, and a `run` that builds one ([boundary](producers.md#boundary)).
 - [ ] No shared model names a feature or a consumer, and no consumer holds a free field for a value a producer gives
-      ([producers.md](producers.md#consumer)). Each hand-over has a bridge claim in a composition file.
+      ([producers.md](producers.md#consumer)).
 - [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
       decisions, traces, planted bugs, check results, a claim's earlier wording, issue links or plans for later. A row
       of a Retired claims table is not history.

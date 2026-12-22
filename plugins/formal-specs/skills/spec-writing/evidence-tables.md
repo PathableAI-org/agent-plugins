@@ -9,8 +9,8 @@ becomes a type with one constructor, so the compiler enforces the order ("parse,
 
 ## Format
 
-Two tables in each pipeline's file, at the spec root, that every feature adds its rows to. A system has one pipeline
-per kind of run, as [layout.md](layout.md#pipelines) says. The table defines its stage, evidence and handler names, so they need no glossary
+Two tables in each pipeline's file that every feature adds its rows to. A system has one pipeline per kind of run, and
+[layout.md](layout.md#pipelines) says where its file sits. The table defines its stage, evidence and handler names, so they need no glossary
 entry, and claims may use them.
 
 | Stage | Needs | Gives | Fails with |
@@ -31,6 +31,11 @@ The order claims the tables hold, here PIPE-001 and PIPE-002, are rows of the cl
 
 ## Rules
 
+- **The subject is the root evidence.** The first stage needs the subject of the run, invalid states included, and the
+  last evidence is the run's result. Both take the names the phase's subject and result files give them.
+- **The environment is not evidence.** What every run assumes, a started service included, is a parameter of the whole
+  table ([environment](producers.md#environment)): it has no row, and no stage needs or gives it.
+- A stage that validates something for the later stages of the same run gives it as evidence, a row like any other.
 - Each piece of evidence has exactly one stage that gives it. Two stages that give the same evidence are two ways in,
   and each needs its own review.
 - A stage needs exactly one piece of evidence. A stage that needs two is two stages, or its input is a pair the table
@@ -99,7 +104,30 @@ assert handlersReachable { all h: Handler | h.accepts in Raw.^flow }
 check handlersReachable
 ```
 
-The planted bug for this model is a shortcut stage, such as "tenant from API key", that needs `Raw` and gives
+A pipeline whose phase has a result file opens it and uses the subject's and the result's signatures as evidence, so
+the graph and the result share one name. Such a signature has many atoms, so `needs` and `gives` are sets:
+
+```alloy
+module startup/pipeline
+open startup/result
+
+one sig ValidConfiguration {}
+let Evidence = Configuration + ValidConfiguration + StartedDeployment
+
+abstract sig Stage { needs: some Evidence, gives: some Evidence }
+one sig Validate extends Stage {} { needs = Configuration and gives = ValidConfiguration }
+one sig StartDeployment extends Stage {} { needs = ValidConfiguration and gives = StartedDeployment }
+
+fun flow: Evidence -> Evidence { ~needs.gives }
+
+-- DEPLOY-002
+assert validateFirst { no StartedDeployment & Configuration.^(flow - (Evidence -> ValidConfiguration)) }
+check validateFirst for 4
+
+run reachesResult { some StartedDeployment & Configuration.^flow } for 4
+```
+
+The planted bug for the first model is a shortcut stage, such as "tenant from API key", that needs `Raw` and gives
 `TenantScoped`. With it added, `authBeforeTenant` must fail. The checker reports whether it did, and the pull request
 body lists it; the pipeline file does not.
 

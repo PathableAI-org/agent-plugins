@@ -4,17 +4,18 @@ The planning file's `## Specs` section names the spec root. Everything below is 
 
 ## Kinds of file
 
-A spec has four kinds of file:
+A spec has five kinds of file:
 
-| Kind | What it says | In the tree below |
+| Kind | What it says | In the trees below |
 | --- | --- | --- |
 | Object | What exists and which states are legal | `domain/` |
-| Mechanism | A shared model that consumers contribute to: its extension points and the claims over every contribution | `config.md`, `pipeline.md`, `startup.md` |
+| Mechanism | A shared model that consumers contribute to: its extension points and the claims over every contribution | `pipeline.md`, `startup/configuration.md`, `request/environment.md` |
 | Feature | What one feature decides or does | `features/booking/` |
-| Composition | That each hand-over between a producer and its consumers holds | `system/` |
+| Composition | Claims over several features' files inside one kind of run | `composition.md`, `request/composition.md` |
+| Boundary | That one phase's result builds the next phase's environment | `system/` |
 
-Objects and mechanisms are **shared models**. [producers.md](producers.md) says how a mechanism, its consumers and the
-composition that joins them are written.
+Objects and mechanisms are **shared models**. [producers.md](producers.md) says how a mechanism, its consumers, a
+phase's environment and result, and a boundary are written.
 
 **No consumer in a shared model.** A shared model names no feature and no consumer: it reads and checks with only the
 files it opens. A consumer is named only in a design reason, and the rule beside that reason reads without following
@@ -24,13 +25,16 @@ shared model's, and a fact that would not is the feature's.
 
 ## Shapes
 
-**Small project, or the first feature.** One feature folder holds everything but the pipelines, as in
-[example.md](example.md). Every pipeline sits at the spec root from the first feature that adds a row to it
+A project has one of three shapes. The first two hold one **kind of run**, such as a request; a second kind, such as a
+process start, brings the third.
+
+**Small project, or the first feature.** One feature folder holds everything but the pipeline, as in
+[example.md](example.md). The pipeline sits at the spec root from the first feature that adds a row to it
 ([Pipelines](#pipelines)). Move a domain or behaviour model out to the shared level the first time a second feature
 needs it, not before, in its own pull request ([Moving a model to the shared level](#moving-a-model-to-the-shared-level)).
 
 **Larger project.** Shared models sit at the spec root, grouped by what they describe. Feature folders hold only what
-is theirs.
+is theirs. What every run assumes stays implicit.
 
 ```text
 <spec root>/
@@ -38,12 +42,8 @@ is theirs.
   domain/              Alloy: the persistent state, split by concept
     tenancy.md         tenants, users, membership
     scheduling.md      opens domain/tenancy
-  config.md            Alloy: a mechanism; features contribute their settings to it
-  pipeline.md          Alloy: the evidence table every request or job passes through
-  startup.md           Alloy: the evidence table each process start passes through
-  system/              Alloy: composition files, one per hand-over or scope
-    start.md           opens config, startup and each feature's settings
-    request.md         opens pipeline and each feature's decision tables
+  pipeline.md          Alloy: the evidence table every request passes through
+  composition.md       Alloy: claims over several features' files
   components/          Quint: one behaviour model per component, composed by import
     cache.md
     session.md         imports components/cache
@@ -52,8 +52,35 @@ is theirs.
     booking/
       README.md        claim map and limits for this feature
       rules.md         properties and named examples
-      settings.md      the feature's contribution to config
       booking.md       only a model no other feature needs
+```
+
+**More than one kind of run.** Each kind of run is a [phase](#phases) with a folder of its own.
+
+```text
+<spec root>/
+  README.md            the index, and the claim map for the boundaries
+  startup/             a phase: each process start
+    README.md          the kind of run; environment (here "none"), subject and result, one line each; claim map; limits
+    configuration.md   the subject; features contribute their settings to it
+    pipeline.md        the evidence table for this kind of run
+    result.md          what a completed run gives
+  request/             a phase: each request
+    README.md
+    environment.md     what every run assumes; features contribute to it
+    request.md         the subject
+    pipeline.md
+    result.md
+    composition.md     claims over several features' files inside this phase
+  system/
+    startup_request.md the boundary: startup's result builds request's environment
+  domain/              object models that are no phase's subject or environment
+  components/
+  features/
+    booking/
+      README.md
+      settings.md      its contribution to startup's subject; opens startup only
+      environment.md   its contribution to request's environment; opens request only
 ```
 
 The folder names are examples. Use the repository's own grouping (by component, by protocol, by area) as long as one
@@ -68,7 +95,7 @@ thing is described in one place.
   section of the root README). A feature claim that depends on a shared claim cites it by ID.
 - **Feature folders reference, never redefine.** A feature's claim map may point at a check in a shared file as the
   file that holds a claim, when the shared model already checks it.
-- **One table per kind of run.** Each pipeline's evidence table covers every entry point of its kind of run, as
+- **One table per kind of run.** The pipeline's evidence table covers every entry point of its kind of run, as
   [Pipelines](#pipelines) says. A feature adds rows to it, in the same pull request as the feature's spec, and the
   whole table is checked again.
 - **Composition is explicit.** Each behaviour model's header says which models it imports and what it assumes of them,
@@ -78,45 +105,85 @@ thing is described in one place.
 - **Grow by splitting, not by nesting deeper.** When a shared file answers two questions, split it in two at the same
   level. Folders more than two levels below the spec root are a sign that the grouping is wrong.
 
+## Phases
+
+A **phase** is one kind of run. Its **subject** and **environment** go in, and a failure or its **result** comes out:
+`Subject -> Reader Environment (Either Failure Result)`.
+
+| Part | Meaning | File |
+| --- | --- | --- |
+| Environment | What every run assumes, fixed for all runs and never checked by one | `environment.md` |
+| Subject | The raw input of one run, invalid states included | An object or mechanism file |
+| Pipeline | The stages from the subject to the result | `pipeline.md` ([Pipelines](#pipelines)) |
+| Result | What a completed run gives, in this phase's own words | `result.md` |
+
+The same data is a subject in one phase and environment in the next: a process start checks the settings, and a
+request assumes the values they gave. [producers.md](producers.md#environment) says how each part is written.
+
+- **The dependency rule.** No phase opens another phase's files, directly or through another file. A feature file opens
+  at most one phase, so a feature that touches two phases has one file for each. Only a boundary opens two.
+- **A phase may have no environment.** A phase that assumes nothing, such as a first phase, has no `environment.md`,
+  and its README's environment line says "none".
+- **Features stay whole.** A feature keeps its own folder and contributes to each phase it touches; it is never split
+  across phase folders.
+- **Models of no phase.** An object model that is no phase's subject or environment, such as tenants, stays in
+  `domain/`, and any phase may open it. It opens no phase.
+- **A new kind of run is a new phase.** Stages that run on another schedule, such as once per process instead of once
+  per request, go in a phase of their own, never in the existing table. Evidence that a stage establishes for later
+  stages of the same run is a row of that run's table, never a new phase.
+- **When the folders appear.** Phase folders appear with the second kind of run. The files of the first kind move into
+  a phase folder in a refactor pull request of its own, before the pull request that adds the second. The move adds,
+  changes and removes no claim, as [Moving a model to the shared level](#moving-a-model-to-the-shared-level) says.
+
+### Boundaries
+
+`system/` holds one boundary for each hand-over between phases, named for the two (`system/<a>_<b>.md`), and nothing
+else. A boundary opens one phase's result, the next phase's environment and the feature files that contribute to
+either, and proves that the result builds the environment ([producers.md](producers.md#boundary)). Each feature that
+contributes to either side adds its files and its part of the mapping to the boundary in the feature's own pull
+request. The boundaries' claims take a claim-ID area of their own, in the ID format the planning file's `## Specs`
+section names, and their claim map is a section of the root README.
+
+### Splitting a model that belongs to two phases
+
+A shared model that holds one phase's subject and another's environment is split into a file for each side: the data
+with its invalid states, and what the next phase assumes. The boundary between them holds the hand-over. The split is a
+pull request of its own, before any move into phase folders. A claim whose meaning it changes is retired as
+[claims.md](claims.md#retired-claims) says.
+
 ## Pipelines
 
-A system has one pipeline for each kind of run, such as one that runs once per process start and one that runs once
-per request. Each pipeline is one file at the spec root with its own evidence table
-([evidence-tables.md](evidence-tables.md)), and every entry point of that kind of run is reviewed against that one
-table.
+Each kind of run has one pipeline: one file with one evidence table ([evidence-tables.md](evidence-tables.md)), and
+every entry point of that kind of run is reviewed against that table. The file sits at the spec root while the project
+has one kind of run, and in its phase's folder after that.
 
-- **Root and final evidence.** Each pipeline's file names its root evidence, the evidence a run of its kind starts
-  with, and its final evidence, the evidence a completed run gives.
-- **A later pipeline takes an earlier one's final evidence as given.** That evidence is the later pipeline's root
-  evidence: it appears under Needs, no stage in the later table gives it, and the later file names the pipeline that
-  gives it. The stages that give it are written only in the earlier pipeline's table, never repeated.
-- **A new kind of run is a new pipeline.** Stages that run on another schedule than the existing table's, such as once
-  per process instead of once per request, go in a pipeline of their own, never in the existing table.
+The file names the run's subject, which is the table's root evidence, and its result, which is the table's last
+evidence.
 
 ## Composition files
 
-A project with more than one feature has composition files at the spec root, one for each hand-over or scope, such as
-process start and the request level (`system/start.md` and `system/request.md` in the tree above). Each is literate
-Alloy that opens the shared models and the feature files of its hand-over, and holds:
+A project with more than one feature has a composition file for each kind of run: `composition.md` at the spec root,
+or in the phase's folder once there are phases. It is literate Alloy that opens the shared models and the feature files
+of that one kind of run, and holds:
 
-- every claim that names the outcomes of more than one feature of its scope;
-- a bridge claim for each consumer need in its hand-over ([producers.md](producers.md#bridge-claims));
+- every claim that names the outcomes of more than one feature;
+- every claim that a value one feature's file or a mechanism gives is one that another feature takes as given, inside
+  the same kind of run;
 - every claim about the whole set contributed to a mechanism, such as which settings exist. No feature file and no
   mechanism holds such a claim.
 
-A claim that names another feature's outcomes goes in a composition file, never in a feature folder. The composition
-files' claims take a claim-ID area of their own, in the ID format the planning file's `## Specs` section names, and
-their claim map is a section of the root README. Each claim a composition file holds has a check and a witness like any
-other.
+Such a claim goes in a composition file, never in a feature folder. Composition claims take a claim-ID area of their
+own, in the ID format the planning file's `## Specs` section names, and their claim map is a section of the README
+beside the file. Each claim a composition file holds has a check and a witness like any other.
 
-**Explicit scopes.** Every command in a composition file gives an explicit scope for each signature its consumers
-extend (`for 3 but 2 Configuration, 5 Value`), large enough for every consumer's atoms at once. All consumers'
+**Explicit scopes.** Every command in a composition file or a boundary gives an explicit scope for each signature its
+consumers extend (`for 3 but 2 Setting, 4 Value`), large enough for every consumer's atoms at once. All consumers'
 contributions share that signature's one scope, so a witness that passes in each consumer's file can fail in the
 composition at a smaller scope.
 
 A project with one feature has no composition file; add the first with the second feature. Each new feature adds its
-files to the `open` lines of each composition file whose hand-over it takes part in, in the feature's own pull request.
-Quint behaviour models compose by import, as [Rules](#rules) says, and have no composition file.
+files to the `open` lines of the composition file of each kind of run it takes part in, in the feature's own pull
+request. Quint behaviour models compose by import, as [Rules](#rules) says, and have no composition file or boundary.
 
 ## Moving a model to the shared level
 
@@ -148,8 +215,8 @@ ID and gives the new meaning a new ID, as [claims.md](claims.md#retired-claims) 
   literate file, without any `.als` copy.
 - **Alloy module names.** An Alloy name holds no `-`. A file in a folder whose name has a `-` writes `_` in its module
   name instead (`module sign_in/limits` in `sign-in/limits.md`): Alloy matches only the name's depth against the file's
-  path, so the file runs. No other file opens it, since `open` resolves a name to the path it spells. Every file that another file opens, including each feature's decision tables that the composition file opens,
-  sits on a path with no `-`.
+  path, so the file runs. No other file opens it, since `open` resolves a name to the path it spells. Every file that another file
+  opens, including each feature's files that a composition file or a boundary opens, sits on a path with no `-`.
 - **Quint.** Write every `lmt` label as a path from the spec root (`quint components/session.qnt +=`) and always run
   `lmt` from the spec root, since it writes paths relative to the folder it runs in. Imports then use paths between the
   generated files (`import cache.* from "./cache"`).
