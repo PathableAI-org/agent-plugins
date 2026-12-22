@@ -10,8 +10,8 @@ becomes a type with one constructor, so the compiler enforces the order ("parse,
 ## Format
 
 Two tables in each pipeline's file that every feature adds its rows to. A system has one pipeline per kind of run, and
-[layout.md](layout.md#pipelines) says where its file sits. The table defines its stage, evidence and handler names, so they need no glossary
-entry, and claims may use them.
+[layout.md](layout.md#pipelines) says where its file sits. The table defines its stage, evidence and handler names, so
+they need no glossary entry, and claims may use them.
 
 | Stage | Needs | Gives | Fails with |
 | --- | --- | --- | --- |
@@ -58,6 +58,9 @@ reasons:
 | Start container | Started telemetry | Started container | Port taken, naming the port | Order only: the first log lines reach the exporter |
 
 Failure policy: first failure.
+
+Started telemetry is evidence here, because this run starts it. For a request it is part of the environment, and no
+row of the request table names it.
 
 - **Failure policy.** The pipeline's file states its failure policy once: first failure (the run stops at the first
   failing stage) or every independent failure (stages that do not need each other's evidence all run, and every

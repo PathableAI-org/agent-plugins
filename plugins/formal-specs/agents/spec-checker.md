@@ -25,8 +25,9 @@ with that and stop.
 
 1. Run `git status --short` and record it.
 2. Follow the run order in `spec-check` for every file: extract and typecheck, witnesses, claims, planted bugs. Use
-   `alloy-lang` and `quint-lang` for commands. Report each file under its phase or boundary, as `spec-check` says. When a tool is not installed, try the install the planning file names,
-   or the tool's standard install, once; if that fails, report the step under Not run.
+   `alloy-lang` and `quint-lang` for commands. Report each file under its phase or boundary, as `spec-check` says. When
+   a tool is not installed, try the install the planning file names, or the tool's standard install, once; if that
+   fails, report the step under Not run.
 3. Plant bugs only in scratch copies outside the repository, or in files you delete before replying.
 4. Run `git status --short` again. A change to a tracked file is a failure to report.
 

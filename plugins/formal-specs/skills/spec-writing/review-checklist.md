@@ -32,7 +32,10 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] Every claim that reads a phase's environment assumes `wellFormed`, no fact or field multiplicity states any part
       of `wellFormed`, and a `run` finds a well-formed environment ([environment](producers.md#environment)).
 - [ ] Each hand-over between phases has a boundary with its bridge claim, the check that every result builds one
-      environment, and a `run` that builds one ([boundary](producers.md#boundary)).
+      environment, a check for each optional part and a `run` that builds one ([boundary](producers.md#boundary)). Each
+      row of its mapping names the right part.
+- [ ] Each value that one feature or a mechanism gives and another feature takes as given, inside one kind of run, has a
+      claim in the [composition file](layout.md#composition-files).
 - [ ] No shared model names a feature or a consumer, and no consumer holds a free field for a value a producer gives
       ([producers.md](producers.md#consumer)).
 - [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds

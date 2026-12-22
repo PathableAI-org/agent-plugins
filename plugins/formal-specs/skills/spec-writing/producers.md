@@ -55,7 +55,8 @@ and `environment.md` states it with a signature and a `wellFormed` predicate.
   signatures and says whether the part is needed, and a claim in the feature's file shows that its need follows from
   `wellFormed`.
 - **Capabilities.** A started service, such as telemetry, is a part of the environment: an atom whose existence means
-  started. Whether `wellFormed` requires it is a design decision, with its reason beside it. No stage needs or gives it.
+  started. Whether `wellFormed` requires it is a design decision, with its reason beside it. No stage of this phase
+  needs or gives it; in the phase that starts the service, a stage gives it as evidence like any other.
 
 ## Result
 
@@ -74,15 +75,22 @@ A boundary opens one phase's result and the next phase's environment ([Boundarie
   only values that both sides fix (`one sig`) or that both open from `domain/`.
 - **The bridge claim,** the check that the result keeps what the environment assumes:
   `all r: Result, e: Environment | builds[r, e] implies wellFormed[e]`. It fails when a feature forgot to require
-  what its environment needs, accepts a value the environment has no place for, or is missing from the mapping.
+  what its environment needs, or when a needed part is missing from the mapping.
 - **The check that every result builds one:** `built[r]` fits the environment's fields for every result, so a mapping
   that gives one `lone` field two values fails. Without it, no environment matches such a result and the bridge claim
   passes. Do not write it as `all r: Result | some e: Environment | builds[r, e]`: a scope is an upper bound, so
   Alloy answers with a world that lacks the environment, at any scope.
+- **A check for each optional part:** when the result holds a value for it, the environment holds the part.
+  `wellFormed` does not require an optional part, so the bridge claim passes when the mapping drops it.
+- **The claims that span both phases,** such as one that relates what a start refused to what a request answers. No
+  other file sees both.
 - **A witness.** A `run` in which some result builds a well-formed environment.
 
-"Bridge claim" names only this check. A claim between files of one phase is a
-[composition claim](layout.md#composition-files).
+The mapping has one row for each value, and review compares each row with the two sides: a row that names the wrong part
+passes every check above.
+
+"Bridge claim" names only the check that a result keeps what the environment assumes. A claim between files of one phase
+is a [composition claim](layout.md#composition-files).
 
 Every command in a boundary gives explicit scopes ([Composition files](layout.md#composition-files)).
 
@@ -322,6 +330,13 @@ check buildsWellFormed for 3 but 2 Setting, 4 Value, 2 Slot, 4 Part
 assert everyResultBuildsOne { all d: StartedDeployment, s: Slot | lone built[d][s] }
 check everyResultBuildsOne for 3 but 2 Setting, 4 Value, 2 Slot, 4 Part
 
+-- SYS-003
+assert suppliedLifetimeArrives {
+  all d: StartedDeployment, e: Environment |
+    builds[d, e] and some d.settings[LifetimeSetting] implies some lifetime[e]
+}
+check suppliedLifetimeArrives for 3 but 2 Setting, 4 Value, 2 Slot, 4 Part
+
 run bothBuilt {
   some d: StartedDeployment, e: Environment |
     builds[d, e] and wellFormed[e] and mode[e] = StaticMode and lifetime[e] = Day
@@ -330,4 +345,5 @@ run bothBuilt {
 ````
 
 Dropping `ModeSetting in Required` breaks SYS-001 while every other file still passes: each phase holds alone, and the
-hand-over does not. A `reads` that maps `HostText` to both modes breaks only SYS-002.
+hand-over does not. A `reads` that maps `HostText` to both modes breaks only SYS-002, and one with no row for `HourText`
+only SYS-003.

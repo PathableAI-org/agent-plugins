@@ -1,5 +1,7 @@
 # Example: room booking
 
+Read when writing a first spec, or to see how the parts fit together.
+
 A small spec to copy from. The app books meeting rooms: teams have members and rooms, a member books a room for a
 slot, the booker or a team admin can cancel, and an admin can remove a member. Two members can book the same room at
 once, which is what makes it worth a behaviour model.

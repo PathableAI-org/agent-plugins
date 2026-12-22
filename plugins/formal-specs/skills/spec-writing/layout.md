@@ -1,5 +1,8 @@
 # Layout
 
+Read when placing a spec's files or changing how they are laid out. Shared by the `spec-writing` and `write-spec`
+skills.
+
 The planning file's `## Specs` section names the spec root. Everything below is relative to it.
 
 ## Kinds of file
@@ -126,30 +129,32 @@ request assumes the values they gave. [producers.md](producers.md#environment) s
   and its README's environment line says "none".
 - **Features stay whole.** A feature keeps its own folder and contributes to each phase it touches; it is never split
   across phase folders.
-- **Models of no phase.** An object model that is no phase's subject or environment, such as tenants, stays in
+- **Models of no phase.** A shared model that is no phase's subject or environment, such as tenants, stays in
   `domain/`, and any phase may open it. It opens no phase.
 - **A new kind of run is a new phase.** Stages that run on another schedule, such as once per process instead of once
   per request, go in a phase of their own, never in the existing table. Evidence that a stage establishes for later
   stages of the same run is a row of that run's table, never a new phase.
-- **When the folders appear.** Phase folders appear with the second kind of run. The files of the first kind move into
-  a phase folder in a refactor pull request of its own, before the pull request that adds the second. The move adds,
-  changes and removes no claim, as [Moving a model to the shared level](#moving-a-model-to-the-shared-level) says.
+- **When the folders appear.** Phase folders appear with the second kind of run. The files of the first kind move into a
+  phase folder in a refactor pull request of its own, before the pull request that adds the second. A project with two
+  kinds of run and no phase folders moves both the same way before its next feature. The move adds, changes and removes
+  no claim, as [Moving a model to the shared level](#moving-a-model-to-the-shared-level) says.
 
 ### Boundaries
 
-`system/` holds one boundary for each hand-over between phases, named for the two (`system/<a>_<b>.md`), and nothing
-else. A boundary opens one phase's result, the next phase's environment and the feature files that contribute to
-either, and proves that the result builds the environment ([producers.md](producers.md#boundary)). Each feature that
-contributes to either side adds its files and its part of the mapping to the boundary in the feature's own pull
-request. The boundaries' claims take a claim-ID area of their own, in the ID format the planning file's `## Specs`
-section names, and their claim map is a section of the root README.
+`system/` holds one boundary for each hand-over between phases, named for the two (`system/<a>_<b>.md`), and no other
+file. A boundary opens one phase's result, the next phase's environment and the feature files that contribute to either,
+and proves that the result builds the environment ([producers.md](producers.md#boundary)). A claim that spans both
+phases goes there too. Each feature that contributes to either side adds its files and its part of the mapping to the
+boundary in the feature's own pull request. The boundaries' claims take a claim-ID area of their own, in the ID format
+the planning file's `## Specs` section names, and their claim map is a section of the root README.
 
 ### Splitting a model that belongs to two phases
 
 A shared model that holds one phase's subject and another's environment is split into a file for each side: the data
-with its invalid states, and what the next phase assumes. The boundary between them holds the hand-over. The split is a
-pull request of its own, before any move into phase folders. A claim whose meaning it changes is retired as
-[claims.md](claims.md#retired-claims) says.
+with its invalid states, and what the next phase assumes. The split is a pull request of its own, before any move into
+phase folders, and both files stay at the level the model had. A claim that the first side gives what the second assumes
+goes in the composition file until the phases exist, and then in their boundary. A claim whose meaning it changes is
+retired as [claims.md](claims.md#retired-claims) says.
 
 ## Pipelines
 
@@ -215,8 +220,9 @@ ID and gives the new meaning a new ID, as [claims.md](claims.md#retired-claims) 
   literate file, without any `.als` copy.
 - **Alloy module names.** An Alloy name holds no `-`. A file in a folder whose name has a `-` writes `_` in its module
   name instead (`module sign_in/limits` in `sign-in/limits.md`): Alloy matches only the name's depth against the file's
-  path, so the file runs. No other file opens it, since `open` resolves a name to the path it spells. Every file that another file
-  opens, including each feature's files that a composition file or a boundary opens, sits on a path with no `-`.
+  path, so the file runs. No other file opens it, since `open` resolves a name to the path it spells. Every file that
+  another file opens, including each feature's files that a composition file or a boundary opens, sits on a path with no
+  `-`.
 - **Quint.** Write every `lmt` label as a path from the spec root (`quint components/session.qnt +=`) and always run
   `lmt` from the spec root, since it writes paths relative to the folder it runs in. Imports then use paths between the
   generated files (`import cache.* from "./cache"`).
