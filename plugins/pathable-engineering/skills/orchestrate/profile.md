@@ -1,5 +1,7 @@
 # Orchestration profile
 
+Read this before [Start](SKILL.md#start), for the keys the profile sets, and when you write or change a profile.
+
 Each repository that uses this skill keeps one profile at `.agents/orchestration.yml`. The profile is how a repository
 adds its own reviewers and checks, and extends the core roles, without changing the loop. Paths in it are relative to
 the repository root.
@@ -100,17 +102,17 @@ entry has these fields:
 | Field | Required | What it sets |
 | --- | --- | --- |
 | `paths` | `paths`, `when` or both | Globs matched against the files the task changes |
-| `when` | `paths`, `when` or both | One sentence describing a type of task that paths do not pin down, which the lead answers yes or no. With `paths` too, either one is enough to match |
+| `when` | `paths`, `when` or both | One sentence describing a type of task that paths do not pin down, which the lead answers yes or no |
 | `agent` | No | Who builds the matching work: an agent in the repository's `.claude/agents/`, a plugin's agent by its qualified name, or `lead`. An entry with no `agent` only adds its `skills` to whichever builder does the matching work |
 | `skills` | Without `agent` | The skills the builder loads before it edits, a plugin's by its qualified name |
 | `extra-fields` | No | Extra brief fields for the entry's `agent` |
 
-Several entries may apply to one task. Where two that name an `agent` cover the same work, the first in the list builds
-it, so put the narrower entry first. `roles.implementer.agent` still names the default implementer, which builds what
-no entry with an `agent` covers. [specialists.md](specialists.md) says how the lead uses the entries.
+Several entries may apply to one task. Put a narrower entry before a wider one that covers the same work.
+[specialists.md](specialists.md) says how the lead [matches](specialists.md#match) the entries and
+[assigns](specialists.md#assign) the work, and what `roles.implementer.agent` still builds.
 
 A builder agent takes the [implementer brief](build.md#implementer-brief), keeps the implementer's boundaries and gives
-the implementer's reply with the `core: role-implementer` marker. It reads the `roles.implementer.addendum` too. Its
+the implementer's reply with the `core: role-implementer` marker. Its
 own file holds only its stack's knowledge:
 
 ```yaml
@@ -125,7 +127,8 @@ skills:
   - pathable-engineering:role-implementer
 ---
 
-You are a builder of the `orchestrate` loop. If `role-common` or `role-implementer` is not in your context, load it with
+You play the implementer role in the `orchestrate` loop, so your entry under `roles` in the profile is `implementer`:
+read its addendum. If `role-common` or `role-implementer` is not in your context, load it with
 the Skill tool first; if you cannot, reply only `core rules not loaded` and stop.
 
 <What the agent needs to know about its stack, and any `extra-fields` it takes.>

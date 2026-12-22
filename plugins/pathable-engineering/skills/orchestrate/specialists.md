@@ -3,9 +3,9 @@
 Read this when the profile has `builders`, or a `reviewers` entry with `paths` or `when`, at [Start](SKILL.md#start)
 step 5 and at [Round](SKILL.md#round) steps 1, 2 and 5. With neither, skip it.
 
-A **builder** is the agent a `builders` entry names. [profile.md](profile.md#adding-a-builder) defines the entries. A
-builder plays the implementer role for its part of the task, so every rule about the implementer holds for each
-builder, its brief and its reply.
+[profile.md](profile.md#adding-a-builder) defines the entries. A **builder** is whoever [Assign](#assign) gives a part
+of the task to: the agent a `builders` entry names, the default implementer or you. A builder agent plays the
+implementer role for its part, so every rule about the implementer holds for each one, its brief and its reply.
 
 ## Check
 

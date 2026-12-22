@@ -1,6 +1,6 @@
 # Example profile
 
-A whole profile, as [profile.md](profile.md) defines its keys.
+Read this when you write a profile and want to see a whole one. [profile.md](profile.md) defines its keys.
 
 ```yaml
 intake:
