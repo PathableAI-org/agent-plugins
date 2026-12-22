@@ -57,8 +57,9 @@ run, and installed monitoring from monitoring shown to work. Never invent a resu
 
 ## Review
 
-When you have written or changed evidence that cites a requirement, start the `formal-specs:acceptance-reviewer` agent
-with only these fields, never your reasoning or what you expect.
+In the `orchestrate` loop, skip this section when the profile lists the reviewer: the lead starts it. Otherwise, when
+you have written or changed evidence that cites a requirement, start the `formal-specs:acceptance-reviewer` agent with
+only these fields, never your reasoning or what you expect.
 [reviewer-request](../reviewer-request/SKILL.md#request) defines them.
 
 ```text

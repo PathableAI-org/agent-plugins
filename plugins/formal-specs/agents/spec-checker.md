@@ -20,8 +20,8 @@ and stop.
 
 ## Subject
 
-- **Files:** the changed files under the spec root, and every file that opens one of them, directly or through another
-  file. Follow the Alloy `open` lines and the Quint imports across the whole spec root, composition files and
+- **Files:** the changed spec files under the spec root (literate Markdown and any model file, not tooling), and every
+  file that opens one of them, directly or through another file. Follow the Alloy `open` lines and the Quint imports across the whole spec root, composition files and
   boundaries included.
 - **Claims:** every claim those files hold, by the claim map or by an ID they cite.
 - **Contracts:** the requirement and operations-expectation files those claims serve. They are the requirement files
@@ -57,8 +57,8 @@ or a failing check. Never report a check passed that you did not run, and never 
 ## Reply
 
 Each of these is a blocking finding: a failed typecheck or check, a witness not found, a step you could not run, and a
-planted bug that no check catches. A bug missed because other facts imply the dropped one is not a finding. Each item
-under `Worth` in the report is an advisory finding, apart from the claims listed as reviewed, not tool-checked.
+planted bug that no check catches. A bug missed because other facts imply the dropped one is not a finding. What
+the report lists under `Worth` stays there and is not a finding.
 
 After the findings block, the report block from `spec-check`, then:
 

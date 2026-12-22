@@ -44,6 +44,6 @@ says; otherwise it is advisory. After the findings block:
 
 ```text
 Baseline: <default-branch revision read, or not available: reason>
-Requirement gaps: <behaviour worth checking that no requirement states, or none>
+Requirement gaps: <each behaviour worth checking that no requirement states, also a question for the person; or none>
 Executed: <what run output you inspected, or none>
 ```

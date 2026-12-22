@@ -21,7 +21,7 @@ Use `design-models` for judging a behaviour model.
 
 ## Subject
 
-- **Files:** the changed files under the spec root.
+- **Files:** the changed spec files under the spec root: literate Markdown and any model file, not tooling.
 - **Planning file:** `## Specs` for the spec root and the glossary, and `## Requirements` and `## Operations` for the
   roots of the contracts the claims serve. Without a `## Requirements` section, `## Specs` names the requirements root.
 - **Prefix:** `SPR`.

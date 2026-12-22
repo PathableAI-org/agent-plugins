@@ -25,12 +25,17 @@ and the template.
 
 ## Request to the reviewer
 
-Send only the fields of the `write-requirement` request, with these values for its last two, and never your reasoning,
-the conversation or what you expect.
+Pass only these fields, never your reasoning, the conversation or what you expect.
 [reviewer-request](../reviewer-request/SKILL.md#request) defines them.
 
 ```text
 operations-reviewer
+base: <the default-branch commit to compare against>
+head: none
+round: 1
+previous: none
+since: none
+task: <the issue the person passed, or none>
 files: <the new or changed expectation files, as paths, moved and retired ones included, or the scratch copies>
 locations: <the roots, ID format, areas and template the person gave when the planning file does not say; or none>
 ```

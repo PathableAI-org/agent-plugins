@@ -72,7 +72,7 @@ only on what changed since `since`:
 - With `files`, that is `git diff <since>` over them. A file that diff does not cover, such as a scratch copy, counts
   as changed, and so does every file when `since` is `none`.
 
-Do not repeat a question that `previous` shows answered. Repeat one it shows unanswered.
+Do not repeat a question that `previous` or `task` shows answered. Repeat one that `previous` shows unanswered.
 
 ## Reply
 
@@ -96,4 +96,4 @@ between documented rules that the lead can settle goes under `escalation` too, w
 
 ## Boundaries
 
-Never edit what you review, and never settle a question that is the person's.
+Read only, apart from the writes your own file allows. Never settle a question that is the person's.

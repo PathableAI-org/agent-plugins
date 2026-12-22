@@ -122,7 +122,7 @@ repo's own folder, and keep the planning file's sections current, since the agen
 
 ```yaml
 builders:
-  - paths: ["<spec root>/**"]
+  - paths: ["<spec root>/**/*.md"]
     skills: [formal-specs:spec-writing, formal-specs:spec-check]
   - paths: ["<requirements root>/**"]
     skills: [formal-specs:requirement-writing]
@@ -133,7 +133,7 @@ builders:
 reviewers:
   - agent: formal-specs:spec-reviewer
     kind: static
-    paths: ["<spec root>/**"]
+    paths: ["<spec root>/**/*.md"]
   - agent: formal-specs:requirements-reviewer
     kind: static
     paths: ["<requirements root>/**"]
@@ -145,7 +145,7 @@ reviewers:
     paths: ["<evidence folder>/**"]
   - agent: formal-specs:spec-checker
     kind: observer
-    paths: ["<spec root>/**"]
+    paths: ["<spec root>/**/*.md"]
 ```
 
 `spec-checker` is an `observer`, so its slower run starts once static review is clean. It repeats checks the repo's own

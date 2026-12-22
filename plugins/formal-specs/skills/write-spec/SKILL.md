@@ -63,10 +63,10 @@ system to be built.
    not need it. When the answer is in a claim or a glossary definition, or the spec needs it, **stop for the
    person** and put the parked decision to them.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
-   agents](#requests-to-the-agents). The files are not committed yet, so its
-   `files` are every file the slice changes and every file that opens one of them, directly or through another file,
-   composition files and boundaries included. After the first check, show the person each runnable model's constants, the reason its header gives and the planted bugs that
-   need them. The constants the person accepts are limits of the spec.
+   agents](#requests-to-the-agents). The files are not committed yet, so its `files` are every file the slice changes
+   and every file that opens one of them, directly or through another file, composition files and boundaries included.
+   After the first check, show the person each runnable model's constants, the reason its header gives and the planted
+   bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, correct the claim, or treat it as a
    product decision. **Stop for the person.** A claim held by a product decision goes in the pull request body as an
@@ -114,7 +114,7 @@ spec-checker
 base: <as above>
 head: none
 round: <n>
-previous: <the findings of the checker's last report, each with your answer; or none>
+previous: <the findings and questions of the checker's last report, each with the answer; or none>
 since: none
 task: <as above>
 files: <spec files, as paths>
@@ -129,7 +129,7 @@ spec-reviewer
 base: <as above>
 head: <the commit step 7 made for this round>
 round: <1 or 2>
-previous: <round 2 only: round 1's findings, each with your answer; else none>
+previous: <round 2 only: round 1's findings and questions, each with the answer; else none>
 since: <round 2 only: the commit round 1 reviewed; else none>
 task: <as above>
 locations: <as above>
