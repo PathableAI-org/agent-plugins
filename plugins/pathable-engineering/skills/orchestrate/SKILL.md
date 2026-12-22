@@ -56,12 +56,13 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
 
 | Role | Runs | Kind | Agent |
 | --- | --- | --- | --- |
-| Implementer | Every task | Builder | `pathable-engineering:implementer` |
+| Implementer | Every task, for each part no repository builder covers | Builder | `pathable-engineering:implementer` |
+| Repository builders | When an entry applies | Builder | As the profile's `builders` names them ([specialists.md](specialists.md)) |
 | Check pass | Every task | Checks | You, or `pathable-engineering:checker` when `checks.runner` is `checker` |
 | Code reviewer | Every task | Static | `pathable-engineering:code-reviewer` |
 | Scope reviewer | Every task, advisory | Static | `pathable-engineering:scope-reviewer` |
 | Verifier | When selected | Observer | `pathable-engineering:verifier` |
-| Repository reviewers | When selected | Static or observer | As the profile's `reviewers` names them |
+| Repository reviewers | When selected, or when their entry applies | Static or observer | As the profile's `reviewers` names them |
 
 Each core role's rules live in its role skill, such as `role-checker`, plus `role-common`, which every role agent
 preloads. A repository extends a role through its profile's `roles` entry
@@ -96,13 +97,17 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
    `docs.git-workflow` says.
 4. **Predict.** Run `select.command` (or apply `select.table`) on the expected paths if the profile allows it, and tell
    the person which roles will run. The diff-based run each round stays the authority.
+5. **Specialists.** Skip this unless the profile has `builders`, or a `reviewers` entry with `paths` or `when`. With
+   either, check and match the entries and assign the parts, as [specialists.md](specialists.md) says, and follow it in
+   Round steps 1, 2 and 5. Without them, never read that file.
 
 ## Round
 
-1. **Build.** Implement only the task, as [build.md](build.md) says. Brief the implementer, then run the
-   [check pass](build.md#check-pass). If anything fails, see [build.md](build.md#when-a-check-fails). Read and own the
-   diff. Commit only when the check pass reports every check passed on the exact tree you commit, apart from checks
-   carried forward from the last full pass as [build.md](build.md#scoped-fix-rounds) allows, and commit all of it.
+1. **Build.** Implement only the task, as [build.md](build.md) says. Brief the implementer, or, when Start step 5
+   applied, each part's builder in turn. Then run the [check pass](build.md#check-pass). If anything fails, see
+   [build.md](build.md#when-a-check-fails). Read and own the diff. Commit only when the check pass reports every check
+   passed on the exact tree you commit, apart from checks carried forward from the last full pass as
+   [build.md](build.md#scoped-fix-rounds) allows, and commit all of it.
 2. **Select.** Run the [selection](review.md#selection) on the committed diff and paste its output in the round
    summary. Run every `prepare` command the selected reviewers declare.
 3. **Static review.** Start the code reviewer, the scope reviewer and every selected static reviewer, in parallel,
@@ -161,7 +166,8 @@ Stop, too, when:
   task, and settling it would change the confirmed definition;
 - `ladder`: a check still fails after the implementer reached the top of [the ladder](models-and-effort.md#the-ladder)
   and you took the task back;
-- `subagent`: a subagent fails or hits a usage limit twice running, or replies twice running without its core marker;
+- `subagent`: a subagent fails or hits a usage limit twice running, or replies twice running without its core marker, or
+  a `builders` or `reviewers` entry is malformed or names an agent or skill that is [not available](specialists.md#check);
 - `merge-approval`: the pull request is ready and the profile's `merge` needs a person;
 - `profile`: any extra stop point in the profile's `stop-points`, which cannot remove one above
   ([profile.md](profile.md#what-a-profile-cannot-do)).

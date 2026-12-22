@@ -24,7 +24,17 @@ roles:
   implementer:
     agent: implementer
     addendum: .agents/roles/implementer.md
+builders:
+  - agent: web-builder
+    paths: ["apps/web/**"]
+    skills: [web-components]
+    extra-fields: [design reference]
+  - when: The task adds or changes a log line, metric or trace.
+    skills: [telemetry-conventions]
 reviewers:
+  - agent: migration-reviewer
+    kind: static
+    paths: ["db/migrations/**"]
   - agent: visual-reviewer
     kind: observer
     extra-fields: [capture, previous capture]

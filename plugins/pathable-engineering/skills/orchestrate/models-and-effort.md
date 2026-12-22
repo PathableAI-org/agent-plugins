@@ -6,7 +6,8 @@ failed claim in implementer code, or a failed subagent run.
 ## Roles
 
 This table sets each role's model and effort. The plugin's agent definitions carry the same values in their
-frontmatter. A profile may override a row with `models`; a repository agent that replaces a core role sets its own.
+frontmatter. A profile may override a row with `models`; a repository agent that replaces a core role or
+builds part of the task sets its own.
 
 | Role | Model | Effort | Steps up |
 | --- | --- | --- | --- |
@@ -56,6 +57,9 @@ For the implementer, within the three review rounds before the [stop point](SKIL
 2. `sonnet` at `medium`.
 3. `sonnet` at `high`, the ceiling.
 4. Past the ceiling, you take the task back, and the stop points apply.
+
+A repository builder starts at the model and effort its own definition sets and keeps that model. It steps up by effort
+alone, one step at a time, to `high`; a builder that starts at `high` or above starts at its ceiling.
 
 Never step a role down within a task. Set a step with the Agent tool's `model` and `effort` parameters, and write it in
 the round summary and the Evidence section, for example

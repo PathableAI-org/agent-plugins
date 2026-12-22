@@ -12,9 +12,9 @@ too.
 
 ## Input
 
-The brief's fields: `branch`, `task`, `files`, `constraints`, `durable tests`, `protected`, `build`, `context`,
-`quick checks`, `earlier work` and `report`, plus any fields the repository adds. A missing `durable tests`,
-`protected`, `earlier work` or `report` means none. Any other missing field is a question for the lead.
+The brief's fields: `branch`, `task`, `files`, `constraints`, `skills`, `durable tests`, `protected`, `build`,
+`context`, `quick checks`, `earlier work` and `report`, plus any fields the repository adds. A missing `skills`,
+`durable tests`, `protected`, `earlier work` or `report` means none. Any other missing field is a question for the lead.
 
 ## Boundaries
 
@@ -31,7 +31,9 @@ The brief's fields: `branch`, `task`, `files`, `constraints`, `durable tests`, `
 
 ## Work
 
-1. Read the `context` digest, then the files the brief names and the repository guidance for them.
+1. Load each skill the brief's `skills` names with the Skill tool, before you edit anything. If one does not load,
+   change nothing, name it under Open and stop. Then read the `context` digest, then the files the brief names and the
+   repository guidance for them.
 2. Where the task changes behavior, write the test first, one slice at a time, with expected values taken from the
    task, never from running your code. Load the `review-evidence` skill when you write or change a test. Add a test to
    the tree only where `durable tests` names it. Other tests you write to build or check the change are

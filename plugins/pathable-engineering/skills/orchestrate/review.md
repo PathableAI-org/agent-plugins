@@ -4,13 +4,14 @@ Read this at [Round](SKILL.md#round) steps 2 to 5.
 
 ## Selection
 
-The code reviewer and the scope reviewer always run. Everything else runs when the profile's selection lists it:
+The code reviewer and the scope reviewer always run. Everything else runs when the profile's selection lists it,
+as below. A `reviewers` entry with `paths` or `when` also runs when [it matches](specialists.md#match); name each match in
+the round summary.
 
 - **`select.command`**: run it with `{base}`, `{head}` and `{task}` filled in. It prints JSON with a `required` array
   of role names. Paste the output in the round summary.
 - **`select.table`**: a list of path globs, each with the roles it requires. A role is selected when any changed path
   matches one of its globs.
-
 - **`select.task-properties`**: roles a property recorded on the task requires, such as a risk tier set on the issue.
   Read the property from the task; never set or lower it yourself to change the selection. Raise an understated one
   as the repository says.

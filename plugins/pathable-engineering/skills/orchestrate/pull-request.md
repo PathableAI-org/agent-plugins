@@ -19,6 +19,7 @@ be the head the approval names.
 ## Evidence
 
 Selection: required: code, scope, verifier (final selection output below)
+Specialists: <each `builders` and `reviewers` entry that applied, with the path or the `when` reason it matched and the part each builder wrote; or none applied; leave the line out when the profile has no `builders` and no `reviewers` entry with `paths` or `when`>
 Checks: final check pass green on <short SHA>; red on base: <result, or not applicable: reason>
 Reviews: code, scope, verifier; <n> rounds
 Check passes: <short SHA> <count>, ...
