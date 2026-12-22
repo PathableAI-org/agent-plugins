@@ -1,0 +1,99 @@
+---
+name: reviewer-request
+description: Request and reply rules the formal-specs reviewer agents share, preloaded by each of them.
+user-invocable: false
+---
+
+# Request and reply of the formal-specs reviewers
+
+Shared by the agents `spec-reviewer`, `spec-checker`, `requirements-reviewer`, `operations-reviewer` and
+`acceptance-reviewer`, which follow it, and by the skills that start them: `write-spec`, `write-requirement`,
+`write-operations-expectation` and `acceptance-evidence`. The `orchestrate` loop starts the same agents as repository
+reviewers, with the request it sends every reviewer.
+
+"You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
+and core marker. Your own file names your subject, the planning file sections you read, your finding prefix, when a
+finding is blocking, what you look for and your extra reply lines.
+
+## Request
+
+```text
+base: <SHA of the default-branch commit to compare against>
+head: <SHA of the commit to review, or none when `files` is sent>
+round: <n>
+previous: <your earlier findings, and any questions, each with the lead's answer; or none>
+since: <SHA you reviewed last round, or none>
+task: <path to a task file, an issue URL or the person's text; or none>
+files: <only with `head: none`: the uncommitted files to review, as paths, scratch copies included>
+locations: <optional: the roots, ID format, areas, template, glossary and check commands the person gave>
+```
+
+- `base`, `head` and `round` are required. Any other field left out means `none`.
+- `files` and `head: none` come together. When only one of them is there, reply with that and stop.
+- `task` never changes what you look for or how you judge it. Read it only when you are about to put a question to the
+  person, and drop the question when the task already records its answer.
+- `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
+
+You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no
+profile. In both cases go on without an addendum.
+
+## What you find yourself
+
+**Locations.** Read your sections of the repository's planning file, `.agents/planning.md`: the roots, the ID format,
+the glossary, the check commands and any extra rules. A document those sections name is guidance for you, even one
+under `docs/`. When neither the planning file nor `locations` says where your subject lives:
+
+- with `files`, review those files and name each check you could not do, under `Limits` when your reply has that line
+  and otherwise as an advisory finding;
+- without `files`, reply with the section that is missing and stop.
+
+**Files.** The files you review are the changed files that are your subject:
+
+- With a `head` SHA, take them from `git diff -M --name-status <base>...<head>`, with no path filter so that a move
+  shows as a rename. Read each file as it is at `head`, never the lead's uncommitted work.
+- With `files`, take those files as they are on disk, wherever they are. `git diff -M --name-status
+  <base>` shows which were moved. When one neither exists nor is at `base`, reply with that and stop.
+- A moved file counts when its old or its new path is in your subject. A deleted file counts too: read it at `base`,
+  and look for what its removal breaks.
+
+**What the files cite.** Take claim maps, claim IDs and cited contracts from the files and from the README that holds
+their claim map, whether or not that README changed.
+
+When no changed file is your subject, say so in one line above `closures`, report no new findings and no questions, and
+write `none` in each extra reply line.
+
+## Later rounds
+
+With `previous`, first close or carry each finding in it, as `role-common` says. Then raise new findings and questions
+only on what changed since `since`:
+
+- With a `head` SHA, that is `git log -p --no-merges <since>..<head> ^<base>`, plus `git show --remerge-diff` for each
+  merge in that range. When `since` is not an ancestor of `head`, review everything again and say why.
+- With `files`, that is `git diff <since>` over them. A file that diff does not cover, such as a scratch copy, counts
+  as changed, and so does every file when `since` is `none`.
+
+Do not repeat a question that `previous` shows answered. Repeat one it shows unanswered.
+
+## Reply
+
+1. The findings block from `role-common`: `closures`, `findings` and `escalation`. Each `finding` names the claim or
+   contract ID it affects, the consequence and a suggested correction.
+2. Your extra reply lines, in the order your file gives them.
+3. `core: role-common`, as the last line of every reply, one that only reports a missing field included.
+
+**Questions for the person.** What only the person can settle is a question, not a finding. Put each under
+`escalation` as its own item:
+
+```text
+escalation:
+  - for the person: <the question, in domain words>
+    options: <each option, with what it changes>
+    recommendation: <the option you recommend, and why>
+```
+
+Word it so that the lead can pass it on as written, with no reference to this review. A design trade-off or a conflict
+between documented rules that the lead can settle goes under `escalation` too, without `for the person`.
+
+## Boundaries
+
+Never edit what you review, and never settle a question that is the person's.
