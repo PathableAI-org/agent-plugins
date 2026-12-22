@@ -1,5 +1,8 @@
 # Claims
 
+Read when drafting, changing, retiring or reviewing a claim. Shared by the `spec-writing`, `write-spec` and
+`requirement-writing` skills.
+
 A claim is one sentence that must always hold. It is the unit everything else in a spec answers to: a model exists to
 check claims, a design reason says how the plan keeps a claim, and development cites claims.
 
@@ -14,8 +17,8 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
 ```
 
 - **ID:** in the format the planning file's `## Specs` section names. Without one, use an area token and a three-digit
-  number. IDs become stable at merge: before it, renumber without leaving a gap; after it, an ID is never reused. A
-  retired claim leaves the map and gets a row in the Retired claims table ([Retired claims](#retired-claims)).
+  number. IDs become stable at merge: before it, renumber without leaving a gap; after it, an ID is never reused
+  ([The next free ID](#the-next-free-id)). A retired claim leaves the map ([Retiring a claim](#retiring-a-claim)).
 - **Claim:** one sentence, in glossary words, with "every", "never" or "always", that says what a violation looks like.
   This is the only place the sentence is written: the files that hold the claim cite its ID, and the pull request links
   the map.
@@ -27,30 +30,38 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
   first, or in the same pull request.
 - **Held by:** the files that hold it. A claim with no file yet is open, and Limits says so.
 
-## Retired claims
+## Retiring a claim
 
-A merged claim is retired when it is dropped or when its meaning changes; a claim with a new meaning takes a new ID.
-Its row leaves the claim map, and the README that held it keeps a Retired claims table below the claim map. A claim
-reworded before its first merge keeps its ID; one dropped before it is not retired, and the rest are renumbered to
-close the gap, as the ID bullet above says.
+A merged claim is retired when it is dropped or when its meaning changes.
 
-```markdown
-## Retired claims
+- **It leaves the spec.** Its row leaves the claim map, and no spec file names the old ID: every fact, check, witness,
+  rule and reason that cites it cites the replacing claim's ID or goes with it. The spec keeps no list of retired
+  claims and no pointer from an old ID to its replacement.
+- **A changed meaning takes a new ID.** The new claim is an ordinary row of the claim map, with nothing that marks it
+  as a replacement.
+- **The pull request keeps the record.** The body of the pull request that retires the claim gives the old ID, its
+  wording, the reason and any replacement IDs.
 
-| Retired | Replaced by |
-| --- | --- |
-| BOOK-002 | BOOK-007 |
-| BOOK-003 | BOOK-008, BOOK-009 |
-| BOOK-004 | none |
+A claim reworded before its first merge keeps its ID. One dropped before its first merge is not retired, and the rest
+are renumbered to close the gap.
+
+## The next free ID
+
+A merged ID is never reused. A new claim takes the number after the highest ID its area has ever used, which the
+claim map alone does not show. Find that number in the git history of the default branch, over the whole spec root,
+since a claim can move between folders. For the area token `BOOK`, where the default branch is `main`:
+
+```sh
+git fetch origin main
+git log -p --format= origin/main -- <spec root> | grep -oE '[A-Z][A-Z0-9-]*-[0-9]+' | grep -xE 'BOOK-[0-9]+' | sort -V | tail -1
 ```
 
-- **Two columns only.** The retired ID, and the IDs that replaced it, separated by commas, or `none`. The table holds no reason, date,
-  earlier wording or pull request; those go in the pull request that retires the claim.
-- **It is not history.** The table says which IDs are taken and where each one's meaning went now, so a reader who
-  finds a retired ID in code, an issue or a pull request can follow it. A claim's earlier wording anywhere in the spec
-  is still history.
-- **IDs stay taken.** A retired ID is never reused, and its row never leaves the table.
-- A README with no retired claims has no table.
+The second `grep` leaves out longer IDs that end the same way, such as `REQ-BOOK-002`. The search
+reports no error when it misses IDs:
+
+- **A shallow clone** lacks part of the history. Run `git fetch --unshallow` first.
+- **A spec root that has moved** keeps its earlier history under its old path. Add each earlier path after `--`.
+- **A wrong path or area token** gives an empty result. Only a new area has no used ID.
 
 ## Design claims
 

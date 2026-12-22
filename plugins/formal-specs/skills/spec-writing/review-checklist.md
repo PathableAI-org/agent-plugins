@@ -39,7 +39,7 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] No shared model names a feature or a consumer, and no consumer holds a free field for a value a producer gives
       ([producers.md](producers.md#consumer)).
 - [ ] The spec holds no history: each reason sits beside what it explains, in the present tense, and no file holds
-      decisions, traces, planted bugs, check results, a claim's earlier wording, issue links or plans for later. A row
-      of a Retired claims table is not history.
+      decisions, traces, planted bugs, check results, a claim's earlier wording, issue links, plans for later, a
+      list of retired claims or a retired ID ([retiring a claim](claims.md#retiring-a-claim)).
 - [ ] Limits list what is out of scope and the sizes the checks used, and say which results were sampled.
 - [ ] Nothing in the spec is implementation code or names a table, endpoint, library, framework or test seam.

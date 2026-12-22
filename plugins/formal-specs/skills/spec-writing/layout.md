@@ -160,7 +160,7 @@ with its invalid states, and what the next phase assumes. The split is a pull re
 phase folders, and both files stay at the level the model had. A claim that the first side gives what the second assumes
 goes in the composition file, which the split adds when the project has none, until the phases exist, and then in their
 boundary. A claim whose meaning it changes is
-retired as [claims.md](claims.md#retired-claims) says.
+retired as [claims.md](claims.md#retiring-a-claim) says.
 
 ## Pipelines
 
@@ -207,7 +207,7 @@ enum or evidence row, including to stay inside its size budget.
 
 A moved claim that also needs a new meaning changes in two steps. The refactor pull request moves it with its ID and
 sentence unchanged. A later step, a commit in the feature's pull request or a pull request of its own, retires that
-ID and gives the new meaning a new ID, as [claims.md](claims.md#retired-claims) says.
+ID and gives the new meaning a new ID, as [claims.md](claims.md#retiring-a-claim) says.
 
 ## Shared models
 

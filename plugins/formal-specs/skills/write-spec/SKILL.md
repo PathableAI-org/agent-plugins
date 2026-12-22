@@ -22,7 +22,7 @@ system to be built.
 
 1. **Grill.** First ask how much the person wants to review in one pull request, as a number of new claims, a number
    of replacing claims and a number of models, and record that size budget. A replacing claim takes a new ID for a
-   claim it retires ([retired claims](../spec-writing/claims.md#retired-claims)); a new claim replaces none. Propose
+   claim it retires ([retiring a claim](../spec-writing/claims.md#retiring-a-claim)); a new claim replaces none. Propose
    slices of the feature that each fit it; the spec covers one slice.
    Then run `grilling` for the kind `spec`; it seeds the tree and parks each decision a spec never decides. Stop when
    you and the person share an understanding. Draft no claim from a parked decision. Then, before drafting claims,
@@ -85,7 +85,8 @@ system to be built.
    reviews it. Compare the spec with the size budget after each round.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body links the
    claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
-   the alternatives and the trace that forced it, and the wording you settled yourself), **Evidence** (what each check
+   the alternatives and the trace that forced it, the wording you settled yourself, and the record of each
+   [retired claim](../spec-writing/claims.md#retiring-a-claim)), **Evidence** (what each check
    proved, with method and bounds, sampled or exhaustive; the planted bugs, the requirement or expectation sentence each
    came from and the check that caught each; and the CI job that ran the spec's checks, when the repository has one) and
    **Open questions** (each review finding still open after the last review round, as the reviewer wrote it, or none).
