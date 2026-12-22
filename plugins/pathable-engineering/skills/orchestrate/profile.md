@@ -1,5 +1,7 @@
 # Orchestration profile
 
+Read this before [Start](SKILL.md#start), for the keys the profile sets, and when you write or change a profile.
+
 Each repository that uses this skill keeps one profile at `.agents/orchestration.yml`. The profile is how a repository
 adds its own reviewers and checks, and extends the core roles, without changing the loop. Paths in it are relative to
 the repository root.
@@ -27,7 +29,8 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `roles.<role>.addendum` | No | A file of repository rules a core role (`implementer`, `checker`, `code-reviewer`, `scope-reviewer`, `verifier`) reads beside its role skill. See [Extending a core role](#extending-a-core-role) |
 | `roles.<role>.agent` | No | A repository agent that plays a core role in place of the plugin's agent. It preloads the same role skills |
 | `agents` | No | Deprecated: the same as `roles.<role>.agent` for each role it maps. Still read; removed in a later minor version. A role it maps is a legacy copy that may not preload the role skills: skip the [core marker](SKILL.md#roles) check for it, and say in each round summary that it runs without the current core rules |
-| `reviewers` | No | Repository reviewers: each with `agent`, `kind` (`static` or `observer`), and optional `extra-fields`, `prepare` and `skip` |
+| `builders` | No | Repository builders and the skills their work needs, in order of precedence: each with `paths`, `when` or both, and `agent`, `skills` or both, and optional `extra-fields`. See [Adding a builder](#adding-a-builder) |
+| `reviewers` | No | Repository reviewers: each with `agent`, `kind` (`static` or `observer`), and optional `paths`, `when`, `extra-fields`, `prepare` and `skip`. `paths` and `when` mean what they mean in a [`builders` entry](#adding-a-builder) |
 | `request-extras` | No | Extra request fields for a core role, by role |
 | `brief-extras` | No | Extra implementer brief fields |
 | `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
@@ -50,7 +53,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 
 A profile adds to the loop. It cannot:
 
-- remove the code reviewer, the scope reviewer or the check pass;
+- remove the code reviewer, the scope reviewer, the check pass or a role the selection returns;
 - let anything be pushed before the loop is clean;
 - remove or loosen a [reason to ask](SKILL.md#reasons-to-ask), a [stop point](SKILL.md#stop-points-that-stay) or the
   [rules every loop keeps](SKILL.md#rules-every-loop-keeps);
@@ -91,6 +94,48 @@ documentation written for people, and leave the reasons to that documentation.
 Fields an addendum adds still reach the role only through `request-extras` or `brief-extras`, which tell the lead to
 send them.
 
+## Adding a builder
+
+A repository declares each specialist builder, and each skill a kind of work needs, as an entry under `builders`. An
+entry has these fields:
+
+| Field | Required | What it sets |
+| --- | --- | --- |
+| `paths` | `paths`, `when` or both | Globs matched against the files the task changes |
+| `when` | `paths`, `when` or both | One sentence describing a type of task that paths do not pin down, which the lead answers yes or no |
+| `agent` | No | Who builds the matching work: an agent in the repository's `.claude/agents/`, a plugin's agent by its qualified name, or `lead`. An entry with no `agent` only adds its `skills` to whichever builder does the matching work |
+| `skills` | Without `agent` | The skills the builder loads before it edits, a plugin's by its qualified name |
+| `extra-fields` | No | Extra brief fields for the entry's `agent` |
+
+Several entries may apply to one task. Put a narrower entry before a wider one that covers the same work.
+[specialists.md](specialists.md) says how the lead [matches](specialists.md#match) the entries and
+[assigns](specialists.md#assign) the work, and what `roles.implementer.agent` still builds.
+
+A builder agent takes the [implementer brief](build.md#implementer-brief), keeps the implementer's boundaries and gives
+the implementer's reply with the `core: role-implementer` marker. Its
+own file holds only its stack's knowledge:
+
+```yaml
+---
+name: <builder>
+description: Builds <its stack> from the lead's brief in the orchestrate loop. Pass only the brief fields.
+tools: Read, Edit, Write, Grep, Glob, Bash, Skill
+model: sonnet
+effort: low
+skills:
+  - pathable-engineering:role-common
+  - pathable-engineering:role-implementer
+---
+
+You play the implementer role in the `orchestrate` loop, so your entry under `roles` in the profile is `implementer`:
+read its addendum. If `role-common` or `role-implementer` is not in your context, load it with
+the Skill tool first; if you cannot, reply only `core rules not loaded` and stop.
+
+<What the agent needs to know about its stack, and any `extra-fields` it takes.>
+```
+
+Set `model` and `effort` in it, and keep `Skill` in its `tools`, which it needs to load the brief's `skills`.
+
 ## Adding a reviewer
 
 1. Write the agent definition in the repository's `.claude/agents/`. It is read-only, accepts the
@@ -100,7 +145,8 @@ send them.
    `core: role-common` marker in its body.
 2. Add it under `reviewers` with its `kind`. A **static** reviewer reads the diff beside the code and scope reviewers.
    An **observer** looks at the built or running head, after static review is clean.
-3. Make the selection list it: add it to what `select.command` can print, or add a `select.table` entry.
+3. Say when it runs: give the entry `paths`, `when` or both, add it to what `select.command` can print, or add a
+   `select.table` entry. Any one of these is enough to select it.
 4. If it needs work done first, such as screenshots, give it a `prepare` command and the exit code meaning no review is
    needed as `skip`.
 

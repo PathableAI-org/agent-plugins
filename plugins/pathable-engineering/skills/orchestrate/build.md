@@ -8,11 +8,12 @@ You diagnose and decide: read the task and the failing checks, settle the approa
 the brief. The implementer edits and builds. The check pass runs the checks, so the context that wrote the code never
 chooses or judges them. You keep the pull request body and the answers to findings.
 
-Delegate everything else, with three exceptions, each named in your round summary and on the Evidence section's
+Delegate everything else, with four exceptions, each named in your round summary and on the Evidence section's
 `Lead edits:` line:
 
 - a change that is prose only (documentation, skill or agent-definition text), whose brief would be as long as the prose;
 - an edit so small that its brief would be at least as long as its diff;
+- a part whose `builders` entry names `lead` ([specialists.md](specialists.md#assign));
 - a task you take back at any rung of [the ladder](models-and-effort.md#the-ladder).
 
 What you write still goes through the check pass and is reviewed like any other change.
@@ -30,6 +31,7 @@ branch: <checked-out branch>
 task: <bounded behavior to implement>
 files: <files to change or add>
 constraints: <owning docs, public contracts and explicit exclusions>
+skills: <the skills the builder loads before it edits, from the profile's `builders` entries; or none>
 durable tests: <the tests the confirmed task marks durable, each with the claim it protects; or none>
 protected: <the confirmed claims and the existing tests, fixtures, snapshots and scenarios the task must keep; or none>
 build: <build command to run before replying, or none>

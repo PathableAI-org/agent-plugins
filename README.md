@@ -42,16 +42,18 @@ them:
 
 ## Use the orchestration loop in a repo
 
-Enable `pathable-engineering`, then add `.agents/orchestration.yml` to the repo. The profile names the repo's
-checks, how reviewers are selected, any extra reviewers (security, visual, UX and so on), its merge policy and its
-owning documents. `plugins/pathable-engineering/skills/orchestrate/profile.md` lists every key. The `orchestrate`
-skill stops if a repo has no profile. This repository uses the loop for its own changes: its profile is
-`.agents/orchestration.yml`, with its agent rules under `.agents/` and the check script `scripts/check-plugins.mjs`.
-A repo whose default branch requires GitHub's merge queue sets `merge-route: queue`, and may list `parallel` hot spots
+Enable `pathable-engineering`, then add `.agents/orchestration.yml` to the repo. The profile names the repo's checks,
+how reviewers are selected, any extra builders and reviewers (frontend, security, visual, UX and so on), its merge
+policy and its owning documents. `plugins/pathable-engineering/skills/orchestrate/profile.md` lists every key. The
+`orchestrate` skill stops if a repo has no profile. This repository uses the loop for its own changes: its profile is
+`.agents/orchestration.yml`, with its agent rules under `.agents/` and the check script `scripts/check-plugins.mjs`. A
+repo whose default branch requires GitHub's merge queue sets `merge-route: queue`, and may list `parallel` hot spots
 and audit checks for `/pathable-engineering:orchestrate-epic` and `/pathable-engineering:orchestrate-milestone`.
 
 The code reviewer, the scope reviewer and the check pass run on every task. A repo adds reviewers through its
-profile and its own `.claude/agents/`; it cannot remove those three. A repo extends a core role without copying it:
+profile and its own `.claude/agents/`; it cannot remove those three. It declares specialist builders,
+and the skills a kind of work needs, under `builders`; each entry says which paths or which type of task it covers, and
+a reviewer's entry may say so too. A repo extends a core role without copying it:
 an addendum file named under `roles` in the profile, or, when the role needs different tools, hooks or permissions,
 its own agent that preloads the plugin's role skills. The core rules stay in the role skills here. When you change the skill or a core agent,
 answer the questions in `skills/orchestrate/scenarios.md` from the files alone and update an expected answer only

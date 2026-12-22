@@ -56,12 +56,13 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
 
 | Role | Runs | Kind | Agent |
 | --- | --- | --- | --- |
-| Implementer | Every task | Builder | `pathable-engineering:implementer` |
+| Implementer | Every task, for each part no repository builder covers | Builder | `pathable-engineering:implementer` |
+| Repository builders | When an entry applies | Builder | As the profile's `builders` names them ([specialists.md](specialists.md)) |
 | Check pass | Every task | Checks | You, or `pathable-engineering:checker` when `checks.runner` is `checker` |
 | Code reviewer | Every task | Static | `pathable-engineering:code-reviewer` |
 | Scope reviewer | Every task, advisory | Static | `pathable-engineering:scope-reviewer` |
 | Verifier | When selected | Observer | `pathable-engineering:verifier` |
-| Repository reviewers | When selected | Static or observer | As the profile's `reviewers` names them |
+| Repository reviewers | When selected, or when their entry applies | Static or observer | As the profile's `reviewers` names them |
 
 Each core role's rules live in its role skill, such as `role-checker`, plus `role-common`, which every role agent
 preloads. A repository extends a role through its profile's `roles` entry
@@ -96,23 +97,29 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
    `docs.git-workflow` says.
 4. **Predict.** Run `select.command` (or apply `select.table`) on the expected paths if the profile allows it, and tell
    the person which roles will run. The diff-based run each round stays the authority.
+5. **Specialists.** Skip this unless the profile has `builders`, or a `reviewers` entry with `paths` or `when`. With
+   either, check and match the entries and assign the parts, as [specialists.md](specialists.md) says. Without
+   them, the links to that file in Round do not apply: never read it.
 
 ## Round
 
-1. **Build.** Implement only the task, as [build.md](build.md) says. Brief the implementer, then run the
-   [check pass](build.md#check-pass). If anything fails, see [build.md](build.md#when-a-check-fails). Read and own the
-   diff. Commit only when the check pass reports every check passed on the exact tree you commit, apart from checks
-   carried forward from the last full pass as [build.md](build.md#scoped-fix-rounds) allows, and commit all of it.
+1. **Build.** Implement only the task, as [build.md](build.md) says. Brief the implementer, or, when Start step 5
+   applied, each part's builder in turn ([specialists.md](specialists.md#hand-over)). Then run the [check
+   pass](build.md#check-pass). If anything fails, see [build.md](build.md#when-a-check-fails). Read and own the diff.
+   Commit only when the check pass reports every check passed on the exact tree you commit, apart from checks carried
+   forward from the last full pass as [build.md](build.md#scoped-fix-rounds) allows, and commit all of it.
 2. **Select.** Run the [selection](review.md#selection) on the committed diff and paste its output in the round
-   summary. Run every `prepare` command the selected reviewers declare.
+   summary. When Start step 5 applied, add the `reviewers` entries that [match](specialists.md#match). Run every
+   `prepare` command the selected reviewers declare.
 3. **Static review.** Start the code reviewer, the scope reviewer and every selected static reviewer, in parallel,
    each with only its [request fields](review.md#requests).
 4. **Observe.** Start the verifier and each selected observer, with its [request fields](review.md#requests), only in
    the first round in which no static review leaves a blocking finding open once step 5 has answered it. Observers run
    on the head step 5 leaves.
 5. **Answer.** Read every reply and answer every finding. Put accepted fixes in one batch, through step 1, and take
-   each back to review as [Answering findings](review.md#answering-findings) says. Repeat steps 2 to 5 until
-   [the loop is clean](review.md#clean-loop).
+   each back to review as [Answering findings](review.md#answering-findings) says. When Start step 5 applied, each fix
+   goes to the builder [specialists.md](specialists.md#fix) names. Repeat steps 2 to 5 until [the loop is
+   clean](review.md#clean-loop).
 6. **Push.** Bring the [pull request body](pull-request.md) current, push, and open or update one pull request ready
    for review, not draft. A verifier still running goes on while CI runs on the pushed head.
 7. **CI and verifier.** Fix a CI failure, and a claim the verifier reports `failed` or `not observed`, through steps
@@ -161,7 +168,8 @@ Stop, too, when:
   task, and settling it would change the confirmed definition;
 - `ladder`: a check still fails after the implementer reached the top of [the ladder](models-and-effort.md#the-ladder)
   and you took the task back;
-- `subagent`: a subagent fails or hits a usage limit twice running, or replies twice running without its core marker;
+- `subagent`: a subagent fails or hits a usage limit twice running, or replies twice running without its core marker, or,
+  when Start step 5 applied, its [check](specialists.md#check) fails;
 - `merge-approval`: the pull request is ready and the profile's `merge` needs a person;
 - `profile`: any extra stop point in the profile's `stop-points`, which cannot remove one above
   ([profile.md](profile.md#what-a-profile-cannot-do)).
