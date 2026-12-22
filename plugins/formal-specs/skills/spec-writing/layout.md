@@ -144,16 +144,22 @@ request assumes the values they gave. [producers.md](producers.md#environment) s
 `system/` holds one boundary for each hand-over between phases, named for the two (`system/<a>_<b>.md`), and no other
 file. A boundary opens one phase's result, the next phase's environment and the feature files that contribute to either,
 and proves that the result builds the environment ([producers.md](producers.md#boundary)). A claim that spans both
-phases goes there too. Each feature that contributes to either side adds its files and its part of the mapping to the
-boundary in the feature's own pull request. The boundaries' claims take a claim-ID area of their own, in the ID format
-the planning file's `## Specs` section names, and their claim map is a section of the root README.
+phases goes there too, and the boundary opens the other files of the two phases that it names. Each feature that
+contributes to either side adds its files and its part of the mapping to the boundary in the feature's own pull request.
+The boundaries' claims take a claim-ID area of their own, in the ID format the planning file's `## Specs` section names,
+and their claim map is a section of the root README.
+
+The pull request that adds the second phase adds the boundary, with the result and environment files it opens. When
+both kinds of run exist before the phase folders do, a pull request of its own adds them, after the move and before the
+next feature.
 
 ### Splitting a model that belongs to two phases
 
 A shared model that holds one phase's subject and another's environment is split into a file for each side: the data
 with its invalid states, and what the next phase assumes. The split is a pull request of its own, before any move into
 phase folders, and both files stay at the level the model had. A claim that the first side gives what the second assumes
-goes in the composition file until the phases exist, and then in their boundary. A claim whose meaning it changes is
+goes in the composition file, which the split adds when the project has none, until the phases exist, and then in their
+boundary. A claim whose meaning it changes is
 retired as [claims.md](claims.md#retired-claims) says.
 
 ## Pipelines
@@ -186,7 +192,8 @@ consumers extend (`for 3 but 2 Setting, 4 Value`), large enough for every consum
 contributions share that signature's one scope, so a witness that passes in each consumer's file can fail in the
 composition at a smaller scope.
 
-A project with one feature has no composition file; add the first with the second feature. Each new feature adds its
+A project with one feature has no composition file unless a [split](#splitting-a-model-that-belongs-to-two-phases) adds
+it; otherwise add the first with the second feature. Each new feature adds its
 files to the `open` lines of the composition file of each kind of run it takes part in, in the feature's own pull
 request. Quint behaviour models compose by import, as [Rules](#rules) says, and have no composition file or boundary.
 

@@ -52,7 +52,8 @@ system to be built.
    through the producer, as `spec-writing`'s producers reference says. Add the feature's files to the `open` lines of
    the [composition file](../spec-writing/layout.md#composition-files) of each kind of run it takes part in, and put a
    claim that names another feature's outcomes, or the whole contributed set, there. Where it contributes to either
-   side of a [boundary](../spec-writing/layout.md#boundaries), add its files and its part of the mapping there too.
+   side of a [boundary](../spec-writing/layout.md#boundaries), add its files and its part of the mapping there too;
+   when a hand-over has no boundary yet, add it as [layout](../spec-writing/layout.md#boundaries) says.
    Then: the README with the claim map, then the domain model, decision tables and evidence tables in
    Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's

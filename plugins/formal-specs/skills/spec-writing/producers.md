@@ -86,8 +86,8 @@ A boundary opens one phase's result and the next phase's environment ([Boundarie
   other file sees both.
 - **A witness.** A `run` in which some result builds a well-formed environment.
 
-The mapping has one row for each value, and review compares each row with the two sides: a row that names the wrong part
-passes every check above.
+The mapping has one row for each value, and review compares each row with the two sides: a row that names
+another part the same slot accepts passes every check above.
 
 "Bridge claim" names only the check that a result keeps what the environment assumes. A claim between files of one phase
 is a [composition claim](layout.md#composition-files).
