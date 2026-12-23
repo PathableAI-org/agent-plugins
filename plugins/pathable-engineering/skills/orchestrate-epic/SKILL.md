@@ -82,17 +82,18 @@ Start the next child in the order whenever a slot is free and the child may run 
      - an answer from the person that you see while you are parked, or that the person gives you directly, word for
        word.
      The epic's standing decisions are the comments by <account> on <epic URL> whose first line is "Standing
-     decision". Read them when you start and again before you send a question, and use them as "Standing decisions" in
-     parallel-delivery.md says.
+     decision". Read them when you start and again before you send a question or an approval request, and use them as
+     "Standing decisions" in parallel-delivery.md says.
      ```
 
 3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says.
 4. Answer each approval request as
    [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says, and
    relay each question for a person as
-   [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says. Read and
-   write the records at both steps as [Standing decisions](../orchestrate/parallel-delivery.md#standing-decisions)
-   says. When a lead reports "dropped from the queue and not recoverable", tell the person.
+   [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says. Read the
+   records before you relay a question, and write one after the person answers, only as
+   [Standing decisions](../orchestrate/parallel-delivery.md#standing-decisions) says. When a lead reports
+   "dropped from the queue and not recoverable", tell the person.
 5. When a lead reports "merged", confirm on GitHub that the pull request merged
    (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`) and the child issue is closed before counting it
    delivered. If either is not so, ask the lead, and tell the person if that does not settle it. Its slot is then

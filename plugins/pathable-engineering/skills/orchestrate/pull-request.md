@@ -46,7 +46,7 @@ New dependencies: <each package added, why, and the person's answer or "decided 
 Conflicts: <each conflict the implementer reported and how it was settled; or none>
 Step-ups: <role, round, cause, old setting → new setting; or none>
 Lead edits: <each edit you wrote yourself and why; or none>
-Stops for the person: <each stop as category: question → answer, changed what shipped: yes or no; each standing decision applied without asking, in the same form with "standing decision <record URL>" before the question; or none>
+Stops for the person: <each stop as category: question → answer, changed what shipped: yes or no; each standing decision applied without asking, which counts as a stop, in the same form with "standing decision <record URL>" before the question; or none>
 Plan approval: <under merge: plan-approved in shadow mode, would self-merge yes or no (first failing item), then person changed: yes or no once they answer; in on mode, merged by plan approval, or would self-merge no (first failing item) when the person approves instead; leave the line out in off mode, for a pull request approved as routine, and under any other merge value>
 
 Decided without asking:

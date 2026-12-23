@@ -130,9 +130,10 @@ never one: it covers one head SHA. The epic session keeps each as a **record**, 
   description replaces text that must not be on GitHub, such as a client name, and the record says so. When the answer
   states a rule that outlives the epic, the record says the rule belongs in an owning document.
 - **Reading.** Sessions use only records posted by the GitHub account the epic session posts as.
-- **Leads.** A lead reads the records when it starts and again before it sends a question. It applies one that covers the
-  question without asking, and cites it as [pull-request.md](pull-request.md#evidence-section) says. When coverage is
-  unclear, it sends the question. It sends an answer the person gives it directly to the epic session, word for word.
+- **Leads.** A lead reads the records when it starts and again before it sends a question or an approval request. It
+  applies one that covers the question without asking, and cites it as [pull-request.md](pull-request.md#evidence-section)
+  says. When it applied one since replaced, it applies the newest first. When coverage is unclear, it sends the
+  question. It sends an answer the person gives it directly to the epic session, word for word.
 - **Epic session.** It reads the records before it puts a question to the person. When one covers the question, it
   answers the lead with a link to it. When coverage is unclear, it asks the person and quotes the record. When the same
   question already waits for an answer, it adds the second child to that question instead of asking twice.
