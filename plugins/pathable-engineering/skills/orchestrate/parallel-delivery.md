@@ -147,7 +147,8 @@ answer could take is one.
 
 - Every question put to the person says what its answer blocks: each such issue, or that it blocks nothing else.
   GitHub lists the issues an issue blocks (`gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocking`).
-  A question about an epic's child also blocks the issues its epic blocks, since those wait for every child.
+  A question about an epic's child also blocks every issue outside the epic that the epic or any of its children
+  blocks, since that issue waits for the whole epic.
 - While the question waits, the coordinating session starts any issue that
   [may run beside](#when-to-parallelise) the running ones and that the [budget](#session-budget) allows.
 
