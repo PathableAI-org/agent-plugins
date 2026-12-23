@@ -34,6 +34,9 @@ coordinating session that receives that report tells the person and starts no mo
 - A coordinating session may **park** a lead so other work can go first, but only before its pull request is
   enqueued, never while it is in the queue. A parked lead ends its turn and leaves its branch as it is, and stops
   counting even when its pull request is open. Resuming it takes a free slot, like starting a new session.
+- Apart from a budget drop, a coordinating session parks a lead that is waiting on the person when no slot is free
+  and another issue is ready that [may run beside](#when-to-parallelise) that lead's issue and every running one, and
+  only then. Once the person has answered, that lead takes the next free slot, ahead of any new issue.
 - A milestone frees an epic's slots by lowering the epic's budget, never by parking the epic session. An epic session
   whose budget drops below its working leads parks the not-yet-enqueued leads furthest from merging until it is within
   the new budget, waits for enqueued ones to merge or be dropped when that is not enough, and reports the freed slots
@@ -48,6 +51,8 @@ Two issues may run at once only when:
 - neither blocks the other, directly or through other issues; and
 - the coordinating session expects them not to touch the same files, a shared component or a hot spot the profile
   lists under `parallel.hot-spots`.
+
+A parked lead's issue counts as running here.
 
 A generated lockfile that both issues change does not on its own keep them apart: a conflict confined to it is
 trivial when resolved as [merging.md](merging.md#approval-across-merges-of-the-default-branch) says. It keeps them
@@ -98,13 +103,67 @@ When something reaches a coordinating session that only a person can decide (a s
 review, a guardrail stop, or a pull request waiting for a person's approval):
 
 - Put it to the person as one clear question: which issue and pull request, what is being decided, the options, and
-  a recommendation with its reason. Send a push notification when the session can.
+  a recommendation with its reason. Say what the answer blocks, as
+  [Questions that block work](#questions-that-block-work) says.
 - Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a routine pull
   request is the coordinating session's own decision, not the person's.
 - Pass the person's answer to the lead with `send_message`, word for word.
 - Put a pull request waiting for a person's approval to the person as
   [Asking a person for approval](merging.md#asking-a-person-for-approval) says. Ask each question once: never re-post
-  one the person has not answered, at a check-in or otherwise.
+  one the person has not answered, at a check-in or otherwise. [One reminder](#one-reminder) is a notification, not a
+  second posting.
+
+## Reporting to the person
+
+A coordinating session writes to the person only what is new since it last wrote:
+
+| What is new | How the person hears it |
+| --- | --- |
+| A decision only the person can make | Session message, and a push notification when the session can send one |
+| A session that [failed or stalled](#failed-and-stalled-sessions) | The same |
+| The epic or milestone the person started is finished | The same |
+| Progress, such as a merge or a started issue, and anything else new | Session message only |
+| Nothing | No push, and at most the line "No change", with no list of open questions |
+
+A question the person has not answered yet is not new. An epic that a milestone session started is progress when it
+finishes. The only other push is [one reminder](#one-reminder).
+
+### Failed and stalled sessions
+
+A session has failed when its last turn failed. It has stalled when either holds:
+
+- it is waiting on CI or the merge queue, and two consecutive check-ins each found no progress there;
+- it is not waiting on the person, CI or the merge queue, and two consecutive check-ins each found no new activity in
+  it.
+
+Report each failure or stall once, and again only when it changes. Waiting on the person is never a stall, however
+long it lasts, and neither is a parked lead's wait for a slot.
+
+### Questions that block work
+
+An answer **blocks** work when an issue cannot start until it comes, or a free slot stays empty only because it has
+not come. A slot the waiting lead still holds is not a free slot; a free slot that only a parked lead waiting for the
+answer could take is one.
+
+- Every question put to the person says what its answer blocks: each such issue, or that it blocks nothing else.
+  GitHub lists the issues an issue blocks (`gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocking`).
+  A question about an epic's child also blocks every issue outside the epic that the epic or any of its children
+  blocks, since that issue waits for the whole epic.
+- While the question waits, the coordinating session starts any issue that
+  [may run beside](#when-to-parallelise) the running ones and that the [budget](#session-budget) allows.
+
+### One reminder
+
+A coordinating session sends one push notification to remind the person of a question, an approval included. It sends
+it at the first check-in where both hold, after confirming in the session that asked, and on the pull request for an
+approval, that the person has not answered:
+
+- the question was put to the person at least four hours ago;
+- its answer blocks work at that check-in.
+
+The reminder names what is blocked and for how long, and links to the question. An epic session reminds for its
+children's questions and its own, and a milestone session for its standalone issues' and its own. No question gets a
+second reminder, and one whose answer blocks nothing gets none.
 
 ## Leading under a coordinating session
 
@@ -122,6 +181,10 @@ When a coordinating session started you, lead the issue with this skill as usual
 4. Report "merged" to the session that started you, with the pull request URL, a one-line summary and each trivial
    conflict you resolved with its resolution, or none. Report "dropped from the queue and not recoverable", with the
    reason, to the same session.
+5. Say what the answer blocks in each question you put to the person yourself, as
+   [Questions that block work](#questions-that-block-work) says.
+6. While you are parked, do not act on an answer from the person that you see first, such as an approving review on
+   GitHub. Report it to the session that parked you, and wait until that session resumes you.
 
 ## Lead prompt
 
@@ -200,11 +263,11 @@ these cases:
   reported its work done.
 
 It archives only the sessions it started itself, never their children. It never archives a parked session, a session
-waiting on a person, or a failed or stalled one; it reports those to the person instead. Before archiving, read the
-session's state with `get_session`, and archive it only when its `status_bucket` is neither `working`, `blocked` nor
-`failed`. A session still finishing its wrap-up is archived at the next turn or check-in at which it has stopped;
-when that leaves an archive pending with no check-in scheduled, schedule one about two hours out. After context
-compaction, find the sessions with `list_sessions` (`children: true`).
+waiting on a person, or a failed or stalled one. Before archiving, read the session's state with `get_session`, and
+archive it only when its `status_bucket` is neither `working`, `blocked` nor `failed`. A session still finishing its
+wrap-up is archived at the next turn or check-in at which it has stopped; when that leaves an archive pending with no
+check-in scheduled, schedule one about two hours out. After context compaction, find the sessions with `list_sessions`
+(`children: true`).
 
 It names each session it archived, by title and ID, in its next update to the person. Archiving needs no further
 approval.
@@ -214,6 +277,6 @@ approval.
 A coordinating session ends its turn while it waits: reports, approval requests and questions arrive as new turns.
 While any issue is open, keep exactly one check-in scheduled, about two hours out (`send_later`). At each check-in,
 read each running issue on GitHub and each running session with `get_session` (a `status_bucket` of `failed` means its
-last turn errored) and `list_events`, tell the person about any session that failed or stalled, and schedule the next
-check-in. Never re-post a question the person has not answered, as
-[Relaying to the person](#relaying-to-the-person) says. Cancel the pending check-in (`delete_trigger`) once nothing is left to wait on.
+last turn failed) and `list_events`, send any [reminder](#one-reminder) that is due, report as
+[Reporting to the person](#reporting-to-the-person) says, and schedule the next check-in. Cancel the
+pending check-in (`delete_trigger`) once nothing is left to wait on.

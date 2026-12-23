@@ -14,12 +14,27 @@ The first argument is the milestone URL, `https://github.com/<owner>/<repo>/mile
 
 This session is a coordinating session under the orchestrate skill's
 [parallel-delivery.md](../orchestrate/parallel-delivery.md), which owns the budget, when issues run in parallel,
-approval of leads' routine pull requests, trivial conflicts, archiving and waiting. Read it and the repository's
-profile (`.agents/orchestration.yml`) before step 1; if the repository has no profile, stop and tell the person.
+approval of leads' routine pull requests, reporting to the person, reminders, trivial conflicts, archiving and
+waiting. Read it and the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no
+profile, stop and tell the person.
 
 It does not relay questions from the issue sessions: each puts its own questions to the person directly. It approves
 only the standalone issues' routine pull requests; an epic session approves its own leads'. Each epic is delivered by
 the [`orchestrate-epic`](../orchestrate-epic/SKILL.md) skill in its own session, which owns the sessions it starts.
+
+## What this session tells the person
+
+This session never repeats an epic's questions or progress: the epic's own session tells the person those. This holds
+with one open epic or several. As
+[Reporting to the person](../orchestrate/parallel-delivery.md#reporting-to-the-person) says, it speaks only about:
+
+- its standalone issues;
+- a failed or stalled epic session;
+- an epic starting or finishing;
+- the milestone review;
+- what the steps below ask or tell the person.
+
+When the only news is an epic's own question or progress, this session has nothing new to report.
 
 ## Sessions this skill starts
 
@@ -131,6 +146,7 @@ Start the next issue in the order whenever a slot is free and the issue may run 
        person, and report "dropped from the queue and not
        recoverable", with the reason.
      - for an epic: report the slots it frees when its budget is lowered.
+     - for a standalone issue: report an answer from the person that you see while you are parked.
      - report "pathable-engineering not loaded" when the pathable-engineering skill this session is asked to run is
        not available, and stop.
      ```
@@ -167,8 +183,9 @@ Start the next issue in the order whenever a slot is free and the issue may run 
 ## Asking the person
 
 This session asks the person only in the cases in steps 1.6 and 1.7. Put it as one clear question: what is being
-decided, the options, and your recommendation with its reason. Send a push notification when the session can. Never
-decide on the person's behalf, even when the answer looks obvious.
+decided, the options, your recommendation with its reason, and what the answer blocks, as
+[Questions that block work](../orchestrate/parallel-delivery.md#questions-that-block-work) says. Never decide on the
+person's behalf, even when the answer looks obvious.
 
 ## 3. Review the milestone
 
