@@ -22,6 +22,17 @@ archiving and waiting. Read it and the repository's profile (`.agents/orchestrat
 repository has no profile, stop and tell the person. Each child is led by the `pathable-engineering:orchestrate`
 skill, which owns the roles that lead starts and their models.
 
+The epic's [standing decisions](../orchestrate/parallel-delivery.md#standing-decisions) are comments on the epic. This
+command reads them, with `<account>` the login this session posts as (`gh api user --jq .login`):
+
+```bash
+gh api --paginate "repos/<owner>/<repo>/issues/<n>/comments?per_page=100" --jq '.[]
+  | select(.user.login == "<account>" and (.body | test("^Standing decision\\r?(\n|$)"))) | {html_url, body}'
+```
+
+After context compaction, and when you start on an epic already under way, read parallel-delivery.md and every record
+before you answer, ask or start anything.
+
 ## 1. Work out the order
 
 1. Read the epic and its sub-issues (`gh api --paginate repos/<owner>/<repo>/issues/<n>/sub_issues`).
@@ -68,14 +79,20 @@ Start the next child in the order whenever a slot is free and the child may run 
      - an approval request for a pull request that merging.md's Approval does not leave to a person.
      - "merged", with the pull request URL, a one-line summary and each trivial conflict and its resolution, or none.
      - "dropped from the queue and not recoverable", with the reason.
-     - an answer from the person that you see while you are parked.
+     - an answer from the person that you see while you are parked, or that the person gives you directly, word for
+       word.
+     The epic's standing decisions are the comments by <account> on <epic URL> whose first line is "Standing
+     decision". Read them when you start and again before you send a question or an approval request, and use them as
+     "Standing decisions" in parallel-delivery.md says.
      ```
 
 3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says.
 4. Answer each approval request as
    [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says, and
    relay each question for a person as
-   [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says. When a lead reports
+   [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says. Read the
+   records before you relay a question, and write one after the person answers, only as
+   [Standing decisions](../orchestrate/parallel-delivery.md#standing-decisions) says. When a lead reports
    "dropped from the queue and not recoverable", tell the person.
 5. When a lead reports "merged", confirm on GitHub that the pull request merged
    (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`) and the child issue is closed before counting it
@@ -98,6 +115,9 @@ Start the next child in the order whenever a slot is free and the child may run 
    criteria, and say whether the default branch delivers it, with the evidence (files, pull requests, check output).
    Run <each command under parallel.audit-checks in .agents/orchestration.yml, or the repository's full lint and test
    commands its guidance names> and report the results.
+   Read the epic's standing decisions: the comments by <account> on the epic whose first line is "Standing decision".
+   Where one links a record it replaces, the newest applies. A difference from an issue's or the epic's wording that a
+   record covers is not a gap or a deviation: do not report it as one.
    Report gaps, follow-ups and any deviation from the epic's wording to session <this session's ID> with
    send_message, and end the report with "Audit clean" when there are none, or "Audit not clean" otherwise. Then
    wait.
@@ -113,12 +133,13 @@ Start the next child in the order whenever a slot is free and the child may run 
 4. When the audit is clean:
    1. Comment on the epic with a summary of the audit: each scope item and criterion with the pull request or
       evidence that delivers it, the audit-check results, the `Merged by plan approval` list and the
-      `Shadow agreement` line when the audit reported them, and every trivial conflict the leads reported.
+      `Shadow agreement` line when the audit reported them, every trivial conflict the leads reported, and every
+      record that says its rule belongs in an owning document. Never edit that document yourself.
    2. Close the epic (`gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed -f
       state_reason=completed`).
    3. Tell the person the epic is delivered and closed, with the comment's link, and report your work done to the
       session that started you, if any.
-5. When the audit is not clean, relay it to the person in full, with every trivial conflict the leads reported, and
-   ask how to proceed, with your recommendation for each gap and follow-up. Report your work done to the session that
+5. When the audit is not clean, relay it to the person in full, with the trivial conflicts and records step 4.1 lists,
+   and ask how to proceed, with your recommendation for each gap and follow-up. Report your work done to the session that
    started you, if any, without waiting for the answer. Leave the epic open, and every gap and follow-up alone,
    until the person says how to proceed.
