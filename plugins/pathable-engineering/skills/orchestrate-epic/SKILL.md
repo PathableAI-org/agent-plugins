@@ -17,10 +17,10 @@ never ask it for more.
 
 This session is a coordinating session under the orchestrate skill's
 [parallel-delivery.md](../orchestrate/parallel-delivery.md), which owns the budget, when issues run in parallel,
-approval of leads' routine pull requests, relaying to the person, trivial conflicts, archiving and waiting. Read it
-and the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no profile, stop and
-tell the person. Each child is led by the `pathable-engineering:orchestrate` skill, which owns the roles that lead
-starts and their models.
+approval of leads' routine pull requests, relaying and reporting to the person, reminders, trivial conflicts,
+archiving and waiting. Read it and the repository's profile (`.agents/orchestration.yml`) before step 1; if the
+repository has no profile, stop and tell the person. Each child is led by the `pathable-engineering:orchestrate`
+skill, which owns the roles that lead starts and their models.
 
 ## 1. Work out the order
 

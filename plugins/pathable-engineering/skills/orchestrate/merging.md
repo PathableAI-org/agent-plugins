@@ -82,7 +82,8 @@ Exactly one session puts each approval question to the person, once:
    (`.../pulls/<number>`: `user.login`, `user.type`), yourself. No session needs to relay a review: the lead reads
    it on GitHub.
 4. Never re-post an unanswered approval question, remind the person or send a second notification for the same head,
-   at a check-in or otherwise. Ask again only for a new head that needs a new approval, and then once.
+   at a check-in or otherwise, except for the [one reminder](parallel-delivery.md#one-reminder) a coordinating
+   session sends. Ask again only for a new head that needs a new approval, and then once.
 
 ## Vetoes
 
