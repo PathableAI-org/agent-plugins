@@ -146,7 +146,7 @@ Start the next issue in the order whenever a slot is free and the issue may run 
        person, and report "dropped from the queue and not
        recoverable", with the reason.
      - for an epic: report the slots it frees when its budget is lowered.
-     - for a standalone issue: report that the person has answered while you are parked.
+     - for a standalone issue: report an answer from the person that you see while you are parked.
      - report "pathable-engineering not loaded" when the pathable-engineering skill this session is asked to run is
        not available, and stop.
      ```

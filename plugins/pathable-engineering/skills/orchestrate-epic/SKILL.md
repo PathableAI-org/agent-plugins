@@ -68,6 +68,7 @@ Start the next child in the order whenever a slot is free and the child may run 
      - an approval request for a pull request that merging.md's Approval does not leave to a person.
      - "merged", with the pull request URL, a one-line summary and each trivial conflict and its resolution, or none.
      - "dropped from the queue and not recoverable", with the reason.
+     - an answer from the person that you see while you are parked.
      ```
 
 3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says.

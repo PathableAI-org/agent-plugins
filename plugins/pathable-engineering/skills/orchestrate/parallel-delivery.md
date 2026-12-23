@@ -35,10 +35,8 @@ coordinating session that receives that report tells the person and starts no mo
   enqueued, never while it is in the queue. A parked lead ends its turn and leaves its branch as it is, and stops
   counting even when its pull request is open. Resuming it takes a free slot, like starting a new session.
 - Apart from a budget drop, a coordinating session parks a lead that is waiting on the person when no slot is free
-  and another issue is ready that is [independent](#when-to-parallelise) of that lead's issue and of every running
-  one, and only then. Once the person has answered, that lead takes the next free slot, ahead of any new issue. A
-  parked lead that sees the answer first, such as a review on GitHub, reports it to the session that parked it and
-  stays parked until that session resumes it.
+  and another issue is ready that [may run beside](#when-to-parallelise) that lead's issue and every running one, and
+  only then. Once the person has answered, that lead takes the next free slot, ahead of any new issue.
 - A milestone frees an epic's slots by lowering the epic's budget, never by parking the epic session. An epic session
   whose budget drops below its working leads parks the not-yet-enqueued leads furthest from merging until it is within
   the new budget, waits for enqueued ones to merge or be dropped when that is not enough, and reports the freed slots
@@ -53,6 +51,8 @@ Two issues may run at once only when:
 - neither blocks the other, directly or through other issues; and
 - the coordinating session expects them not to touch the same files, a shared component or a hot spot the profile
   lists under `parallel.hot-spots`.
+
+A parked lead's issue counts as running here.
 
 A generated lockfile that both issues change does not on its own keep them apart: a conflict confined to it is
 trivial when resolved as [merging.md](merging.md#approval-across-merges-of-the-default-branch) says. It keeps them
@@ -142,12 +142,14 @@ long it lasts, and neither is a parked lead's wait for a slot.
 ### Questions that block work
 
 An answer **blocks** work when an issue cannot start until it comes, or a free slot stays empty only because it has
-not come. The slot of the lead that is waiting is not a free slot.
+not come. A slot the waiting lead still holds is not a free slot; a free slot that only a parked lead waiting for the
+answer could take is one.
 
 - Every question put to the person says what its answer blocks: each such issue, or that it blocks nothing else.
   GitHub lists the issues an issue blocks (`gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocking`).
-- While the question waits, the coordinating session starts any independent issue the
-  [budget](#session-budget) allows.
+  A question about an epic's child also blocks the issues its epic blocks, since those wait for every child.
+- While the question waits, the coordinating session starts any issue that
+  [may run beside](#when-to-parallelise) the running ones and that the [budget](#session-budget) allows.
 
 ### One reminder
 
@@ -180,6 +182,8 @@ When a coordinating session started you, lead the issue with this skill as usual
    reason, to the same session.
 5. Say what the answer blocks in each question you put to the person yourself, as
    [Questions that block work](#questions-that-block-work) says.
+6. While you are parked, do not act on an answer from the person that you see first, such as an approving review on
+   GitHub. Report it to the session that parked you, and wait until that session resumes you.
 
 ## Lead prompt
 
@@ -258,11 +262,11 @@ these cases:
   reported its work done.
 
 It archives only the sessions it started itself, never their children. It never archives a parked session, a session
-waiting on a person, or a failed or stalled one. Before archiving, read the
-session's state with `get_session`, and archive it only when its `status_bucket` is neither `working`, `blocked` nor
-`failed`. A session still finishing its wrap-up is archived at the next turn or check-in at which it has stopped;
-when that leaves an archive pending with no check-in scheduled, schedule one about two hours out. After context
-compaction, find the sessions with `list_sessions` (`children: true`).
+waiting on a person, or a failed or stalled one. Before archiving, read the session's state with `get_session`, and
+archive it only when its `status_bucket` is neither `working`, `blocked` nor `failed`. A session still finishing its
+wrap-up is archived at the next turn or check-in at which it has stopped; when that leaves an archive pending with no
+check-in scheduled, schedule one about two hours out. After context compaction, find the sessions with `list_sessions`
+(`children: true`).
 
 It names each session it archived, by title and ID, in its next update to the person. Archiving needs no further
 approval.
