@@ -30,10 +30,16 @@ files, and directive comments.
    and a value written in words. Read each hit: a name that still exists elsewhere is not a finding.
 3. **Follow behaviour.** For each function whose behaviour changed (what it returns, throws, orders, defaults, writes
    or waits for), find its callers and read the comments there that describe it.
-4. **Check every new or edited comment.** Split it into claims. For each claim, open the code that makes it true or
-   false: the signature, the implementation, the option type, the default. Look up every name it uses, however
-   familiar. Compare the comment with those on its neighbours: one that matches a neighbour's was probably copied, so
-   check each sentence against this declaration. Open each file, ID and link it cites.
+4. **Check every new or edited comment**, in two passes.
+   - **Names and values first.** List every name, option key, quoted value, default, number, file, ID and link the
+     comments use, including those in examples and those that sit in a comment about something else. Look each one up
+     at its declaration, however familiar: an option value is checked against the option's type, not against the way
+     the comment uses it.
+   - **Then the claims.** For each sentence, open the code that makes it true or false: the signature, the
+     implementation, the callers.
+
+   Compare the comment with those on its neighbours: one that matches a neighbour's was probably copied, so
+   check each sentence against this declaration.
 5. **Report only what you can prove.** Each finding quotes the comment and the code that contradicts it, or the search
    that finds no target. Drop a claim you cannot settle, and count it.
 
@@ -51,8 +57,13 @@ never let the reply suggest they were checked.
 | `noise` | A new comment restates code or narrates the change | advisory |
 | `undocumented-export` | An export the diff adds breaks the [export rule](../code-comments/SKILL.md#exports) | advisory |
 
-- No other missing comment is a finding. Neither is a true comment that leaves something out, or one you would word
-  better.
+- No other missing comment is a finding. Neither is a comment you would word better.
+- A comment that holds for the case it describes and leaves out another, such as a rare failure path, is not a finding.
+  It is `contradicts-code` only when a reader who relied on the sentence would be wrong about the case it is about.
+- A comment on a stub that fails as not implemented states the planned contract. Its behaviour is not a finding; the
+  names it uses still are.
+- A comment that agrees with the code and conflicts with one of the repository's documents is a question about which
+  is right, not a finding. Give both places, under `escalation` where the reply format has it.
 - A link the network does not let you open is an unsettled claim, not a `dead-reference`.
 - A comment the repository's own rules require is never `noise`.
 - One cause gives one finding: list the other places it appears under the same finding.
