@@ -116,9 +116,11 @@ decide whether a tool reads any part of it, as [Directive comments](../skills/co
 describes:
 
 - When no tool reads it, the change stands.
-- When a tool reads part of it, put back that part, its place and the line it applies to. You may still correct the
-  prose beside it in the same block.
+- When a tool reads part of it, put back that part, its place and the line it applies to.
 - When you cannot tell, put the comment back as it was and name it under Open.
+
+The list leaves out a directive that a new comment breaks from elsewhere. Check each new comment against the places
+that section rules out.
 
 When the install fails or the file is in another language, use a parser the repository has. With none, read the whole
 diff and confirm that every changed line is only a comment, and say in the reply that you compared by reading.

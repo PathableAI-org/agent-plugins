@@ -70,4 +70,11 @@ them are invented reasons.
 
 A comment that a tool reads, such as `@ts-expect-error`, `eslint-disable-next-line`, a coverage or formatter pragma, a
 triple-slash reference, a bundler annotation or a licence header, is not prose. Never add, change, move or remove one
-under this skill, and never put a new comment between a directive and the line it applies to.
+under this skill. When one block holds both a directive and prose, this covers the part the tool reads, and the prose
+beside it may be corrected.
+
+A new comment can also break a directive it never touches. Put none:
+
+- between a directive and the line it applies to;
+- inside the lines a directive counts, such as those after `c8 ignore next 3`;
+- above a comment that has to come first in the file, such as `@jest-environment`.
