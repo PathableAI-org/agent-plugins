@@ -52,17 +52,15 @@ const ts = require("typescript")
 
 const directive = new RegExp(
   "^(?:@ts-|@jsx|@effect-|@vite|@jest-|@license|@preserve|@cc_on|[@#]__|# source|!|/ *<|" +
-    "eslint-|eslint +[\\w@/-]+ *:|globals? [\\w$, :]+\\*/|oxlint-|biome-ignore|prettier-ignore|dprint-ignore|deno-|" +
+    "eslint-|eslint +[\\w@/-]+ *:|oxlint-|biome-ignore|prettier-ignore|dprint-ignore|deno-|" +
     "(?:v8|c8|istanbul) ignore|webpack[A-Z]|turbopack[A-Z]|cspell:)"
 )
-const nextLineOnly = /^@ts-(?:ignore|expect-error)|next-line|^\w+-ignore/
-// A licence is kept whole. Any other directive is one line of its comment.
-const directiveLines = (comment) => {
-  if (/^\/\*!|@license|@preserve/.test(comment)) return [comment]
-  return comment.split("\n")
-    .map((line) => line.replace(/^\s*(?:\/[/*]\*?|\*(?!\/))?\s*/, ""))
-    .filter((line) => directive.test(line))
-}
+const nextLineOnly = /@ts-(?:ignore|expect-error)|next-line|\w+-ignore/
+// Any line of a comment may start a directive, and its list may run on, so such a comment is kept whole.
+// ESLint reads `global` in block comments only.
+const holdsDirective = (comment) =>
+  /^\/\*\s*globals?\s/.test(comment) ||
+  comment.split("\n").some((line) => directive.test(line.replace(/^\s*(?:\/[/*]\*?|\*(?!\/))?\s*/, "")))
 
 const read = (path) => {
   const text = readFileSync(path, "utf8")
@@ -76,7 +74,9 @@ const read = (path) => {
     for (const { pos, end } of new Map(ranges.map((range) => [range.pos, range])).values()) {
       const lineStart = text.lastIndexOf("\n", pos - 1) + 1
       const ownLine = /^[\s{]*$/.test(text.slice(lineStart, pos))
-      comments.push({ directives: directiveLines(text.slice(pos, end)), item: code.length, ownLine })
+      const comment = text.slice(pos, end)
+      const gap = /^[\s})]*/.exec(text.slice(end))[0].split("\n").length - 1
+      comments.push({ comment, gap, item: code.length, ownLine })
     }
   }
   const visit = (node, record) => {
@@ -96,13 +96,14 @@ const read = (path) => {
     children.forEach((child) => visit(child, recordHere))
   }
   visit(source, true)
-  const directives = comments.flatMap(({ directives, item, ownLine }, i) => {
+  const directives = comments.flatMap(({ comment, gap, item, ownLine }, i) => {
+    if (!holdsDirective(comment)) return []
     const next = comments[i + 1]
-    const covered = next !== undefined && next.item === item && next.directives.length === 0
-    return directives.map((line) => {
-      const target = nextLineOnly.test(line) && covered ? "a comment" : `code item ${item}`
-      return `${line} (${ownLine ? "on its own line" : "after code"}, before ${target})`
-    })
+    const covered = next !== undefined && next.item === item && !holdsDirective(next.comment)
+    const target = !nextLineOnly.test(comment)
+      ? `code item ${item}`
+      : `${covered ? "a comment" : `code item ${item}`}, ${gap} lines down`
+    return [`${comment} (${ownLine ? "on its own line" : "after code"}, before ${target})`]
   })
   return { code, directives }
 }
