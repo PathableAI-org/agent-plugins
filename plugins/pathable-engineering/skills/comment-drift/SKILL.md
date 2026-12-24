@@ -15,7 +15,7 @@ so.
 
 - With a head, read every file as it is at that commit (`git show <head>:<path>`) and search it with
   `git grep <pattern> <head>`. The checkout may hold something else.
-- With the working tree, include untracked files: `git status --short` lists them, and `git diff` does not show them.
+- With the working tree, include untracked files: `git status --short -uall` lists each one, and `git diff` does not show them.
 
 "Comment" below means any comment in a source file, JSDoc and the examples in it included. Skip generated and vendored
 files, and directive comments.
@@ -65,7 +65,8 @@ never let the reply suggest they were checked.
 - A comment that agrees with the code and conflicts with one of the repository's documents is a question about which
   is right, not a finding. Give both places, under `escalation` where the reply format has it.
 - A link the network does not let you open is an unsettled claim, not a `dead-reference`.
-- A comment the repository's own rules require is never `noise`.
+- A comment the repository's own rules require is never `noise`, and neither is one plain sentence of JSDoc that the
+  export rule asks for.
 - One cause gives one finding: list the other places it appears under the same finding.
 
 ## Reply

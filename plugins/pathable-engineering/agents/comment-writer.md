@@ -39,7 +39,9 @@ under Open too.
 
 Save this script in the scratch directory as `same-code.cjs`. Run `npm install --prefix <scratch> typescript@6` there,
 because the repository's own `typescript` may not have the parser API. Then run `node <scratch>/same-code.cjs <copy>
-<file>` for each pair. The script compares the tokens, with comments left out, and then the directive comments.
+<file>` for each pair. The script compares the tokens and how they parse, with comments left out, and then
+each directive comment with the code it stands before. It knows the directives of common tools: look over the diff
+yourself for any other tool the repository uses.
 
 ```js
 const { readFileSync } = require("node:fs")
@@ -47,40 +49,65 @@ const { resolve } = require("node:path")
 
 const [copy, file] = process.argv.slice(2).map((path) => resolve(path))
 const ts = require("typescript")
-const directive = /@ts-|@jsx|eslint|oxlint|biome-ignore|prettier-ignore|dprint-ignore|(?:v8|c8|istanbul) ignore|[@#]__|^\/\/\/|@license|@preserve|^\/\*!/
+
+const directive = new RegExp(
+  "^(?:@ts-|@jsx|@effect-|@vite|@jest-|@license|@preserve|@cc_on|[@#]__|# source|!|/ *<|" +
+    "eslint-|eslint +[\\w@/-]+ *:|globals? [\\w$, :]+\\*/|oxlint-|biome-ignore|prettier-ignore|dprint-ignore|deno-|" +
+    "(?:v8|c8|istanbul) ignore|webpack[A-Z]|turbopack[A-Z]|cspell:)"
+)
+const nextLineOnly = /^@ts-(?:ignore|expect-error)|next-line|^\w+-ignore/
+const body = (comment) => comment.replace(/^\/[/*]\*?\s*/, "")
+const isDirective = (comment) => directive.test(body(comment)) || /@license|@preserve/.test(comment)
 
 const read = (path) => {
   const text = readFileSync(path, "utf8")
   // Both sides parse under the real file's name, so the extension sets the same syntax.
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true)
   const code = []
-  const comments = new Map()
-  const visit = (node) => {
+  const directives = []
+  const readComments = (leaf) => {
+    const start = leaf.getFullStart()
+    const ranges = new Map()
+    for (const range of ts.getTrailingCommentRanges(text, start) ?? []) ranges.set(range.pos, range)
+    for (const range of ts.getLeadingCommentRanges(text, start) ?? []) ranges.set(range.pos, range)
+    const comments = [...ranges.values()].sort((a, b) => a.pos - b.pos).map((range) => text.slice(range.pos, range.end))
+    comments.forEach((comment, i) => {
+      if (!isDirective(comment)) return
+      const next = comments[i + 1]
+      const covered = nextLineOnly.test(body(comment)) && next !== undefined && !isDirective(next)
+      directives.push(`${comment} before ${covered ? "a comment" : `code item ${code.length}`}`)
+    })
+  }
+  const visit = (node, record) => {
     if (ts.isJSDoc(node)) return
     // A comment between JSX children parses as an empty expression with blank text around it.
     if (ts.isJsxText(node) && node.containsOnlyTriviaWhiteSpaces) return
-    for (const range of ts.getLeadingCommentRanges(text, node.pos) ?? []) comments.set(range.pos, range)
-    for (const range of ts.getTrailingCommentRanges(text, node.end) ?? []) comments.set(range.pos, range)
-    if (ts.isJsxExpression(node) && !node.expression) return
+    const recordHere = record && !(ts.isJsxExpression(node) && !node.expression)
     const children = node.getChildren(source)
-    if (children.length === 0) code.push(node.getText(source))
-    else children.forEach(visit)
+    if (children.length === 0) {
+      if (!ts.isJsxText(node) && node.kind !== ts.SyntaxKind.SyntaxList) readComments(node)
+      if (recordHere) code.push(node.getText(source))
+      return
+    }
+    // The node kinds catch a comment that changes how the same tokens parse, as after `return`.
+    if (recordHere) code.push(ts.SyntaxKind[node.kind])
+    children.forEach((child) => visit(child, recordHere))
   }
-  visit(source)
-  const directives = [...comments.values()]
-    .sort((a, b) => a.pos - b.pos)
-    .map((range) => text.slice(range.pos, range.end))
-    .filter((comment) => directive.test(comment))
+  visit(source, true)
   return { code, directives }
 }
 
 const before = read(copy)
 const after = read(file)
 for (const part of ["code", "directives"]) {
-  const index = before[part].findIndex((item, i) => item !== after[part][i])
-  const same = index === -1 && before[part].length === after[part].length
-  console.log(`${part}: ${same ? "same" : `differs near ${JSON.stringify(after[part][index === -1 ? before[part].length : index])}`}`)
-  if (!same) process.exitCode = 1
+  const length = Math.max(before[part].length, after[part].length)
+  const index = Array.from({ length }, (_, i) => i).find((i) => before[part][i] !== after[part][i])
+  if (index === undefined) {
+    console.log(`${part}: same`)
+    continue
+  }
+  console.log(`${part}: differs, ${JSON.stringify(before[part][index])} became ${JSON.stringify(after[part][index])}`)
+  process.exitCode = 1
 }
 ```
 
