@@ -56,44 +56,54 @@ const directive = new RegExp(
     "(?:v8|c8|istanbul) ignore|webpack[A-Z]|turbopack[A-Z]|cspell:)"
 )
 const nextLineOnly = /^@ts-(?:ignore|expect-error)|next-line|^\w+-ignore/
-const body = (comment) => comment.replace(/^\/[/*]\*?\s*/, "")
-const isDirective = (comment) => directive.test(body(comment)) || /@license|@preserve/.test(comment)
+// A licence is kept whole. Any other directive is one line of its comment.
+const directiveLines = (comment) => {
+  if (/^\/\*!|@license|@preserve/.test(comment)) return [comment]
+  return comment.split("\n")
+    .map((line) => line.replace(/^\s*(?:\/[/*]\*?|\*(?!\/))?\s*/, ""))
+    .filter((line) => directive.test(line))
+}
 
 const read = (path) => {
   const text = readFileSync(path, "utf8")
   // Both sides parse under the real file's name, so the extension sets the same syntax.
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true)
-  const code = []
-  const directives = []
+  const code = [ts.getShebang(text) ?? "no shebang"]
+  const comments = []
   const readComments = (leaf) => {
     const start = leaf.getFullStart()
-    const ranges = new Map()
-    for (const range of ts.getTrailingCommentRanges(text, start) ?? []) ranges.set(range.pos, range)
-    for (const range of ts.getLeadingCommentRanges(text, start) ?? []) ranges.set(range.pos, range)
-    const comments = [...ranges.values()].sort((a, b) => a.pos - b.pos).map((range) => text.slice(range.pos, range.end))
-    comments.forEach((comment, i) => {
-      if (!isDirective(comment)) return
-      const next = comments[i + 1]
-      const covered = nextLineOnly.test(body(comment)) && next !== undefined && !isDirective(next)
-      directives.push(`${comment} before ${covered ? "a comment" : `code item ${code.length}`}`)
-    })
+    const ranges = [...(ts.getTrailingCommentRanges(text, start) ?? []), ...(ts.getLeadingCommentRanges(text, start) ?? [])]
+    for (const { pos, end } of new Map(ranges.map((range) => [range.pos, range])).values()) {
+      const lineStart = text.lastIndexOf("\n", pos - 1) + 1
+      const ownLine = /^[\s{]*$/.test(text.slice(lineStart, pos))
+      comments.push({ directives: directiveLines(text.slice(pos, end)), item: code.length, ownLine })
+    }
   }
   const visit = (node, record) => {
-    if (ts.isJSDoc(node)) return
     // A comment between JSX children parses as an empty expression with blank text around it.
     if (ts.isJsxText(node) && node.containsOnlyTriviaWhiteSpaces) return
     const recordHere = record && !(ts.isJsxExpression(node) && !node.expression)
-    const children = node.getChildren(source)
+    const isList = node.kind === ts.SyntaxKind.SyntaxList
+    const children = node.getChildren(source).filter((child) => !ts.isJSDoc(child))
     if (children.length === 0) {
-      if (!ts.isJsxText(node) && node.kind !== ts.SyntaxKind.SyntaxList) readComments(node)
+      if (isList) return
+      if (!ts.isJsxText(node)) readComments(node)
       if (recordHere) code.push(node.getText(source))
       return
     }
     // The node kinds catch a comment that changes how the same tokens parse, as after `return`.
-    if (recordHere) code.push(ts.SyntaxKind[node.kind])
+    if (recordHere && !isList) code.push(ts.SyntaxKind[node.kind])
     children.forEach((child) => visit(child, recordHere))
   }
   visit(source, true)
+  const directives = comments.flatMap(({ directives, item, ownLine }, i) => {
+    const next = comments[i + 1]
+    const covered = next !== undefined && next.item === item && next.directives.length === 0
+    return directives.map((line) => {
+      const target = nextLineOnly.test(line) && covered ? "a comment" : `code item ${item}`
+      return `${line} (${ownLine ? "on its own line" : "after code"}, before ${target})`
+    })
+  })
   return { code, directives }
 }
 
