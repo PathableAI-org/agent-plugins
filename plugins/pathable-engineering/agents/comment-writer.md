@@ -39,9 +39,9 @@ under Open too.
 
 Save this script in the scratch directory as `same-code.cjs`. Run `npm install --prefix <scratch> typescript@6` there,
 because the repository's own `typescript` may not have the parser API. Then run `node <scratch>/same-code.cjs <copy>
-<file>` for each pair. The script compares the tokens and how they parse, with comments left out, and then
-each directive comment with the code it stands before. It knows the directives of common tools: look over the diff
-yourself for any other tool the repository uses.
+<file>` for each pair. The script compares the tokens and how they parse, with comments left out, and then each
+directive comment with the code it stands before. It knows the directives of common tools: look over the diff yourself
+for any other tool the repository uses.
 
 ```js
 const { readFileSync } = require("node:fs")
@@ -111,8 +111,8 @@ for (const part of ["code", "directives"]) {
 }
 ```
 
-When the install fails or the file is in another language, use a parser the repository has. With none, read the whole diff and confirm that every changed line is only a comment, and say in the
-reply that you compared by reading.
+When the install fails or the file is in another language, use a parser the repository has. With none, read the whole
+diff and confirm that every changed line is only a comment, and say in the reply that you compared by reading.
 
 ## Reply
 
