@@ -50,6 +50,11 @@ From the changed files, list the claims and tests the change affects, whichever 
 Then add every test that cites one of those claims, changed or not, and every claim those tests cite. When you are
 unsure of one, include it and say why.
 
+With `subject` in the request, list the claims and tests it names instead, and add every test that cites one of those
+claims. Judge no other claim, even one those tests cite. In steps 5 and 6, report only on that subject, with each
+accepted gap or pending mark that names an unknown or retired claim, and each test anywhere in the suite that could only
+fail together with one of the subject's.
+
 ## Work
 
 1. **Claims.** Read each claim's sentence, with the glossary terms, tables and rules it rests on, before any test. List
@@ -111,7 +116,8 @@ Copy the code as it is, apart from these:
 
 - Take out every claim, requirement and expectation ID, every test, group and scenario title, every tag, every comment
   and every message an assertion prints. Keep a marker that itself asserts something, such as one that expects a
-  compiler error, without the words after it.
+  compiler error, without the words after it. Take off a mark that only says the test waits for its code, which would
+  turn the rule it enforces around.
 - Give a neutral name to a test function, file or helper whose name states a claim or an outcome. Use it everywhere.
 - Where a test is written as sentences bound to code, give the code each sentence runs, with its values, in place of the
   sentence.

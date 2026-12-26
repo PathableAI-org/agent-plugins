@@ -8,8 +8,8 @@ user-invocable: false
 
 Shared by the agents `spec-reviewer`, `translation-reviewer`, `coverage-reviewer`, `spec-checker`,
 `requirements-reviewer`, `operations-reviewer`, `acceptance-reviewer`, `test-reviewer` and `claim-breaker`, which follow
-it, and by the skills that start them: `write-spec`, `assess-spec`, `write-requirement`, `write-operations-expectation`
-and `acceptance-evidence`. The `orchestrate` loop starts the same agents as repository reviewers, with the request it
+it, and by the skills that start them: `write-spec`, `assess-spec`, `assess-tests`, `write-requirement`,
+`write-operations-expectation` and `acceptance-evidence`. The `orchestrate` loop starts the same agents as repository reviewers, with the request it
 sends every reviewer.
 
 "You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
@@ -27,7 +27,7 @@ since: <SHA you reviewed last round, or none>
 task: <path to a task file, an issue URL or the person's text; or none>
 files: <only with `head: none`: the files to review as they are on disk, committed or not, as paths, scratch copies included>
 locations: <optional: the roots, ID format, areas, template, glossary and check commands the person gave>
-subject: <optional, from `assess-spec` to the coverage and translation reviewers: the contract and claim IDs to judge>
+subject: <optional, from `assess-spec` to the coverage and translation reviewers: the contract and claim IDs to judge; from `assess-tests` to `test-reviewer` and `claim-breaker`: the claim IDs, and for `test-reviewer` also tests>
 cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the diff and the case with its input and what the code gave, without what the claim-breaker concluded; or none>
 ```
 
@@ -38,7 +38,10 @@ cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the 
 - `subject` names what to judge in place of the changed files, whether or not the change touches it. Take from it the
   IDs your own file judges, and find their files yourself, as they are at `head`, or on disk with `files`. `base` and
   `head` may then be the same commit. The changed files only decide severity.
-- `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer.
+- `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer. When you have
+  already reported and are resumed with only this field, it belongs to the same round and the rest of the request
+  stands. Reply with an `escalation` block, your `Cheats` lines and the core marker, and nothing you have already
+  reported.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
 You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no
@@ -86,8 +89,8 @@ Do not repeat a question that `previous` or `task` shows answered. Repeat one th
 `coverage-reviewer` and `test-reviewer` need a **blind reader**, an agent with no tools that sees only the text the
 reviewer writes for it. You have no tool that starts an agent, so whoever started you starts the reader. Readers are
 part of your review, not roles in the loop: their replies are your input, and since the review is already under way, a
-requirement problem does not hold them back. For each stop, write the text to a file outside the repository and reply
-with only this block, after the requirement problems and claim problems at the first stop, and then the core marker:
+requirement problem does not hold them back. For each stop, write the text to a file in a new folder of its own,
+made with `mktemp -d` outside the repository, since other reviewers may run beside you, and reply with only this block, after the requirement problems and claim problems at the first stop, and then the core marker:
 
 ```text
 blind pass: <n> of <how many stops your own file names>
