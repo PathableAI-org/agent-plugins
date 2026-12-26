@@ -74,8 +74,9 @@ subject: <the part's claim IDs, and for the test reviewer its loose tests, each 
   [whether the claim's code is built](../../agents/claim-breaker.md#cheat-or-planted-bug). A part with no claim needs no
   claim breaker.
 - **A successful cheat goes to the test reviewer.** Once both have replied, resume the part's test reviewer with only a
-  `cheats` field, [as the same round](../reviewer-request/SKILL.md#request). It holds the claim, the diff and the case of
-  each cheat, and nothing of what the claim breaker concluded. Its verdict decides: a rejected cheat is no gap.
+  `cheats` field, [as the same round](../reviewer-request/SKILL.md#request). It holds the claim, the diff and the case
+  of each cheat, and nothing of what the claim breaker concluded. Its verdict decides: a rejected cheat is no gap, and
+  one it calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) is a reported-only gap.
 - **Problems in a claim go to the person before the report.** Collect them until every test reviewer has made its first
   reply, then pass each on as the agent wrote it, with no wording and no reading of your own. Do the same with a
   requirement problem, and with any problem a later reply brings. Go on with the assessment without waiting for an
@@ -92,11 +93,12 @@ reviewer's verdict decides.
 Assessed: <the full SHA of `head`, or "uncommitted changes on <base>">; for a diff, compared with <base>
 
 Problems in claims: <the agent's text for each: the quoted words, the readings, what waits; requirement problems first; or none>
-Unprotected claims: <each claim, or part of one, that nothing permanent protects: a realistic break nobody would notice, and the smallest protection; or none>
-Tests that can't fail for their claim: <each test, the claim, and the break it passes: the bug planted, the cheat accepted, or what the test enforces instead; or none>
+Unprotected claims: <each claim, or part of one, that a likely mistake breaks unnoticed: that mistake, and the smallest protection; or none>
+Tests that can't fail for their claim: <each test, the claim, and the break it passes: the bug planted, the likely cheat accepted, or what the test enforces instead; or none>
 Wrong citations and values: <each unknown or retired ID, wrong pending mark, expected value copied from the code, test that refuses a correct product, test that cites a requirement in a repository that has moved over, accepted gap whose record is wrong or lacks who accepted it, and a diff that takes out the line that says the tests have moved over; or none>
 Tests that already fail: <each test that fails with nothing changed, unless its claim is pending; or none>
 Advisory findings: <duplicate tests, tests with no reason and needless setup, each with what to delete and what still protects the claim; tests that cite a requirement in a repository that has not moved over; each other advisory finding; or none>
+Reported-only gaps: <in one short line each, a gap that only a mistake that is not likely gets through: the claim, the mistake and why it is not likely; or none>
 Questions for you: <the agents' other questions, as they wrote them; or none>
 
 Claims:
@@ -106,9 +108,12 @@ Not done: <each limit an agent reported, each end-to-end test that waits for its
 
 - Sort by kind, not by the agents' severity. For a diff, say of each finding whether the change caused it or it was
   already there.
+- A gap goes under Reported-only gaps or in one of the lists above it, never in both. A reported-only gap leaves its
+  claim protected and needs no accepted gap.
 - A pending claim is never reported as protected. An accepted gap with a sound record is listed under Claims with its
   reason, and is no finding.
-- When every list above Claims is empty, open with "No findings", then give the commit and the claims all the same.
+- When every list above Claims is empty, apart from the reported-only gaps, open with "No findings", then give the
+  commit, any reported-only gaps and the claims all the same.
 - The report is out of date for whatever a later change to a claim, a term or row it rests on, a test or the code touches.
   Say so when the person asks about an earlier one.
 - Offer the next step in one line, and take it only when the person asks: `write-spec` for a problem in a claim, or a

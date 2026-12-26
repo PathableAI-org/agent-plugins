@@ -29,6 +29,7 @@ files: <only with `head: none`: the files to review as they are on disk, committ
 locations: <optional: the roots, ID format, areas, template, glossary and check commands the person gave>
 subject: <optional, from `assess-spec` to the coverage and translation reviewers: the contract and claim IDs to judge; from `assess-tests` to `test-reviewer` and `claim-breaker`: the claim IDs, and for `test-reviewer` also tests>
 cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the diff and the case with its input and what the code gave, without what the claim-breaker concluded; or none>
+earlier-tests: <only for `claim-breaker`: a folder with every file in the previous round's `files` as it was then, the base SHA of that round, and the paths that round had deleted; or none>
 ```
 
 - `base`, `head` and `round` are required. Any other field left out means `none`.
@@ -41,7 +42,10 @@ cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the 
 - `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer. When you have
   already reported and are resumed with only this field, it belongs to the same round and the rest of the request
   stands. Reply with an `escalation` block, your `Cheats` lines and the core marker, and nothing you have already
-  reported.
+  reported. Your verdict on whether a cheat counts, and whether it is likely, wins over the claim breaker's.
+- `earlier-tests` rebuilds the tree of the previous round: check out its base, put the folder's files over it and
+  remove the deleted paths. When a gate that was clear runs again, or the agent runs after a gate, it holds the cleared
+  tests. With a `since` SHA, the tests at that commit are used instead, and the field is `none`.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
 You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no

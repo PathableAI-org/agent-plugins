@@ -40,7 +40,9 @@ commit yet.
 ## Gate round
 
 1. Match the entries again, against the files of the tests part as they are now. An entry that applied stays.
-2. Start every reviewer that applies, in parallel, each with only this request:
+2. Copy every file in the request's `files` to a folder for this round in your scratchpad, and note the round's `base`
+   and the paths it deletes. Keep each round's copy until the pull request merges.
+3. Start every reviewer that applies, in parallel, each with only this request:
 
    ```text
    base: <40-character base SHA>
@@ -53,14 +55,24 @@ commit yet.
    <each of the entry's extra-fields, or none for one with nothing to carry>
    ```
 
+   A reviewer with `earlier-tests` among its `extra-fields` gets the previous round's copy in it, with that round's
+   `base` and deleted paths. In the first round it gets `none`, or, when the gate
+   [runs again after it was clear](#after-the-gate), the copy of the cleared tests.
+
    The gate reads uncommitted files, so no one edits the tree until every reviewer has replied.
-3. When a reviewer's `extra-fields` take evidence another gate reviewer produced, such as code that passed the tests
+4. When a reviewer's `extra-fields` take evidence another gate reviewer produced, such as code that passed the tests
    and still broke a claim, resume it, or start it again, with that evidence before you answer the finding it came from.
-   Send the evidence alone, without what the other reviewer concluded.
-4. Answer every finding, as [review.md](review.md#answering-findings) says for a blocking or an advisory one, except
+   Send the evidence alone, without what the other reviewer concluded. Its judgement of the evidence wins: a finding it
+   calls not blocking is advisory from then on, and needs no closure from the reviewer that raised it. A finding it calls
+   more serious than the first reviewer did is blocking, unless that reviewer says that the previous round's tests missed
+   the same thing.
+5. Answer every finding, as [review.md](review.md#answering-findings) says for a blocking or an advisory one, except
    that a fix goes to the builder of the tests part and that [a new round](#clear) replaces the commit. Brief a fix by the
    part of the claim the tests miss, with the case that shows it, so that the test enforces the claim and does not only
    refuse that one case.
+6. Answer an advisory finding about a gap by adding the case, or by giving your reason in the pull request. The reason is
+   enough for a **reported-only gap**, which the reviewer names as one, and the person is not asked. Any other gap
+   stays only as an accepted gap, unless `base` already had it: ask the person, and go on with the gate meanwhile.
 
 A gate reviewer's findings, core marker and escalations are treated as any reviewer's are. A
 [claim problem](review.md#claim-problems) holds back only the tests and code that depend on the claim. Once that work
@@ -69,14 +81,15 @@ code part does not start.
 
 ### Clear
 
-The gate is **clear** when every reviewer that applies has replied on the tests as they stand, no blocking finding is
-open and no escalation is open. Tests that wait for the person's answer to a `claim-problem` or `test-gate` stop do not
-count: the gate clears without them, and only the code that depends on them waits. Move them, with the helpers and
-signatures that only they need, out of the tree into your scratchpad, so that the rest can pass its checks and be
-committed, and restore the version at `base` of any that existed there. Bring them back for their own gate round once
-the dependent work may go on. A fix for a blocking finding, and any other change to what a test asserts, takes a new
-round from every reviewer that applies. A blocking finding you justify goes back only to the reviewer that raised it. An
-advisory fix that changes no assertion takes no round.
+The gate is **clear** when every reviewer that applies has replied on the tests as they stand, apart from cases added
+since that take no round, no blocking finding is open and no escalation is open. Tests that wait for the person's answer
+to a `claim-problem` or `test-gate` stop do not count: the gate clears without them, and only the code that depends on
+them waits. Move them, with the helpers and signatures that only they need, out of the tree into your scratchpad, so
+that the rest can pass its checks and be committed, and restore the version at `base` of any that existed there. Bring
+them back for their own gate round once the dependent work may go on. A fix for a blocking finding, and any other change
+to what a test asserts, takes a new round from every reviewer that applies. A blocking finding you justify goes back
+only to the reviewer that raised it. An advisory fix that changes no assertion takes no round, and neither does an
+**added case**: a new input, row or test that answers an advisory finding and changes no existing assertion.
 
 When a blocking finding, new or carried, is still open at the end of gate round three, which is after two fixes, stop
 for the person (`test-gate`). Give the case that shows the weak test, and offer another way to protect the claim, one
@@ -84,7 +97,8 @@ more fix that you describe, or leaving that part of the claim unprotected, which
 
 ## After the gate
 
-Keep a copy of the cleared tests, helpers, fixtures, types and signatures in your scratchpad. Then:
+Keep a copy of the cleared tests, with their helpers, fixtures, types and signatures, as [step 2](#gate-round) of the
+gate round says. Then:
 
 - **A tests-only task** has no code part. Go on to the check pass, as
   [Tests before their code](build.md#tests-before-their-code) says.
@@ -102,10 +116,11 @@ conflict as [build.md](build.md#when-the-implementer-reports-a-conflict) says. W
 depends on it waits, the tests part's builder changes it, and the gate runs again on it. The code goes on when the gate is
 clear.
 
-The same holds for any later change to what a cleared test asserts, and for a new durable test, whatever asks for it: a
-check failure, a review finding or a verifier's result. A gate that runs again after it was clear counts its rounds from
-one.
+The same holds for any later change to what a cleared test asserts, and for a new durable test other than an [added
+case](#clear), whatever asks for it: a check failure, a review finding or a verifier's result. A gate that runs again
+after it was clear counts its rounds from one.
 
-The gate replaces no later review. A reviewer listed under `reviewers` runs after the code as
-[Round](SKILL.md#round) says, even when the gate ran the same agent. That is where a check that needs the code belongs,
-such as planting a bug to see a test fail.
+The gate replaces no later review. A reviewer listed under `reviewers` runs after the code as [Round](SKILL.md#round)
+says, even when the gate ran the same agent. That is where a check that needs the code belongs, such as planting a bug
+to see a test fail. Its first request carries the copy of the cleared tests when its `extra-fields` hold
+`earlier-tests`.
