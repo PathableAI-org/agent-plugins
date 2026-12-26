@@ -14,11 +14,11 @@ form of the report. Write one you find yourself in that form.
    with the three [answers](#answers) and which one you recommend. When you hold several reports, send them together.
 2. **Dependent work stops.** Work depends on the contract when its result would differ between the readings: a claim, a
    model, a test, code, an acceptance criterion. When you are unsure, it depends. The task's pull request is not
-   [ready](merging.md#ready) while the stop is open.
+   [ready](merging.md#ready) while any of its dependent work still waits.
 3. **Independent work already under way may continue**: a part already being built or reviewed, with its checks and
    fixes.
 4. **Nothing new starts**, not even independent work: no other part of the task, no other issue and no session. This
-   holds until the person says to continue.
+   holds until the stop [ends](#answers).
 
 A problem the person has already answered does not reopen the stop when another role reports it: apply the recorded
 answer and give it to that role as the answer to its report.
@@ -37,12 +37,12 @@ Offer these three:
   acceptance criterion.
 
 The stop ends when the person says to continue. The first and the third answers say so. The second does only when the
-person also says that other work may start; the dependent work still waits for the changed contract. Recommend an
-answer, never a reading or a wording. No answer lets you or a role edit the contract.
+person also says that other work may start; without that, the stop ends when the changed contract merges. After the
+second answer the dependent work waits for that merge, whether or not other work goes on. Recommend an answer, never a
+reading or a wording. No answer lets you or a role edit the contract.
 
-After the first answer, start each reviewer or observer that listed work under `waiting` again, on that work, with the
-answer in `previous`, even when the diff has not changed. The loop is not [clean](review.md#clean-loop) before it
-replies.
+When the dependent work goes on, after the first answer or that merge, start each role that listed work under `waiting`
+again with the answer in `previous` and `since: none`, even when the diff has not changed.
 
 ## Coordinated runs
 
@@ -57,7 +57,9 @@ replies.
   the milestone session.
 - **The milestone session** passes the report to each other running epic session and tells it to start no new issue
   until the stop has ended. That epic session passes the report to its own leads whose issues depend on the contract.
-- **The question** names every issue known to depend on the contract, and its answer covers every issue that does. The
-  answer goes back, word for word, to every session that received the report. An epic session with more than one such
-  child records it as a [standing decision](parallel-delivery.md#standing-decisions).
+- **The question** names every issue known to depend on the contract and asks which of them the answer covers, as
+  [Standing decisions](parallel-delivery.md#standing-decisions) says. A dependent issue the answer does not cover stays
+  stopped, and is put to the person in a question of its own.
+- **The answer** goes, word for word, from each session to every session it sent the report to, and so does the
+  news that the changed contract merged.
 - The answer [blocks](parallel-delivery.md#questions-that-block-work) every issue the stop keeps from starting.
