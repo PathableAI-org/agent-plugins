@@ -89,8 +89,8 @@ and the concrete reason (for example, the broken implementation it would still p
 - Does it overstate? Separate planned from executed, partial from full, substitute from observed, and installed
   monitoring from evidence that the monitoring works.
 - Does every claim the change makes have evidence, and every gap a mention?
-- Is anything presented as conformance that is really implementation evidence, without a person's recorded
-  decision to accept it as a substitute?
+- Is anything presented as conformance that is really implementation evidence, without a person's recorded decision to
+  accept it as a substitute? A check presented only as protecting a spec claim needs no such decision.
 - The number of tests, or coverage, is never the argument.
 - Does each new durable test name the spec claim it protects or its consumer, and is the one-off evidence recorded with
   its result?

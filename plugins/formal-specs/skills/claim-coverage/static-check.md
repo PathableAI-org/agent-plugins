@@ -19,8 +19,9 @@ searching.
   citing a claim would fail for it, or that every part of the claim is covered. A pass is never reported as "the claims
   are covered".
 - **Pending claims** are listed apart from the covered ones on every run. The check knows one by the mark the planning
-  file's `## Tests` section gives, on the waiting test or, for a claim with no tests yet, in the place it names. A newly
-  merged spec's claims start there, so merging a spec before its code does not fail the check.
+  file's `## Tests` section gives, on the waiting test or, for a claim with no tests yet, in the place it names. A claim
+  whose code is not built carries that mark from the change that adds it, so a spec can merge before its code. A claim
+  about code that already exists is not pending, and fails until it is protected or the person accepts a gap.
 - **Accepted gaps** are listed with their reasons. One that names an unknown or retired claim is listed for removal.
 - **Types and constraints** count as tests here: one that cites a claim is a citation, and a change to it is a change
   to the claim's tests.

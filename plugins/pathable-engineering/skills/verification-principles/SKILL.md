@@ -68,7 +68,8 @@ conformance evidence. It gives no confidence about the product and breaks on eve
 
 Some behaviour cannot be reached at the product boundary at reasonable cost. Implementation evidence may then stand
 in for conformance evidence, but only by a person's explicit decision, recorded where the evidence is presented, so
-the record never overstates what was observed.
+the record never overstates what was observed. A claim in an accepted spec needs no such decision: any check that would
+fail for it shows the claim, though not the whole requirement the claim serves.
 
 ## What makes a check worth trusting
 

@@ -26,7 +26,9 @@ A claim is **covered** when something permanent would fail if the code broke it.
 - **Pending.** A claim is pending while the code that would keep it is not built: its tests wait for that code, or are
   not written yet. Report it as pending, never as covered, and say whether its tests exist. A waiting test is committed
   only in a form that records an expected failure and still runs, never as a skipped test. Where the tool has none, the
-  tests land with the code. Marking a claim pending when its code exists is adding an [accepted gap](#accepted-gaps).
+  tests land with the code. The change that adds a claim to the spec marks it when its code is not built, and the change
+  that builds the code removes the mark. Marking a claim pending when its code exists, or leaving the mark on, is adding
+  an [accepted gap](#accepted-gaps).
 
 ## Durable by default
 

@@ -93,6 +93,8 @@ system to be built.
    **Open questions** (each review finding still open after the last review round, as the reviewer wrote it, or none).
    Merging it is the acceptance; the spec has no status field. Once the pull request is up, file each gap between the
    spec and the current code or requirements as an issue that cites the spec.
+   When the planning file's `## Tests` section says how a pending claim is marked, mark each new claim whose code is not
+   built, as [claim-coverage](../claim-coverage/SKILL.md#covered) says.
 
 ## Questions to the person
 
