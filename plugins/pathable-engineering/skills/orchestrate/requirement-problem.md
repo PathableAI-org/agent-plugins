@@ -47,7 +47,8 @@ has ended:
 1. After the second answer, merge the default branch into the task's branch, as
    [Keeping up to date](merging.md#keeping-up-to-date) says, so that every role reads the changed contract.
 2. Have the dependent parts built. A builder gets the answer as [build.md](build.md#resume-or-start-fresh) says.
-3. Start each reviewer or observer that listed work under `waiting` again, with the answer in `previous` and
+3. Start each reviewer or observer that listed work under `waiting`, or that had already judged the dependent work,
+   again, with the answer in `previous` and
    `since: none`, even when the diff has not changed.
 
 ## Coordinated runs
@@ -67,5 +68,5 @@ has ended:
   [Standing decisions](parallel-delivery.md#standing-decisions) says. A dependent issue the answer does not cover stays
   stopped, and is put to the person in a question of its own.
 - **The answer** goes, word for word, from each session to every session it sent the report to or had it from,
-  and so does the news that the changed contract merged or that the stop has ended.
+  other than the one the answer came from, and so does the news that the changed contract merged or that the stop has ended.
 - The answer [blocks](parallel-delivery.md#questions-that-block-work) every issue the stop keeps from starting.
