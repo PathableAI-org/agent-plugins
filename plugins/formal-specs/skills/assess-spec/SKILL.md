@@ -22,14 +22,15 @@ a contract, include it and say why, since one left out is never judged.
 | The person gives | The list holds |
 | --- | --- |
 | Contract files or IDs | Those contracts |
-| A diff, commit, branch or pull request | Every contract the change affects, from either side: apply the lists under [Subject](../../agents/coverage-reviewer.md#subject) in the coverage reviewer |
-| An area or theme | Every active contract under both roots that affects it. Read each contract, not only its title, and follow `dependencies` and `serves` in both directions |
-| The whole spec, or nothing | Every active contract under both roots |
+| A diff, commit, branch or pull request | Every contract the change affects, from either side: apply each bullet under [Subject](../../agents/coverage-reviewer.md#subject) in the coverage reviewer. In a claim map, only the rows that changed count |
+| An area or theme | Every contract under both roots that affects it. Read each contract, not only its title, and follow `dependencies` and `serves` in both directions; a linked contract belongs when it says something about the area |
+| The whole spec, or nothing | Every contract under both roots |
 
-Add the ID of each claim that serves no contract, when the change touches it, when it speaks of the area, or when the
-whole spec is assessed.
+Leave out retired contracts. Then add the ID of each claim that no contract stands behind, when the change touches it,
+when it speaks of the area, or when the whole spec is assessed: a design claim, or one whose Serves names only contracts
+that have no file. Name each missing contract to the person and under `Not done`.
 
-**An area stops here.** Show the person the list, with the reason for each contract, and ask whether to assess all of
+Show the person the list, with the reason for each contract, and go on. **An area stops here** instead: ask whether to assess all of
 it, some of it or nothing. Start no reviewer before they answer.
 
 When the list is empty, say so with where you looked, and stop.
@@ -44,9 +45,9 @@ When the list is empty, say so with where you looked, and stop.
 
 ## 3. Split into parts
 
-A part holds at most four contracts. Keep together contracts that depend on each other or share claims. Put a claim that
-serves no contract in the part whose contracts speak of the same things, or in a part of its own. Four or fewer
-contracts are one part.
+Four or fewer contracts are one part, with every claim on the list. More are split into parts of at most four. Keep
+together contracts that depend on each other or share claims, and put a claim that no contract stands behind in the part
+whose contracts speak of the same things, or in any part when none does.
 
 Each reviewer still searches the whole spec for duplicates and for claims that help to cover a promise.
 
@@ -64,12 +65,12 @@ previous: none
 since: none
 task: none
 files: <only with `head: none`: the uncommitted files>
-locations: <what the person gave, or none>
-subject: <the part's contract IDs, and the ID of every claim that serves one of them or that step 3 put in the part>
+locations: <what the person gave for the planning file's gaps, or none>
+subject: <the part's contract IDs, and the ID of every claim that serves one of them at `base` or at `head`, or that step 3 put in the part>
 ```
 
 A claim that serves contracts of two parts is in the subject of both for the coverage reviewer, and of the first only
-for the translation reviewer. A part with no claim needs no translation reviewer.
+for the translation reviewer, which gets no claim that is gone at `head`. A part with no claim needs no translation reviewer.
 
 **Requirement problems go to the person at once,** as soon as every coverage reviewer has made its first stop: each
 as the reviewer wrote it, with no wording and no reading of your own. The assessment itself is under way, so finish it;

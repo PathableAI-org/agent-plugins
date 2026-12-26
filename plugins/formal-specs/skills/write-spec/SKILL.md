@@ -90,11 +90,11 @@ system to be built.
      stronger wording for a restating check too: such a check is rewritten or deleted, never moved to Limits.
    - **A question marked `for the person`** under `escalation`: pass it on as written. A requirement problem is a
      [stop point](#stop-points) as soon as it arrives.
-   - **A finding marked `already there`,** outside this slice: name it in the pull request body, and leave it.
+   - **A finding marked `already there`,** outside this slice: leave it, and name it under Open questions in the pull request body.
 
    If a claim, glossary term or model changed, go back to step 5, then run round 2: the same three agents with `previous`, each its own
    findings, and `since` added, so each closes its round 1 findings and reviews only what changed.
-   Answer round 2's findings the same way, and run step 5 again if a claim or model changed, but start no third round,
+   Answer round 2's findings the same way, and run step 5 again if a claim, glossary term or model changed, but start no third round,
    apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every finding still open
    after the last round that ran goes to the pull request body as an open question for the person who reviews it.
    Compare the spec with the size budget after each round.

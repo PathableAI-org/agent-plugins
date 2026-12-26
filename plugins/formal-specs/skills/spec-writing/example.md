@@ -56,7 +56,7 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | --- | --- | --- | --- | --- |
 | BOOK-001 | Two active bookings for one room never overlap | Data, then several actors | REQ-BOOK-002 | domain.md, booking.md |
 | BOOK-002 | Only a current member of a room's team ever holds an active booking for it that has not started | Data, then several actors | REQ-BOOK-001 | domain.md, booking.md |
-| BOOK-003 | Every booking is for a valid slot | Data | REQ-BOOK-002 | domain.md, rules.md |
+| BOOK-003 | The slot of every booking was valid when it was booked | Data | REQ-BOOK-002 | domain.md, rules.md |
 | BOOK-004 | Cancelling a booking twice always has the same effect as cancelling it once | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-005 | A user who is not a current member of a room's team never cancels a booking for it | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-006 | Whether a requester is refused never depends on whether the booking is already cancelled | Computation | design, visible | cancel.md |
@@ -69,28 +69,34 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | BOOK-013 | Every request to cancel a booking succeeds and leaves it cancelled when it comes from the booker, while a current member of the room's team, or from a team admin | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-014 | A team member who is neither the booker nor a team admin never cancels a booking | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-015 | No operation ever deletes a booking or changes its room, slot or booker | Computation | REQ-BOOK-001 | rules.md |
+| BOOK-016 | Only a request to cancel it, or removing its booker from the room's team, ever cancels a booking | Computation | REQ-BOOK-002 | rules.md |
 
 ## Limits
 
-- domain.md counts time in quarter hours, so it cannot write a slot off the 15-minute boundary; rules.md covers that
-  part of BOOK-003. It is checked for 3 of each thing and the first 31 quarter hours of a day.
+- domain.md counts time in quarter hours, so it cannot write a slot off the 15-minute boundary, and it does not store
+  when a booking was made; rules.md covers those two parts of BOOK-003. It is checked for 3 of each thing and the first
+  31 quarter hours of a day.
 - booking.md has 1 room, 2 members and 3 requests in whole hours. It is simulated (5,000 runs of 10 steps), not model
   checked: a sample, not a proof.
 - cancel.md's table has one instance, so its checks read every row.
-- No tool checks what rules.md holds: a reviewer reads its properties and named examples.
+- No tool checks what rules.md holds: a reviewer reads its properties and named examples. BOOK-015 and
+  BOOK-016 stay there because no action in booking.md deletes or changes a booking, or cancels one in any other way, so
+  an invariant about them would only restate the actions.
 ````
 
 ## Glossary entries
 
 - **Slot:** a start time and an end time. The start is included and the end is not.
-- **Valid slot:** a slot that meets three validity conditions: it starts before it ends, it lasts at most 4 hours, and
-  it starts and ends on a slot boundary, which falls every 15 minutes from midnight.
+- **Valid slot:** a slot that meets four validity conditions: it starts before it ends, it lasts at most 4 hours, it
+  starts and ends on a slot boundary, which falls every 15 minutes from midnight, and it has not started when a member
+  asks for it.
 - **Overlap:** two slots for the same room overlap when each starts before the other ends. Back-to-back slots don't.
 - **Active booking:** a booking that has not been cancelled, whether or not its slot has started or ended.
-- **Started:** a booking has started from its slot's start time on, and still has once the slot ends.
+- **Started:** a slot, or a booking for it, has started from its start time on, and still has once it ends.
 - **Booker:** the member who made a booking, who holds it.
 - **Team admin:** a current member of a team who may cancel any booking for its rooms and remove its members.
 - **Refused:** a refused request changes nothing that is stored, and its sender is told it was refused.
+- **Authenticated:** an authenticated request was sent by a user who has signed in.
 - **Tenant-scoped:** a tenant-scoped request may read and change one team's data. No other request reads or changes any
   team's members, rooms or bookings.
 
@@ -207,9 +213,10 @@ module booking {
   }
 ```
 
-Checking membership, checking that the slot is free and storing the booking are one step, which the database enforces,
-so two requests for one free slot cannot both find it free and both be stored (BOOK-001). Requests 1 and 2 show the
-settled outcome: whichever is stored first, the other finds the room taken.
+Checking membership, checking that the slot has not started and is free, and storing the booking are one step, which the
+database enforces, so two requests for one free slot cannot both find it free and both be stored (BOOK-001). Requests 1
+and 2 show the settled outcome: whichever is stored first, the other finds the room taken. The model asks and stores in
+one step, so `now` there is the time of the request, which the glossary's Valid slot goes by.
 
 ```quint booking.qnt +=
   pure def overlap(a: Req, b: Req): bool =
@@ -218,6 +225,7 @@ settled outcome: whichever is stored first, the other finds the room taken.
   action book(r: Req): bool = all {
     not(booked.contains(r)),
     members.contains(r.by),
+    r.start > now,
     not(active.exists(b => overlap(b, r))),
     booked' = booked.union(Set(r)),
     cancelled' = cancelled,
@@ -291,19 +299,23 @@ how many traces reached each `observation`.
 ## Properties
 
 - BOOK-003, with times in minutes from midnight: a slot is valid when its end is after its start, the difference is
-  at most 240 and both are multiples of 15.
+  at most 240, both are multiples of 15 and its start is later than the time of the request.
 - Overlap is symmetric: if A overlaps B, then B overlaps A.
 - Every valid slot overlaps itself. Back-to-back slots never overlap.
-- BOOK-007 to BOOK-010: a booking request is answered from three questions, read in the step that would store the
-  booking. Someone who is not a current member is refused and told only that. A current member is refused with every
+- BOOK-007 to BOOK-010: a booking request is answered from three questions. Whether the slot is valid is judged at the
+  time of the request. Membership and whether the slot is free are read in the step that would store the booking. Someone who is not a current member is refused and told only that. A current member is refused with every
   other reason that applies: each validity condition the slot breaks, and that the slot is taken. With no reason to
   refuse, the booking is stored, active and held by the requester.
 - BOOK-011, BOOK-012: removing a member cancels exactly the active bookings they hold for that team's rooms whose start
   is later than the moment of removal.
 - BOOK-015: cancelling and removing a member only mark a booking cancelled. After any sequence of requests and
   removals, each booking ever stored is still stored with its room, slot and booker.
+- BOOK-016: nothing else cancels a booking. It stays active while time passes, while other members book, and while other
+  members are removed.
 
 ## Named examples
+
+At 08:30:
 
 | Slot | Valid? | Why |
 | --- | --- | --- |
@@ -311,8 +323,9 @@ how many traces reached each `observation`.
 | 09:00 to 13:00 | Yes | Exactly 4 hours is allowed |
 | 09:00 to 13:15 | No | Over 4 hours |
 | 09:10 to 10:00 | No | Not on a 15-minute boundary |
+| 08:30 to 09:00 | No | Starts at the moment of the request, so it has started |
 
-Room A has one active booking, 09:00 to 10:00, and Ana is a current member of its team.
+At 08:30, room A has one active booking, 09:00 to 10:00, and Ana is a current member of its team.
 
 | Request | Answer |
 | --- | --- |
@@ -328,8 +341,9 @@ Ana is removed from the team at 10:00.
 | --- | --- |
 | Hers, 09:00 to 09:45 | Kept: ended |
 | Hers, 10:00 to 11:00 | Kept: starts at the moment of removal |
-| Hers, 10:15 to 11:00 | Cancelled |
+| Hers, 10:15 to 11:00 | Cancelled, and still stored with its room, slot and booker |
 | Hers, in another team's room, 12:00 to 13:00 | Kept |
+| Ben's, 12:00 to 13:00 | Kept: he is still a member |
 ````
 
 ## Growing a second phase

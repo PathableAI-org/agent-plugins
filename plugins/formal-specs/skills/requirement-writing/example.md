@@ -25,9 +25,10 @@ active booking for that room overlaps it. A slot must be considered valid if all
 
 - it starts before it ends;
 - its length is at most the maximum slot length, 4 hours;
-- it starts and ends on a slot boundary, which falls every 15 minutes.
+- it starts and ends on a slot boundary, which falls every 15 minutes;
+- it has not started yet when the member asks for it.
 
-A slot that fails any of these is invalid. An invalid slot is refused, and the member is told which condition it breaks.
+A slot that fails any of these is invalid. An invalid slot is refused, and the member is told every condition it breaks.
 When the slot overlaps an active booking, the request is refused and the member is told the slot is taken. When two
 members ask for overlapping slots at the same time, at most one succeeds.
 
@@ -43,7 +44,7 @@ and the member who booked second has no warning.
    is taken.
 3. When two requests for overlapping slots in one room arrive together, at most one booking results.
 4. Back-to-back slots, where one ends as the next starts, do not overlap.
-5. A request for a slot that is not valid is refused, and the member is told which validity condition it breaks.
+5. A request for a slot that is not valid is refused, and the member is told every validity condition it breaks.
 
 ## Verification Plan
 
@@ -108,7 +109,7 @@ dependencies:
 
 The member who made a booking and every admin of the room's team can cancel it, for as long as they are current members
 of that team. No one else's request cancels it. A cancelled booking is no longer active, so its slot is free again.
-Cancelling a booking that is already cancelled succeeds and changes nothing.
+When one of them cancels a booking that is already cancelled, the request succeeds and nothing changes.
 
 ## Rationale
 
