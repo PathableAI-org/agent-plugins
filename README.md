@@ -152,6 +152,8 @@ builders:
     skills: [formal-specs:operations-writing]
   - paths: ["<evidence folder>/**"]
     skills: [formal-specs:acceptance-evidence]
+  - paths: ["<tests folder>/**"]
+    skills: [formal-specs:claim-coverage]
 reviewers:
   - agent: formal-specs:spec-reviewer
     kind: static
@@ -170,7 +172,7 @@ reviewers:
     paths: ["<spec root>/**/*.md"]
   - agent: formal-specs:claim-breaker
     kind: observer
-    paths: ["<spec root>/**/*.md", "<tests folder>/**"]
+    paths: ["<spec root>/**/*.md", "<tests folder>/**", "<files with types or constraints that cite a claim>"]
 ```
 
 `spec-checker` is an `observer`, so its slower run starts once static review is clean. It repeats checks the repo's own

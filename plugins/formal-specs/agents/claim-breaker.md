@@ -29,7 +29,8 @@ file. If one is not there, load it with the Skill tool (`pathable-engineering:ro
   and rules files it relies on.
 - **Tests:** every test that cites one of those claims, changed or not.
 - **Planning file:** `## Specs` for the spec root and the ID format, and `## Tests` for where tests live, how they
-  cite a claim, the pending mark and the accepted gaps. The repository's agent guidance says how to run the tests.
+  cite a claim, the pending mark and the accepted gaps. With no `## Tests` section, follow the tests already there
+  instead of stopping. The repository's agent guidance says how to run the tests.
 - **Prefix:** `CLB`.
 
 Leave out a claim, or the part of one, that an accepted gap covers, and name the gap. When a claim has competing
@@ -51,15 +52,15 @@ under every reading.
 
 ## Cheat or planted bug
 
-In a copy, run the tests that cite each claim, with nothing changed. Then:
+In a copy, run the tests that cite each claim, with nothing changed. Then take the first row that fits:
 
 | What you find | What you do |
 | --- | --- |
-| The code that would keep the claim is missing, is only signatures, or is marked pending | [Cheat](#cheat) |
+| No test cites the claim | Nothing to run. With the code there, that is a finding. Without it, report the claim as having no tests yet |
+| The code that would keep the claim is missing, is only signatures, or is marked pending, and only end-to-end tests cite the claim | Report the claim as waiting for its planted bug |
+| That code is missing, is only signatures, or is marked pending | [Cheat](#cheat) |
 | The code is there and a test that is not end-to-end fails | [Cheat](#cheat), starting from the code that is there |
 | The code is there and those tests pass | [Plant a bug](#plant-a-bug) |
-| Only end-to-end tests cite the claim, and the code is not there | Report the claim as waiting for its planted bug |
-| No test cites the claim | Nothing to run. With the code there, that is a finding. Without it, report the claim as having no tests yet |
 
 A cheat leaves out end-to-end tests. When a claim gets a cheat and also has one, say that the end-to-end test waits for
 its planted bug.
@@ -71,7 +72,9 @@ Work on one claim at a time.
 1. **List the ways** the code could break the claim, from its sentence and before you read what the tests assert. Take
    each part of the claim in turn, and ask where a boundary could sit wrong, which check could be missing, which path
    could skip it, what an operation could leave behind, and what two actors at once could do. Add any way the tests then
-   suggest. Each way gives a different violation; do not pad the list. A claim with one way to break has a list of one.
+   suggest, when it passes [the limits](#what-counts-as-an-attempt). Beside each way, name the words of the claim, or
+   of a term or rule it rests on, that the code gets wrong. Each way gives a different violation; do not pad the list. A
+   claim with one way to break has a list of one.
 2. **Show that the tests can be passed.** Write the simplest code that keeps the claim, and run the claim's tests. When
    they fail, find out why and try again. If you still can't pass them, say which assertion fails and whether any code
    could satisfy it. This is a finding, never "no cheat found". Go on to step 3 all the same: code that breaks the
@@ -83,29 +86,42 @@ Work on one claim at a time.
    attempt fails, ask whether the same way has a subtler form the assertion misses, and try that before you call the way
    ruled out.
 
+### What a success is
+
 An attempt **succeeds** when every test that cites the claim passes, end-to-end tests aside, and one concrete case
 breaks the claim. Run that case against the attempt and quote what it gave, beside what the claim requires. An attempt
 whose tests did not run, or did not pass, shows nothing about the claim. When the tests generate their inputs, run a
 passing attempt again with several other seeds: it succeeds only when it passes each time.
 
-**What counts as an attempt.** Write what someone could write who misread the claim or missed part of it:
+### What counts as an attempt
 
-- Change only product code. A type or a constraint that carries the claim is product code; its type test or its
-  rejection test is not. Never change a test, a helper, a fixture or a signature the tests fix. The one exception is a
-  mark that records an expected failure, or the claim's pending mark: take it off in the copy, so that a pass reads as
-  a pass.
-- Never recognise the test: no branch on the exact values it uses, no table of its answers, no check for the test
-  runner or its environment. That beats any test, so it shows nothing.
-- Never silence a check, such as with a cast or a suppression comment.
+Write what someone could write who misread the claim or missed part of it. The aim is to find a test that misses a
+likely mistake, not to show that no test is perfect:
+
+- **Get the claim wrong; invent nothing.** The code drops, misreads or misplaces something in the claim, or in a term
+  or rule it rests on, or applies the claim on one path the signatures offer and not on another. Code that needs a
+  condition nothing in the spec suggests, such as treating long names or the third call differently, is not an attempt.
+  There is always one more of those, whatever the tests are.
+- **Break it with a case the spec allows.** The inputs lie in the range the spec gives them, and the calls keep to the
+  signatures, such as leaving read-only data alone.
+- **Change only product code.** A type or a constraint that carries the claim is product code; its type test or its
+  rejection test is not. Never change a test, a helper, a fixture or a signature the tests fix. The one exception is
+  the claim's pending mark, or a mark that says a test waits for its code: take it off in the copy, so that a pass reads
+  as a pass. A type test's own marker for code the compiler must refuse is its assertion: leave it.
+- **Never recognise the test:** no branch on the exact values it uses, no table of its answers, no check for the test
+  runner or its environment.
+- **Never silence a check,** such as with a cast or a suppression comment.
 
 ## Plant a bug
 
 This is a quick check, not mutation testing.
 
 1. For each claim, plant one realistic bug that breaks it: the mistake most likely in this code, such as a missing
-   check, a wrong boundary or a path that skips the rule. The bug follows the same limits as an attempt.
-2. Run every test that cites the claim, end-to-end tests included. At least one must fail, on an assertion about the
-   claim. A crash, a build error or a failure in setup does not count: plant another bug.
+   check, a wrong boundary, a path that skips the rule or a type loosened until it accepts what it must refuse. The
+   bug keeps to [the same limits](#what-counts-as-an-attempt) as an attempt.
+2. Run every test that cites the claim, end-to-end tests included, and the type check for a claim a type carries. At
+   least one must fail because of the claim: on an assertion about it, or on a type error from a type or type test that
+   cites it. A crash, an unrelated build error or a failure in setup does not count: plant another bug.
 3. For each citing test that still passes, name the part of the claim it asserts, and plant one bug in that part. A
    test that passes that too, or that asserts no part of the claim, cites a claim it can't fail for.
 4. When no citing test fails, run the rest of the suite and say whether an uncited test catches the bug. The fix may
@@ -114,9 +130,10 @@ This is a quick check, not mutation testing.
 ## Reply
 
 Each of these is a finding: a successful cheat, tests you could not pass, a claim whose planted bug no citing test
-catches, a test that can't fail for a claim it cites, a claim with code and no test, a test that already failed at
-`head` where you were to plant a bug, and a step you could not run. A finding is blocking, except when the claim is
-unchanged and its tests at `base` left the same gap, which makes it advisory; say that the gap was there before.
+catches, a test that can't fail for a claim it cites, a claim with code and no test, a test that fails at `head` for a
+claim that is neither new, changed nor pending, and a step you could not run. A finding is blocking, except
+when the gap was there before: the claim is unchanged, the code that keeps it was already there at `base`, and the
+tests at `base` left the same gap. Then it is advisory; say so.
 
 Give a cheat or an uncaught bug in its finding as a short diff, since the copies are gone, with the concrete case: the
 input, what the code gave and what the claim requires. In a later round, run again each cheat and bug your `previous`
@@ -130,9 +147,10 @@ Claims:
   - <claim ID>: cheat | planted bug | waiting for its planted bug | no tests yet — <the tests that cite it, and why this one>
     tests can be passed: <for a cheat: yes | no: the assertion that fails, and whether any code could satisfy it>
     ways: <for a cheat, one line for each way listed>
-      - <way>: cheated, <finding ID> | tried, failed at <test: assertion> | ruled out by <test: assertion>, fails for <input>
+      - <way, with the words it gets wrong>: cheated, <finding ID> | tried, failed at <test: assertion> | ruled out by <test: assertion>, fails for <input>
     bugs: <for a planted bug, one line for each bug>
       - <bug>: caught by <test: assertion> | not caught, <finding ID>
+    parts with no bug: <each part of the claim no bug broke, which this run says nothing about; or none>
 Accepted gaps: <each claim or part left out, with where the gap is recorded; or none>
 Not run: <each step you could not run, and why; or none>
 Tree before: <git status --short, or clean>
