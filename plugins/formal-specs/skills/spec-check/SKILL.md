@@ -42,8 +42,8 @@ Run the steps in order for every spec file you were given. Run all of them even 
    evidence table or rules file holds. A computation claim a rules file holds as properties and named examples is not a
    gap, but no tool checked it: name each claim that only a rules file holds as reviewed, not tool-checked, so a pass
    is not read as evidence for it. These lists say what the pass does not cover. Whether such a claim could be
-   modelled, and whether a check says what its claim says, is the `translation-reviewer` agent's to judge. Never add a check to raise a count; a missing check is a gap for the lead to put
-   to the person.
+   modelled, and whether a check says what its claim says, is the `translation-reviewer` agent's to judge.
+   Never add a check to raise a count; a missing check is a gap for the lead to put to the person.
 6. **Clean up.** Delete the scratch copies. Leave the spec files exactly as you found them.
 
 ## Exhaustive or sampled

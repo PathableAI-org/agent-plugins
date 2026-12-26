@@ -8,8 +8,8 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
       Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody in its
       first two rows to tell, or is marked `design, visible` with a reason that says why it is not promised.
-- [ ] Every claim in the map is held by a file or listed under Limits with the reason, and each check that holds one
-      says what its sentence says. *(The `translation-reviewer` agent's item.)*
+- [ ] Every claim in the map is held by a file or listed under Limits with the reason. *(The
+      `translation-reviewer` agent's item.)*
 - [ ] Every fact, assertion, invariant and property cites a claim.
 - [ ] Each claim's sentence is written only in the claim map; other files cite its ID.
 - [ ] Every domain noun in a claim is in the glossary, or is a stage, evidence or handler name the evidence table
