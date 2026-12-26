@@ -174,8 +174,8 @@ line when `base` has it is blocking too, unless `task` or `previous` records the
 
 - what `base` already has. The `finding` starts with `already there:`. Put the ones outside your subject into one
   finding for each category, which lists them;
-- a gap that only a mistake that is not likely gets through, whatever its category. The `finding` starts with
-  `reported-only gap:`;
+- a [reported-only gap](../skills/claim-coverage/SKILL.md#likely-mistakes), whatever its category. The `finding` starts
+  with `reported-only gap:`;
 - every `contract-citation` finding while the repository has not moved over;
 - an `open` expected value, a missing citation and a hint from the static check;
 - every `duplicate`, `needless` and `setup` finding.

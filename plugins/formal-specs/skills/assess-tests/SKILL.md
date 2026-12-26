@@ -76,7 +76,7 @@ subject: <the part's claim IDs, and for the test reviewer its loose tests, each 
 - **A successful cheat goes to the test reviewer.** Once both have replied, resume the part's test reviewer with only a
   `cheats` field, [as the same round](../reviewer-request/SKILL.md#request). It holds the claim, the diff and the case
   of each cheat, and nothing of what the claim breaker concluded. Its verdict decides: a rejected cheat is no gap, and
-  one it calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) is a reported-only gap.
+  one it calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
 - **Problems in a claim go to the person before the report.** Collect them until every test reviewer has made its first
   reply, then pass each on as the agent wrote it, with no wording and no reading of your own. Do the same with a
   requirement problem, and with any problem a later reply brings. Go on with the assessment without waiting for an
@@ -98,7 +98,7 @@ Tests that can't fail for their claim: <each test, the claim, and the break it p
 Wrong citations and values: <each unknown or retired ID, wrong pending mark, expected value copied from the code, test that refuses a correct product, test that cites a requirement in a repository that has moved over, accepted gap whose record is wrong or lacks who accepted it, and a diff that takes out the line that says the tests have moved over; or none>
 Tests that already fail: <each test that fails with nothing changed, unless its claim is pending; or none>
 Advisory findings: <duplicate tests, tests with no reason and needless setup, each with what to delete and what still protects the claim; tests that cite a requirement in a repository that has not moved over; each other advisory finding; or none>
-Reported-only gaps: <in one short line each, a gap that only a mistake that is not likely gets through: the claim, the mistake and why it is not likely; or none>
+Reported-only gaps: <one short line each: the claim, the mistake and why it is not likely; or none>
 Questions for you: <the agents' other questions, as they wrote them; or none>
 
 Claims:
@@ -108,8 +108,8 @@ Not done: <each limit an agent reported, each end-to-end test that waits for its
 
 - Sort by kind, not by the agents' severity. For a diff, say of each finding whether the change caused it or it was
   already there.
-- A gap goes under Reported-only gaps or in one of the lists above it, never in both. A reported-only gap leaves its
-  claim protected and needs no accepted gap.
+- A [reported-only gap](../claim-coverage/SKILL.md#likely-mistakes) goes in its own list and in none of the lists above
+  it.
 - A pending claim is never reported as protected. An accepted gap with a sound record is listed under Claims with its
   reason, and is no finding.
 - When every list above Claims is empty, apart from the reported-only gaps, open with "No findings", then give the

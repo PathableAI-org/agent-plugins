@@ -163,7 +163,7 @@ a likely mistake. It needs to be able to install and run the repo's tests in a s
 
 You get one report: problems in claims first, then unprotected claims, tests that can't fail for the claim they cite,
 wrong citations and values, tests that already fail, advisory findings such as duplicate tests, and a short list of
-reported-only gaps, which only an unlikely mistake gets through, with the commit assessed. It changes no file and files
+reported-only gaps, as `claim-coverage` defines them, with the commit assessed. It changes no file and files
 no issue. It reads the planning file's `## Specs` and `## Tests` sections. A repo runs both agents on every change to
 its spec, tests or code by [listing them in its profile](#run-the-formal-specs-reviewers-from-the-orchestration-loop).
 

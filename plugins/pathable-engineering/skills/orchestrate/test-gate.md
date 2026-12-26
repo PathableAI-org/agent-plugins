@@ -72,7 +72,7 @@ commit yet.
    refuse that one case.
 6. Answer an advisory finding about a gap by adding the case, or by giving your reason in the pull request. The reason is
    enough for a **reported-only gap**, which the reviewer names as one, and the person is not asked. Any other gap
-   stays only as an accepted gap, unless `base` already had it: ask the person, and go on with the gate meanwhile.
+   stays only as an accepted gap: ask the person, and go on with the gate meanwhile.
 
 A gate reviewer's findings, core marker and escalations are treated as any reviewer's are. A
 [claim problem](review.md#claim-problems) holds back only the tests and code that depend on the claim. Once that work
@@ -89,7 +89,8 @@ that the rest can pass its checks and be committed, and restore the version at `
 them back for their own gate round once the dependent work may go on. A fix for a blocking finding, and any other change
 to what a test asserts, takes a new round from every reviewer that applies. A blocking finding you justify goes back
 only to the reviewer that raised it. An advisory fix that changes no assertion takes no round, and neither does an
-**added case**: a new input, row or test that answers an advisory finding and changes no existing assertion.
+**added case**: a new input, row or test for something whose tests the gate has already judged, which changes no
+existing assertion and fixes no blocking finding.
 
 When a blocking finding, new or carried, is still open at the end of gate round three, which is after two fixes, stop
 for the person (`test-gate`). Give the case that shows the weak test, and offer another way to protect the claim, one

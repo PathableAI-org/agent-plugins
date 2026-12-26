@@ -131,16 +131,18 @@ mistake about the claim, not to show that no test is perfect:
 ### First and later rounds
 
 The **previous round's tests** are the ones in `earlier-tests` or, without that field, the tests at `since`. A claim is
-in a **later round** when they already cited it and its wording has not changed since. Any other claim is in its first
-round, whatever `round` says. When `round` is above 1 and the request gives neither `earlier-tests` nor `since`, reply
-that `earlier-tests` is missing and stop.
+in a **later round** when they already cited it and neither its sentence nor a term, row or rule it rests on has changed
+since. Any other claim is in its first round, whatever `round` says. When the request gives neither `earlier-tests` nor
+`since`, every claim is in its first round. When `round` is also above 1, say so under `Not run`.
 
 For each new success on a claim in a later round, find out whether the last fix opened it: rebuild the previous round's
 tree in another copy, put the cheat's product code in it, and run the claim's tests as they were then. When a signature
 has changed since, adapt the cheat to the earlier one and nothing more.
 
 - **They fail** on an assertion about the claim: the last fix opened it.
-- **They pass:** the gap was already there.
+- **They pass:** the previous round's tests missed it too.
+- **Anything else,** such as a build error or a failure in setup, shows nothing: adapt the copy and run it again. When
+  you still can't tell, count the cheat as opened by the last fix, and say why.
 
 ## When a test already fails
 
@@ -180,9 +182,9 @@ A successful cheat has two more conditions. It is blocking only when it is a lik
 - the last fix opened it;
 - it is a `previous` finding that was blocking, and it still wins.
 
-Any other cheat is advisory. A `previous` cheat that the lead's answer calls advisory stays advisory while it still
-wins. When that answer says that `formal-specs:test-reviewer` rejected the cheat or called it not likely, and it was
-blocking, close it as `justified`.
+Any other cheat is advisory. Close a `previous` cheat as `justified` when the lead's answer says that
+`formal-specs:test-reviewer` rejected it or called it not likely. One that was already advisory stays advisory while it
+still wins.
 
 Give a cheat or an uncaught bug in its finding as a short diff, since the copies are gone, with the concrete case: the
 input, what the code gave and what the claim requires. When the code that is already there is the cheat, write `no
