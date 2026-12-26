@@ -16,7 +16,7 @@ at the spec root, and no phase folders ([layout.md](layout.md#shapes)):
   README.md       the index, and the claim map for the pipeline
   pipeline.md     evidence table and its check (Alloy)
   booking/
-    README.md     scope, actors, claim map, limits
+    README.md     scope, actors, claim map, visible outcomes, limits
     domain.md     domain model and stored state (Alloy)
     booking.md    behaviour model for requests and removals that race (Quint)
     cancel.md     decision table for who may cancel (Alloy)
@@ -70,6 +70,26 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | BOOK-014 | A team member who is neither the booker nor a team admin never cancels a booking | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-015 | No operation ever deletes a booking or changes its room, slot or booker | Computation | REQ-BOOK-001, REQ-BOOK-002, REQ-BOOK-004 | rules.md |
 | BOOK-016 | Only a request to cancel it, or its booker no longer being a member of the room's team, ever cancels a booking | Computation | REQ-BOOK-002 | rules.md |
+
+## Visible outcomes
+
+| Outcome | Claims | What an outsider sees | Serves |
+| --- | --- | --- | --- |
+| Booked | BOOK-007 | The answer gives the booking's room and slot | REQ-BOOK-002 |
+| Booked | BOOK-007 | A 201 response | design, visible |
+| Refused: the slot is not valid, whether or not it is also taken | BOOK-008 | A 422 response | design, visible |
+| Refused: the slot is valid and taken | BOOK-009 | A 409 response | design, visible |
+| Refused: not a current member, for a request to book or to cancel | BOOK-005, BOOK-010 | A 403 response | design, visible |
+| Refused: a member who may not cancel the booking | BOOK-014 | A 403 response | design, visible |
+| Cancelled, or already cancelled | BOOK-004, BOOK-013 | A 200 response, the same for both | design, visible |
+
+- **The codes for a request to book:** a client tells a request to correct (422) from one to repeat for another slot
+  (409) and one that no change of slot helps (403) without reading the answer's text. Not promised, because the answer's
+  text already tells the member what to do.
+- **One code for both refusals to cancel:** neither requester can do anything about it. Not promised, for the same
+  reason.
+- **The same answer for a repeated cancel:** a client that sends a cancel again needs no second case. Not promised:
+  REQ-BOOK-004 promises only that the repeat succeeds.
 
 ## Limits
 

@@ -27,6 +27,7 @@ feature may have only claims and a rules file.
 | Part | Question it answers | Form | Checked before code by | Include when |
 | --- | --- | --- | --- | --- |
 | Claims | What must always be true? | Numbered sentences, each with an ID, a shape and the file that holds it | Review | Always |
+| Visible outcomes | What does an outsider see for each outcome? | A table beside the claim map: outcome, what is seen, its source | Review | A claim has an outcome someone outside sees |
 | Glossary | What do the words mean? | Term and one-line definition, in the repository's glossary | Review | Always |
 | Domain model | What exists, how it relates and what is stored | Literate Alloy: signatures, facts, assertions | Alloy | Any stored data or permission rule |
 | Pipelines | What must happen before what? | Evidence tables, with Alloy once the pipeline branches | Review, then Alloy | A request or job passes through stages |
@@ -37,14 +38,14 @@ feature may have only claims and a rules file.
 | Rules | What does each calculation return? | Properties in plain words and a table of named examples | Review; property tests later | A pure calculation or validation |
 | Limits | What is left out, and how big were the checks? | Short list | Review | Always |
 
-Each feature has a folder with a `README.md` (scope, actors, the claim map and limits) and only the files that are its
-own. Things many features rely on, such as the core domain, the request pipeline and shared components, are written
-once as shared models and opened or imported, never copied. The claim map is the index: it links each claim to the
-requirement or operations expectation it serves and the file that holds it. The spec cites requirements and
-operations expectations; neither cites the spec, as the boundary test's one-way reference rule says. Cite requirements in the
-ID format the planning file's `## Requirements` section names, or as `## Specs` says when there is no such section, and
-operations expectations in the format its `## Operations` section names. Cite only what is merged to the default
-branch.
+Each feature has a folder with a `README.md` (scope, actors, the claim map, visible outcomes and limits) and only the
+files that are its own. Things many features rely on, such as the core domain, the request pipeline and shared
+components, are written once as shared models and opened or imported, never copied. The claim map is the index: it links
+each claim to the requirement or operations expectation it serves and the file that holds it. The spec cites
+requirements and operations expectations; neither cites the spec, as the boundary test's one-way reference rule says.
+Cite requirements in the ID format the planning file's `## Requirements` section names, or as `## Specs` says when there
+is no such section, and operations expectations in the format its `## Operations` section names. Cite only what is
+merged to the default branch.
 
 Sort each claim with [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) in `requirement-writing`.
 A claim the test sends to a requirement or operations expectation, with none accepted behind it, is a missing one:
@@ -102,7 +103,8 @@ a several-actors claim.
 - **Name what a violation looks like.** "Two active bookings for one room overlap" is checkable. "Bookings are
   consistent" is not.
 - **Use glossary words only,** or the stage, evidence and handler names the evidence table defines. No database
-  tables, endpoints, libraries or frameworks. The claim must survive a change of stack.
+  tables, endpoints, response codes, libraries or frameworks. The claim must survive a change of stack. What an outsider
+  sees for its outcome is a row of the [visible-outcomes table](visible-outcomes.md).
 - **State intent.** A claim must be able to fail if the design is wrong. "Outcome X exactly when <the table's rows>" is
   the design read aloud, not a claim.
 - **One place for the sentence: the claim map.** Model, table and rules files cite the ID and explain the encoding.

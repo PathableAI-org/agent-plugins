@@ -35,7 +35,8 @@ You judge by reading. Whether a test fails when the code is broken is for `forma
 From the changed files, list the claims and tests the change affects, whichever side changed:
 
 - **a claim** added, reworded, removed or given a new pending mark, or one whose mark is removed;
-- **a glossary term, table or rule** that changed: every claim that rests on it;
+- **a glossary term, table or rule** that changed: every claim that rests on it, and for a row of the visible-outcomes
+  table, every claim it names;
 - **a test** added, changed or deleted, or one that uses a changed helper or fixture: every claim it cites at `base` or
   at `head`, and the test itself when it cites none;
 - **an accepted gap** added, changed or removed: the claim it names;
@@ -54,7 +55,8 @@ unsure of one, include it and say why.
 3. **Compare** each rule the reader wrote with the sentence of each claim the test cites. Where they differ, read the
    test again and sort the difference:
    - **mismatch:** the test could not fail for the claim, or it enforces something else;
-   - **too strict:** the test fails for a product that keeps every claim and every contract the test cites;
+   - **too strict:** the test fails for a product that keeps every claim, every row of the visible-outcomes table and
+     every contract the test cites;
    - **misread:** the reader is wrong. Name the line that shows it.
 
    Then account for every part of every claim in the subject: the test whose rule fails when that part breaks, or that
@@ -64,8 +66,9 @@ unsure of one, include it and say why.
    These are findings:
    - **copied:** the value comes from the code, such as a call to the code under test, a constant the product exports,
      a recorded output, or a value that the code gives and the spec contradicts;
-   - **open:** the spec leaves the value open, such as which status code a refusal gives, and nothing in the test shows
-     that it was copied. A test that is stricter than the claims only through such a value is this, not too strict.
+   - **open:** the spec leaves the value open, such as a status code that no row of the visible-outcomes table gives,
+     and nothing in the test shows that it was copied. A test that is stricter than the claims only through such a value
+     is this, not too strict.
 
    How a test reaches an outcome, such as a path, a selector or a page's text, is not an expected value.
 5. **Coverage.** Report every row of the [static check](../skills/claim-coverage/static-check.md), over the whole spec

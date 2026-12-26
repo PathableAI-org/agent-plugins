@@ -8,6 +8,10 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
       Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody in its
       first two rows to tell, or is marked `design, visible` with a reason that says why it is not promised.
+- [ ] Every row of the [visible-outcomes table](visible-outcomes.md) cites the requirement or operations expectation
+  that promises it, or reads `design, visible` with its reason under the table. Every outcome an outsider sees has a row
+  where that reference asks for one, and no case has two answers.
+- [ ] No claim names a response code, and no spec file holds a path, the text of a page or message, or a selector.
 - [ ] Every claim in the map is held by a file or listed under Limits with the reason. *(The
       `translation-reviewer` agent's item.)*
 - [ ] Every fact, assertion, invariant and property cites a claim.

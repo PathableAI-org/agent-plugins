@@ -22,6 +22,7 @@ A claim is **covered** when something permanent would fail if the code broke it.
   models, which shows that the design holds, not that the code follows it.
 - **Judge each part.** A part is anything in the claim that the code could break while the rest still holds. "A refund
   is never negative and never exceeds the payment" has two. The claim is covered when every part is.
+  Each row of the spec's [visible-outcomes table](../spec-writing/visible-outcomes.md) is a part of the claims it names.
 - **Many to many.** Several tests may cover one claim together, and one test may protect several claims.
 - **Pending.** A claim is pending while the code that would keep it is not built: its tests wait for that code, or are
   not written yet. Report it as pending, never as covered, and say whether its tests exist. A waiting test is committed
@@ -41,6 +42,14 @@ keep it.
   claim. Tests at two levels are not duplicates when a realistic break would fail one and pass the other.
 - **Every durable test has a reason:** a spec claim, a requirement or operations expectation it cites, or a claim of its
   own with a consumer who depends on it. A test with none of these is a finding.
+
+## Expected values
+
+A test takes each expected value from the spec: a claim, the glossary, a table, a rule or a named example. What an
+outsider sees for an outcome, such as a response code, comes from the
+[visible-outcomes table](../spec-writing/visible-outcomes.md). When the spec does not give a value the test needs,
+report that to whoever started you, and never take it from the code. Paths, page text and selectors are how a test
+reaches an outcome, and come from the product.
 
 ## Choose the protection
 

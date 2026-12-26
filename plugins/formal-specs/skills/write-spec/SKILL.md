@@ -38,13 +38,14 @@ system to be built.
    into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
    list and ask the person to accept, reword or drop each. Before you show the list, read each requirement and operations
    expectation the claims serve, sentence by sentence, and name beside the list each promise in this slice that no claim
-   makes: the person adds a claim or has Limits list it. Nothing is modelled before this. **Stop for the person.**
-   Whenever a later step rewords or drops a claim, name to the person again each promise that no claim now makes.
-   Then compare the accepted claims with the size budget. When the budget names no model and an accepted claim has a
-   shape a tool could check, ask the person whether that claim stays unchecked this slice. A claim has such a shape
-   when its part in `spec-writing`'s parts table is checked by Alloy or Quint: a domain model, a branching pipeline, a
-   decision table or a behaviour model. **Stop for the person.** Limits lists each claim they leave unchecked as
-   checked by review only.
+   or visible outcome makes: the person adds a claim or has Limits list it. When a claim has an outcome someone outside
+   sees, show the rows of the [visible-outcomes table](../spec-writing/visible-outcomes.md) too, and ask about each
+   design row. Nothing is modelled before this. **Stop for the person.** Whenever a later step rewords or drops a claim,
+   name to the person again each promise that no claim or visible outcome now makes. Then compare the accepted claims
+   with the size budget. When the budget names no model and an accepted claim has a shape a tool could check, ask the
+   person whether that claim stays unchecked this slice. A claim has such a shape when its part in `spec-writing`'s
+   parts table is checked by Alloy or Quint: a domain model, a branching pipeline, a decision table or a behaviour
+   model. **Stop for the person.** Limits lists each claim they leave unchecked as checked by review only.
 3. **Settle terms.** Run `domain-modeling` on every domain noun the claims use, except the stage, evidence and handler
    names the evidence table defines. New terms go to the glossary the planning file names, the way its
    `## Glossary writes` says.
@@ -57,14 +58,14 @@ system to be built.
    claim that names another feature's outcomes, or the whole contributed set, there. Where it contributes to either
    side of a [boundary](../spec-writing/layout.md#boundaries), add its files and its part of the mapping there too;
    when a hand-over has no boundary yet, add it as [layout](../spec-writing/layout.md#boundaries) says.
-   Then: the README with the claim map, then the domain model, decision tables and evidence tables in
-   Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
+   Then: the README with the claim map and visible outcomes, then the domain model, decision tables and evidence tables
+   in Alloy (`alloy-lang`), a behaviour model in Quint only where actors interleave (`design-models`, `quint-modeling`,
    `quint-lang`), rules as properties and named examples, and limits. Every check cites its claim by ID; the claim's
-   sentence stays in the claim map, and each reason sits beside what it explains, with no history.
-   Then search the spec text, glossary terms included, for each decision grilling parked, and check that no claim,
-   definition, rule, reason or limit answers it. Take out an answer a rule, reason or limit gives when the spec does
-   not need it. When the answer is in a claim or a glossary definition, or the spec needs it, **stop for the
-   person** and put the parked decision to them.
+   sentence stays in the claim map, and each reason sits beside what it explains, with no history. Then search the spec
+   text, glossary terms included, for each decision grilling parked, and check that no claim, definition, rule, reason
+   or limit answers it. Take out an answer a rule, reason or limit gives when the spec does not need it. When the answer
+   is in a claim or a glossary definition, or the spec needs it, **stop for the person** and put the parked decision to
+   them.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
    agents](#requests-to-the-agents). The files are not committed yet, so its `files` are every file the slice changes
    and every file that opens one of them, directly or through another file, composition files and boundaries included.
@@ -92,12 +93,12 @@ system to be built.
      [stop point](#stop-points) as soon as it arrives.
    - **A finding marked `already there`,** outside this slice: leave it, and name it under Open questions in the pull request body.
 
-   If a claim, glossary term or model changed, go back to step 5, then run round 2: the same three agents with `previous`, each its own
-   findings, and `since` added, so each closes its round 1 findings and reviews only what changed.
-   Answer round 2's findings the same way, and run step 5 again if a claim, glossary term or model changed, but start no third round,
-   apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every finding still open
-   after the last round that ran goes to the pull request body as an open question for the person who reviews it.
-   Compare the spec with the size budget after each round.
+   If a claim, visible outcome, glossary term or model changed, go back to step 5, then run round 2: the same three
+   agents with `previous`, each its own findings, and `since` added, so each closes its round 1 findings and reviews
+   only what changed. Answer round 2's findings the same way, and run step 5 again if a claim, glossary term or model
+   changed, but start no third round, apart from the restart that `requirement-problem.md` asks for after a requirement
+   problem. Every finding still open after the last round that ran goes to the pull request body as an open question for
+   the person who reviews it. Compare the spec with the size budget after each round.
 8. **Open the pull request.** First, when the planning file's `## Tests` section says how a pending claim is marked, mark
    each new claim whose code is not built, in this change, as [claim-coverage](../claim-coverage/SKILL.md#covered) says.
    Follow the repository's own branch, commit and pull request rules. The body links the
@@ -164,9 +165,9 @@ Stop and ask the person when:
   dependent work is each claim that waits on it, with the models, tables and rules that hold it, work already
   under way is a check or review already running and the files already begun, and new work is any further claim, file or
   step. A claim left out goes to the pull request body as an open question;
-- a design claim, or anything Limits or a rule calls a design choice, is one someone in the boundary test's first two
-  rows would have to be told about before it changed. Offer the two answers in
-  [design claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
+- a design claim or visible-outcomes row, or anything Limits or a rule calls a design choice, is one someone in the
+  boundary test's first two rows would have to be told about before it changed. Offer the two answers in [design
+  claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
 - a decision grilling parked is answered in a claim or a glossary definition, or the spec needs an answer to it;
 - a check fails and the fix is a design choice or a product decision;
 - a reviewer finding would change a claim's meaning, a decision or a limit;
