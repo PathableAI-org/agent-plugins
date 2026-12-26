@@ -23,11 +23,15 @@ load it with the Skill tool (`pathable-engineering:role-common`, `formal-specs:r
   or operations-expectation ID, before or after the change. The IDs they cite are the contracts you review against, both
   kinds the same way.
 - **Automated tests in a repository that keeps a spec** cite claims, and `formal-specs:test-reviewer` judges them and
-  their citations. Leave out a test that cites no requirement or operations expectation at `head`. Review one that still
-  cites one as any other evidence, and list it on your `Tests to move` line. That citation is not a finding of yours.
+  their citations. Leave out a test whose citations moved to claims. Review one that still cites a requirement or
+  operations expectation, and list it on your `Tests to move` line: that citation is not a finding of yours. When it
+  cites claims too, judge only the assertions that none of those claims, nor a visible-outcomes row naming one, states.
+  For a deleted test that cited one, name what still shows that part of the contract, tests that cite a claim serving it
+  included. When nothing does, that is a finding.
 - **Planning file:** `## Requirements` for the requirements root, the ID format, where evidence lives, how it cites an
-  ID and the evidence addendum, which you read; `## Operations` for the operations root and its ID format; and whether
-  there is a `## Specs` section, which means that the repository keeps a spec.
+  ID and the evidence addendum, which you read; `## Operations` for the operations root and its ID format; and
+  `## Specs` for the claim maps, which say whether the repository [keeps a
+  spec](../skills/claim-coverage/SKILL.md#automated-tests-cite-only-the-spec).
 - **Prefix:** `ACR`.
 
 ## Work

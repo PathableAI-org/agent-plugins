@@ -4,9 +4,9 @@ Read when writing a repository's static check of its claims and citations, or wh
 hand.
 
 The check compares the claim IDs in the spec's claim maps with the IDs that tests, types and constraints cite, and with
-the accepted gaps. It finds a cited requirement or operations expectation by the ID formats in the planning file. It is defined by what it reports. Each repository that wants one supplies its own script, and adding
-it to that repository's checks is that repository's decision. Without a script, a reviewer finds the same things by
-searching.
+the accepted gaps. It finds a cited requirement or operations expectation by the ID formats in the planning file. It is
+defined by what it reports. Each repository that wants one supplies its own script, and adding it to that repository's
+checks is that repository's decision. Without a script, a reviewer finds the same things by searching.
 
 | Finding | Result |
 | --- | --- |
@@ -24,6 +24,9 @@ searching.
   whose code is not built carries that mark from the change that adds it, so a spec can merge before its code. A claim
   about code that already exists is not pending, and fails until it is protected or the person accepts a gap.
 - **Reported** means listed on every run, with the test and the ID it cites, while the check still passes.
+- **Claims behind an old citation.** Until the repository has moved over, a claim that nothing cites is reported instead
+  of failing when a test cites a requirement or operations expectation that the claim serves: the test may protect it,
+  and the check cannot tell. A reviewer reads the test and says.
 - **Accepted gaps** are listed with their reasons. One that names an unknown or retired claim is listed for removal.
 - **Types and constraints** count as tests here: one that cites a claim is a citation, and a change to it is a change
   to the claim's tests.

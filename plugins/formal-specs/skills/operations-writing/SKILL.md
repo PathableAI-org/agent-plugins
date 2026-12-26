@@ -79,7 +79,9 @@ has two complete expectations to copy from.
 An expectation has a Verification Plan, written as `formal-specs:requirement-writing` says. The evidence categories
 that fit expectations are telemetry checks in the repository's local verification mode, workflow and policy checks on
 pipeline configuration, deployed-environment checks run by people or CI, and manual drills for rollback and restore.
-Evidence cites an expectation's ID the way it cites a requirement's, as `formal-specs:acceptance-evidence` says.
+Evidence cites an expectation's ID the way it cites a requirement's, as `formal-specs:acceptance-evidence` says. In a
+repository that keeps a spec, automated tests cite the claims that serve the expectation instead, as
+`formal-specs:claim-coverage` says.
 
 ## Review checklist
 

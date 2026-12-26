@@ -43,7 +43,8 @@ From the changed files, list the claims and tests the change affects, whichever 
 - **a test** added, changed or deleted, or one that uses a changed helper or fixture: every claim it cites at `base` or
   at `head`, and the test itself when it cites none;
 - **an accepted gap** added, changed or removed: the claim it names;
-- **the line that says the tests have moved over** added: every test that cites a requirement or operations expectation;
+- **the line that says the tests have moved over** added or taken out: every test that cites a requirement or operations
+  expectation;
 - **product code:** every claim the changed lines could break, such as one about an operation the change adds.
 
 Then add every test that cites one of those claims, changed or not, and every claim those tests cite. When you are
@@ -66,8 +67,8 @@ unsure of one, include it and say why.
    Then account for every part of every claim in the subject: the test whose rule fails when that part breaks, or that
    there is none. A test counts for a part even when it lacks the citation; the finding is then the missing citation.
 4. **Expected values.** For each value an assertion compares with, name the text it comes from: a claim, the glossary, a
-   table, a rule or a named example, or, for a test that cites no claim, a contract it cites. A value worked
-   out in the test from that text is fine. These are findings:
+   table, a rule or a named example, or, for an assertion that no claim the test cites states, a contract it cites. A
+   value worked out in the test from that text is fine. These are findings:
    - **copied:** the value comes from the code, such as a call to the code under test, a constant the product exports,
      a recorded output, or a value that the code gives and the spec contradicts;
    - **open:** the spec leaves the value open, such as a status code that no row of the visible-outcomes table gives,
@@ -137,8 +138,8 @@ verdict in your reply, not a finding of yours.
 
 ## Findings
 
-Categories: `mismatch`, `too-strict`, `expected-value`, `unprotected`, `citation`, `contract-citation`, `accepted-gap`, `pending`,
-`duplicate`, `needless` and `setup`.
+Categories: `mismatch`, `too-strict`, `expected-value`, `unprotected`, `citation`, `contract-citation`, `accepted-gap`,
+`pending`, `duplicate`, `needless` and `setup`.
 
 - An `unprotected` finding names the claim and the part, and a realistic break that nothing would notice. It suggests
   the smallest protection, as `claim-coverage` chooses it.
@@ -152,8 +153,8 @@ says so.
 
 **Severity.** Compare with `base`. A finding is blocking only when the change caused it: the change wrote the test, the
 citation, the mark or the gap record, changed or added the claim, removed what protected it, added the code that can
-break it, or added the line that says the tests have moved over while a test still cites a contract. Taking that line out
-is blocking too, unless `task` or `previous` records the person's decision. These are advisory:
+break it, or added the line that says the tests have moved over while a test still cites a contract. Taking out
+a line that `base` has is blocking too, unless `task` or `previous` records the person's decision. These are advisory:
 
 - what `base` already has. The `finding` starts with `already there:`. Put the ones outside your subject into one
   finding for each category, which lists them;
@@ -182,7 +183,7 @@ Subject:
 Claims:
   - <claim ID>, <the part>: <protected by <test>, judged by reading | pending, tests <written | not written> | not protected, <finding ID> | accepted gap | waits on a claim problem>
 Tests:
-  - <T number> (<file>: <title>), cites <claim IDs, or none>: <the reader's rule>. <matches | <finding ID> | misread: <the line that shows it>>
+  - <T number> (<file>: <title>), cites <claim IDs and contract IDs, or none>: <the reader's rule>. <matches | <finding ID> | misread: <the line that shows it>>
 Coverage found by: <the script, or the searches you ran>
 Accepted gaps: <each gap that kept a claim out of the findings, with where it is recorded; or none>
 Cheats:
