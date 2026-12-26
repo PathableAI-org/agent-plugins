@@ -29,7 +29,8 @@ Sketch the [seams](issue-rules.md#seams) that will show the outcome. Prefer exis
 possible; the ideal is one. If a new seam is needed, propose it at the highest point you can.
 
 Ask the person whether these seams match their expectations. Then ask, as its own question, whether each seam's check
-is durable or one-off, as the `plan-verification` skill says. These are the only questions you ask before the draft.
+is durable or one-off, as the `plan-verification` skill says. Leave out a check that protects a claim in an accepted
+spec: that skill already makes it durable. These are the only questions you ask before the draft.
 
 ## 3. Recommend a risk tier
 
@@ -85,7 +86,7 @@ Carry every section over, in this order. Leave out Risk tier when the repository
 
 ## Verification
 
-<!-- The agreed verification seams, what each one shows, and whether its check is durable (name the consumer) or one-off. When the tier requires numbered claims, number each observable claim V-001, V-002 and so on, with the meaningful violation, the observation that distinguishes it, and the evidence channel that can see it. Otherwise concise acceptance bullets. -->
+<!-- The agreed verification seams, what each one shows, and whether its check is durable (name the consumer or the spec claim IDs) or one-off. When the tier requires numbered claims, number each observable claim V-001, V-002 and so on, with the meaningful violation, the observation that distinguishes it, and the evidence channel that can see it. Otherwise concise acceptance bullets. -->
 
 ## Implementation approach
 

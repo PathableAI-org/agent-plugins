@@ -44,7 +44,8 @@ you are changing or reviewing.
   unless an addendum names one other write you may make.
 - Never commit, push, switch branches, stash or rewrite history.
 - Never disable, suppress or loosen a lint, format, type, test or accessibility check. Never skip or quarantine a
-  test.
+  test. Never add or widen an accepted gap in a spec claim's protection unless your request carries the person's answer
+  for that claim.
 - Never read another role's findings or reply. Only the implementer reads the lead's brief. The one exception is the
   verifier's `check report`: the checker subagent's reply, which the verifier reads as evidence, never as findings to
   answer.
