@@ -161,9 +161,9 @@ exists, and for a claim whose code isn't built yet it tries to write code that p
 needs to be able to install and run the repo's tests in a scratch copy.
 
 You get one report: problems in claims first, then unprotected claims, tests that can't fail for the claim they cite,
-wrong citations and values, and advisory findings such as duplicate tests, with the commit assessed. It changes no file
-and files no issue. It reads the planning file's `## Specs` and `## Tests` sections. A repo runs both agents on every
-change to its spec, tests or code by [listing them in its
+wrong citations and values, tests that already fail, and advisory findings such as duplicate tests, with the commit
+assessed. It changes no file and files no issue. It reads the planning file's `## Specs` and `## Tests` sections. A repo
+runs both agents on every change to its spec, tests or code by [listing them in its
 profile](#run-the-formal-specs-reviewers-from-the-orchestration-loop).
 
 ## Use the requirements and operations workflows in a repo

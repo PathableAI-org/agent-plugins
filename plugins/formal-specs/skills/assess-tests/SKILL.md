@@ -33,12 +33,14 @@ claim, include it and say why, since one left out is never judged.
 Leave out retired claims. Then add the **loose tests**: those that cite no claim, or cite an ID that is unknown or
 retired. For a diff, add those it adds or changes, each one that cites a claim the diff retires or removes, and, when
 the diff adds or takes out the line that says the tests have moved over, each one that cites a requirement or operations
-expectation. For an area, add those that exercise it, and for the whole suite, all of them. A list of claims has none.
+expectation, even beside a claim. For an area, add those that exercise it, and for the whole suite, all of them. A list
+of claims has none.
 
 Show the person the list, with the reason for each claim and loose test, and go on. **An area stops here** instead: ask
 whether to assess all of it, some of it or nothing. Start no agent before they answer.
 
-When the list is empty, say so with where you looked, and stop.
+When the list is empty, say so with where you looked, and stop. A diff that takes out the line that says the tests have
+moved over is a finding even then: report it, since only the person decides that.
 
 ## 2. Fix the commits
 
@@ -91,7 +93,7 @@ Assessed: <the full SHA of `head`, or "uncommitted changes on <base>">; for a di
 Problems in claims: <the agent's text for each: the quoted words, the readings, what waits; requirement problems first; or none>
 Unprotected claims: <each claim, or part of one, that nothing permanent protects: a realistic break nobody would notice, and the smallest protection; or none>
 Tests that can't fail for their claim: <each test, the claim, and the break it passes: the bug planted, the cheat accepted, or what the test enforces instead; or none>
-Wrong citations and values: <each unknown or retired ID, wrong pending mark, expected value copied from the code, test that refuses a correct product, test that cites a requirement in a repository that has moved over, and accepted gap whose record is wrong or lacks who accepted it; or none>
+Wrong citations and values: <each unknown or retired ID, wrong pending mark, expected value copied from the code, test that refuses a correct product, test that cites a requirement in a repository that has moved over, accepted gap whose record is wrong or lacks who accepted it, and a diff that takes out the line that says the tests have moved over; or none>
 Tests that already fail: <each test that fails with nothing changed, unless its claim is pending; or none>
 Advisory findings: <duplicate tests, tests with no reason and needless setup, each with what to delete and what still protects the claim; tests that cite a requirement in a repository that has not moved over; each other advisory finding; or none>
 Questions for you: <the agents' other questions, as they wrote them; or none>
