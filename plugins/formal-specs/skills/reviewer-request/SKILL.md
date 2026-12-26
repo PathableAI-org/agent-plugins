@@ -34,6 +34,7 @@ cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the 
 - `files` and `head: none` come together. When only one of them is there, reply with that and stop.
 - `task` never changes what you look for or how you judge it. Read it only when you are about to put a question to the
   person, and drop the question when the task already records its answer.
+- `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
 You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no
@@ -91,8 +92,8 @@ prompt: <path of the file; its whole content is the prompt, word for word, with 
 then: resume this agent with that reply, word for word, or with the path of a file that holds it
 ```
 
-With several files for one stop, give one `prompt` line each. Each file goes to a new reader, and you are resumed with
-all the replies, each beside its file's path.
+With several files for one stop, give one `prompt` line each, and write the last line as `then: start a new reader for
+each prompt, then resume this agent once with every reply, word for word, each beside its prompt's path`.
 
 Continue where you stopped when the reply arrives. When it is not a reader's reply, or was summarised, say so and ask
 for the reader's own words. Never play a reader yourself. When whoever started you says a reader cannot be started,

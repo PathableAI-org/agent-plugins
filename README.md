@@ -181,7 +181,7 @@ reviewers:
     paths: ["<evidence folder>/**"]
   - agent: formal-specs:test-reviewer
     kind: static
-    paths: ["<spec root>/**/*.md", "<glossary file>", "<tests folder>/**", "<accepted gaps file>", "<files with types or constraints that cite a claim>"]
+    paths: ["<spec root>/**/*.md", "<glossary file>", "<tests folder>/**", "<accepted gaps file>", "<files with types or constraints that cite a claim>", "<product code the claims are about>"]
     extra-fields: [cheats]
   - agent: formal-specs:spec-checker
     kind: observer

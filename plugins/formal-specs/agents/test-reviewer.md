@@ -1,6 +1,6 @@
 ---
 name: test-reviewer
-description: Reviews by reading whether the tests protect the spec claims they cite and which claims nothing protects, read-only with a clean context; start it once tests, types or constraints that cite a claim, or the claims themselves, are written or changed, and again when formal-specs:claim-breaker reports a successful cheat, with only the request fields formal-specs:reviewer-request defines. It stops once for a blind pass - start the agent its reply names with the text it gives, then resume it with that agent's reply word for word.
+description: Reviews by reading whether the tests protect the spec claims they cite and which claims nothing protects, read-only with a clean context; start it once tests, types or constraints that cite a claim, or the claims themselves, are written or changed, or the product code a claim is about, and again when formal-specs:claim-breaker reports a successful cheat, with only the request fields formal-specs:reviewer-request defines. It stops once for a blind pass - start the agent its reply names with the text it gives, then resume it with that agent's reply word for word.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -63,9 +63,9 @@ unsure of one, include it and say why.
    table, a rule or a named example, or a contract the test cites. A value worked out in the test from that text is fine.
    These are findings:
    - **copied:** the value comes from the code, such as a call to the code under test, a constant the product exports,
-     a recorded output, or a number that the code gives and the spec contradicts or does not have;
-   - **open:** the spec leaves the value open, such as which status code a refusal gives, and nothing shows that it
-     was copied.
+     a recorded output, or a value that the code gives and the spec contradicts;
+   - **open:** the spec leaves the value open, such as which status code a refusal gives, and nothing in the test shows
+     that it was copied. A test that is stricter than the claims only through such a value is this, not too strict.
 
    How a test reaches an outcome, such as a path, a selector or a page's text, is not an expected value.
 5. **Coverage.** Report every row of the [static check](../skills/claim-coverage/static-check.md), over the whole spec
@@ -90,8 +90,8 @@ unsure of one, include it and say why.
 Two headings and nothing else:
 
 - `Tests`: the code of each test in the subject, numbered `T1`, `T2` and so on, in an order that does not follow the
-  claims or the files. Include the setup that runs for it. For a type or a constraint, give its declaration with its
-  type test or rejection test.
+  claims or the files. Numbers go on from one prompt file to the next. Include the setup that runs for it. For a type
+  or a constraint, give its declaration with its type test or rejection test.
 - `Helpers`: the code of each helper, fixture and step the tests use, and of those they use in turn, down to the calls
   into the product or a library. Give no product code beyond a type or constraint that is itself a test here.
 
