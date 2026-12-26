@@ -15,10 +15,10 @@ may cancel a booking:
 | Booker | Cancels | No change |
 | Team admin | Cancels | No change |
 | Other member | Refused | Refused |
-| Removed member | Refused | Refused |
+| Not a member | Refused | Refused |
 
-A requester is the first of these that applies: removed member (no longer a member of the room's team, even if they
-made the booking), booker, team admin, other member. Who may cancel is decided before the booking's state, so a refused
+A requester is the first of these that applies: not a member (not a current member of the room's team, whether they
+were removed or never joined, even if they made the booking), booker, team admin, other member. Who may cancel is decided before the booking's state, so a refused
 requester learns nothing about whether the booking is cancelled. No change succeeds, so cancelling twice has the effect
 of cancelling once.
 
@@ -27,7 +27,7 @@ instance and every check reads every row: the result is exhaustive at any scope.
 
 ```alloy
 abstract sig Requester {}
-one sig Booker, TeamAdmin, OtherMember, RemovedMember extends Requester {}
+one sig Booker, TeamAdmin, OtherMember, NotAMember extends Requester {}
 
 abstract sig BookingState {}
 one sig Active, AlreadyCancelled extends BookingState {}
@@ -45,8 +45,8 @@ fact cancelTable {
     + TeamAdmin     -> AlreadyCancelled -> NoChange
     + OtherMember   -> Active           -> Refused
     + OtherMember   -> AlreadyCancelled -> Refused
-    + RemovedMember -> Active           -> Refused
-    + RemovedMember -> AlreadyCancelled -> Refused
+    + NotAMember    -> Active           -> Refused
+    + NotAMember    -> AlreadyCancelled -> Refused
 }
 
 fun currentMembers: set Requester { Booker + TeamAdmin + OtherMember }
@@ -59,7 +59,7 @@ Alloy `x in S` and `x != y` are true when `x` is empty, so a claim can pass over
 cites the claims that rely on it.
 
 ```alloy
--- BOOK-005, BOOK-006: every case has one outcome, so their checks read every row.
+-- BOOK-004 to BOOK-006, BOOK-013, BOOK-014: every case has one outcome, so their checks read every row.
 assert exactlyOneOutcome { all r: Requester, s: BookingState | one Cancel.outcome[r][s] }
 check exactlyOneOutcome
 
@@ -67,8 +67,9 @@ run everyOutcomeUsed { all o: Outcome | some r: Requester, s: BookingState | Can
 ```
 
 Then the intent claims. Each is a property the person cares about, written without listing the rows, so a wrong row
-can break it. The claim map holds their sentences as BOOK-005 and BOOK-006 ([example.md](example.md#bookingreadmemd));
-the spec file cites the IDs and says how each assertion encodes its claim, as the comments below do.
+can break it. The claim map holds their sentences as BOOK-004 to BOOK-006, BOOK-013 and BOOK-014
+([example.md](example.md#bookingreadmemd)); the spec file cites the IDs and says how each assertion encodes its claim, as
+the comments below do.
 
 ```alloy
 -- BOOK-005: no requester outside the current members has a row that cancels.
@@ -82,6 +83,19 @@ assert refusalIgnoresState {
   all r: Requester | Cancel.outcome[r][Active] = Refused iff Cancel.outcome[r][AlreadyCancelled] = Refused
 }
 check refusalIgnoresState
+
+-- BOOK-004: no request cancels a second time.
+assert secondCancelChangesNothing { all r: Requester | Cancel.outcome[r][AlreadyCancelled] != Cancels }
+check secondCancelChangesNothing
+
+-- BOOK-013: both requesters the requirement names end an active booking, and neither is refused for a repeat.
+assert namedRequestersCancel { all r: Booker + TeamAdmin |
+  Cancel.outcome[r][Active] = Cancels and Cancel.outcome[r][AlreadyCancelled] != Refused }
+check namedRequestersCancel
+
+-- BOOK-014: no row lets a member cancel a booking someone else made, unless they are an admin.
+assert otherMembersNeverCancel { all s: BookingState | Cancel.outcome[OtherMember][s] != Cancels }
+check otherMembersNeverCancel
 ```
 
 ## A claim that restates the table
@@ -96,6 +110,9 @@ assert cancelsExactlyWhenRows { all r: Requester, s: BookingState |
   Cancel.outcome[r][s] = Cancels iff (r in Booker + TeamAdmin and s = Active) }
 ```
 
+A requirement that promises one direction of such a sentence is different. BOOK-013 and BOOK-014 each state what
+REQ-BOOK-004 promises, in its terms, so someone who changes a row breaks a promise instead of rewording the sentence.
+
 ## Planted bugs
 
 The usual bugs are one wrong row, or a missing one:
@@ -104,7 +121,10 @@ The usual bugs are one wrong row, or a missing one:
 | --- | --- | --- |
 | A removed member cancels their own active booking (the booker is checked before membership) | `outsidersNeverCancel`, `refusalIgnoresState` | `exactlyOneOutcome` |
 | Another member gets no change on a cancelled booking (the state is checked before who asks) | `refusalIgnoresState` | `exactlyOneOutcome`, `outsidersNeverCancel`, `cancelsExactlyWhenRows` |
-| The removed-member, already-cancelled row is missing | `exactlyOneOutcome`, `refusalIgnoresState` | `outsidersNeverCancel` |
+| A team admin is refused (the admin check is left out) | `namedRequestersCancel` | `exactlyOneOutcome`, `outsidersNeverCancel`, `refusalIgnoresState` |
+| Another member cancels an active booking (the check on who asks is missing from the active case) | `otherMembersNeverCancel`, `refusalIgnoresState` | `exactlyOneOutcome`, `outsidersNeverCancel` |
+| The booker's repeat cancels again (the state is not checked) | `secondCancelChangesNothing` | every other check except `cancelsExactlyWhenRows` |
+| The not-a-member, already-cancelled row is missing | `exactlyOneOutcome`, `refusalIgnoresState` | `outsidersNeverCancel` |
 
 An intent claim no realistic wrong row breaks is vacuous. As for every check, the checker reports the planted bugs and
 the pull request body lists them; the spec does not.

@@ -8,9 +8,9 @@ user-invocable: false
 
 Shared by the agents `spec-reviewer`, `translation-reviewer`, `coverage-reviewer`, `spec-checker`,
 `requirements-reviewer`, `operations-reviewer`, `acceptance-reviewer`, `test-reviewer` and `claim-breaker`, which follow
-it, and by the skills that start them: `write-spec`, `write-requirement`, `write-operations-expectation` and
-`acceptance-evidence`. The `orchestrate` loop starts the same agents as repository reviewers, with the request it sends
-every reviewer.
+it, and by the skills that start them: `write-spec`, `assess-spec`, `write-requirement`, `write-operations-expectation`
+and `acceptance-evidence`. The `orchestrate` loop starts the same agents as repository reviewers, with the request it
+sends every reviewer.
 
 "You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
 and core marker. Your own file names your subject, the planning file sections you read, your finding prefix, when a
@@ -27,6 +27,7 @@ since: <SHA you reviewed last round, or none>
 task: <path to a task file, an issue URL or the person's text; or none>
 files: <only with `head: none`: the files to review as they are on disk, committed or not, as paths, scratch copies included>
 locations: <optional: the roots, ID format, areas, template, glossary and check commands the person gave>
+subject: <optional, from `assess-spec` to the coverage and translation reviewers: the contract and claim IDs to judge>
 cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the diff and the case with its input and what the code gave, without what the claim-breaker concluded; or none>
 ```
 
@@ -34,6 +35,9 @@ cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the 
 - `files` and `head: none` come together. When only one of them is there, reply with that and stop.
 - `task` never changes what you look for or how you judge it. Read it only when you are about to put a question to the
   person, and drop the question when the task already records its answer.
+- `subject` names what to judge in place of the changed files, whether or not the change touches it. Take from it the
+  IDs your own file judges, and find their files yourself, as they are at `head`, or on disk with `files`. `base` and
+  `head` may then be the same commit. The changed files only decide severity.
 - `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
@@ -62,8 +66,8 @@ under `docs/`. When neither the planning file nor `locations` says where your su
 **What the files cite.** Take claim maps, claim IDs and cited contracts from the files and from the README that holds
 their claim map, whether or not that README changed.
 
-When no changed file is your subject, say so in one line above `closures`, report no new findings and no questions, and
-write `none` in each extra reply line.
+When no changed file is your subject and the request has no `subject`, say so in one line above `closures`, report no
+new findings and no questions, and write `none` in each extra reply line.
 
 ## Later rounds
 
