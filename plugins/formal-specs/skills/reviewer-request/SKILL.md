@@ -76,7 +76,7 @@ Do not repeat a question that `previous` or `task` shows answered. Repeat one th
 
 ## Reply
 
-A stop that your own file defines before your report takes only the block that file gives and the core marker.
+A stop that your own file defines before your report takes only what that file gives and the core marker.
 Your report is:
 
 1. The findings block from `role-common`: `closures`, `findings` and `escalation`. Each `finding` names the claim or

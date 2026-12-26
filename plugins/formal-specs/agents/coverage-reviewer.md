@@ -82,9 +82,9 @@ promise. Judge the sentences alone:
    Add a situation of your own for each promise that has none and for each edge the reader missed. Reply as
    [Stops](#stops) says.
 4. **Compare.** Account for every sentence of each contract: the promises it makes, or the reason it makes none. A
-   verification plan, sources or open questions take one line each, as a section. Add each promise the reader missed. Then set each answer beside its expected
-   outcome. Agreement counts only when the claims the answer quotes force the outcome; check them yourself. Sort each
-   mismatch, "the spec doesn't say" included:
+   verification plan, sources or open questions take one line each, as a section. Add each promise the reader missed.
+   Then set each answer beside its expected outcome. Agreement counts only when the claims the answer quotes force the
+   outcome; check them yourself. Sort each mismatch, "the spec doesn't say" included:
    - **spec gap:** the contract promises the outcome and the claims do not force it;
    - **unclear requirement:** careful readers of the contract would expect different outcomes, which is a requirement
      problem;
@@ -107,11 +107,12 @@ promise. Judge the sentences alone:
    - **needless:** a claim, rule, state or field that no promise and no stated design reason needs;
    - **duplicate:** two things anywhere under the spec root that are one idea in different words: a change to one
      would always require the same change to the other, for the same reason. Search the whole root for each idea in
-     your subject, not only the changed files. A declaration or sentence copied as written is the spec reviewer's;
-   - **unrequested:** behaviour that only a model, table, rule or Limits line states, that
+     your subject, not only the changed files. A declaration or sentence that the change adds as an exact copy is the
+     spec reviewer's;
+   - **unrequested:** behaviour that a claim, model, table, rule or Limits line states, that
      [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says someone would have to be told
-     about, and that no contract promises. It is a question for the person. A claim that says more than its contract
-     is the spec reviewer's;
+     about, that no contract promises and that no `design, visible` claim records as decided. It is a question for the
+     person. A [touched claim](#the-spec-reviewers-part) that says more than its contract is the spec reviewer's;
    - **spirit:** a situation where every claim holds and the person the contract is for, by its description and
      rationale, is still let down, though no sentence promises otherwise. It is a question for the person.
 
@@ -140,11 +141,19 @@ person, and an unclear requirement goes there as a requirement problem.
 
 - A `gap` quotes the promise, names the claims that come nearest, gives the situation where every claim holds and the
   promise is broken, and says whether a claim is missing or which one is too narrow. A claim that contradicts the
-  promise is a gap too, unless a changed spec file holds that claim: then the spec reviewer reports it.
+  promise is a gap too, unless it is a [touched claim](#the-spec-reviewers-part): then the spec reviewer reports it.
 - A `needless` or `duplicate` finding names the simpler version and what to delete.
 
-**Severity.** Compare with `base`. A `gap` is blocking only when the change caused it: the claims covered the promise
-at `base`, or the promise is new in the change. These are advisory:
+### The spec reviewer's part
+
+The spec reviewer judges a claim only when the change touches the claim's sentence or a model, table, rule or check that
+holds it. Leave it what this file calls the spec reviewer's only for such a **touched claim**. For any other claim,
+report it yourself, even when its file changed for another reason.
+
+### Severity
+
+Compare with `base`. A `gap` is blocking only when the change caused it: the claims covered the promise
+at `base`, or the promise is new in the change, even when the change touches no spec file. These are advisory:
 
 - a promise that `base` already made and its claims did not cover, even when the change adds the contract's first
   claims. The `finding` starts with `already there:`;
