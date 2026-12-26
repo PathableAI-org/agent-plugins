@@ -25,6 +25,7 @@ searching.
 - **Accepted gaps** are listed with their reasons. One that names an unknown or retired claim is listed for removal.
 - **Types and constraints** count as tests here: one that cites a claim is a citation, and a change to it is a change
   to the claim's tests.
+- **Visible outcomes.** A change to a row of the spec's visible-outcomes table is a change to each claim the row names.
 - **Sent to the reviewers** is not a failure. A reviewer reads the claim and its tests and says whether they still
   match.
 - **A hint** never fails. A claim that names an external service, a browser or separate processes is one sign.

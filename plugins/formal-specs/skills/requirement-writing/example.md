@@ -21,7 +21,8 @@ dependencies:
 ## Description
 
 A current member of a team books one of the team's rooms for a slot. The booking succeeds if the slot is valid and no
-active booking for that room overlaps it. A slot must be considered valid if all of the following are true:
+active booking for that room overlaps it, and the member is told which room and slot they booked. A slot must be
+considered valid if all of the following are true:
 
 - it starts before it ends;
 - its length is at most the maximum slot length, 4 hours;
@@ -39,7 +40,8 @@ and the member who booked second has no warning.
 
 ## Acceptance criteria
 
-1. A current member who asks for a free, valid slot in a team room gets a booking that holds that room for that slot.
+1. A current member who asks for a free, valid slot in a team room gets a booking that holds that room for that slot,
+   and is told the room and the slot.
 2. A request for a slot that overlaps an active booking for the same room is refused, and the member is told the slot
    is taken.
 3. When two requests for overlapping slots in one room arrive together, at most one booking results.

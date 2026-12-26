@@ -53,7 +53,7 @@ is theirs. What every run assumes stays implicit.
     server.md          imports components/session
   features/
     booking/
-      README.md        claim map and limits for this feature
+      README.md        claim map, visible outcomes and limits for this feature
       rules.md         properties and named examples
       booking.md       only a model no other feature needs
 ```

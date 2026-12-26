@@ -35,6 +35,8 @@ From the changed files, list the contracts and claims the change affects, on bot
   promises;
 - **a changed claim,** one added, reworded, removed or given other IDs under Serves: the claim, and every contract it
   serves at `base` or at `head`;
+- **a changed row of the visible-outcomes table:** the claims it names, and every contract the row or those claims
+  serve;
 - **a changed glossary term:** every claim and contract that uses it;
 - **a changed model, table or rules file:** every claim it holds, and the contracts those serve;
 - **a claim that serves no contract:** the contracts under both roots that speak of the same things.
@@ -50,17 +52,20 @@ A **promise** is one outcome a contract commits to that can be broken on its own
 several. A finding cites the contract's ID and quotes the words that make the promise. Promises get no IDs outside
 your reply.
 
-A promise is **covered** only when every system that keeps the claim sentences, read with the glossary, keeps the
-promise. Judge the sentences alone:
+The spec's **sentences** are its claims and the rows of its
+[visible-outcomes tables](../skills/spec-writing/visible-outcomes.md). A row says what an outsider sees whenever its
+outcome happens. A promise is **covered** only when every system that keeps the sentences, read with the glossary, keeps
+the promise. Judge the sentences alone:
 
-- A promise that only a model, table, rule or Limits line states is not covered. The finding says whether a claim is
-  missing or too narrow.
+- A promise that a row states, or that rows and claims make together, is covered, and no claim is missing for it.
+- A promise that only a model, decision or evidence table, rule or Limits line states is not covered. The finding says
+  whether a claim or a row is missing or too narrow.
 - What the design plainly intends is not in a sentence. A system that refuses every request keeps every claim that only
   forbids things.
-- Several claims may cover a promise together. Name them all and show that no system keeps them all and breaks the
+- Several sentences may cover a promise together. Name them all and show that no system keeps them all and breaks the
   promise. A system that does is a gap.
 - Read each sentence in its plain sense. A system that keeps a claim only through a strained reading of its words, such
-  as moving a booking to another holder so that no outsider holds it, is not a gap. A system that keeps every claim by
+  as moving a booking to another holder so that no non-member holds it, is not a gap. A system that keeps every claim by
   doing less, such as staying silent, is one.
 - One missing or narrow claim is one finding, whatever the number of promises and situations it leaves open.
 
@@ -72,12 +77,14 @@ promise. Judge the sentences alone:
 2. **First stop: the promises.** Write the text for `formal-specs:promise-reader`: each contract, word for word, with
    its ID, a contract with a requirement problem included. Leave out the front matter, the verification plan, the
    sources and the open questions, and add nothing. Reply as [Stops](#stops) says.
-3. **Second stop: the answers.** From the reply, write the text for `formal-specs:claim-reader`, under three headings
+3. **Second stop: the answers.** From the reply, write the text for `formal-specs:claim-reader`, under these headings
    and nothing else:
    - `Claims`: the ID and the sentence of each claim in your subject. No Serves, no Held by, no reason, no limit, and
      no word on what a claim is for.
-   - `Glossary`: the glossary's entry, word for word, for each term the claims or the situations use, and for each term
-     those entries use. Take out any contract ID.
+   - `Visible outcomes`: each row that names one of those claims or serves a contract in your subject, as its outcome,
+     its claim IDs and what an outsider sees. No Serves and no reason. Leave the heading out when there is no such row.
+   - `Glossary`: the glossary's entry, word for word, for each term the claims, the rows or the situations use, and for
+     each term those entries use. Take out any contract ID.
    - `Situations`: each situation, numbered in an order that does not follow the contracts, without the expected
      outcome, the promise or the contract it came from. Reword one that gives its answer away.
 
@@ -85,21 +92,21 @@ promise. Judge the sentences alone:
    [Stops](#stops) says.
 4. **Compare.** Account for every sentence of each contract: the promises it makes, or the reason it makes none. A
    verification plan, sources or open questions take one line each, as a section. Add each promise the reader missed.
-   Then set each answer beside its expected outcome. Agreement counts only when the claims the answer quotes force the
-   outcome; check them yourself. Sort each mismatch, "the spec doesn't say" included:
-   - **spec gap:** the contract promises the outcome and the claims do not force it;
+   Then set each answer beside its expected outcome. Agreement counts only when the sentences the answer quotes force
+   the outcome; check them yourself. Sort each mismatch, "the spec doesn't say" included:
+   - **spec gap:** the contract promises the outcome and the sentences do not force it;
    - **unclear requirement:** careful readers of the contract would expect different outcomes, which is a requirement
      problem;
    - **bad question:** the situation leaves out a fact the answer turns on, or asks for something no contract
      promises. Fix the situation and judge the promise yourself.
 5. **Settle combinations.** For each promise that needs more than one claim, or whose claim uses other words, look for
-   a system that keeps every claim and breaks the promise. Where the promise and its claims fit Alloy, let Alloy look,
-   in a scratch copy outside the repository:
+   a system that keeps every sentence and breaks the promise. Where the promise and its sentences fit Alloy, let Alloy
+   look, in a scratch copy outside the repository:
    - Declare only the things the sentences and the glossary speak of, with every field and outcome left free. Copy no
      fact, table or guard from the spec: a claim's own model holds the design, and the design is not a claim.
-   - State each claim as a fact and the promise as an assertion, each with its sentence beside it.
+   - State each claim and row as a fact and the promise as an assertion, each with its sentence beside it.
    - `check` the assertion, and `run` the facts together with the case the promise is about, such as a valid request
-     for a free slot. A `run` that finds nothing means the claims or your translation leave no such case, and the
+     for a free slot. A `run` that finds nothing means the sentences or your translation leave no such case, and the
      `check` then shows nothing.
    - A counterexample is a gap once you have read it back in domain words and it breaks the contract's own words. When
      it breaks only your translation, correct that and run again.
@@ -113,8 +120,8 @@ promise. Judge the sentences alone:
      spec reviewer's;
    - **unrequested:** behaviour that a claim, model, table, rule or Limits line states, that
      [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says someone would have to be told
-     about, that no contract promises and that no `design, visible` claim records as decided. It is a question for the
-     person. Behaviour that a [touched claim](#the-spec-reviewers-part) states is the spec reviewer's;
+     about, that no contract promises and that no `design, visible` claim or row records as decided. It is a question
+     for the person. Behaviour that a [touched claim](#the-spec-reviewers-part) states is the spec reviewer's;
    - **spirit:** a situation where every claim holds and the person the contract is for, by its description and
      rationale, is still let down, though no sentence promises otherwise. It is a question for the person.
 
@@ -127,24 +134,26 @@ There are two, one for each reader. Stop, and go on afterwards, as `reviewer-req
 Categories: `gap`, `needless` and `duplicate`. `unrequested` and `spirit` go under `escalation` as questions for the
 person, and an unclear requirement goes there as a requirement problem.
 
-- A `gap` quotes the promise, names the claims that come nearest, gives the situation where every claim holds and the
-  promise is broken, and says whether a claim is missing or which one is too narrow. A claim that contradicts the
-  promise is a gap too, unless it is a [touched claim](#the-spec-reviewers-part): then the spec reviewer reports it.
+- A `gap` quotes the promise, names the claims and rows that come nearest, gives the situation where all of them hold
+  and the promise is broken, and says whether a claim or a row is missing or which one is too narrow. A claim that
+  contradicts the promise is a gap too, unless it is a [touched claim](#the-spec-reviewers-part): then the spec reviewer
+  reports it.
 - A `needless` or `duplicate` finding names the simpler version and what to delete.
 
 ### The spec reviewer's part
 
 The spec reviewer judges a claim only when the change touches the claim's sentence or a model, table, rule or check that
-holds it. Leave it a contradiction or unrequested behaviour only in such a **touched claim**. In any other claim, report
-it yourself, even when the claim's file changed for another reason. With `subject` in the request no spec reviewer runs
-beside you: report all of these yourself, exact copies included.
+holds it, and a visible-outcomes row only when the change touches the row. Leave it a contradiction or unrequested
+behaviour only in such a **touched claim** or row. In any other, report it yourself, even when the claim's file changed
+for another reason. With `subject` in the request no spec reviewer runs beside you: report all of these yourself, exact
+copies included.
 
 ### Severity
 
-Compare with `base`. A `gap` is blocking only when the change caused it: the claims covered the promise
+Compare with `base`. A `gap` is blocking only when the change caused it: the sentences covered the promise
 at `base`, or the promise is new in the change, even when the change touches no spec file. These are advisory:
 
-- a promise that `base` already made and its claims did not cover, even when the change adds the contract's first
+- a promise that `base` already made and its sentences did not cover, even when the change adds the contract's first
   claims. The `finding` starts with `already there:`;
 - a gap in a contract that no claim serves at `base` or at `head`, whose spec is still to be written;
 - a gap that Limits states with a reason;
@@ -153,7 +162,8 @@ at `base`, or the promise is new in the change, even when the change touches no 
 ## Later rounds
 
 Your subject is what changed since `since`, with every promise a `previous` gap names. Run the blind pass again on that
-subject. When no contract, claim sentence or glossary term changed since then, skip it and say so under `Blind pass`.
+subject. When no contract, claim sentence, visible-outcomes row or glossary term changed since then, skip it and say so
+under `Blind pass`.
 
 ## Boundaries
 
@@ -169,12 +179,12 @@ Assessed: <the full `head` SHA, or `uncommitted files on <base>`>
 Subject:
   - <contract or claim ID> (<file>): <what in the change brings it in, `named in the request`, or `included in doubt: <reason>`>
 Promises:
-  - <contract ID> "<the words that make the promise>": covered by <every claim ID it needs>, <settled by Alloy | argued in prose: <why no system breaks it>>
+  - <contract ID> "<the words that make the promise>": covered by <every claim ID it needs, and each visible-outcomes row by its outcome>, <settled by Alloy | argued in prose: <why no system breaks it>>
   - <contract ID> "<the words that make the promise>": <not covered, with the finding ID | waits on a requirement problem>
 Not promises:
   - <contract ID> "<the sentence>": <reason>
 Combinations settled by Alloy:
-  - <contract ID> "<the promise>": <the assertion, and the fact for each claim, as Alloy>; check <scope>: <no counterexample | the counterexample, in domain words>; claims together with <the case>: <instance found | none>
+  - <contract ID> "<the promise>": <the assertion, and the fact for each claim and row, as Alloy>; check <scope>: <no counterexample | the counterexample, in domain words>; claims together with <the case>: <instance found | none>
 Blind pass: <the two prompt files; <n> situations, <n> agreed, and each mismatch as <spec gap | unclear requirement | bad question> with its finding ID or reason; or skipped, with the reason>
 Limits: <each check you could not do and why, or none>
 ```

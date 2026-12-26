@@ -28,6 +28,8 @@ Use `design-models` for judging a behaviour model.
 
 Review the whole slice those files make up. A claim that `base` already holds is out of scope when the slice changes
 neither its sentence nor any model, table, rule or check that holds it, together with the checks that hold only it.
+A visible-outcomes row that `base` already holds is out of scope when the slice does not change it, and so is a row
+missing for a claim that is out of scope or for a `Fails with` entry the slice does not change.
 
 ## What to look for
 
@@ -36,8 +38,15 @@ each with the file and line:
 
 - **Claims:** two shapes in one sentence, no violation named, words not in the glossary or the evidence table,
   implementation nouns, a claim that restates the design ("outcome X exactly when <the table's rows>").
+- **Response codes in a claim:** a claim that names one is blocking. The code is a row of the
+  [visible-outcomes table](../skills/spec-writing/visible-outcomes.md).
+- **Visible outcomes:** a row that names neither a requirement or operations expectation nor `design, visible`, or a
+  design row with no reason, is blocking. For each ID a row serves, read the accepted text beside the row, as for a
+  claim's Serves: what the row says beyond it is a question for the person, with the two answers for a design claim.
+  A case with two answers, or an outcome an outsider sees that has no row where that reference asks for one, is a
+  finding.
 - **Design claims:** a claim the checklist's design-claim item fails because someone would have to be told, such as
-  one that fixes a response an API client receives, is a question for the person, not a finding, with both answers from
+  one that fixes what an API client may rely on, is a question for the person, not a finding, with both answers from
   `spec-writing`'s design claims as its options. A design claim with no reason beside its check is blocking.
 - **Served sentences:** for each ID in a claim's Serves, read the accepted text of that requirement or operations
   expectation, its description and acceptance criteria, beside the claim, as `spec-writing`'s
@@ -90,7 +99,8 @@ each with the file and line:
     optional part and no check that a supplied value arrives; or with a mapping row that names the wrong part.
   - A hand-over between phases with no boundary, or a boundary with no bridge claim or no `run` that builds a
     well-formed environment.
-- **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
+- **Leaks:** implementation code, type definitions, tables, endpoints, libraries, frameworks, URL paths,
+  the text of a page or message, or selectors in the spec, or a test
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 
 Do not run the checks; that is the spec checker's job. Do not report a claim that nothing holds; that is the

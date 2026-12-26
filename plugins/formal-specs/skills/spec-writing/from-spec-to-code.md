@@ -8,6 +8,7 @@ spec, element by element. This table is the mapping. Use the repository's own co
 | Spec element | Becomes in code |
 | --- | --- |
 | Glossary term | The name used in code for that concept |
+| Visible-outcomes row | The mapping from the outcome to the response or message, and the expected value of the tests that see it |
 | Alloy signature and its fields | A domain type and its schema |
 | Alloy fact | A database constraint, with a test that the database rejects a violation; or, when the planning says so, a named operation that keeps it |
 | Alloy assertion | No code of its own: it follows from the facts, so what protects those facts protects its claim. One about a whole run is protected as something that stays fixed ([claim-coverage](../claim-coverage/SKILL.md#choose-the-protection)). A failing assertion means a missing fact |
