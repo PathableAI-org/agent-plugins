@@ -70,8 +70,9 @@ locations: <what the person gave for the planning file's gaps, or none>
 subject: <the part's claim IDs, and for the test reviewer its loose tests, each as file and title>
 ```
 
-- Send each claim to the claim breaker in one part only. It chooses between a planted bug and a cheat itself, by whether
-  the code exists. A part with no claim needs no claim breaker.
+- Send each claim to the claim breaker in one part only. It chooses between a planted bug and a cheat itself, by
+  [whether the claim's code is built](../../agents/claim-breaker.md#cheat-or-planted-bug). A part with no claim needs no
+  claim breaker.
 - **A successful cheat goes to the test reviewer.** Once both have replied, resume the part's test reviewer with only a
   `cheats` field, [as the same round](../reviewer-request/SKILL.md#request). It holds the claim, the diff and the case of
   each cheat, and nothing of what the claim breaker concluded. Its verdict decides: a rejected cheat is no gap.
