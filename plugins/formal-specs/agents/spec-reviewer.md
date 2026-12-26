@@ -31,7 +31,8 @@ neither its sentence nor any model, table, rule or check that holds it, together
 
 ## What to look for
 
-Work through the `spec-writing` review checklist, then these, each with the file and line:
+Work through the `spec-writing` review checklist, except the item it gives to the translation reviewer, then these,
+each with the file and line:
 
 - **Claims:** two shapes in one sentence, no violation named, words not in the glossary or the evidence table,
   implementation nouns, a claim that restates the design ("outcome X exactly when <the table's rows>").
@@ -51,7 +52,7 @@ Work through the `spec-writing` review checklist, then these, each with the file
   requirement and operations expectation under both roots for each kind, not only those the claims cite. A claim, rule,
   reason or limit that contradicts one the spec does not cite is blocking; cite both places. Without a root, say so in
   an advisory finding and read only the contracts the claims cite.
-- **Coverage:** a claim no file holds, a check that cites no claim, a requirement the claims don't cover.
+- **Coverage:** a check that cites no claim, a requirement the claims don't cover.
 - **Vacuous models:** an invariant that restates a guard or a fact, an assertion that regroups a decision table's
   rows, a decision table with no exactly-one-outcome check, a check with no witness beside it, a scope that allows an
   empty world, facts that state the assertion. For each, offer a stronger wording: an intent claim that a wrong design
@@ -65,7 +66,6 @@ Work through the `spec-writing` review checklist, then these, each with the file
   beside what it explains, in the present tense; the rest belongs in the pull request body or an issue.
 - **Limits:** limits that leave out the bounds used, say a sampled result proved something, or list a check that
   restates the model instead of rewriting or deleting it.
-- **Completeness:** an accepted claim that no model, rule or table encodes and Limits does not list.
 - **Filler:** a check, observation or scenario test that cites no claim or outcome, or one added to exercise an action
   rather than to hold a claim.
 - **Constants:** a runnable model whose constants break the constants rule in `spec-writing`, or are unexplained.
@@ -93,7 +93,8 @@ Work through the `spec-writing` review checklist, then these, each with the file
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 
-Do not run the checks; that is the spec checker's job.
+Do not run the checks; that is the spec checker's job. Do not report a claim that nothing holds; that is the
+translation reviewer's.
 
 ## Reply
 
@@ -102,5 +103,5 @@ history or contradicts a requirement or operations expectation; otherwise it is 
 check, the `finding` gives the stronger wording you offer. After the findings block:
 
 ```text
-Checklist: <each checklist item: met | not met>
+Checklist: <each checklist item but the translation reviewer's: met | not met>
 ```
