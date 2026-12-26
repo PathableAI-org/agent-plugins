@@ -123,9 +123,11 @@ how a pending claim is marked, where accepted gaps are recorded and, once it is 
 `plugins/pathable-engineering/skills/grilling/planning-file.md` lists the fields. Run `/formal-specs:write-spec`. The
 checks need Java 17 or later for Alloy, Go for `lmt`, and the Quint CLI.
 
-In a repo that keeps a spec, automated tests cite its claims, and each claim names the requirement it serves. A repo whose
+In a repo that keeps a spec, automated tests cite the claims they protect, never a requirement, and a claim names the
+requirement it serves. A repo whose
 tests already cite requirements moves them one at a time, as `claim-coverage`'s `moving-citations.md` says. Those
-citations are reported and fail nothing until the `## Tests` section holds the line `Tests have moved over to the spec.`
+citations are reported, not failed, until the `## Tests` section holds the line `Tests have moved over to the spec.` The
+static check still fails a claim that no test cites, so moving a test also clears its claims.
 
 ## Assess a spec by hand
 

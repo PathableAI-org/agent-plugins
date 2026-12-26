@@ -84,6 +84,7 @@ unsure of one, include it and say why.
      is a finding unless its record names that one claim, the reason and who accepted it. With such a record, list it as
      added by this change, so that whoever started you confirms the answer;
    - for a pending claim, check that its code is not built. A mark on a claim whose code exists is a finding;
+   - a claim that nothing cites, but that step 3 found protected, is the missing citation and not `unprotected`;
    - list each test that cites a requirement or operations expectation as a `contract-citation` finding, with the claims
      it would move to, or the spec gap, as [moving-citations](../skills/claim-coverage/moving-citations.md) finds them.
      For tests outside your subject, the list is enough;

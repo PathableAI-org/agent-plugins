@@ -24,10 +24,11 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    person waived is not a gap.
 
    **What the evidence cites.** Where the repository keeps an accepted spec, an automated test, end-to-end tests
-   included, cites the claim it protects, and the claim names the requirement it serves. A behaviour that a requirement
-   promises and no claim states is a gap in the spec: report it to the person (`formal-specs:claim-coverage`). Evidence
-   outside the automated tests, such as a manual accessibility review, cites the requirement
-   (`formal-specs:acceptance-evidence`). Where there is no spec, tests cite the requirement as well.
+   included, cites the claim it protects, and the claim names the requirement it serves, if any. A test of a module's
+   own contract that protects no claim cites neither. A behaviour that a requirement promises and no claim states is a
+   gap in the spec: report it to the person (`formal-specs:claim-coverage`). Evidence outside the automated tests, such
+   as a manual accessibility review, cites the requirement (`formal-specs:acceptance-evidence`). Where there is no spec,
+   tests cite the requirement as well.
 2. **Write each claim as consumer, claim, meaningful violation.** Who depends on the behaviour, what they rely on,
    under which conditions, and what a real violation would look like. State the conditions as carefully as the
    outcome. Give each claim its expected observation, the concrete value or state, taken from the requirement and not
