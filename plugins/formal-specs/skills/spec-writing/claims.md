@@ -100,8 +100,8 @@ A design claim is where a design decision lives, so it needs no requirement to b
 ## Splitting a sentence with two shapes
 
 - "Only members can book, and removed members lose their bookings." Two claims: "only a current member of a room's
-  team holds an active booking for it" (data) and "once a member is removed, none of their future bookings stay
-  active" (actors: the removal and a booking can interleave).
+  team holds an active booking for it that has not started" (data) and "once a member is removed, none of their future
+  bookings stay active" (actors: the removal and a booking can interleave).
 - "A webhook is verified before it changes a payment, and a payment is never charged twice." Two claims: an order claim
   for the pipeline, and an actors claim for retries.
 - "A slot is valid and free." Two claims: validity (computation) and no overlap (data, then actors).

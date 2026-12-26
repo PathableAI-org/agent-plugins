@@ -79,13 +79,21 @@ system to be built.
    a witness or named example of the settled outcome. Keep the choice, who made it and the trace for the pull request
    body, not the spec. Then go back to step 5. Never edit a model to make a check pass without the person's choice.
 7. **Review, at most two rounds.** Before each round, commit the spec files on a branch, as the repository's branch and
-   commit rules say, so a later round has a base. Round 1 starts the `formal-specs:spec-reviewer` agent with the
-   first-round fields and reviews the whole slice. Fix what is clearly a slip; put anything that changes a claim's
-   meaning, a decision or a limit to the person, passing on as written each question marked `for the person` under
-   `escalation`. Where the reviewer offers a stronger wording for a restating check, show it to the person as an
-   option: a restating check is rewritten or deleted, never moved to Limits. If a claim or model changed, go back to
-   step 5, then run round 2 with `previous` and `since` added, so it closes round 1's findings and reviews only what
-   changed.
+   commit rules say, so a later round has a base. Round 1 starts three agents at the same time, each with the first-round
+   fields, and they review the whole slice: `formal-specs:spec-reviewer` (the spec's own quality),
+   `formal-specs:coverage-reviewer` (whether the claims promise what their requirements and expectations promise) and
+   `formal-specs:translation-reviewer` (whether each check says what its claim says). Run the last two as
+   [running-reviewers](../assess-spec/running-reviewers.md) says. Once all three have replied, answer every finding:
+   - **A slip:** fix it. A check corrected to say what its sentence says is one.
+   - **A change to a claim, a decision or a limit:** put it to the person. For a `gap`, that is a new claim, a wider one
+     or a line in Limits with the reason. For a `needless` or `duplicate` finding, offer its simpler version. Offer a
+     stronger wording for a restating check too: such a check is rewritten or deleted, never moved to Limits.
+   - **A question marked `for the person`** under `escalation`: pass it on as written. A requirement problem is a
+     [stop point](#stop-points) as soon as it arrives.
+   - **A finding marked `already there`,** outside this slice: name it in the pull request body, and leave it.
+
+   If a claim, glossary term or model changed, go back to step 5, then run round 2: the same three agents with `previous`, each its own
+   findings, and `since` added, so each closes its round 1 findings and reviews only what changed.
    Answer round 2's findings the same way, and run step 5 again if a claim or model changed, but start no third round,
    apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every finding still open
    after the last round that ran goes to the pull request body as an open question for the person who reviews it.
@@ -133,11 +141,11 @@ planted: <for a constant change only: the planted bugs from the checker's earlie
 `since` stays `none`, so each check covers the whole slice.
 
 ```text
-spec-reviewer
+spec-reviewer, coverage-reviewer, translation-reviewer
 base: <as above>
 head: <the commit step 7 made for this round>
 round: <1 or 2; or the next number for a restart after a requirement problem>
-previous: <round 2 and a restart: the last round's findings and questions, each with the answer; else none>
+previous: <round 2 and a restart: that agent's own last findings and questions, each with the answer; else none>
 since: <round 2 only: the commit round 1 reviewed; else none, a restart included>
 task: <as above>
 locations: <as above>

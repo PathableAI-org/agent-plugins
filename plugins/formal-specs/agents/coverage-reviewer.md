@@ -39,6 +39,8 @@ From the changed files, list the contracts and claims the change affects, on bot
 - **a changed model, table or rules file:** every claim it holds, and the contracts those serve;
 - **a claim that serves no contract:** the contracts under both roots that speak of the same things.
 
+With `subject` in the request, list the contracts and claims it names instead.
+
 Then add every claim that serves one of the contracts listed, and every other claim in the spec that could keep one of
 their promises, whatever its Serves says. When you are unsure of a contract or a claim, include it and say why.
 
@@ -148,7 +150,8 @@ person, and an unclear requirement goes there as a requirement problem.
 
 The spec reviewer judges a claim only when the change touches the claim's sentence or a model, table, rule or check that
 holds it. Leave it a contradiction or unrequested behaviour only in such a **touched claim**. In any other claim, report
-it yourself, even when the claim's file changed for another reason.
+it yourself, even when the claim's file changed for another reason. With `subject` in the request no spec reviewer runs
+beside you: report all of these yourself, exact copies included.
 
 ### Severity
 
@@ -178,7 +181,7 @@ After the findings block:
 ```text
 Assessed: <the full `head` SHA, or `uncommitted files on <base>`>
 Subject:
-  - <contract or claim ID> (<file>): <what in the change brings it in, or `included in doubt: <reason>`>
+  - <contract or claim ID> (<file>): <what in the change brings it in, `named in the request`, or `included in doubt: <reason>`>
 Promises:
   - <contract ID> "<the words that make the promise>": covered by <every claim ID it needs>, <settled by Alloy | argued in prose: <why no system breaks it>>
   - <contract ID> "<the words that make the promise>": <not covered, with the finding ID | waits on a requirement problem>
