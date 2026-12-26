@@ -38,10 +38,10 @@ Claims (when the verifier ran):
 | V-1   | established | Screenshot of the saved record   | Seeded data only   |
 
 Verified SHA: <full SHA, when the verifier ran>
-Durable tests added: <each new committed test and the consumer that depends on its claim; or none>
+Durable tests added: <each new committed test and the spec claim IDs it protects or the consumer that depends on its claim; or none>
 One-off evidence: <each check run once for this change, with its result; or none>
-Test changes: <each deleted, skipped, loosened, moved or stricter check and each change to protected evidence, with
-the person's answer or "decided without asking"; or none>
+Test changes: <each deleted, skipped, loosened, moved or stricter check, each change to protected evidence and
+each accepted gap added or widened, with the person's answer or "decided without asking"; or none>
 New dependencies: <each package added, why, and the person's answer or "decided without asking"; or none>
 Conflicts: <each conflict the implementer reported and how it was settled; or none>
 Step-ups: <role, round, cause, old setting → new setting; or none>

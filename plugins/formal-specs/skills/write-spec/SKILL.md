@@ -86,7 +86,9 @@ system to be built.
    third round, apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every
    finding still open after the last round that ran goes to the pull request body as an open question for the person who
    reviews it. Compare the spec with the size budget after each round.
-8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body links the
+8. **Open the pull request.** First, when the planning file's `## Tests` section says how a pending claim is marked, mark
+   each new claim whose code is not built, in this change, as [claim-coverage](../claim-coverage/SKILL.md#covered) says.
+   Follow the repository's own branch, commit and pull request rules. The body links the
    claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
    the alternatives and the trace that forced it, the wording you settled yourself, and the record of each
    [retired claim](../spec-writing/claims.md#retiring-a-claim)), **Evidence** (what each check
@@ -175,4 +177,5 @@ Stop and ask the person when:
 ## After the merge
 
 Development starts from the accepted spec. `plan-verification` treats the claims as part of the definition, delivery
-issues cite claim IDs, and the code is derived using [from-spec-to-code](../spec-writing/from-spec-to-code.md).
+issues cite claim IDs, the code is derived using [from-spec-to-code](../spec-writing/SKILL.md#independence-from-development),
+and [claim-coverage](../claim-coverage/SKILL.md) says how the tests protect each claim.

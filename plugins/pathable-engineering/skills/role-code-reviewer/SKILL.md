@@ -26,8 +26,8 @@ You own what tools cannot check:
 | `readability` | Misleading names, abstractions that do not fit, code a maintainer would misread |
 | `complexity` | Indirection, configuration or generality the change does not need |
 | `test-meaningfulness` | Tests that would still pass if the behavior they name broke; use the `review-evidence` skill |
-| `unearned-test` | A new durable test, fixture or snapshot with no named consumer depending on its claim, or any durable test for tooling used only as part of CI infrastructure; use the `review-evidence` skill |
-| `test-integrity` | A deleted, skipped, loosened or narrowed test, assertion or scenario; a snapshot or fixture changed to match new output; code that behaves differently under test |
+| `unearned-test` | A new durable test, fixture or snapshot that protects no spec claim and has no named consumer depending on its claim, or that could only fail together with an existing test, or any durable test for tooling used only as part of CI infrastructure; use the `review-evidence` skill |
+| `test-integrity` | A deleted, skipped, loosened or narrowed test, assertion or scenario; an accepted gap in a spec claim's protection added or widened without the person's answer; a snapshot or fixture changed to match new output; code that behaves differently under test |
 | `hidden-failure` | Swallowed errors, catch-all handlers, fallbacks or defaults that hide a failure, guards on states that cannot happen |
 | `placeholder` | TODOs, stubbed or sample return values, hardcoded results, work that looks finished but is not wired in |
 | `dependency` | A new package: whether the change needs it, whether it exists under that name, whether the codebase already covers it |
