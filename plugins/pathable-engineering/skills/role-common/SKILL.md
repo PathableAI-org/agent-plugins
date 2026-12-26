@@ -74,6 +74,22 @@ escalation: <a design trade-off or a conflict between documented rules, or none>
   ID. Number new findings after the highest earlier one.
 - Escalate a design trade-off, or two documented rules in conflict, instead of choosing.
 
+## Requirement problems
+
+A **contract** here is an accepted requirement or operations expectation. It has a **requirement problem** when careful
+readers would expect different outcomes from its text, or when it contradicts itself or another contract. Only the
+person settles one. Report each one you meet in a contract your work relies on, under `escalation`, or under Open when
+your reply has no `escalation`:
+
+```text
+- for the person: requirement problem in <contract ID>: "<the contract's own words>"
+  readings: <each competing reading, with what a user, API client, auditor or operator would see differently under it>
+  waiting: <each claim or part of the task that depends on the answer, or none>
+```
+
+- Propose no wording for the contract, recommend no reading, and never edit the contract.
+- Do no more of the work that depends on it. Finish the rest of your request and reply.
+
 ## Core marker
 
 End every reply, after your role's reply block, with one line naming your role skill:

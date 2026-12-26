@@ -51,7 +51,8 @@ before you answer, ask or start anything.
 
 ## 2. Deliver the children within the budget
 
-Start the next child in the order whenever a slot is free and the child may run beside every child already running:
+Start the next child in the order whenever a slot is free and the child may run beside every child already running,
+unless a [requirement problem](../orchestrate/requirement-problem.md#coordinated-runs) is open:
 
 1. Confirm every blocker is merged, as
    [When a blocked issue may start](../orchestrate/parallel-delivery.md#when-a-blocked-issue-may-start) says.

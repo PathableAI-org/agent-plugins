@@ -91,7 +91,8 @@ the budget. Change an epic's share by sending it `max-sessions=<new K>` with `se
 an epic reports freed slots, give them to a running epic or start the next issue with them. Free slots an epic holds by
 lowering its share, never by parking the epic session.
 
-Start the next issue in the order whenever a slot is free and the issue may run beside every issue already running:
+Start the next issue in the order whenever a slot is free and the issue may run beside every issue already running,
+unless a [requirement problem](../orchestrate/requirement-problem.md#coordinated-runs) is open:
 
 1. Confirm every top-level issue its blockers map to is merged, as
    [When a blocked issue may start](../orchestrate/parallel-delivery.md#when-a-blocked-issue-may-start) says: a
@@ -145,6 +146,8 @@ Start the next issue in the order whenever a slot is free and the issue may run 
      - for a standalone issue: ask for approval of a pull request that merging.md's Approval does not leave to a
        person, and report "dropped from the queue and not
        recoverable", with the reason.
+     - report a requirement problem at once, and the person's answer to it, as "Coordinated runs" in the orchestrate
+       skill's requirement-problem.md says.
      - for an epic: report the slots it frees when its budget is lowered.
      - for a standalone issue: report an answer from the person that you see while you are parked.
      - report "pathable-engineering not loaded" when the pathable-engineering skill this session is asked to run is

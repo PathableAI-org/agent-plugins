@@ -177,7 +177,8 @@ answer could take is one.
   A question about an epic's child also blocks every issue outside the epic that the epic or any of its children
   blocks, since that issue waits for the whole epic.
 - While the question waits, the coordinating session starts any issue that
-  [may run beside](#when-to-parallelise) the running ones and that the [budget](#session-budget) allows.
+  [may run beside](#when-to-parallelise) the running ones and that the [budget](#session-budget) allows,
+  except at a [requirement problem](requirement-problem.md#coordinated-runs).
 
 ### One reminder
 

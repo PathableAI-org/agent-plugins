@@ -138,7 +138,7 @@ After the merge, remove any worktree you or your subagents left, and run the pro
 Stop for the person only when their answer could change what ships and you cannot stand behind one answer. Stop as
 soon as the stop is known, not after the reviews finish: send the person one line that leads with what they must act
 on, then the open findings or questions, your options and your recommendation, and wait. Work that does not depend on
-the answer may go on meanwhile.
+the answer may go on, and new independent work may start, meanwhile, except at `requirement-problem`.
 
 ### Reasons to ask
 
@@ -158,6 +158,9 @@ These are the only reasons to stop for a choice you would otherwise make yoursel
 
 Stop, too, when:
 
+- `requirement-problem`: a role reports a problem in a requirement or operations expectation, or you find one. No role
+  or lead changes the contract. [requirement-problem.md](requirement-problem.md) says what stops, what may continue
+  and what the person can answer;
 - `scope`: the task needs scope or a claim the person has not confirmed;
 - `size`: the task is above the profile's `size-limit`;
 - `review-round-three`: a blocking finding is still open at the end of review round three, new or carried (an

@@ -94,6 +94,15 @@ escalation:
 Word it so that the lead can pass it on as written, with no reference to this review. A design trade-off or a conflict
 between documented rules that the lead can settle goes under `escalation` too, without `for the person`.
 
+**Requirement problems.** When you read a requirement or operations expectation, judge whether its text has a
+requirement problem, and report one in the form `role-common` gives, under `escalation`, in place of the form above.
+List under `waiting` each claim that serves the contract and depends on the answer. These are not requirement
+problems:
+
+- a defect in a requirement or expectation file you were started to review, or a conflict between it and another
+  contract, which stays a finding;
+- a claim that says more than a clear contract does, which your own file sorts.
+
 ## Boundaries
 
 Read only, apart from the writes your own file allows. Never settle a question that is the person's.
