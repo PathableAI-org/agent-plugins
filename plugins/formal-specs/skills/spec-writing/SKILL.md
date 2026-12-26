@@ -27,7 +27,7 @@ feature may have only claims and a rules file.
 | Part | Question it answers | Form | Checked before code by | Include when |
 | --- | --- | --- | --- | --- |
 | Claims | What must always be true? | Numbered sentences, each with an ID, a shape and the file that holds it | Review | Always |
-| Visible outcomes | What does an outsider see for each outcome? | A table beside the claim map: outcome, what is seen, its source | Review | A claim has an outcome someone outside sees |
+| Visible outcomes | What does an outsider see for each outcome? | A table beside the claim map: outcome, what is seen, its source | Review | Someone outside sees an outcome a claim names, or a pipeline's failure |
 | Glossary | What do the words mean? | Term and one-line definition, in the repository's glossary | Review | Always |
 | Domain model | What exists, how it relates and what is stored | Literate Alloy: signatures, facts, assertions | Alloy | Any stored data or permission rule |
 | Pipelines | What must happen before what? | Evidence tables, with Alloy once the pipeline branches | Review, then Alloy | A request or job passes through stages |

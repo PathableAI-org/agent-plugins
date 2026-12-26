@@ -62,8 +62,8 @@ unsure of one, include it and say why.
    Then account for every part of every claim in the subject: the test whose rule fails when that part breaks, or that
    there is none. A test counts for a part even when it lacks the citation; the finding is then the missing citation.
 4. **Expected values.** For each value an assertion compares with, name the text it comes from: a claim, the glossary, a
-   table, a rule or a named example, or a contract the test cites. A value worked out in the test from that text is fine.
-   These are findings:
+   table, a rule or a named example, or, for a test that cites no claim, a contract it cites. A value worked
+   out in the test from that text is fine. These are findings:
    - **copied:** the value comes from the code, such as a call to the code under test, a constant the product exports,
      a recorded output, or a value that the code gives and the spec contradicts;
    - **open:** the spec leaves the value open, such as a status code that no row of the visible-outcomes table gives,

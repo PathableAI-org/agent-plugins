@@ -29,7 +29,7 @@ Use `design-models` for judging a behaviour model.
 Review the whole slice those files make up. A claim that `base` already holds is out of scope when the slice changes
 neither its sentence nor any model, table, rule or check that holds it, together with the checks that hold only it.
 A visible-outcomes row that `base` already holds is out of scope when the slice does not change it, and so is a row
-missing for a claim that is out of scope.
+missing for a claim that is out of scope or for a `Fails with` entry the slice does not change.
 
 ## What to look for
 

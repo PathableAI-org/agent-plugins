@@ -46,9 +46,9 @@ The glossary entries go in the repository's glossary, not in the spec folder.
 
 | Outcome | Claims | What an outsider sees | Serves |
 | --- | --- | --- | --- |
-| Not signed in | pipeline.md | A 401 response | design, visible |
-| Unknown tenant | pipeline.md | A 404 response | design, visible |
-| Bad signature | pipeline.md | A 401 response | design, visible |
+| Not signed in | PIPE-001 | A 401 response | design, visible |
+| Unknown tenant | PIPE-001 | A 404 response | design, visible |
+| Bad signature | PIPE-002 | A 401 response | design, visible |
 
 - **A code for each failure:** a client tells a request to sign or sign in for (401) from one sent to the wrong host
   (404). Not promised, because no client handles the two differently yet.
@@ -98,7 +98,7 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
   for another slot (409) and one that no change of slot helps (403) apart without reading the answer's text. Not
   promised, because the answer's text already tells the member the same.
 - **One code for every refusal to cancel:** none of these requesters can change the result, so a client treats them the
-  same. Not promised, because the app shows the choice to cancel only to those who may.
+  same. Not promised: REQ-BOOK-004 promises only that the booking stays as it was.
 - **The same answer for a repeated cancel:** a client that sends a cancel again needs no second case. Not promised:
   REQ-BOOK-004 promises only that the repeat succeeds.
 
@@ -383,8 +383,8 @@ Ana is removed from the team at 10:00. The bookings are for room A unless the ta
 The app then checks its settings once at each process start, which is a second kind of run. Two pull requests bring it
 in, as [layout.md](layout.md#phases) says:
 
-1. A refactor moves `pipeline.md` to `request/pipeline.md`, adds `request/README.md` with the PIPE claims, and changes
-   no claim. `booking/` stays where it is.
+1. A refactor moves `pipeline.md` to `request/pipeline.md`, adds `request/README.md` with the PIPE claims and their
+   visible outcomes, and changes no claim. `booking/` stays where it is.
 2. The feature adds `startup/`, `request/environment.md` for what a request now assumes, and the boundary
    `system/startup_request.md`, whose claims go in the root README. [producers.md](producers.md#example) shows these
    files.
