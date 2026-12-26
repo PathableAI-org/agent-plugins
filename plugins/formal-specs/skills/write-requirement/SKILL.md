@@ -78,4 +78,5 @@ Stop and ask the person when:
 ## After the merge
 
 Delivery planning takes the accepted IDs. A spec, where the repository keeps one, cites them in its claim map. Evidence
-that cites them follows `acceptance-evidence`.
+that cites them follows `acceptance-evidence`, and automated tests in a repository that keeps a spec follow
+`claim-coverage`.

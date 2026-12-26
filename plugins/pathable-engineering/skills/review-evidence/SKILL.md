@@ -9,25 +9,29 @@ A check is worth having only when it would fail for a meaningful violation of a 
 it is presented as what it is. Use these questions on your own tests as you write them and on anyone else's when you
 review. For the reasoning behind them, use the `verification-principles` skill.
 
-**The repository wins.** If the repository has its own test-review checklist, evidence channels, traceability
-convention (requirement IDs in test names, scenario tags) or claim format, apply it too and use its terms. These
-questions add to it; they do not replace it.
+**The repository wins.** If the repository has its own test-review checklist, evidence channels, traceability convention
+(claim or requirement IDs in test names, scenario tags) or claim format, apply it too and use its terms. These questions
+add to it; they do not replace it.
 
 Each question below should end in either "fine" or a finding. Report findings with the check, the question it fails,
 and the concrete reason (for example, the broken implementation it would still pass).
 
 ## Every check
 
-- **Traced.** Which requirement part, acceptance criterion or claim does it support? A requirement ID on a test
-  records which requirement it serves; it does not establish the whole requirement. A check that cites a spec claim
-  ID must fail for that claim's violation, not only mention the ID or pass through the behaviour. The
-  `formal-specs:claim-coverage` skill says when a spec claim is covered.
+- **Traced.** Which requirement part, acceptance criterion or claim does it support? Where the repository keeps an
+  accepted spec, an automated test cites the spec claims it protects, never a requirement; a claim names the requirement
+  it serves, if any. A test of a module's own contract cites neither. A test there that cites a requirement is reported,
+  and is a finding that fails once the planning file says the tests have moved over. Evidence outside the automated
+  tests, and any test where there is no spec, cites the requirement: the ID records which requirement it serves and does
+  not establish the whole requirement. A check that cites a spec claim ID must fail for that claim's violation, not only
+  mention the ID or pass through the behaviour. The `formal-specs:claim-coverage` skill says when a spec claim is
+  covered and what a test cites.
 - **Rewrite test.** Would it stay valid, unchanged, if the code were rewritten from scratch to the same requirements?
   If not, it is implementation evidence. That is fine for a module's contract; it is a finding when it is presented
   as proof the product works.
-- **Independent expectation.** Did the expected value come from the requirement or another source independent of the
-  code, or was it copied from what the code produced (a pasted output, a regenerated snapshot)? A copied expectation
-  encodes whatever the code does, bugs included.
+- **Independent expectation.** Did the expected value come from the spec, the requirement or another source independent
+  of the code, or was it copied from what the code produced (a pasted output, a regenerated snapshot)? A copied
+  expectation encodes whatever the code does, bugs included.
 - **Can it fail?** Describe a broken product it would still pass. If that is easy, it is vacuous. Has it been seen to
   fail at least once against a deliberate, realistic break?
 - **Intent, not structure.** Does it assert the outcome the requirement names, through the interface the consumer

@@ -1,6 +1,6 @@
 ---
 name: acceptance-evidence
-description: Use when writing, scaffolding or reviewing evidence that cites a requirement ID - behaviour scenarios, end-to-end tests, manual procedures, policy or telemetry checks - or when judging whether evidence supports the requirement it names. Tool-neutral; the repository supplies its tool's conventions.
+description: Use when writing, scaffolding or reviewing evidence outside the automated tests that cites a requirement ID - manual procedures and reviews, drills, policy or telemetry checks - or judging whether it supports the requirement it names. In a repository without a spec, also for behaviour scenarios and end-to-end tests that cite one; where a spec is kept, claim-coverage covers tests and moving their citations to claims.
 ---
 
 # Evidence that cites a requirement
@@ -8,6 +8,17 @@ description: Use when writing, scaffolding or reviewing evidence that cites a re
 Evidence shows that the running system meets a requirement. It owns its links to requirement IDs; the requirement never
 lists its evidence. For judging any test, use the `review-evidence` skill; this skill adds what is specific to citing a
 requirement.
+
+**What cites a requirement** depends on whether the repository [keeps a
+spec](../claim-coverage/SKILL.md#automated-tests-cite-only-the-spec):
+
+| Evidence | The repository keeps a spec | It keeps none |
+| --- | --- | --- |
+| Outside the [automated tests](../claim-coverage/SKILL.md#automated-tests-cite-only-the-spec), such as a manual accessibility review | Cites the requirement, by this skill | Cites the requirement, by this skill |
+| An automated test of what a requirement promises, end-to-end tests and scenarios included | Cites the claims that state it, by the `claim-coverage` skill | Cites the requirement, by this skill |
+
+Where a spec is kept, what a test still cites a requirement for, and no claim it cites states, follows this skill until
+[it is moved](../claim-coverage/moving-citations.md).
 
 **The repository wins.** The planning file's `## Requirements` section names where requirement-backed evidence lives,
 how it cites an ID (a tag, a description, adjacent metadata) and the addendum with its tool's rules, such as a scenario
