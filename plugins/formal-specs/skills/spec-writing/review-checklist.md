@@ -8,7 +8,9 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] Every design claim has its reason beside the check that holds it. Every claim marked `design`, and anything
       Limits or a rule calls a design choice, passes [the boundary test](claims.md#design-claims) with nobody in its
       first two rows to tell, or is marked `design, visible` with a reason that says why it is not promised.
-- [ ] Every claim in the map is held by a file, and every fact, assertion, invariant and property cites a claim.
+- [ ] Every claim in the map is held by a file or listed under Limits with the reason. *(The
+      `translation-reviewer` agent's item.)*
+- [ ] Every fact, assertion, invariant and property cites a claim.
 - [ ] Each claim's sentence is written only in the claim map; other files cite its ID.
 - [ ] Every domain noun in a claim is in the glossary, or is a stage, evidence or handler name the evidence table
       defines.
@@ -20,7 +22,7 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] Every claim a behaviour model holds passes [the interleaving test](SKILL.md#sort-each-claim-by-shape).
 - [ ] Each model has a witness for every outcome that matters.
 - [ ] Each decision table has a check that every case has exactly one outcome.
-- [ ] Every accepted claim is encoded or listed under Limits; no check cites nothing; no check restates the model.
+- [ ] No check cites nothing; no check restates the model.
 - [ ] Each runnable model's constants follow the constants rule under [Meaningful checks](SKILL.md#meaningful-checks), with the
       reason stated. Review judges the sizes and the reason; whether every planted bug is caught is the checker's
       report.
