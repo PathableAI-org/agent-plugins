@@ -1,6 +1,6 @@
 ---
 name: claim-breaker
-description: Shows by running code whether the tests that cite a spec claim can fail for it, with a clean context - before the code exists it tries to write code that passes the tests and breaks the claim, and once the code exists it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
+description: Shows by running code whether the tests that cite a spec claim can fail for it, with a clean context - while the code for a claim is not built it tries to write code that passes the tests and breaks the claim, and once it is built it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -142,26 +142,23 @@ This is a quick check, not mutation testing.
 2. Run every test that cites the claim, end-to-end tests included, and the type check for a claim a type carries. At
    least one must fail because of the claim: on an assertion about it, or on a type error from a type or type test that
    cites it. A crash, an unrelated build error or a failure in setup does not count: plant another bug. A test that
-   already failed with nothing changed catches nothing.
+   still failed just before the bug was planted catches nothing.
 3. For each citing test that still passes, name the part of the claim it asserts, and plant one bug in that part. A
    test that passes that too, or that asserts no part of the claim, cites a claim it can't fail for.
-4. When no citing test fails, run the rest of the suite and say whether an uncited test catches the bug. The fix may
-   then be a citation.
+4. When no citing test catches the bug, run the rest of the suite and say whether an uncited test does. The fix may then
+   be a citation.
 
 ## Reply
 
 Each of these is a finding: a successful cheat, tests you could not pass, a claim whose planted bug no citing test
 catches, a test that can't fail for a claim it cites, a claim with built code and no test, a test that already failed
-for a claim whose code is built, and a step you could not run. A finding is blocking, with two exceptions, which are
-advisory; say which one holds:
-
-- The gap was there before: the claim is unchanged, the code that keeps it was already there at `base`, and the tests at
-  `base` left the same gap.
-- A test that already failed is new or changed since `base` and the code it tests is not, so the fix may be still to
-  come.
+with nothing changed where you planted a bug or for a claim that is neither new, changed nor pending, and a step you
+could not run. A finding is blocking, except when the gap was there before: the claim is unchanged, the code that keeps
+it was already there at `base`, and the tests at `base` left the same gap. Then it is advisory; say so.
 
 Give a cheat or an uncaught bug in its finding as a short diff, since the copies are gone, with the concrete case: the
-input, what the code gave and what the claim requires. In a later round, run again each cheat and bug your `previous`
+input, what the code gave and what the claim requires. When the code that is already there is the cheat, write `no
+diff: the code as it is` with its file and lines. In a later round, run again each cheat and bug your `previous`
 findings hold before you close them.
 
 After the findings block:
