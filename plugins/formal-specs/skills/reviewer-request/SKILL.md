@@ -7,7 +7,7 @@ user-invocable: false
 # Request and reply of the formal-specs reviewers
 
 Shared by the agents `spec-reviewer`, `translation-reviewer`, `spec-checker`, `requirements-reviewer`,
-`operations-reviewer` and `acceptance-reviewer`, which follow it, and by the skills that start them:
+`operations-reviewer`, `acceptance-reviewer` and `claim-breaker`, which follow it, and by the skills that start them:
 `write-spec`, `write-requirement`, `write-operations-expectation` and `acceptance-evidence`. The `orchestrate` loop
 starts the same agents as repository reviewers, with the request it sends every reviewer.
 

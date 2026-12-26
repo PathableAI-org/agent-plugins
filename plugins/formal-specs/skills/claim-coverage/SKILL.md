@@ -102,7 +102,8 @@ Tests may require the code to take time and messages as inputs instead of readin
 - **A test cites only the claims it would fail for.** Passing through a claim's behaviour on the way to something else
   is no reason to cite it, in an end-to-end test above all. A citation on a test that could not fail for that claim is
   a finding.
-- A citation alone never shows that a claim is covered. The test's assertions do.
+- A citation alone never shows that a claim is covered. The test's assertions do. The `formal-specs:claim-breaker`
+  agent shows by running code whether they can fail for the claim, before the code exists or after.
 
 ## Accepted gaps
 
