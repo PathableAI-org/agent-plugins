@@ -28,7 +28,7 @@ Scenario: A member with an overdue book is refused another loan
 - **One group of rows:** when only some rows of a `Scenario Outline` would fail for a claim, put those rows in their own
   `Examples` block and tag that block.
 - **No tag goes on a step or a `Background`.** An ID in a comment is not a citation, because no filter finds it.
-- Add one tag for each claim the scenario would fail for, and none for a claim it only passes through.
+- A scenario that [cites](../claim-coverage/SKILL.md#citations) more than one claim has one tag for each.
 - `--tags "@LOAN-3"` runs the scenarios for one claim, where the implementation has a command line. A tag matches whole,
   so `@LOAN-3` does not match `@LOAN-30`. A filter that matches nothing may still exit with success: read the number of
   scenarios that ran.

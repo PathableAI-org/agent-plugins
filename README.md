@@ -155,9 +155,9 @@ builders:
   - paths: ["<tests folder>/**"]
     skills: [formal-specs:claim-coverage]
   - paths: ["<Vitest test files>"]
-    skills: [formal-specs:claims-in-vitest]
+    skills: [formal-specs:claim-coverage, formal-specs:claims-in-vitest]
   - paths: ["<feature files>", "<step definition files>"]
-    skills: [formal-specs:claims-in-cucumber]
+    skills: [formal-specs:claim-coverage, formal-specs:claims-in-cucumber]
   - paths: ["<type test files>", "<files with types that cite a claim>"]
     skills: [formal-specs:claim-coverage, formal-specs:claims-in-typescript]
 reviewers:
@@ -188,9 +188,8 @@ reviewers:
 check command may already run. What it adds is the planted bugs and the judgement of what each check is worth, so a repo
 can leave it out. `claim-breaker` is an `observer` too, and it reads the planning file's `## Tests` section.
 
-List a `claims-in-...` entry only for a tool the repo uses. A file that matches several entries loads the skills of all of
-them, so whoever writes a Vitest test under the tests folder gets both the general rules and the Vitest ones. A tool with
-no skill here needs no entry of its own: `claim-coverage` works without one.
+List a `claims-in-...` entry only for a tool the repo uses. A tool with no skill here needs no entry of its own:
+`claim-coverage` works without one.
 
 `translation-reviewer` alone raises a finding for a claim that nothing holds, so a repo that lists `spec-reviewer` lists
 both.

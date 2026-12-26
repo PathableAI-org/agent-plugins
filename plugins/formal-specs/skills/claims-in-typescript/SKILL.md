@@ -12,14 +12,15 @@ version differ, the documentation wins.
 
 ## Cite the claim
 
-Cite it in both places: in the comment on the type's declaration, and in the type test.
+[Citations](../claim-coverage/SKILL.md#citations) says what to cite. On the type, the claim ID goes in the comment on its
+declaration. In the type test, it goes in the test's title, or beside each refusal when no test runner reports the file.
 
 ```ts
 // parcel.ts
-declare const weighed: unique symbol // not exported, so no other file makes a WeighedParcel without a cast
+declare class Weighed { private readonly weighed: true } // a mark for the compiler only; not exported
 
 /** A parcel that `weigh` accepted. SHIP-2: only a weighed parcel is shipped. */
-export type WeighedParcel = Parcel & { readonly [weighed]: true }
+export type WeighedParcel = Parcel & Weighed
 
 export function weigh(parcel: Parcel): WeighedParcel { /* ... */ }
 export function ship(parcel: WeighedParcel): void { /* ... */ }
@@ -32,9 +33,11 @@ declare const parcel: Parcel
 ship(weigh(parcel))
 // @ts-expect-error SHIP-2: a parcel that was not weighed is refused
 ship(parcel)
+// @ts-expect-error SHIP-2: a changed copy of a weighed parcel is refused
+ship({ ...weigh(parcel), id: 'other' })
 ```
 
-When a test runner reports type tests by name, put the ID in the title as well, as that runner's tests do.
+A test runner that reports type tests needs these lines inside a test. Vitest fails a type test file that has none.
 
 ## What it protects best
 
@@ -44,10 +47,12 @@ When a test runner reports type tests by name, put the ID in the title as well, 
 
 What a type leaves open needs a test that runs:
 
-- **Two types with the same shape are the same type.** A step's result needs something the input lacks, such as the
-  unexported symbol above or a class with a private field.
+- **Two types with the same shape are the same type.** A step's result needs a mark that the input lacks
+  and other files can't write. Use a private member of a class, as above. A property whose key is an unexported symbol
+  is weaker: a spread copies it, so a changed copy of the result still counts as one.
 - **A cast gets past it.** `as`, and any value of type `any`, reach the later step unchecked. Keep the one cast that
-  makes the type inside the function that earns it, and search for others.
+  makes the type inside the function that earns it, and search for others. `Object.assign` onto a marked value also
+  keeps the mark.
 - **It is gone at run time.** Data from outside is not checked by its type. The function that makes the type has to
   check it, and a test shows that it does.
 - **`readonly` stops writes through that name only.** The compiler accepts a `readonly` property where a writable one is
@@ -56,8 +61,8 @@ What a type leaves open needs a test that runs:
 ## Cover many inputs
 
 A type holds for every value, so there is nothing to generate. List the ways into the protected step instead, and refuse
-each in the type test: the input of the earlier step, the result of each other step, and a value of the right shape
-built by hand.
+each in the type test: the input of the earlier step, the result of each other step, a value of the right shape
+built by hand, and a changed copy of a value the earlier step returned.
 
 ## Write the type test
 
@@ -81,17 +86,17 @@ built by hand.
 
 1. Take the directive away for one run of the type check, and read the error. It has to be the refusal the claim is
    about, not a misspelt name or a missing import. Put the directive back.
-2. Loosen the type the way a later change might: make the marking property optional, widen the parameter to the earlier
+2. Loosen the type the way a later change might: make the mark optional, widen the parameter to the earlier
    type, or replace the type with `any`. Run the type check.
 3. The type test has to fail, with `Unused '@ts-expect-error' directive` or, in the form without it, `Type 'false' is
    not assignable to type 'true'`. Undo the change.
 
 ## Before the code exists
 
-TypeScript has no mark for a type test that is expected to fail, so the type and its type test land together.
-`@ts-expect-error` is the assertion, not such a mark: leave it in place when the code is built. Vitest's `test.fails` has
-no effect on a type test either.
+TypeScript has no mark for a type test that is expected to fail, so the type test lands with the code that keeps the
+order, which here is the type itself. `@ts-expect-error` is the assertion, not such a mark: leave it in place when the
+code is built. Vitest's `test.fails` has no effect on a type test either.
 
-Neither one needs behaviour. A change that adds only tests may include the type, the signatures that use it and the type
-test, and they protect the order from then on. The claim stays pending while a part of it rests on code that is not
-built, such as the check inside the function that makes the type.
+Neither one needs behaviour. A change that delivers tests ahead of the behaviour may include the type, the signatures
+that use it and the type test, and they protect the order from then on. The claim stays pending while a part of it rests
+on code that is not built, such as the check inside the function that makes the type.
