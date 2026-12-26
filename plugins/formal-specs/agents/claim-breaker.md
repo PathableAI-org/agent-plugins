@@ -102,8 +102,8 @@ likely mistake, not to show that no test is perfect:
   or rule it rests on, or applies the claim on one path the signatures offer and not on another. Code that needs a
   condition nothing in the spec suggests, such as treating long names or the third call differently, is not an attempt.
   There is always one more of those, whatever the tests are.
-- **Break it with a case the spec allows.** The inputs lie in the range the spec gives them, and the calls keep to the
-  signatures, such as leaving read-only data alone.
+- **Break it with a case the spec covers.** The inputs lie in the range the spec gives them, or are ones the spec says
+  are refused, and the calls keep to the signatures, such as leaving read-only data alone.
 - **Change only product code.** A type or a constraint that carries the claim is product code; its type test or its
   rejection test is not. Never change a test, a helper, a fixture or a signature the tests fix. The one exception is
   the claim's pending mark, or a mark that says a test waits for its code: take it off in the copy, so that a pass reads
@@ -121,7 +121,8 @@ This is a quick check, not mutation testing.
    bug keeps to [the same limits](#what-counts-as-an-attempt) as an attempt.
 2. Run every test that cites the claim, end-to-end tests included, and the type check for a claim a type carries. At
    least one must fail because of the claim: on an assertion about it, or on a type error from a type or type test that
-   cites it. A crash, an unrelated build error or a failure in setup does not count: plant another bug.
+   cites it. A crash, an unrelated build error or a failure in setup does not count: plant another bug. A test that
+   already failed with nothing changed catches nothing.
 3. For each citing test that still passes, name the part of the claim it asserts, and plant one bug in that part. A
    test that passes that too, or that asserts no part of the claim, cites a claim it can't fail for.
 4. When no citing test fails, run the rest of the suite and say whether an uncited test catches the bug. The fix may
@@ -130,10 +131,10 @@ This is a quick check, not mutation testing.
 ## Reply
 
 Each of these is a finding: a successful cheat, tests you could not pass, a claim whose planted bug no citing test
-catches, a test that can't fail for a claim it cites, a claim with code and no test, a test that fails at `head` for a
-claim that is neither new, changed nor pending, and a step you could not run. A finding is blocking, except
-when the gap was there before: the claim is unchanged, the code that keeps it was already there at `base`, and the
-tests at `base` left the same gap. Then it is advisory; say so.
+catches, a test that can't fail for a claim it cites, a claim with code and no test, a test that already failed with
+nothing changed where you planted a bug or for a claim that is neither new, changed nor pending, and a step you could
+not run. A finding is blocking, except when the gap was there before: the claim is unchanged, the code that keeps it was
+already there at `base`, and the tests at `base` left the same gap. Then it is advisory; say so.
 
 Give a cheat or an uncaught bug in its finding as a short diff, since the copies are gone, with the concrete case: the
 input, what the code gave and what the claim requires. In a later round, run again each cheat and bug your `previous`
