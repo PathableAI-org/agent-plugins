@@ -39,7 +39,8 @@ you start it.
 
 ## Assign
 
-Divide the task into parts so that each file belongs to one part and each part has one builder. A `builders` entry
+Divide the task into parts so that each file belongs to one part and each part has one builder. With a
+[test gate](test-gate.md#the-tests-part), do this once for its tests part and once for its code part. A `builders` entry
 that applies by `paths` applies to the part that holds the matching files; one that applies by `when` applies to the
 part that does the work its sentence describes. For each part:
 

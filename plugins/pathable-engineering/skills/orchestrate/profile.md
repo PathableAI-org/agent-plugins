@@ -31,6 +31,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `agents` | No | Deprecated: the same as `roles.<role>.agent` for each role it maps. Still read; removed in a later minor version. A role it maps is a legacy copy that may not preload the role skills: skip the [core marker](SKILL.md#roles) check for it, and say in each round summary that it runs without the current core rules |
 | `builders` | No | Repository builders and the skills their work needs, in order of precedence: each with `paths`, `when` or both, and `agent`, `skills` or both, and optional `extra-fields`. See [Adding a builder](#adding-a-builder) |
 | `reviewers` | No | Repository reviewers: each with `agent`, `kind` (`static` or `observer`), and optional `paths`, `when`, `extra-fields`, `prepare` and `skip`. `paths` and `when` mean what they mean in a [`builders` entry](#adding-a-builder) |
+| `test-gate` | No | Reviews that run after the tests are written and before the code: each with `agent`, and optional `paths`, `when` and `extra-fields`. Without it the loop has no gate. See [Adding a test gate review](#adding-a-test-gate-review) |
 | `request-extras` | No | Extra request fields for a core role, by role |
 | `brief-extras` | No | Extra implementer brief fields |
 | `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
@@ -149,6 +150,18 @@ Set `model` and `effort` in it, and keep `Skill` in its `tools`, which it needs 
    `select.table` entry. Any one of these is enough to select it.
 4. If it needs work done first, such as screenshots, give it a `prepare` command and the exit code meaning no review is
    needed as `skip`.
+
+## Adding a test gate review
+
+A `test-gate` entry names an agent that judges tests before the code exists. [test-gate.md](test-gate.md) says when the
+gate runs, what blocks and how it clears.
+
+1. Use an agent that keeps the rules in [Adding a reviewer](#adding-a-reviewer) step 1 and also takes the gate's request:
+   `head: none` with `files`, the uncommitted files to review. It works from those files as they are on disk, and it
+   makes any copy it runs code in outside the repository.
+2. Give the entry `paths`, `when` or both, which mean what they mean in a [`builders` entry](#adding-a-builder), to
+   narrow it. With neither, it applies whenever the task adds or changes a durable test.
+3. List the agent under `reviewers` as well when it also has work to do once the code exists.
 
 ## Adding a check
 

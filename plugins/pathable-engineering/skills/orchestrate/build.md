@@ -73,7 +73,24 @@ route for the changed paths and the task's recorded properties, row by row, and 
 
 Either way, when the work adds or changes a check at an agreed seam (a contract, fixture, unit or behavior test), run
 `checks.red-on-base` on the new or changed test paths only. A result other than red on the base is a failed check.
-Work with no behavior change says "not applicable" with a reason and runs those checks expecting green.
+Work with no behavior change says "not applicable" with a reason and runs those checks expecting green. So does a change
+that commits [tests before their code](#tests-before-their-code), for the tests marked as expected failures.
+
+### Tests before their code
+
+A task may deliver only tests, with the types and signatures they need and no behaviour. The rule that a commit needs
+every check to pass still holds, so what it may merge depends on the test:
+
+- **A test that passes already,** such as a type test for a type the task adds, is committed as it is.
+- **A test that fails until the code is built** is committed only when its stack can record an expected failure: the test
+  still runs, passes the check while it fails, and fails the check once the code is right. The stack's own skill, or the
+  repository's guidance, says how. Before it is marked, whoever writes it sees it fail because the behaviour is
+  missing. A skipped test is not an expected failure.
+- **Where the stack has no such mark,** the test lands with its code, in the task that builds it. Leave it out of a
+  tests-only task. When a confirmed criterion needs it there, stop (`criterion-cannot-hold`).
+
+The task that builds the code takes the mark off and leaves the assertions as they are. Name each mark to take off in the
+brief's `task`. Report what waits for its code as pending in the pull request, never as covered.
 
 ### Without stages
 
@@ -134,8 +151,8 @@ the implementer's fixes, [step it up](models-and-effort.md#stepping-up). Then ru
 ## When the implementer reports a conflict
 
 A conflict is the implementer doing its job. Read the task text, the test or claim and the line it names. If the brief
-was wrong, rewrite it. If the test, fixture or claim is wrong, or both readings are possible, settle it yourself when
-you have a recommendation you would defend and settling it weakens no check and keeps every confirmed criterion as
+was wrong, rewrite it. A problem in a spec claim itself is a [claim problem](review.md#claim-problems). If the test,
+fixture or numbered claim is wrong, or both readings are possible, settle it yourself when you have a recommendation you would defend and settling it weakens no check and keeps every confirmed criterion as
 written; record it under `Decided without asking`. Otherwise it is a [reason to ask](SKILL.md#reasons-to-ask) or a
 [stop point](SKILL.md#stop-points-that-stay): stop for the person with both readings and your recommendation, and
 record the answer on the Evidence section's `Test changes:` line.

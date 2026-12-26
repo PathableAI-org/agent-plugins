@@ -60,6 +60,21 @@ After [Round](SKILL.md#round) step 5 batches the accepted fixes through step 1:
   clean. It re-establishes only what the change could affect.
 - Rerun the selection on the new head. A role the list gains reviews the whole diff.
 
+## Claim problems
+
+A claim in an accepted spec has a **claim problem** when careful readers would test it in different ways, when it
+contradicts itself or another claim, or when no check could fail for it. Only the person settles one. No role or lead
+edits the claim or picks a reading.
+
+- When the requirement or operations expectation the claim serves has the same problem, stop at
+  [requirement-problem.md](requirement-problem.md) instead, where nothing new starts.
+- Otherwise stop at `claim-problem`: pass the report on as written, with its readings and what waits, and recommend
+  no reading. Only the tests and code that depend on the claim wait. Other work may go on, and more of it may start,
+  other issues included.
+- When the answer changes the claim's text, the workflow that writes the spec changes it, and the dependent work waits
+  for that change to merge.
+- Then start each reviewer that listed work under `waiting` again on that work, with the answer in `previous`.
+
 ## Findings format
 
 Every reviewer replies in the findings format of the `role-common` skill
