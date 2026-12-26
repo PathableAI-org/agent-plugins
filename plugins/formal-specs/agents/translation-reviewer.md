@@ -35,7 +35,8 @@ evidence table with or without its Alloy, or a Quint invariant.
 ## Work
 
 1. **List the claims and their checks.** Take only the ID and `Held by` columns from the claim maps, and find the
-   checks by the IDs they cite. Do not read the sentences yet.
+   checks by the IDs they cite. For a changed glossary term, search the claim maps for the term and print only the IDs
+   of the rows that match. Do not read the sentences yet.
 2. **Read each check on its own.** From the formal text alone, not the prose or comments around it, write in plain
    words what it guarantees: which things it speaks about, what it forbids, and what it takes for granted. For an
    assertion or invariant, that includes every fact, multiplicity, guard, constant and initial state it depends on, in
@@ -43,7 +44,8 @@ evidence table with or without its Alloy, or a Quint invariant.
 3. **Read the sentence,** with the glossary's definition of each term, and compare it with the claim's checks in both
    directions:
    - **narrower:** a case that breaks the sentence and that none of the claim's checks rules out;
-   - **broader:** a case the sentence allows and one of its checks rules out;
+   - **broader:** a case about what the sentence speaks of that the sentence allows and the check that holds it rules
+     out;
    - **assumption:** a case the sentence speaks about that the model leaves out without the sentence saying so.
 
    Judge what the check would catch if the design were wrong, not whether the design is right as written. A row, kind
@@ -62,6 +64,9 @@ evidence table with or without its Alloy, or a Quint invariant.
 - **Several checks for one claim.** Judge them together. A check that supports another, such as a decision table's
   one-outcome check, is not narrower for saying less than the sentence. One check that cites several claims is
   compared with all of them together.
+- **What the sentence leaves open.** A table settles every case of the design, so its rows are not broader for settling
+  one that the sentence allows either way. Neither is a supporting check for ruling out what the sentence does not speak
+  of, such as a case with no outcome.
 - **Bounds.** An Alloy scope, a step bound or a sample count is a limit of the run, not of what the check says, unless
   no violation of the sentence fits inside it.
 - **Givens the spec accounts for.** A fact that holds a claim of its own, a fact whose prose names the stored

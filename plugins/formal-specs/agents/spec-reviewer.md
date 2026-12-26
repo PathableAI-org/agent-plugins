@@ -93,13 +93,14 @@ each with the file and line:
 - **Leaks:** implementation code, type definitions, tables, endpoints, libraries or frameworks in the spec, or a test
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 
-Do not run the checks; that is the spec checker's job. Do not report a claim that nothing holds; that is the
-translation reviewer's.
+Do not run the checks; that is the spec checker's job. Leave two things to the translation
+reviewer: a claim that nothing holds, and a check that can fail but says something other than its claim's sentence. A
+vacuous or bent model stays yours.
 
 ## Reply
 
-A finding is blocking when the spec would mislead a reader, a check proves less than its claim says, or the spec holds
-history or contradicts a requirement or operations expectation; otherwise it is advisory. For a restating or vacuous
+A finding is blocking when the spec would mislead a reader, a model is vacuous or bent, or the spec holds history or
+contradicts a requirement or operations expectation; otherwise it is advisory. For a restating or vacuous
 check, the `finding` gives the stronger wording you offer. After the findings block:
 
 ```text

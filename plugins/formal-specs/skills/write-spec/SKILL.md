@@ -65,6 +65,8 @@ system to be built.
 5. **Check.** Start the `formal-specs:spec-checker` agent with only its fields under [Requests to the
    agents](#requests-to-the-agents). The files are not committed yet, so its `files` are every file the slice changes
    and every file that opens one of them, directly or through another file, composition files and boundaries included.
+   For each accepted claim its report lists under `Worth` as held by nothing, write the part that holds it. When it has
+   to stay unchecked, that is a limit: ask the person.
    After the first check, show the person each runnable model's constants, the reason its header gives and the planted
    bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options

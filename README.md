@@ -176,7 +176,7 @@ reviewers:
 check command may already run. What it adds is the planted bugs and the judgement of what each check is worth, so a repo
 can leave it out.
 
-`translation-reviewer` alone reports a claim that nothing holds, so a repo that lists `spec-reviewer` lists both.
+`translation-reviewer` alone raises a finding for a claim that nothing holds, so a repo that lists `spec-reviewer` lists both.
 
 ## Pointer for each repo
 
