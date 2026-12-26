@@ -69,7 +69,7 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | BOOK-013 | Every request to cancel a booking succeeds and leaves it cancelled when it comes from the booker, while a current member of the room's team, or from a team admin | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-014 | A team member who is neither the booker nor a team admin never cancels a booking | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-015 | No operation ever deletes a booking or changes its room, slot or booker | Computation | REQ-BOOK-001, REQ-BOOK-002, REQ-BOOK-004 | rules.md |
-| BOOK-016 | Only a request to cancel it, or removing its booker from the room's team, ever cancels a booking | Computation | REQ-BOOK-002 | rules.md |
+| BOOK-016 | Only a request to cancel it, or its booker no longer being a member of the room's team, ever cancels a booking | Computation | REQ-BOOK-002 | rules.md |
 
 ## Limits
 
@@ -77,7 +77,8 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
   when a booking was made; rules.md covers those two parts of BOOK-003. It is checked for 3 of each thing and the first
   31 quarter hours of a day.
 - booking.md has 1 room, 2 members and 3 requests in whole hours. It is simulated (5,000 runs of 10 steps), not model
-  checked: a sample, not a proof.
+  checked: a sample, not a proof. It does not model a slot that starts between the request and the step that stores the
+  booking; rules.md says which time counts.
 - cancel.md's table has one instance, so its checks read every row.
 - No tool checks what rules.md holds: a reviewer reads its properties and named examples. BOOK-015 and
   BOOK-016 stay there because no action in booking.md deletes or changes a booking, or cancels one in any other way, so
@@ -213,10 +214,10 @@ module booking {
   }
 ```
 
-Checking membership, checking that the slot has not started and is free, and storing the booking are one step, which the
-database enforces, so two requests for one free slot cannot both find it free and both be stored (BOOK-001). Requests 1
-and 2 show the settled outcome: whichever is stored first, the other finds the room taken. The model asks and stores in
-one step, so `now` there is the time of the request, which the glossary's Valid slot goes by.
+Checking membership, checking that the slot is free and storing the booking are one step, which the database enforces,
+so two requests for one free slot cannot both find it free and both be stored (BOOK-001). Requests 1 and 2 show the
+settled outcome: whichever is stored first, the other finds the room taken. The model asks and stores in one step, so
+`now` there is the time of the request, which the glossary's Valid slot goes by.
 
 ```quint booking.qnt +=
   pure def overlap(a: Req, b: Req): bool =

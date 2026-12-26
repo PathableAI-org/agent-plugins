@@ -26,9 +26,11 @@ a contract, include it and say why, since one left out is never judged.
 | An area or theme | Every contract under both roots that affects it. Read each contract, not only its title, and follow `dependencies` and `serves` in both directions; a linked contract belongs when it says something about the area |
 | The whole spec, or nothing | Every contract under both roots |
 
-Leave out retired contracts. Then add the ID of each claim that no contract stands behind, when the change touches it,
-when it speaks of the area, or when the whole spec is assessed: a design claim, or one whose Serves names only contracts
-that are retired or have no file. Name each such contract to the person and under `Not done`.
+Leave out retired contracts. Then add the ID of each claim that no contract stands behind: a design claim, or one whose
+Serves names only contracts that are retired or have no file. For a diff, add those whose sentence, model, table, rule
+or check the change touches, and those that serve a contract the change retires or deletes. For an area, add those that
+speak of it, and for the whole spec, all of them. Name each retired or missing contract that a claim serves to the
+person and under `Not done`.
 
 Show the person the list, with the reason for each contract, and go on. **An area stops here** instead: ask whether to assess
 all of it, some of it or nothing. Start no reviewer before they answer.

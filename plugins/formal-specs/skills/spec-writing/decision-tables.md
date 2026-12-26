@@ -122,7 +122,7 @@ The usual bugs are one wrong row, or a missing one:
 | A removed member cancels their own active booking (the booker is checked before membership) | `outsidersNeverCancel`, `refusalIgnoresState` | `exactlyOneOutcome` |
 | Another member gets no change on a cancelled booking (the state is checked before who asks) | `refusalIgnoresState` | `exactlyOneOutcome`, `outsidersNeverCancel`, `cancelsExactlyWhenRows` |
 | A team admin is refused (the admin check is left out) | `namedRequestersCancel` | `exactlyOneOutcome`, `outsidersNeverCancel`, `refusalIgnoresState` |
-| Another member cancels an active booking (any member is let through) | `otherMembersNeverCancel`, `refusalIgnoresState` | `exactlyOneOutcome`, `outsidersNeverCancel` |
+| Another member cancels an active booking (the check on who asks is missing from the active case) | `otherMembersNeverCancel`, `refusalIgnoresState` | `exactlyOneOutcome`, `outsidersNeverCancel` |
 | The booker's repeat cancels again (the state is not checked) | `secondCancelChangesNothing` | every other check except `cancelsExactlyWhenRows` |
 | The not-a-member, already-cancelled row is missing | `exactlyOneOutcome`, `refusalIgnoresState` | `outsidersNeverCancel` |
 
