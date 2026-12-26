@@ -90,7 +90,7 @@ every check to pass still holds, so what it may merge depends on the test:
   tests-only task. When a confirmed criterion needs it there, stop (`criterion-cannot-hold`).
 
 The task that builds the code takes the mark off and leaves the assertions as they are. Name each mark to take off in the
-brief's `task`. Report what waits for its code as pending in the pull request, never as covered.
+brief's `task`, and under `protected` name what those tests assert, not the whole file. Report what waits for its code as pending in the pull request, never as covered.
 
 ### Without stages
 

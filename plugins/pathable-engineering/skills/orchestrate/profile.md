@@ -157,7 +157,7 @@ A `test-gate` entry names an agent that judges tests before the code exists. [te
 gate runs, what blocks and how it clears.
 
 1. Use an agent that keeps the rules in [Adding a reviewer](#adding-a-reviewer) step 1 and also takes the gate's request:
-   `head: none` with `files`, the uncommitted files to review. It works from those files as they are on disk, and it
+   `head: none` with `files`, every file that differs from `base`, committed or not. It works from those files as they are on disk, and it
    makes any copy it runs code in outside the repository.
 2. Give the entry `paths`, `when` or both, which mean what they mean in a [`builders` entry](#adding-a-builder), to
    narrow it. With neither, it applies whenever the task adds or changes a durable test.

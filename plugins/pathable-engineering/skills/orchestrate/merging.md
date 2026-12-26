@@ -116,8 +116,8 @@ only when:
 1. GitHub reports a conflict with the default branch (the pull request's `mergeable` is `false`);
 2. the queue dropped it: a conflict with an entry ahead of it, or a failed merge group with no conflict;
 3. the queue refuses to enqueue it because it is behind the default branch; or
-4. its dependent work waited for a changed contract that has now merged
-   ([requirement problem](requirement-problem.md#answers)).
+4. its dependent work waited for a changed contract or spec claim that has now merged
+   ([requirement problem](requirement-problem.md#answers), [claim problem](review.md#claim-problems)).
 
 Under `merge-route: direct`, merge the default branch in when GitHub reports a conflict, when branch protection
 requires the branch to be up to date before it merges, or in case 4 above.

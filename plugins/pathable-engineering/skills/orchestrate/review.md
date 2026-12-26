@@ -72,8 +72,10 @@ edits the claim or picks a reading.
   no reading. Only the tests and code that depend on the claim wait. Other work may go on, and more of it may start,
   other issues included.
 - When the answer changes the claim's text, the workflow that writes the spec changes it, and the dependent work waits
-  for that change to merge.
-- Then start each reviewer that listed work under `waiting` again on that work, with the answer in `previous`.
+  for that change to merge. Then merge the default branch in, as [Keeping up to date](merging.md#keeping-up-to-date)
+  says.
+- Once the dependent work is built by the answer, start each reviewer or observer that listed it under `waiting`, or had
+  already judged it, again, with the answer in `previous` and `since: none`, even when the diff has not changed.
 
 ## Findings format
 
@@ -95,7 +97,7 @@ The loop is clean, and you may push, when:
 - every chosen check passed on the head you will push, or was carried forward to it as
   [build.md](build.md#scoped-fix-rounds) allows;
 - every reviewer and observer other than the verifier that a requirement problem
-  [restarts](requirement-problem.md#answers) has replied, when the dependent work went on;
+  [restarts](requirement-problem.md#answers), or that a [claim problem](#claim-problems) does, has replied, when the dependent work went on;
 - every change in the diff that is a [reason to ask](SKILL.md#reasons-to-ask) has the person's answer, and every
   other deleted, moved or changed check, change to protected evidence and new dependency is listed under
   `Decided without asking`, both recorded in the Evidence section.
