@@ -36,7 +36,9 @@ system to be built.
    each kind of run the spec already has into its phase folder, when it has none.
 2. **Draft claims.** Following `spec-writing` and its [claims](../spec-writing/claims.md) reference, turn the answers
    into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
-   list and ask the person to accept, reword or drop each. Nothing is modelled before this. **Stop for the person.**
+   list and ask the person to accept, reword or drop each. Before you show the list, read each requirement and operations
+   expectation the claims serve, sentence by sentence, and name beside the list each promise in this slice that no claim
+   makes: the person adds a claim or has Limits list it. Nothing is modelled before this. **Stop for the person.**
    Then compare the accepted claims with the size budget. When the budget names no model and an accepted claim has a
    shape a tool could check, ask the person whether that claim stays unchecked this slice. A claim has such a shape
    when its part in `spec-writing`'s parts table is checked by Alloy or Quint: a domain model, a branching pipeline, a
