@@ -77,7 +77,8 @@ locations: <the roots and ID format the person gave when the planning file does 
 When the evidence is already committed, send the commit as `head` and leave `files` out.
 
 Answer each finding with a fix or a reason, and put each question marked `for the person` to the person as written,
-before you report the evidence as done.
+before you report the evidence as done. At a requirement problem, stop as the `requirement-problem.md` reference of
+`pathable-engineering:orchestrate` says.
 
 New relationships between existing evidence and a requirement become authoritative only when a person approves them in
 review; propose them, don't assert them.

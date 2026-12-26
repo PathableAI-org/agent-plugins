@@ -51,7 +51,9 @@ A claim the test sends to a requirement or operations expectation, with none acc
 raise it with the person (`write-requirement`, `write-operations-expectation`). A design claim gives its reason, and
 the person decides each visible one ([design claims](claims.md#design-claims)). A claim that contradicts an accepted
 requirement or operations expectation is a stop point: the requirement or expectation changes first, or in the same
-pull request. A spec never merges in disagreement with either.
+pull request. A spec never merges in disagreement with either. Such a change is made through `write-requirement` or
+`write-operations-expectation`, never as part of the spec work. Work on a spec never picks between two readings of a
+contract: that is a requirement problem, reported as `pathable-engineering:role-common` says.
 
 [layout.md](layout.md) has the layout for a project of any size and the paths the tools need, and
 [producers.md](producers.md) how a shared model that features contribute to, a phase's environment and result, and a
