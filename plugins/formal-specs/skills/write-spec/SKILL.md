@@ -84,7 +84,9 @@ system to be built.
    third round, apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every
    finding still open after the last round that ran goes to the pull request body as an open question for the person who
    reviews it. Compare the spec with the size budget after each round.
-8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body links the
+8. **Open the pull request.** First, when the planning file's `## Tests` section says how a pending claim is marked, mark
+   each new claim whose code is not built, in this change, as [claim-coverage](../claim-coverage/SKILL.md#covered) says.
+   Follow the repository's own branch, commit and pull request rules. The body links the
    claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
    the alternatives and the trace that forced it, the wording you settled yourself, and the record of each
    [retired claim](../spec-writing/claims.md#retiring-a-claim)), **Evidence** (what each check
@@ -93,8 +95,6 @@ system to be built.
    **Open questions** (each review finding still open after the last review round, as the reviewer wrote it, or none).
    Merging it is the acceptance; the spec has no status field. Once the pull request is up, file each gap between the
    spec and the current code or requirements as an issue that cites the spec.
-   When the planning file's `## Tests` section says how a pending claim is marked, mark each new claim whose code is not
-   built, as [claim-coverage](../claim-coverage/SKILL.md#covered) says.
 
 ## Questions to the person
 
