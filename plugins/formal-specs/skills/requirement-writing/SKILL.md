@@ -113,13 +113,14 @@ never drops the Verification Plan, and it holds no section for operator needs.
 ## Changing a requirement
 
 Before editing an accepted requirement, explain the effect on its contract, its dependents, its verification plan, the
-evidence that cites it, the operations expectations that serve it and other areas. Update the verification plan with
+evidence that cites it, the claims that serve it with their tests, the operations expectations that serve it and other areas. Update the verification plan with
 changed criteria in the same pull request. Group logically dependent changes; don't bundle unrelated ones.
 
 ## Evidence
 
 Evidence owns its links to requirement IDs; requirements never list their tests or results. The `acceptance-evidence`
-skill covers writing and judging evidence that cites a requirement.
+skill covers writing and judging evidence that cites a requirement. In a repository that keeps a spec, automated tests
+cite the claims that serve the requirement instead, as `claim-coverage` says.
 
 ## Review checklist
 

@@ -43,4 +43,5 @@ locations: <the roots, ID format, areas and template the person gave when the pl
 ## After the merge
 
 Delivery planning takes the accepted IDs. A spec cites them in its claim map. Evidence that cites them follows
-`formal-specs:acceptance-evidence`.
+`formal-specs:acceptance-evidence`, and automated tests in a repository that keeps a spec follow
+`formal-specs:claim-coverage`.

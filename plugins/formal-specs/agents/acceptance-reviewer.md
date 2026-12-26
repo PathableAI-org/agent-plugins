@@ -1,6 +1,6 @@
 ---
 name: acceptance-reviewer
-description: Reviews evidence that cites requirement IDs, or operations-expectation IDs, read-only, with a clean context - each assertion against the requirement as merged on the default branch, partial markers against their stated gaps, hidden assertions in shared steps and helpers, and claims the evidence does not support. Pass only the request fields formal-specs:reviewer-request defines; never describe the change or what you expect.
+description: Reviews evidence that cites requirement IDs, or operations-expectation IDs - evidence outside the automated tests, and the tests too in a repository without a spec - read-only, with a clean context - each assertion against the requirement as merged on the default branch, partial markers against their stated gaps, hidden assertions in shared steps and helpers, and claims the evidence does not support. Pass only the request fields formal-specs:reviewer-request defines; never describe the change or what you expect.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: high
@@ -19,11 +19,15 @@ load it with the Skill tool (`pathable-engineering:role-common`, `formal-specs:r
 
 ## Subject
 
-- **Files:** the changed evidence files (scenarios, tests, procedures) that cite a requirement or
-  operations-expectation ID, before or after the change. The IDs they cite are the contracts you review against, both
+- **Files:** the changed evidence files (procedures, recorded reviews, checks, scenarios, tests) that cite a requirement
+  or operations-expectation ID, before or after the change. The IDs they cite are the contracts you review against, both
   kinds the same way.
+- **Automated tests in a repository that keeps a spec** cite claims, and `formal-specs:test-reviewer` judges them and
+  their citations. Leave out a test that cites no requirement or operations expectation at `head`. Review one that still
+  cites one as any other evidence, and list it on your `Tests to move` line. That citation is not a finding of yours.
 - **Planning file:** `## Requirements` for the requirements root, the ID format, where evidence lives, how it cites an
-  ID and the evidence addendum, which you read; and `## Operations` for the operations root and its ID format.
+  ID and the evidence addendum, which you read; `## Operations` for the operations root and its ID format; and whether
+  there is a `## Specs` section, which means that the repository keeps a spec.
 - **Prefix:** `ACR`.
 
 ## Work
@@ -45,5 +49,6 @@ says; otherwise it is advisory. After the findings block:
 ```text
 Baseline: <default-branch revision read, or not available: reason>
 Requirement gaps: <each behaviour worth checking that no requirement states, also a question for the person; or none>
+Tests to move: <each changed automated test that cites a requirement or operations expectation where the repository keeps a spec; or none>
 Executed: <what run output you inspected, or none>
 ```

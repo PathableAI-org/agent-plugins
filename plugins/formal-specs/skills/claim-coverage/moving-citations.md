@@ -1,0 +1,45 @@
+# Moving a test from a requirement to claims
+
+Read when a test in a repository that keeps a spec cites a requirement or an operations expectation, called a
+**contract** below, or when saying that a repository has [moved over](SKILL.md#automated-tests-cite-only-the-spec).
+
+## Move one test
+
+1. **Read** the test with its helpers, and list what it asserts. Read each contract it cites as it is on the default
+   branch.
+2. **Find the candidate claims.** They are the claims whose `Serves` entry in the claim map names the contract, and the
+   claims named by each row of the [visible-outcomes table](../spec-writing/visible-outcomes.md) whose `Serves` names it.
+3. **Keep the claims the test would fail for.** For each candidate, describe a realistic way the code could break it, and
+   name the assertion that would then fail. When reading does not settle it, plant that break in a scratch copy and run
+   the test. Serving the same contract is not enough.
+4. **Check each assertion.** It enforces one of the claims you kept, or a row that names one, and its expected value
+   [comes from the spec](SKILL.md#expected-values). An assertion for which neither holds is a [spec gap](#spec-gaps).
+5. **Swap the citations.** Add the claims you kept, in the form the `## Tests` section gives, and take the old citation
+   out in the same change, with any partial marker that belongs to it. What the marker says is still open is a part of a
+   claim that needs protection, or a spec gap.
+
+Change no assertion in the move. A test that is weaker or stricter than its claim is reported, and fixed as its own
+change. Update whatever selects tests by the old citation, such as a filter or a report, in the change that removes it.
+
+Evidence outside the automated tests keeps its citation.
+
+## Spec gaps
+
+A **spec gap** here is something a test asserts for a contract that no claim states. Report it to the person:
+
+- the contract and the words the assertion serves, or that it serves none;
+- the assertion, and the case that shows it;
+- each candidate claim, and why the test would not fail for it or why it does not say this;
+- the answers: state it in the spec through `formal-specs:write-spec`, or drop the assertion because nothing promises
+  it. Recommend one.
+
+Never write the claim, and never cite the nearest one instead. Until the person answers, leave the test and its old
+citation as they are. A test that enforces a claim and also has a gap cites the claim and keeps the old citation beside
+it until the gap is settled. When careful readers would read the contract itself in different ways, report a requirement
+problem, as `pathable-engineering:role-common` gives its form.
+
+## Say that the repository has moved over
+
+Add the line `Tests have moved over to the spec.` to the planning file's `## Tests` section in the change that leaves no
+automated test citing a contract. An open spec gap that keeps an old citation holds the line back. Taking the line out
+later loosens a check, so only the person decides it.

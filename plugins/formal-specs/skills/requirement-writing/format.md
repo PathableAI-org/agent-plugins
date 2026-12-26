@@ -37,8 +37,8 @@ behaviour, replacements and open product questions are not dependencies.
 | Verification Plan | The external evidence expected: what must be shown, the evidence category, the claim, assumptions, limits and open questions | Unit tests, test steps, internal strategies |
 | Open questions | Optional: unresolved decisions or source conflicts | Anything already decided |
 
-Acceptance criteria need no IDs of their own. The requirement is the unit of traceability; evidence cites the
-requirement ID and, where useful, the criterion number.
+Acceptance criteria need no IDs of their own. The requirement is the unit of traceability. Evidence that
+[cites a requirement](../acceptance-evidence/SKILL.md) names its ID and, where useful, the criterion number.
 
 Optional sections a repository may add, when a person approves their content: an owner, explicitly approved design
 constraints, and links to designs or to the requirement this one replaces.

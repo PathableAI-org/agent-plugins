@@ -1,6 +1,6 @@
 ---
 name: claim-coverage
-description: Use when planning, writing or reviewing the tests, types or other permanent checks that protect a spec claim, or when asked whether a claim is covered, whether it needs an end-to-end test or whether it may go unprotected. For judging any single test use review-evidence; for evidence that cites a requirement ID use acceptance-evidence.
+description: Use when planning, writing or reviewing the tests, types or other permanent checks that protect a spec claim, or when asked whether a claim is covered, whether it needs an end-to-end test or whether it may go unprotected. For judging any single test use review-evidence; for evidence outside the automated tests, or in a repository without a spec, use acceptance-evidence.
 ---
 
 # Protecting a spec's claims
@@ -10,8 +10,8 @@ covered. They apply only to claims in a repository that keeps a spec. Work outsi
 repositories without one follow the `pathable-engineering:plan-verification` skill alone.
 
 **The repository wins.** The `## Tests` section of the planning file (`.agents/planning.md`) says where tests live,
-how each kind of test cites a claim, how a pending claim is marked and where accepted gaps are recorded. Without it,
-follow the tests already there.
+how each kind of test cites a claim, how a pending claim is marked, where accepted gaps are recorded and whether the
+tests have [moved over](#automated-tests-cite-only-the-spec). Without it, follow the tests already there.
 
 ## Covered
 
@@ -40,8 +40,9 @@ keep it.
   behaviour before you add one. When an existing test nearly protects the part, strengthen that test.
 - **Tests that could only fail together are a finding.** Say which one could be deleted and what still protects the
   claim. Tests at two levels are not duplicates when a realistic break would fail one and pass the other.
-- **Every durable test has a reason:** a spec claim, a requirement or operations expectation it cites, or a claim of its
-  own with a consumer who depends on it. A test with none of these is a finding.
+- **Every durable test has a reason:** a spec claim, or a claim of its own with a consumer who depends on it. Until the
+  repository has [moved over](#automated-tests-cite-only-the-spec), a requirement or operations expectation the test
+  cites is a reason too. A test with none of these is a finding.
 
 ## Expected values
 
@@ -114,6 +115,24 @@ Tests may require the code to take time and messages as inputs instead of readin
 - A citation alone never shows that a claim is covered. The test's assertions do. The `formal-specs:claim-breaker`
   agent shows by running code whether they can fail for the claim, before the code exists or after, and the
   `formal-specs:test-reviewer` agent judges by reading whether each test enforces the claim it cites.
+
+### Automated tests cite only the spec
+
+A repository keeps a spec when its planning file has a `## Specs` section. In one, an automated test cites claims and
+never a requirement or an operations expectation: the claim's `Serves` entry leads to those.
+
+- An **automated test** is a committed check of the product that a test suite or the build runs. End-to-end tests and
+  behaviour scenarios are automated tests. Evidence outside them, such as a manual accessibility review, a recovery
+  drill, a look at production telemetry or a policy check of a configuration, cites the requirement or operations
+  expectation, as `formal-specs:acceptance-evidence` says.
+- **A repository has moved over** when its `## Tests` section holds the line `Tests have moved over to the spec.`
+  Without that line it has not. Until it has, a test that cites a requirement or an operations expectation is reported
+  and does not fail. After that, it fails.
+- **A new test cites claims,** whether or not the repository has moved over. When no claim says what it would enforce,
+  report the [spec gap](moving-citations.md#spec-gaps). Before the repository has moved over, the test may cite the
+  requirement until the person answers.
+- [moving-citations.md](moving-citations.md) says how to move a test that cites a requirement, and when a repository
+  has moved over.
 
 ## Accepted gaps
 
