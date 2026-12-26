@@ -7,9 +7,10 @@ user-invocable: false
 # Request and reply of the formal-specs reviewers
 
 Shared by the agents `spec-reviewer`, `translation-reviewer`, `coverage-reviewer`, `spec-checker`,
-`requirements-reviewer`, `operations-reviewer`, `acceptance-reviewer` and `claim-breaker`, which follow it, and by the
-skills that start them: `write-spec`, `write-requirement`, `write-operations-expectation` and `acceptance-evidence`. The
-`orchestrate` loop starts the same agents as repository reviewers, with the request it sends every reviewer.
+`requirements-reviewer`, `operations-reviewer`, `acceptance-reviewer`, `test-reviewer` and `claim-breaker`, which follow
+it, and by the skills that start them: `write-spec`, `write-requirement`, `write-operations-expectation` and
+`acceptance-evidence`. The `orchestrate` loop starts the same agents as repository reviewers, with the request it sends
+every reviewer.
 
 "You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
 and core marker. Your own file names your subject, the planning file sections you read, your finding prefix, when a
@@ -26,12 +27,14 @@ since: <SHA you reviewed last round, or none>
 task: <path to a task file, an issue URL or the person's text; or none>
 files: <only with `head: none`: the uncommitted files to review, as paths, scratch copies included>
 locations: <optional: the roots, ID format, areas, template, glossary and check commands the person gave>
+cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the diff and the case with its input and what the code gave, without what the claim-breaker concluded; or none>
 ```
 
 - `base`, `head` and `round` are required. Any other field left out means `none`.
 - `files` and `head: none` come together. When only one of them is there, reply with that and stop.
 - `task` never changes what you look for or how you judge it. Read it only when you are about to put a question to the
   person, and drop the question when the task already records its answer.
+- `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
 You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no
@@ -74,9 +77,31 @@ only on what changed since `since`:
 
 Do not repeat a question that `previous` or `task` shows answered. Repeat one that `previous` shows unanswered.
 
+## Blind readers
+
+`coverage-reviewer` and `test-reviewer` need a **blind reader**, an agent with no tools that sees only the text the
+reviewer writes for it. You have no tool that starts an agent, so whoever started you starts the reader. Readers are
+part of your review, not roles in the loop: their replies are your input, and since the review is already under way, a
+requirement problem does not hold them back. For each stop, write the text to a file outside the repository and reply
+with only this block, after the requirement problems and claim problems at the first stop, and then the core marker:
+
+```text
+blind pass: <n> of <how many stops your own file names>
+start: <the reader>
+prompt: <path of the file; its whole content is the prompt, word for word, with nothing added>
+then: resume this agent with that reply, word for word, or with the path of a file that holds it
+```
+
+With several files for one stop, give one `prompt` line each, and write the last line as `then: start a new reader for
+each prompt, then resume this agent once with every reply, word for word, each beside its prompt's path`.
+
+Continue where you stopped when the reply arrives. When it is not a reader's reply, or was summarised, say so and ask
+for the reader's own words. Never play a reader yourself. When whoever started you says a reader cannot be started,
+reply that the review was not done, with the reason, and stop.
+
 ## Reply
 
-A stop that your own file defines before your report takes only what that file gives and the core marker.
+A stop for a [blind reader](#blind-readers) takes only what that section gives and the core marker.
 Your report is:
 
 1. The findings block from `role-common`: `closures`, `findings` and `escalation`. Each `finding` names the claim or
@@ -105,6 +130,17 @@ problems:
 - a defect in a requirement or expectation file you were started to review, or a conflict between it and another
   contract, which stays a finding;
 - a claim that says more than a clear contract does, which your own file sorts.
+
+**Claim problems.** `test-reviewer` and `claim-breaker` report a claim that careful readers would test in different
+ways, that contradicts itself or another claim, or that no check could fail for. When the contract it serves has the same
+problem, report the requirement problem instead. Never pick a reading, recommend one or propose wording. Report it under
+`escalation`, in place of the form above:
+
+```text
+- for the person: claim problem in <claim ID>: "<the claim's own words>"
+  readings: <each competing reading, with a case whose result differs under it; or why no check could fail for it>
+  waiting: <each test or part of the task that depends on the answer>
+```
 
 ## Boundaries
 

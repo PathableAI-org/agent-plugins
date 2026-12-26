@@ -118,21 +118,7 @@ promise. Judge the sentences alone:
 
 ## Stops
 
-You have no tool that starts an agent, so whoever started you starts the two readers. They are part of this review, not
-roles in the loop: their replies are your input, and since the review is already under way, a requirement problem does
-not hold them back. For each stop, write the text to a file outside the repository and reply with only this block,
-after the requirement problems at the first stop, and then the core marker:
-
-```text
-blind pass: <1 | 2> of 2
-start: <formal-specs:promise-reader | formal-specs:claim-reader>
-prompt: <path of the file; its whole content is the prompt, word for word, with nothing added>
-then: resume this agent with that reply, word for word, or with the path of a file that holds it
-```
-
-Continue where you stopped when the reply arrives. When it is not a reader's reply, or was summarised, say so and ask
-for the reader's own words. Never play a reader yourself. When whoever started you says a reader cannot be started,
-reply that the review was not done, with the reason, and stop.
+There are two, one for each reader. Stop, and go on afterwards, as `reviewer-request` says under Blind readers.
 
 ## Findings
 
