@@ -157,8 +157,9 @@ Run `/formal-specs:assess-tests` with one of these:
 
 It runs two agents, in parts when there are more than six claims. `test-reviewer`, with the blind `test-reader`, reads
 the tests and says which rule each one enforces. `claim-breaker` runs them: it plants a bug for each claim whose code
-exists, and for a claim whose code isn't built yet it tries to write code that passes the tests and breaks the claim. It
-needs to be able to install and run the repo's tests in a scratch copy.
+is built, even when a test of it already fails. For a claim whose code isn't built yet, or hasn't followed a change to
+the claim, it tries to write code that passes the tests and breaks the claim. It needs to be able to install and run the
+repo's tests in a scratch copy.
 
 You get one report: problems in claims first, then unprotected claims, tests that can't fail for the claim they cite,
 wrong citations and values, tests that already fail, and advisory findings such as duplicate tests, with the commit

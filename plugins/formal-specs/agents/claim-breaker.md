@@ -53,15 +53,26 @@ report only what holds under every reading.
 
 ## Cheat or planted bug
 
-In a copy, run the tests that cite each claim, with nothing changed. Then take the first row that fits:
+A claim whose code is built gets a planted bug, and one whose code is not built gets a cheat. The code is **not built**
+when either holds:
+
+- it is missing, or is only signatures;
+- it does not keep the claim as the claim now reads, as a failing test or the code itself shows, and the change that
+  builds it is still to come: the claim is marked pending, or its sentence, or a term, row or rule it rests on, is new
+  or changed since `base` and the code that would keep it is not.
+
+Any other code is built, also when it breaks the claim or a test of the claim fails.
+
+In a copy, take off each mark that says a test waits for its code, and run the tests that cite each claim with nothing
+else changed. Then take the first row that fits:
 
 | What you find | What you do |
 | --- | --- |
-| No test cites the claim | Nothing to run. With the code there, that is a finding. Without it, report the claim as having no tests yet |
-| The code that would keep the claim is missing, is only signatures, or is marked pending, and only end-to-end tests cite the claim | Report the claim as waiting for its planted bug |
-| That code is missing, is only signatures, or is marked pending | [Cheat](#cheat) |
-| The code is there and a test that is not end-to-end fails | [Cheat](#cheat), starting from the code that is there |
-| The code is there and those tests pass | [Plant a bug](#plant-a-bug) |
+| No test cites the claim | Nothing to run. With the code built, that is a finding. Otherwise, report the claim as having no tests yet |
+| The code is not built, and only end-to-end tests cite the claim | Report the claim as waiting for its planted bug |
+| The code is not built | [Cheat](#cheat), starting from the code that is there. That code is itself the first attempt when the tests pass on it |
+| The code is built, and a test that cites the claim fails | [Make the tests pass](#when-a-test-already-fails), then [plant a bug](#plant-a-bug) |
+| The code is built, and those tests pass | [Plant a bug](#plant-a-bug) |
 
 A cheat leaves out end-to-end tests. When a claim gets a cheat and also has one, say that the end-to-end test waits for
 its planted bug.
@@ -113,6 +124,14 @@ likely mistake, not to show that no test is perfect:
   runner or its environment.
 - **Never silence a check,** such as with a cast or a suppression comment.
 
+## When a test already fails
+
+The failure is a finding of its own. A test that fails before the bug is planted shows nothing about the bug, so in the
+copy, first make the smallest change to the product code that keeps the claim and lets the tests pass. Plant each bug
+in that code, and give the change in the reply. When no code that keeps the claim passes a test, say which assertion
+stands in the way, leave the test failing, and plant the bug for the tests that pass. When none passes, list the
+claim's planted bug under `Not run`.
+
 ## Plant a bug
 
 This is a quick check, not mutation testing.
@@ -132,10 +151,14 @@ This is a quick check, not mutation testing.
 ## Reply
 
 Each of these is a finding: a successful cheat, tests you could not pass, a claim whose planted bug no citing test
-catches, a test that can't fail for a claim it cites, a claim with code and no test, a test that already failed with
-nothing changed where you planted a bug or for a claim that is neither new, changed nor pending, and a step you could
-not run. A finding is blocking, except when the gap was there before: the claim is unchanged, the code that keeps it was
-already there at `base`, and the tests at `base` left the same gap. Then it is advisory; say so.
+catches, a test that can't fail for a claim it cites, a claim with built code and no test, a test that already failed
+for a claim whose code is built, and a step you could not run. A finding is blocking, with two exceptions, which are
+advisory; say which one holds:
+
+- The gap was there before: the claim is unchanged, the code that keeps it was already there at `base`, and the tests at
+  `base` left the same gap.
+- A test that already failed is new or changed since `base` and the code it tests is not, so the fix may be still to
+  come.
 
 Give a cheat or an uncaught bug in its finding as a short diff, since the copies are gone, with the concrete case: the
 input, what the code gave and what the claim requires. In a later round, run again each cheat and bug your `previous`
@@ -150,6 +173,7 @@ Claims:
     tests can be passed: <for a cheat: yes | no: the assertion that fails, and whether any code could satisfy it>
     ways: <for a cheat, one line for each way listed>
       - <way, with the words it gets wrong>: cheated, <finding ID> | tried, failed at <test: assertion> | ruled out by <test: assertion>, fails for <input>
+    made to pass: <for a planted bug where a test already failed: that test, and the change as a short diff, or the assertion no code that keeps the claim passes>
     bugs: <for a planted bug, one line for each bug>
       - <bug>: caught by <test: assertion> | not caught, <finding ID>
     parts with no bug: <each part of the claim no bug broke, which this run says nothing about; or none>
