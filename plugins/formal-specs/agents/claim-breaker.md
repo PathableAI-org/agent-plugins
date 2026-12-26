@@ -133,7 +133,8 @@ mistake about the claim, not to show that no test is perfect:
 The **previous round's tests** are the ones in `earlier-tests` or, without that field, the tests at `since`. A claim is
 in a **later round** when they already cited it and neither its sentence nor a term, row or rule it rests on has changed
 since. Any other claim is in its first round, whatever `round` says. When the request gives neither `earlier-tests` nor
-`since`, every claim is in its first round. When `round` is also above 1, say so under `Not run`.
+`since`, every claim is in its first round. When `round` is also above 1, say so beside
+`Assessed`; it is no finding.
 
 For each new success on a claim in a later round, find out whether the last fix opened it: rebuild the previous round's
 tree in another copy, put the cheat's product code in it, and run the claim's tests as they were then. When a signature

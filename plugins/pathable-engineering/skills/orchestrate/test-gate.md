@@ -89,8 +89,7 @@ that the rest can pass its checks and be committed, and restore the version at `
 them back for their own gate round once the dependent work may go on. A fix for a blocking finding, and any other change
 to what a test asserts, takes a new round from every reviewer that applies. A blocking finding you justify goes back
 only to the reviewer that raised it. An advisory fix that changes no assertion takes no round, and neither does an
-**added case**: a new input, row or test for something whose tests the gate has already judged, which changes no
-existing assertion and fixes no blocking finding.
+**added case**: a new input, row or test that answers an advisory finding and changes no existing assertion.
 
 When a blocking finding, new or carried, is still open at the end of gate round three, which is after two fixes, stop
 for the person (`test-gate`). Give the case that shows the weak test, and offer another way to protect the claim, one
