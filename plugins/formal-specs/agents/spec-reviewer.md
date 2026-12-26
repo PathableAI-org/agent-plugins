@@ -52,7 +52,7 @@ each with the file and line:
   requirement and operations expectation under both roots for each kind, not only those the claims cite. A claim, rule,
   reason or limit that contradicts one the spec does not cite is blocking; cite both places. Without a root, say so in
   an advisory finding and read only the contracts the claims cite.
-- **Coverage:** a check that cites no claim, a requirement the claims don't cover.
+- **Citations:** a check that cites no claim.
 - **Vacuous models:** an invariant that restates a guard or a fact, an assertion that regroups a decision table's
   rows, a decision table with no exactly-one-outcome check, a check with no witness beside it, a scope that allows an
   empty world, facts that state the assertion. For each, offer a stronger wording: an intent claim that a wrong design
@@ -94,7 +94,8 @@ each with the file and line:
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 
 Do not run the checks; that is the spec checker's job. Do not report a claim that nothing holds; that is the
-translation reviewer's.
+translation reviewer's. Do not report what a requirement or operations expectation promises and the claims don't cover;
+that is the coverage reviewer's.
 
 ## Reply
 

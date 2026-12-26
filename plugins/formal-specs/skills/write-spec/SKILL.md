@@ -36,7 +36,10 @@ system to be built.
    each kind of run the spec already has into its phase folder, when it has none.
 2. **Draft claims.** Following `spec-writing` and its [claims](../spec-writing/claims.md) reference, turn the answers
    into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
-   list and ask the person to accept, reword or drop each. Nothing is modelled before this. **Stop for the person.**
+   list and ask the person to accept, reword or drop each. Before you show the list, read each requirement and operations
+   expectation the claims serve, sentence by sentence, and name beside the list each promise in this slice that no claim
+   makes: the person adds a claim or has Limits list it. Nothing is modelled before this. **Stop for the person.**
+   Whenever a later step rewords or drops a claim, name to the person again each promise that no claim now makes.
    Then compare the accepted claims with the size budget. When the budget names no model and an accepted claim has a
    shape a tool could check, ask the person whether that claim stays unchecked this slice. A claim has such a shape
    when its part in `spec-writing`'s parts table is checked by Alloy or Quint: a domain model, a branching pipeline, a
@@ -80,12 +83,13 @@ system to be built.
    first-round fields and reviews the whole slice. Fix what is clearly a slip; put anything that changes a claim's
    meaning, a decision or a limit to the person, passing on as written each question marked `for the person` under
    `escalation`. Where the reviewer offers a stronger wording for a restating check, show it to the person as an
-   option: a restating check is rewritten or deleted, never moved to Limits. If a claim or model changed, go
-   back to step 5, then run round 2 with `previous` and `since` added, so it closes round 1's findings and reviews only
-   what changed. Answer round 2's findings the same way, and run step 5 again if a claim or model changed, but start no
-   third round, apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every
-   finding still open after the last round that ran goes to the pull request body as an open question for the person who
-   reviews it. Compare the spec with the size budget after each round.
+   option: a restating check is rewritten or deleted, never moved to Limits. If a claim or model changed, go back to
+   step 5, then run round 2 with `previous` and `since` added, so it closes round 1's findings and reviews only what
+   changed.
+   Answer round 2's findings the same way, and run step 5 again if a claim or model changed, but start no third round,
+   apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every finding still open
+   after the last round that ran goes to the pull request body as an open question for the person who reviews it.
+   Compare the spec with the size budget after each round.
 8. **Open the pull request.** First, when the planning file's `## Tests` section says how a pending claim is marked, mark
    each new claim whose code is not built, in this change, as [claim-coverage](../claim-coverage/SKILL.md#covered) says.
    Follow the repository's own branch, commit and pull request rules. The body links the

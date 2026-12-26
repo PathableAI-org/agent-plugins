@@ -6,10 +6,10 @@ user-invocable: false
 
 # Request and reply of the formal-specs reviewers
 
-Shared by the agents `spec-reviewer`, `translation-reviewer`, `spec-checker`, `requirements-reviewer`,
-`operations-reviewer`, `acceptance-reviewer` and `claim-breaker`, which follow it, and by the skills that start them:
-`write-spec`, `write-requirement`, `write-operations-expectation` and `acceptance-evidence`. The `orchestrate` loop
-starts the same agents as repository reviewers, with the request it sends every reviewer.
+Shared by the agents `spec-reviewer`, `translation-reviewer`, `coverage-reviewer`, `spec-checker`,
+`requirements-reviewer`, `operations-reviewer`, `acceptance-reviewer` and `claim-breaker`, which follow it, and by the
+skills that start them: `write-spec`, `write-requirement`, `write-operations-expectation` and `acceptance-evidence`. The
+`orchestrate` loop starts the same agents as repository reviewers, with the request it sends every reviewer.
 
 "You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
 and core marker. Your own file names your subject, the planning file sections you read, your finding prefix, when a
@@ -75,6 +75,9 @@ only on what changed since `since`:
 Do not repeat a question that `previous` or `task` shows answered. Repeat one that `previous` shows unanswered.
 
 ## Reply
+
+A stop that your own file defines before your report takes only what that file gives and the core marker.
+Your report is:
 
 1. The findings block from `role-common`: `closures`, `findings` and `escalation`. Each `finding` names the claim or
    contract ID it affects, the consequence and a suggested correction.
