@@ -107,7 +107,7 @@ whose tests did not run, or did not pass, shows nothing about the claim. When th
 passing attempt again with several other seeds: it succeeds only when it passes each time.
 
 Say of each success whether it is a [likely mistake](../skills/claim-coverage/SKILL.md#likely-mistakes), and why, with
-both of that section's conditions. One that is not likely is still reported.
+both of that section's conditions. One that is not likely is still reported, as a reported-only gap.
 
 ### What counts as an attempt
 

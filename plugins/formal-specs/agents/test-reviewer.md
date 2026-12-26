@@ -148,8 +148,9 @@ miss it, and you name the assertion that would catch it. **Reject** it otherwise
 When only one reading of the claim makes it a break, neither accept nor reject: report the claim problem.
 
 Then say of each accepted cheat whether it is a [likely mistake](../skills/claim-coverage/SKILL.md#likely-mistakes), and
-why, with both of that section's conditions. This is the final call, whatever `formal-specs:claim-breaker` said. A
-cheat that you reject or call not likely is not blocking. A cheat is a verdict in your reply, not a finding of yours.
+why, with both of that section's conditions. Give your own view: that section says how it combines with the claim
+breaker's, which the request leaves out. A cheat that you reject or call not likely is not blocking. A cheat is a
+verdict in your reply, not a finding of yours.
 
 ## Findings
 

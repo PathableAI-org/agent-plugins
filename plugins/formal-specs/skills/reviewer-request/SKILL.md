@@ -42,7 +42,8 @@ earlier-tests: <only for `claim-breaker`: a folder with every file in the previo
 - `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer. When you have
   already reported and are resumed with only this field, it belongs to the same round and the rest of the request
   stands. Reply with an `escalation` block, your `Cheats` lines and the core marker, and nothing you have already
-  reported. Your verdict on whether a cheat counts, and whether it is likely, wins over the claim breaker's.
+  reported. Your verdict on whether a cheat counts wins over the claim breaker's. Whether it is
+  [likely](../claim-coverage/SKILL.md#likely-mistakes) takes both of you.
 - `earlier-tests` rebuilds the tree of the previous round: check out its base, put the folder's files over it and
   remove the deleted paths. When a gate that was clear runs again, or the agent runs after a gate, it holds the cleared
   tests. With a `since` SHA, the tests at that commit are used instead, and the field is `none`.

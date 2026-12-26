@@ -50,6 +50,10 @@ A gap that only a mistake that is not likely gets through is a **reported-only g
 gap is reported, is not an [accepted gap](#accepted-gaps) and needs no answer from the person. A gap that a likely
 mistake gets through needs that answer when it is to stay, whatever severity a review gives it.
 
+A cheat that passes a claim's tests is judged by two agents, `formal-specs:claim-breaker` and
+`formal-specs:test-reviewer`, neither of which sees the other's view. It counts as likely only when both call it likely.
+When they differ, the gap is a reported-only gap, and the report gives both views.
+
 ### Broad words
 
 Words such as "any length" or "character for character" are covered by varied generated inputs. They need no test of

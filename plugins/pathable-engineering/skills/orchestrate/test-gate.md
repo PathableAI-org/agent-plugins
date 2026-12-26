@@ -62,16 +62,15 @@ commit yet.
    The gate reads uncommitted files, so no one edits the tree until every reviewer has replied.
 4. When a reviewer's `extra-fields` take evidence another gate reviewer produced, such as code that passed the tests
    and still broke a claim, resume it, or start it again, with that evidence before you answer the finding it came from.
-   Send the evidence alone, without what the other reviewer concluded. Its judgement of the evidence wins: a finding it
-   calls not blocking is advisory from then on, and needs no closure from the reviewer that raised it. A finding it calls
-   more serious than the first reviewer did is blocking, unless that reviewer says that the previous round's tests missed
-   the same thing.
+   Send the evidence alone, without what the other reviewer concluded. Its judgement of the evidence can lower
+   a finding and never raise one: a finding it calls not blocking is advisory from then on, and needs no closure from the
+   reviewer that raised it. One that was raised as advisory stays advisory.
 5. Answer every finding, as [review.md](review.md#answering-findings) says for a blocking or an advisory one, except
    that a fix goes to the builder of the tests part and that [a new round](#clear) replaces the commit. Brief a fix by the
    part of the claim the tests miss, with the case that shows it, so that the test enforces the claim and does not only
    refuse that one case.
 6. Answer an advisory finding about a gap by adding the case, or by giving your reason in the pull request. The reason is
-   enough for a **reported-only gap**, which the reviewer names as one, and the person is not asked. Any other gap
+   enough for a **reported-only gap**, which a reviewer names as one, and the person is not asked. Any other gap
    stays only as an accepted gap: ask the person, and go on with the gate meanwhile.
 
 A gate reviewer's findings, core marker and escalations are treated as any reviewer's are. A

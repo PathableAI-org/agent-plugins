@@ -158,8 +158,8 @@ Run `/formal-specs:assess-tests` with one of these:
 It runs two agents, in parts when there are more than six claims. `test-reviewer`, with the blind `test-reader`, reads
 the tests and says which rule each one enforces. `claim-breaker` runs them: it plants a bug for each claim whose code is
 built, even when a test of it already fails. For a claim whose code isn't built yet, or hasn't followed a change to the
-claim, it tries to write code that passes the tests and breaks the claim. `test-reviewer` then says whether that code is
-a likely mistake. It needs to be able to install and run the repo's tests in a scratch copy.
+claim, it tries to write code that passes the tests and breaks the claim. `test-reviewer` then judges that code too, and
+only a mistake that both call likely counts against the tests. It needs to be able to install and run the repo's tests in a scratch copy.
 
 You get one report: problems in claims first, then unprotected claims, tests that can't fail for the claim they cite,
 wrong citations and values, tests that already fail, advisory findings such as duplicate tests, and a short list of
@@ -270,7 +270,8 @@ starts them because cloud sessions don't let a subagent start another.
 
 `test-reviewer` judges tests by reading and `claim-breaker` by running them. When `claim-breaker` reports code that
 passes the tests and breaks a claim, the lead sends that code and its case to `test-reviewer` as `cheats`, and it says
-whether the case really breaks the claim and whether the mistake is a likely one. The field is `none` otherwise.
+whether the case really breaks the claim and whether the mistake is a likely one. It blocks only when both agents call
+the mistake likely. The field is `none` otherwise.
 
 ## Pointer for each repo
 

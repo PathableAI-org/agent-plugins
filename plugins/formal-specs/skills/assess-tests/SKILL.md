@@ -75,8 +75,8 @@ subject: <the part's claim IDs, and for the test reviewer its loose tests, each 
   claim breaker.
 - **A successful cheat goes to the test reviewer.** Once both have replied, resume the part's test reviewer with only a
   `cheats` field, [as the same round](../reviewer-request/SKILL.md#request). It holds the claim, the diff and the case
-  of each cheat, and nothing of what the claim breaker concluded. Its verdict decides: a rejected cheat is no gap, and
-  one it calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
+  of each cheat, and nothing of what the claim breaker concluded. A cheat it rejects is no gap. One that either agent
+  calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
 - **Problems in a claim go to the person before the report.** Collect them until every test reviewer has made its first
   reply, then pass each on as the agent wrote it, with no wording and no reading of your own. Do the same with a
   requirement problem, and with any problem a later reply brings. Go on with the assessment without waiting for an
@@ -86,8 +86,8 @@ subject: <the part's claim IDs, and for the test reviewer its loose tests, each 
 ## 5. Report
 
 One report for all parts, in the person's words rather than the agents' IDs. Merge a finding that two parts or both
-agents made. For a planted bug, what the run showed wins over what the test reviewer read; for a cheat, the test
-reviewer's verdict decides.
+agents made. For a planted bug, what the run showed wins over what the test reviewer read; for a cheat, step
+4 decides.
 
 ```text
 Assessed: <the full SHA of `head`, or "uncommitted changes on <base>">; for a diff, compared with <base>
@@ -98,7 +98,7 @@ Tests that can't fail for their claim: <each test, the claim, and the break it p
 Wrong citations and values: <each unknown or retired ID, wrong pending mark, expected value copied from the code, test that refuses a correct product, test that cites a requirement in a repository that has moved over, accepted gap whose record is wrong or lacks who accepted it, and a diff that takes out the line that says the tests have moved over; or none>
 Tests that already fail: <each test that fails with nothing changed, unless its claim is pending; or none>
 Advisory findings: <duplicate tests, tests with no reason and needless setup, each with what to delete and what still protects the claim; tests that cite a requirement in a repository that has not moved over; each other advisory finding; or none>
-Reported-only gaps: <one short line each: the claim, the mistake and why it is not likely; or none>
+Reported-only gaps: <one short line each: the claim, the mistake and why it is not likely, with both views when the agents differ; or none>
 Questions for you: <the agents' other questions, as they wrote them; or none>
 
 Claims:
