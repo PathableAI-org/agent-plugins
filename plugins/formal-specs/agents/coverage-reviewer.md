@@ -65,7 +65,7 @@ the promise. Judge the sentences alone:
 - Several sentences may cover a promise together. Name them all and show that no system keeps them all and breaks the
   promise. A system that does is a gap.
 - Read each sentence in its plain sense. A system that keeps a claim only through a strained reading of its words, such
-  as moving a booking to another holder so that no outsider holds it, is not a gap. A system that keeps every claim by
+  as moving a booking to another holder so that no non-member holds it, is not a gap. A system that keeps every claim by
   doing less, such as staying silent, is one.
 - One missing or narrow claim is one finding, whatever the number of promises and situations it leaves open.
 
@@ -81,8 +81,8 @@ the promise. Judge the sentences alone:
    and nothing else:
    - `Claims`: the ID and the sentence of each claim in your subject. No Serves, no Held by, no reason, no limit, and
      no word on what a claim is for.
-   - `Visible outcomes`: each row that names one of those claims, as its outcome, its claim IDs and what an outsider
-     sees. No Serves and no reason. Leave the heading out when there is no such row.
+   - `Visible outcomes`: each row that names one of those claims or serves a contract in your subject, as its outcome,
+     its claim IDs and what an outsider sees. No Serves and no reason. Leave the heading out when there is no such row.
    - `Glossary`: the glossary's entry, word for word, for each term the claims, the rows or the situations use, and for
      each term those entries use. Take out any contract ID.
    - `Situations`: each situation, numbered in an order that does not follow the contracts, without the expected

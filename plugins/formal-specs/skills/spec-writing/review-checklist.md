@@ -11,7 +11,7 @@ Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 - [ ] Every row of the [visible-outcomes table](visible-outcomes.md) cites the requirement or operations expectation
   that promises it, or reads `design, visible` with its reason under the table. Every outcome an outsider sees has a row
   where that reference asks for one, and no case has two answers.
-- [ ] No claim names a response code, and no spec file holds a path, the text of a page or message, or a selector.
+- [ ] No claim names a response code, and no spec file holds a URL path, the text of a page or message, or a selector.
 - [ ] Every claim in the map is held by a file or listed under Limits with the reason. *(The
       `translation-reviewer` agent's item.)*
 - [ ] Every fact, assertion, invariant and property cites a claim.

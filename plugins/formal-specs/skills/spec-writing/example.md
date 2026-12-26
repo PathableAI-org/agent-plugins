@@ -13,7 +13,7 @@ at the spec root, and no phase folders ([layout.md](layout.md#shapes)):
 
 ```text
 <spec root>/
-  README.md       the index, and the claim map for the pipeline
+  README.md       the index, and the claim map and visible outcomes for the pipeline
   pipeline.md     evidence table and its check (Alloy)
   booking/
     README.md     scope, actors, claim map, visible outcomes, limits
@@ -41,6 +41,17 @@ The glossary entries go in the repository's glossary, not in the spec folder.
 | --- | --- | --- | --- | --- |
 | PIPE-001 | A request never becomes tenant-scoped without first being authenticated | Order | REQ-AUTH-001 | pipeline.md |
 | PIPE-002 | Every handler accepts evidence that some path from a raw request produces | Order | design | pipeline.md |
+
+## Visible outcomes
+
+| Outcome | Claims | What an outsider sees | Serves |
+| --- | --- | --- | --- |
+| Not signed in | pipeline.md | A 401 response | design, visible |
+| Unknown tenant | pipeline.md | A 404 response | design, visible |
+| Bad signature | pipeline.md | A 401 response | design, visible |
+
+- **A code for each failure:** a client tells a request to sign or sign in for (401) from one sent to the wrong host
+  (404). Not promised, because no client handles the two differently yet.
 ````
 
 ## booking/README.md
@@ -83,11 +94,11 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | Refused: a member who may not cancel the booking | BOOK-014 | A 403 response | design, visible |
 | Cancelled, or already cancelled | BOOK-004, BOOK-013 | A 200 response, the same for both | design, visible |
 
-- **The codes for a request to book:** a client tells a request to correct (422) from one to repeat for another slot
-  (409) and one that no change of slot helps (403) without reading the answer's text. Not promised, because the answer's
-  text already tells the member what to do.
-- **One code for both refusals to cancel:** neither requester can do anything about it. Not promised, for the same
-  reason.
+- **The codes for a request to book:** a client tells a booking (201), a request to correct (422), a request to repeat
+  for another slot (409) and one that no change of slot helps (403) apart without reading the answer's text. Not
+  promised, because the answer's text already tells the member the same.
+- **One code for every refusal to cancel:** none of these requesters can change the result, so a client treats them the
+  same. Not promised, because the app shows the choice to cancel only to those who may.
 - **The same answer for a repeated cancel:** a client that sends a cancel again needs no second case. Not promised:
   REQ-BOOK-004 promises only that the repeat succeeds.
 

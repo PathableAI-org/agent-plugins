@@ -90,7 +90,7 @@ Assessed: <the full SHA of `head`, or "uncommitted changes on <base>">; for a di
 Contracts: <each ID, with its reason unless the person listed it>
 
 Requirement problems: <the reviewer's text for each: the quoted words, the readings, what someone would see under each, the claims that wait; or none>
-Gaps: <each promise no claim or visible-outcomes row covers: the contract's words, the nearest claims, and the situation where every claim holds and the promise is broken; or none>
+Gaps: <each promise no claim or visible-outcomes row covers: the contract's words, the nearest claims, and the situation where all of them hold and the promise is broken; or none>
 Translation findings: <each claim whose check says less or more than its sentence, or takes something for granted, with the case; each claim nothing holds; or none>
 Advisory findings: <what no promise needs and what is duplicated, each with the simpler version and what to delete; or none>
 Questions for you: <the reviewers' other questions, as they wrote them; or none>
@@ -102,7 +102,7 @@ Not done: <each limit a reviewer reported, and each part or review that did not 
 - Sort by kind, not by the reviewers' severity. For a diff, say of each gap and translation finding whether the change
   caused it or it was already there.
 - When the first four lists are all empty, open with "No findings", then give the commit and the contracts all the same.
-- The report is out of date for whatever a later change to a contract, claim, glossary term or model touches. Say so
-  when the person asks about an earlier one.
+- The report is out of date for whatever a later change to a contract, claim, visible-outcomes row, glossary term or
+  model touches. Say so when the person asks about an earlier one.
 - Offer the next step in one line, and take it only when the person asks: `write-requirement` or
   `write-operations-expectation` for a requirement problem, `write-spec` for a gap.

@@ -97,7 +97,7 @@ A design claim is where a design decision lives, so it needs no requirement to b
 | Booking is fast | No | Performance is out of scope for these tools; put it in the requirements |
 | A slot lasts at most 4 hours | Yes | A violation is a stored slot longer than 4 hours |
 | A booking is cancelled exactly when the requester is its booker or a team admin and it is active | No | The decision table read aloud: it holds whatever the rows say. Claim what the rows must get right ([decision tables](decision-tables.md)) |
-| A user who is not a current member of a room's team never cancels a booking for it | Yes | A violation is a row where an outsider's request cancels |
+| A user who is not a current member of a room's team never cancels a booking for it | Yes | A violation is a row where a non-member's request cancels |
 
 ## Splitting a sentence with two shapes
 

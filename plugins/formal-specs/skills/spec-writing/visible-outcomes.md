@@ -5,7 +5,7 @@ that says what they see. Shared by the `spec-writing`, `write-spec` and `claim-c
 
 A claim says when an outcome happens. The visible-outcomes table says what that outcome looks like to an **outsider**: a
 person or program that uses, runs or audits the system without reading its code. Tests take their expected values from
-it. A row is part of what the spec promises, as a claim is.
+it. A row is part of what the spec states, as a claim is.
 
 ## Format
 
@@ -22,7 +22,8 @@ The table goes in the `README.md` that holds the claim map, under the map, with 
 ```
 
 - **Outcome:** in the words of the claims, the glossary or the evidence table's `Fails with` column.
-- **Claims:** the ID of each claim that says when the outcome happens.
+- **Claims:** the ID of each claim that says when the outcome happens. For a pipeline failure that no claim
+  names, the file whose `Fails with` column names it.
 - **What an outsider sees:** the response code, or what the answer tells them.
 - **Serves:** the ID of the requirement or operations expectation that promises it, or `design, visible`.
 
@@ -40,7 +41,7 @@ The table goes in the `README.md` that holds the claim map, under the map, with 
   what its claims already say about the answer.
 - **The code stays out of the claims.** No claim names a response code. A claim about the outcome survives a change
   of code, and a changed row retires no claim ID.
-- **Out of the table and the spec:** paths, the text of a page, button or message, field names and selectors. "The
-  answer says that the slot is taken" is a row; the message's wording is the product's.
-- **Every outcome that a claim names and an outsider sees has a row,** unless the claims already say all that they see
-  or Limits lists the outcome with the reason.
+- **Out of the table and the spec:** URL paths, the text of a page, button or message, the names of a response's fields,
+  and selectors. "The answer says that the slot is taken" is a row; the message's wording is the product's.
+- **Every outcome that a claim or a `Fails with` column names and an outsider sees has a row,** unless the claims
+  already say all that they see or Limits lists the outcome with the reason.

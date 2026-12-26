@@ -45,11 +45,11 @@ keep it.
 
 ## Expected values
 
-A test takes each expected value from the spec: a claim, the glossary, a table, a rule or a named example. What an
-outsider sees for an outcome, such as a response code, comes from the
-[visible-outcomes table](../spec-writing/visible-outcomes.md). When the spec does not give a value the test needs,
-report that to whoever started you, and never take it from the code. Paths, page text and selectors are how a test
-reaches an outcome, and come from the product.
+A test that cites a claim takes each expected value from the spec: a claim, the glossary, a table, a rule or a named
+example. What an outsider sees for an outcome, such as a response code, comes from the
+[visible-outcomes table](../spec-writing/visible-outcomes.md). When the spec does not give a value the test needs, report
+that to whoever started you, and never take it from the code. Paths, page text and selectors are how a test reaches an
+outcome, and come from the product.
 
 ## Choose the protection
 

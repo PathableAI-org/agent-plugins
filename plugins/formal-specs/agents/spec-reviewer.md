@@ -28,6 +28,8 @@ Use `design-models` for judging a behaviour model.
 
 Review the whole slice those files make up. A claim that `base` already holds is out of scope when the slice changes
 neither its sentence nor any model, table, rule or check that holds it, together with the checks that hold only it.
+A visible-outcomes row that `base` already holds is out of scope when the slice does not change it, and so is a row
+missing for a claim that is out of scope.
 
 ## What to look for
 
@@ -97,8 +99,8 @@ each with the file and line:
     optional part and no check that a supplied value arrives; or with a mapping row that names the wrong part.
   - A hand-over between phases with no boundary, or a boundary with no bridge claim or no `run` that builds a
     well-formed environment.
-- **Leaks:** implementation code, type definitions, tables, endpoints, libraries, frameworks, paths, the text of a page
-  or message, or selectors in the spec, or a test
+- **Leaks:** implementation code, type definitions, tables, endpoints, libraries, frameworks, URL paths,
+  the text of a page or message, or selectors in the spec, or a test
   seam (`pathable-engineering:plan-verification`'s `test-seams.md` reference) named anywhere in it.
 
 Do not run the checks; that is the spec checker's job. Do not report a claim that nothing holds; that is the
