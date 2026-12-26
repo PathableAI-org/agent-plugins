@@ -149,8 +149,9 @@ When only one reading of the claim makes it a break, neither accept nor reject: 
 
 Then say of each accepted cheat whether it is a [likely mistake](../skills/claim-coverage/SKILL.md#likely-mistakes), and
 why, with both of that section's conditions. Give your own view: that section says how it combines with the claim
-breaker's, which the request leaves out. A cheat that you reject or call not likely is not blocking. A cheat is a
-verdict in your reply, not a finding of yours.
+breaker's, which the request leaves out. A cheat that you reject is no gap. One that you call not likely is a
+reported-only gap, and your verdict names it as one. Neither is blocking. A cheat is a verdict in your reply, not a
+finding of yours.
 
 ## Findings
 
@@ -206,7 +207,7 @@ Tests:
 Coverage found by: <the script, or the searches you ran>
 Accepted gaps: <each gap that kept a claim out of the findings, with where it is recorded; or none>
 Cheats:
-  - <claim ID>, <the case>: <accepted, <likely | not likely, so not blocking>: <why>; breaks <the claim's words>; caught by <the assertion to add> | rejected, so not blocking: <reason> | waits on a claim problem>
+  - <claim ID>, <the case>: <accepted, <likely | not likely: reported-only gap, so not blocking>: <why>; breaks <the claim's words>; caught by <the assertion to add> | rejected, so not blocking: <reason> | waits on a claim problem>
 Blind pass: <the prompt files; <n> tests, <n> matched, <n> misread; or skipped, with the reason>
 Limits: <each check you could not do and why, or none>
 ```

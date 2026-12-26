@@ -52,7 +52,8 @@ mistake gets through needs that answer when it is to stay, whatever severity a r
 
 A cheat that passes a claim's tests is judged by two agents, `formal-specs:claim-breaker` and
 `formal-specs:test-reviewer`, neither of which sees the other's view. It counts as likely only when both call it likely.
-When they differ, the gap is a reported-only gap, and the report gives both views.
+When they differ, the gap is a reported-only gap, and the report gives both views. In a repository that runs only the
+claim breaker, that agent's view stands.
 
 ### Broad words
 

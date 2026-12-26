@@ -62,9 +62,9 @@ commit yet.
    The gate reads uncommitted files, so no one edits the tree until every reviewer has replied.
 4. When a reviewer's `extra-fields` take evidence another gate reviewer produced, such as code that passed the tests
    and still broke a claim, resume it, or start it again, with that evidence before you answer the finding it came from.
-   Send the evidence alone, without what the other reviewer concluded. Its judgement of the evidence can lower
-   a finding and never raise one: a finding it calls not blocking is advisory from then on, and needs no closure from the
-   reviewer that raised it. One that was raised as advisory stays advisory.
+   Send the evidence alone, without what the other reviewer concluded. Its judgement of the evidence lowers a finding or
+   leaves it, and never raises one: a finding it calls not blocking is advisory from then on, and needs no closure from
+   the reviewer that raised it. One that was raised as advisory stays advisory.
 5. Answer every finding, as [review.md](review.md#answering-findings) says for a blocking or an advisory one, except
    that a fix goes to the builder of the tests part and that [a new round](#clear) replaces the commit. Brief a fix by the
    part of the claim the tests miss, with the case that shows it, so that the test enforces the claim and does not only
