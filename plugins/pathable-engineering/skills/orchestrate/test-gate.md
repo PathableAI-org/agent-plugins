@@ -63,8 +63,8 @@ commit yet.
    refuse that one case.
 
 A gate reviewer's findings, core marker and escalations are treated as any reviewer's are. A
-[claim problem](review.md#claim-problems) holds back only the tests and code that depend on the claim. Once the person has
-answered, those tests go through the gate before their code. At a [requirement problem](requirement-problem.md), the code part does not start.
+[claim problem](review.md#claim-problems) holds back only the tests and code that depend on the claim. Once that work
+may go on, those tests go through the gate before their code. At a [requirement problem](requirement-problem.md), the code part does not start.
 
 ### Clear
 
@@ -72,7 +72,8 @@ The gate is **clear** when every reviewer that applies has replied on the tests 
 open and no escalation is open. Tests that wait for the person's answer to a `claim-problem` or `test-gate` stop do not
 count: the gate clears without them, and only the code that depends on them waits. Move them, with the helpers and
 signatures that only they need, out of the tree into your scratchpad, so that the rest can pass its checks and be
-committed. Bring them back for their own gate round once the person has answered. A fix for a blocking finding, and any other change to what a test asserts, takes a new
+committed, and restore the version at `base` of any that existed there. Bring them back for their own gate round once
+the dependent work may go on. A fix for a blocking finding, and any other change to what a test asserts, takes a new
 round from every reviewer that applies. A blocking finding you justify goes back only to the reviewer that raised it. An
 advisory fix that changes no assertion takes no round.
 
@@ -87,8 +88,8 @@ Keep a copy of the cleared tests, helpers, fixtures, types and signatures in you
 - **A tests-only task** has no code part. Go on to the check pass, as
   [Tests before their code](build.md#tests-before-their-code) says.
 - **Any other task:** brief a fresh builder for the code part. Under `earlier work`, list the tests part's
-  files as `keep`, apart from a file with a signature body still to be built. For the builder whose part holds it, that
-  file is `rework`: keep the signature, replace the body. Under `protected`, name what the cleared tests assert, and the types and signatures.
+  files as `keep`, except that a file with a signature body still to be built is `rework` for the builder whose part
+  holds it: keep the signature, replace the body. Under `protected`, name what the cleared tests assert, and the types and signatures.
 
 **Nobody changes what a cleared test asserts while the code is built,** you included. When a builder replies, compare
 the tests with your copy. Moving a test file, fixing an import or taking off a mark that says the test waits for its code

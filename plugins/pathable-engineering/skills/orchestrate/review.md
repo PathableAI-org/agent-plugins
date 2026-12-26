@@ -97,7 +97,8 @@ The loop is clean, and you may push, when:
 - every chosen check passed on the head you will push, or was carried forward to it as
   [build.md](build.md#scoped-fix-rounds) allows;
 - every reviewer and observer other than the verifier that a requirement problem
-  [restarts](requirement-problem.md#answers), or that a [claim problem](#claim-problems) does, has replied, when the dependent work went on;
+  [restarts](requirement-problem.md#answers), or that a [claim problem](#claim-problems) does, has replied,
+  when the dependent work went on;
 - every change in the diff that is a [reason to ask](SKILL.md#reasons-to-ask) has the person's answer, and every
   other deleted, moved or changed check, change to protected evidence and new dependency is listed under
   `Decided without asking`, both recorded in the Evidence section.
