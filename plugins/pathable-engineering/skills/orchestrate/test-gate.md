@@ -64,7 +64,8 @@ commit yet.
 
 A gate reviewer's findings, core marker and escalations are treated as any reviewer's are. A
 [claim problem](review.md#claim-problems) holds back only the tests and code that depend on the claim. Once that work
-may go on, those tests go through the gate before their code. At a [requirement problem](requirement-problem.md), the code part does not start.
+may go on, those tests go through the gate before their code. At a [requirement problem](requirement-problem.md), the
+code part does not start.
 
 ### Clear
 
@@ -89,7 +90,8 @@ Keep a copy of the cleared tests, helpers, fixtures, types and signatures in you
   [Tests before their code](build.md#tests-before-their-code) says.
 - **Any other task:** brief a fresh builder for the code part. Under `earlier work`, list the tests part's
   files as `keep`, except that a file with a signature body still to be built is `rework` for the builder whose part
-  holds it: keep the signature, replace the body. Under `protected`, name what the cleared tests assert, and the types and signatures.
+  holds it: keep the signature, replace the body. Under `protected`, name what the cleared tests assert, and the types
+  and signatures.
 
 **Nobody changes what a cleared test asserts while the code is built,** you included. When a builder replies, compare
 the tests with your copy. Moving a test file, fixing an import or taking off a mark that says the test waits for its code
