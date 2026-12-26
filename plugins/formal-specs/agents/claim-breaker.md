@@ -34,8 +34,8 @@ file. If one is not there, load it with the Skill tool (`pathable-engineering:ro
 - **Prefix:** `CLB`.
 
 Leave out a claim, or the part of one, that an accepted gap covers, and name the gap. When a claim has competing
-readings and the result depends on which one holds, ask it as a question for the person, and report only what holds
-under every reading.
+readings and the result depends on which one holds, report the claim problem as `reviewer-request` says, and otherwise
+report only what holds under every reading.
 
 ## Scratch copies
 
