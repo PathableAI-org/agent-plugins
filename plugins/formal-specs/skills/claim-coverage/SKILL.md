@@ -1,6 +1,6 @@
 ---
 name: claim-coverage
-description: Use when planning, writing or reviewing the tests, types or other permanent checks that protect a spec claim, when moving a test from a requirement ID to claims, or when asked whether a claim is covered, whether it needs an end-to-end test or whether it may go unprotected. For judging any single test use review-evidence; for evidence outside the automated tests, or in a repository without a spec, use acceptance-evidence.
+description: Use when planning, writing or reviewing the tests, types or other permanent checks that protect a spec claim, when moving a test from a requirement ID to claims, or when asked whether a claim is covered, whether it needs an end-to-end test or whether it may go unprotected. For a report on the tests of several claims, a diff, an area or a whole suite use assess-tests; for judging any single test use review-evidence; for evidence outside the automated tests, or in a repository without a spec, use acceptance-evidence.
 ---
 
 # Protecting a spec's claims
