@@ -15,9 +15,11 @@ The coverage reviewer stops twice and asks for a blind reader, `formal-specs:pro
 `formal-specs:claim-reader` second. Its stops, the readers and its report are one round. At each stop:
 
 1. Read the file its reply names under `prompt`. Start the agent it names under `start` with that file's whole content
-   as the prompt, word for word, and nothing else: no path, no greeting, no word about the review.
-2. Resume the same coverage reviewer with the reader's reply, word for word. For a long reply, write it unchanged to a
-   file outside the repository and pass the path. Never shorten, correct or comment on it.
+   as the prompt, word for word, and nothing else: no path, no greeting, no word about the review. When it names
+   several files, start a new reader for each.
+2. Resume the same coverage reviewer once with every reader's reply, word for word, each beside its file's path when
+   there are several. For a long reply, write it unchanged to a file outside the repository and pass the path. Never
+   shorten, correct or comment on it.
 
 The first stop may carry requirement problems. Pass them to the person at once, and go on with both readers all the
 same: the review is already under way.

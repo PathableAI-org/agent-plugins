@@ -24,8 +24,8 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
   intent, what to check, the implementer's reply or another reviewer's findings. Never use a fork.
 - **Replies only to you.** No subagent posts on GitHub, writes a git note or edits a pull request. You answer each
   finding and write the pull request body.
-- **Review before push.** Every review runs on local commits. Push only when [the loop is clean](review.md#clean-loop).
-  The verifier alone may finish after the push; it gates the [ready state](merging.md#ready) instead.
+- **Review before push.** Every review but the test gate's runs on local commits. Push only when
+  [the loop is clean](review.md#clean-loop). The verifier alone may finish after the push; it gates the [ready state](merging.md#ready) instead.
 - **Answer everything.** Answer every finding with a fix or a written justification, and record each in the
   pull request's [Evidence section](pull-request.md#evidence-section).
 - **No polling.** Run long commands and subagents in the background and end your turn. While waiting on CI or a person,
@@ -102,11 +102,13 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
 5. **Specialists.** Skip this unless the profile has `builders`, or a `reviewers` entry with `paths` or `when`. With
    either, check and match the entries and assign the parts, as [specialists.md](specialists.md) says. Without
    them, the links to that file in Round do not apply: never read it.
+6. **Test gate.** Only when the profile has `test-gate`, check its entries as [test-gate.md](test-gate.md) says.
+   Without the key, never read that file.
 
 ## Round
 
-1. **Build.** Implement only the task, as [build.md](build.md) says. Brief the implementer, or, when Start step 5
-   applied, each part's builder in turn ([specialists.md](specialists.md#hand-over)). Then run the [check
+1. **Build.** Implement only the task, as [build.md](build.md) says. With `test-gate`, the tests come first and the code
+   waits for the [gate](test-gate.md#the-tests-part). Brief the implementer, or, when Start step 5 applied, each part's builder in turn ([specialists.md](specialists.md#hand-over)). Then run the [check
    pass](build.md#check-pass). If anything fails, see [build.md](build.md#when-a-check-fails). Read and own the diff.
    Commit only when the check pass reports every check passed on the exact tree you commit, apart from checks carried
    forward from the last full pass as [build.md](build.md#scoped-fix-rounds) allows, and commit all of it.
@@ -164,18 +166,21 @@ Stop, too, when:
 - `requirement-problem`: a role reports a problem in a requirement or operations expectation, or you find one. No role
   or lead changes the contract. [requirement-problem.md](requirement-problem.md) says what stops, what may continue
   and what the person can answer;
+- `claim-problem`: a role reports a problem in a spec claim, or you find one. Only the work that depends on the claim
+  waits ([Claim problems](review.md#claim-problems));
 - `scope`: the task needs scope or a claim the person has not confirmed;
 - `size`: the task is above the profile's `size-limit`;
 - `review-round-three`: a blocking finding is still open at the end of review round three, new or carried (an
   observer's findings count rounds from the first round that observer ran);
+- `test-gate`: a blocking finding is still open at the end of [gate round three](test-gate.md#clear);
 - `design-trade-off`: a blocking finding's fix needs a design trade-off (stop when it first appears, instead of trying
   fixes round by round);
 - `definition-conflict`: the implementer reports a conflict between a test, fixture, claim or protected item and the
   task, and settling it would change the confirmed definition;
 - `ladder`: a check still fails after the implementer reached the top of [the ladder](models-and-effort.md#the-ladder)
   and you took the task back;
-- `subagent`: a subagent fails or hits a usage limit twice running, or replies twice running without its core marker, or,
-  when Start step 5 applied, its [check](specialists.md#check) fails;
+- `subagent`: a subagent fails or hits a usage limit twice running, or replies twice running without its core marker, or
+  a check in Start step 5 or 6 fails;
 - `merge-approval`: the pull request is ready and the profile's `merge` needs a person;
 - `profile`: any extra stop point in the profile's `stop-points`, which cannot remove one above
   ([profile.md](profile.md#what-a-profile-cannot-do)).
