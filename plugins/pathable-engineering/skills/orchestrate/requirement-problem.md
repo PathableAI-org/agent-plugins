@@ -36,13 +36,19 @@ Offer these three:
 - **Continue without it.** The dependent work is left out. Name what the task then does not deliver, such as an
   acceptance criterion.
 
-The stop ends when the person says to continue. The first and the third answers say so. The second does only when the
-person also says that other work may start; without that, the stop ends when the changed contract merges. After the
-second answer the dependent work waits for that merge, whether or not other work goes on. Recommend an answer, never a
-reading or a wording. No answer lets you or a role edit the contract.
+The stop ends only when the person says to continue. The first and the third answers say so. The second does only when
+the person also says that other work may start; without that, ask whether to continue once the changed contract merges.
+After the second answer the dependent work waits for that merge, whether or not other work goes on. Recommend an
+answer, never a reading or a wording. No answer lets you or a role edit the contract.
 
-When the dependent work goes on, after the first answer or that merge, start each role that listed work under `waiting`
-again with the answer in `previous` and `since: none`, even when the diff has not changed.
+The dependent work goes on after the first answer, or after the second once the changed contract has merged and the stop
+has ended:
+
+1. After the second answer, merge the default branch into the task's branch, as
+   [Keeping up to date](merging.md#keeping-up-to-date) says, so that every role reads the changed contract.
+2. Have the dependent parts built. A builder gets the answer as [build.md](build.md#resume-or-start-fresh) says.
+3. Start each reviewer or observer that listed work under `waiting` again, with the answer in `previous` and
+   `since: none`, even when the diff has not changed.
 
 ## Coordinated runs
 
@@ -60,6 +66,6 @@ again with the answer in `previous` and `since: none`, even when the diff has no
 - **The question** names every issue known to depend on the contract and asks which of them the answer covers, as
   [Standing decisions](parallel-delivery.md#standing-decisions) says. A dependent issue the answer does not cover stays
   stopped, and is put to the person in a question of its own.
-- **The answer** goes, word for word, from each session to every session it sent the report to, and so does the
-  news that the changed contract merged.
+- **The answer** goes, word for word, from each session to every session it sent the report to or had it from,
+  and so does the news that the changed contract merged or that the stop has ended.
 - The answer [blocks](parallel-delivery.md#questions-that-block-work) every issue the stop keeps from starting.
