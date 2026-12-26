@@ -62,7 +62,8 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    named.
 6. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
    requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by
-   a person's recorded decision.
+   a person's recorded decision. A spec claim needs no such decision: the smallest check that would fail for it shows
+   the claim, whichever kind it is. It shows the claim, not the whole requirement the claim serves.
 7. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
    Your belief about what it affects may add checks, never remove them. A change to something everything depends on
    puts everything at risk. Say what you are not checking and why.

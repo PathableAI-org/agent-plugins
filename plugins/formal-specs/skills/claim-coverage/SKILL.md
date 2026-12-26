@@ -10,7 +10,8 @@ covered. They apply only to claims in a repository that keeps a spec. Work outsi
 repositories without one follow the `pathable-engineering:plan-verification` skill alone.
 
 **The repository wins.** The `## Tests` section of the planning file (`.agents/planning.md`) says where tests live,
-how each kind of test cites a claim and where accepted gaps are recorded. Without it, follow the tests already there.
+how each kind of test cites a claim, how a pending claim is marked and where accepted gaps are recorded. Without it,
+follow the tests already there.
 
 ## Covered
 
@@ -22,8 +23,10 @@ A claim is **covered** when something permanent would fail if the code broke it.
 - **Judge each part.** A part is anything in the claim that the code could break while the rest still holds. "A refund
   is never negative and never exceeds the payment" has two. The claim is covered when every part is.
 - **Many to many.** Several tests may cover one claim together, and one test may protect several claims.
-- **Pending.** A claim whose tests are written and wait for the code is pending. Report it as pending, never as
-  covered.
+- **Pending.** A claim is pending while the code that would keep it is not built: its tests wait for that code, or are
+  not written yet. Report it as pending, never as covered, and say whether its tests exist. A waiting test is committed
+  only in a form that records an expected failure and still runs, never as a skipped test. Where the tool has none, the
+  tests land with the code. Marking a claim pending when its code exists is adding an [accepted gap](#accepted-gaps).
 
 ## Durable by default
 
@@ -34,25 +37,30 @@ keep it.
   behaviour before you add one. When an existing test nearly protects the part, strengthen that test.
 - **Tests that could only fail together are a finding.** Say which one could be deleted and what still protects the
   claim. Tests at two levels are not duplicates when a realistic break would fail one and pass the other.
-- **Every committed test has a reason.** A test that protects no claim and names no decision of its own is a finding.
+- **Every durable test has a reason:** a spec claim, a requirement or operations expectation it cites, or a claim of its
+  own with a consumer who depends on it. A test with none of these is a finding.
 
 ## Choose the protection
 
-For each part, describe a realistic way the code could break it, then use the smallest thing that would fail:
+For each part, describe a realistic way the code could break it, then use the smallest thing that would fail. The
+break picks the row, not the shape the claim map gives the claim:
 
 | What could break | Protection |
 | --- | --- |
 | The order of steps, where the language's types can express it | A type that only the earlier step can produce, paired with a type test |
 | The order of steps, where types can't enforce it | A test that tries the steps out of order and expects a refusal |
+| Something that stays fixed for a whole run | A type with no way to change it, paired with a type test, or a test that tries the change and expects a refusal |
 | A rule or calculation | A test of the module that holds it, over generated inputs when the claim covers a set of them |
 | What stored data may hold | A constraint in the store, with a test that the store rejects a violation |
-| Something that only appears when parts are combined | A test across those modules |
+| Something that only appears when parts are combined, such as a correct rule that an operation never applies | A test across those modules |
 | Two actors acting at once | A test that [forces the overlap](#concurrent-actors) |
 | Something only the running system shows | An [end-to-end test](#when-an-end-to-end-test-is-needed) |
 
 - **A type is paired with a type test** where the language has a way to write one: a check that fails when the type
   starts to accept what it must refuse. A type alone can be loosened and nothing fails, so where the language has no
   type test, add the test that tries the steps out of order.
+- A test of a constraint or an overlap runs against the kind of store the product uses, since a stand-in may not enforce
+  the same thing. That alone does not make it end-to-end.
 - One claim may need more than one row. A claim about stored data that two actors could break needs the constraint's
   test and the forced overlap.
 - [from-spec-to-code](../spec-writing/SKILL.md#independence-from-development) maps each spec element to the code that
@@ -74,7 +82,9 @@ you choose an end-to-end test, name the break that nothing smaller would catch.
 A claim about actors acting at once needs a test that forces the overlap: it holds both actors at the point where each
 could still succeed, lets them go on, and checks the outcome the claim names. Running two calls together and hoping
 they collide does not force it, and replaying steps one at a time does not show that a step the design treats as one
-instant is atomic in the code.
+instant is atomic in the code. Hold the actors without a test seam, such as with a lock in the store or a collaborator
+the test supplies. A hook in shipped code for this is a test seam, and the `test-seams.md` reference of
+`pathable-engineering:plan-verification` says when one may exist.
 
 When a design model has many possible orders and the code can be driven one step at a time, also replaying sequences
 generated from the model, comparing the state after each step, is recommended
@@ -99,7 +109,7 @@ An **accepted gap** is a claim, or a part of one, that the person agreed to leav
 - **Only the person accepts one,** one claim at a time and with a reason. Ask about each claim as its own question,
   saying what could break unnoticed. A yes to a batch, an approved plan or an approved merge accepts none.
 - **Never add or widen one without that answer.** Doing so is treated like skipping a test. Until the person answers,
-  report the claim as not covered.
+  report the claim as not covered, in the pull request too.
 - **Record it beside the tests,** where the `## Tests` section says, never in the spec: the claim ID, the part left
   unprotected, the reason, and who accepted it. When the section names no place, ask the person where.
 - Remove the record in the change that covers the claim or retires it.

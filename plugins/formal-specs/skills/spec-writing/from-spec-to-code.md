@@ -1,5 +1,7 @@
 # From spec to code
 
+Read when deriving code or tests from a spec, or when planning the work that does.
+
 The spec holds no implementation code. During development, a person or an implementer agent derives the code from the
 spec, element by element. This table is the mapping. Use the repository's own conventions for each kind of code.
 
@@ -8,7 +10,7 @@ spec, element by element. This table is the mapping. Use the repository's own co
 | Glossary term | The name used in code for that concept |
 | Alloy signature and its fields | A domain type and its schema |
 | Alloy fact | A database constraint, with a test that the database rejects a violation; or, when the planning says so, a named operation that keeps it |
-| Alloy assertion | No code of its own: it follows from the facts, so what protects those facts protects its claim. A failing assertion means a missing fact |
+| Alloy assertion | No code of its own: it follows from the facts, so what protects those facts protects its claim. One about a whole run is protected as something that stays fixed ([claim-coverage](../claim-coverage/SKILL.md#choose-the-protection)). A failing assertion means a missing fact |
 | Evidence row | A type with one constructor, made only by its stage, with its type test |
 | Stage | A function from the evidence it needs to the evidence it gives |
 | Handler row | A handler whose input is its evidence type |

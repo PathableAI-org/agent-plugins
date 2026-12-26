@@ -117,8 +117,8 @@ On claude.ai, enable `pathable-engineering` and `quint-llm-kit` beside `formal-s
 tags, so the dependency is unpinned and follows its current release.
 
 Then add a `## Specs` section to `.agents/planning.md` (where specs go, the requirements and glossary they cite, the
-claim ID format, check commands and tools in use), a `## Tests` section (where tests live, how each kind cites a claim
-and where accepted gaps are recorded), and optionally a `### Spec` plan under `## Plans` to replace the default grilling tree for a spec.
+claim ID format, check commands and tools in use), a `## Tests` section (where tests live, how each kind cites a claim,
+how a pending claim is marked and where accepted gaps are recorded), and optionally a `### Spec` plan under `## Plans` to replace the default grilling tree for a spec.
 `plugins/pathable-engineering/skills/grilling/planning-file.md` lists the fields. Run `/formal-specs:write-spec`. The
 checks need Java 17 or later for Alloy, Go for `lmt`, and the Quint CLI.
 

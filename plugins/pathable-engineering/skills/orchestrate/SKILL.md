@@ -84,8 +84,8 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
 1. **Intake.** Follow the profile's `intake`. The result is a task with an outcome, scope, exclusions, acceptance
    criteria, the protected evidence and, when a verifier may run, numbered claims, each with its expected observation.
    Mark the evidence for each criterion durable (committed, gating later changes, with its consumer or spec claim ID) or
-   one-off (run once, result in the pull request). Evidence for a claim in an accepted spec is durable, without asking.
-   Default to one-off for the rest, and never plan durable tests for tooling used only as
+   one-off (run once, result in the pull request), as the `plan-verification` skill's step 5 says: durable without
+   asking for a claim in an accepted spec, one-off by default for the rest, and never durable for tooling used only as
    part of CI infrastructure.
    Draft claims and protected evidence with the `plan-verification` skill, using the repository's evidence channels
    (`docs.evidence-channels`). A filed issue is confirmed scope: its outcome, scope, exclusions and acceptance criteria

@@ -18,9 +18,10 @@ searching.
 - **What it sees.** The check reads citations, so it finds a claim that nothing cites. It does not show that a test
   citing a claim would fail for it, or that every part of the claim is covered. A pass is never reported as "the claims
   are covered".
-- **Pending claims** are listed apart from the covered ones on every run.
-- **Accepted gaps** are listed with their reasons. A gap that names an unknown or retired claim is reported like a test
-  that cites one.
+- **Pending claims** are listed apart from the covered ones on every run. The check knows one by the mark the planning
+  file's `## Tests` section gives, on the waiting test or, for a claim with no tests yet, in the place it names. A newly
+  merged spec's claims start there, so merging a spec before its code does not fail the check.
+- **Accepted gaps** are listed with their reasons. One that names an unknown or retired claim is listed for removal.
 - **Types and constraints** count as tests here: one that cites a claim is a citation, and a change to it is a change
   to the claim's tests.
 - **Sent to the reviewers** is not a failure. A reviewer reads the claim and its tests and says whether they still
