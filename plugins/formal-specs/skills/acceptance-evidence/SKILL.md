@@ -15,7 +15,7 @@ spec](../claim-coverage/SKILL.md#automated-tests-cite-only-the-spec):
 | Evidence | The repository keeps a spec | It keeps none |
 | --- | --- | --- |
 | Outside the [automated tests](../claim-coverage/SKILL.md#automated-tests-cite-only-the-spec), such as a manual accessibility review | Cites the requirement, by this skill | Cites the requirement, by this skill |
-| An automated test, end-to-end tests and scenarios included | Cites claims, by the `claim-coverage` skill | Cites the requirement, by this skill |
+| An automated test of what a requirement promises, end-to-end tests and scenarios included | Cites the claims that state it, by the `claim-coverage` skill | Cites the requirement, by this skill |
 
 Where a spec is kept, what a test still cites a requirement for, and no claim it cites states, follows this skill until
 [it is moved](../claim-coverage/moving-citations.md).

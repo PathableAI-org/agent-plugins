@@ -14,7 +14,9 @@ Read when a test in a repository that keeps a spec cites a requirement or an ope
    and name the assertion that would then fail. When reading does not settle it, plant that break in a scratch copy and
    run the test. A claim need not serve the contract, and serving it is not enough.
 4. **Check each assertion.** It enforces one of the claims you kept, or a row that names one, and its expected value
-   [comes from the spec](SKILL.md#expected-values). An assertion for which neither holds is a [spec gap](#spec-gaps).
+   [comes from the spec](SKILL.md#expected-values). An assertion for which neither holds is a [spec gap](#spec-gaps)
+   when a contract promises what it checks. Otherwise it needs no citation and keeps its place only when it has
+   [a reason of its own](SKILL.md#durable-by-default). Report one with none.
 5. **Swap the citations.** Add the claims you kept, in the form the `## Tests` section gives, and take the old citation
    out in the same change, with any partial marker that belongs to it. What the marker says is still open is a part of a
    claim that needs protection, or a spec gap.
@@ -29,13 +31,13 @@ Evidence outside the automated tests keeps its citation.
 
 ## Spec gaps
 
-A **spec gap** here is something a test asserts for a contract that no claim states. Report it to the person:
+A **spec gap** here is something a contract promises and a test asserts, but no claim states. Report it to the person:
 
-- the contract and the words the assertion serves, or that it serves none;
+- the contract, and the words that promise what the assertion checks;
 - the assertion, and the case that shows it;
 - each claim that comes close, and why the test would not fail for it or why it does not say this;
-- the answers: state it in the spec through `formal-specs:write-spec`, or drop the assertion. When a contract promises
-  it, say that dropping it leaves the promise with no test. Recommend one.
+- the answers: state it in the spec through `formal-specs:write-spec`, or drop the assertion, which leaves
+  the promise with no test. Recommend one.
 
 Never write the claim, and never cite the nearest one instead. Until the person answers, leave the test and its old
 citation as they are. A test that enforces a claim and also has a gap cites the claim and keeps the old citation beside

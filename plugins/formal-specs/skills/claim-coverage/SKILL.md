@@ -120,23 +120,23 @@ Tests may require the code to take time and messages as inputs instead of readin
 ### Automated tests cite only the spec
 
 A repository **keeps a spec** once a spec with a claim map is on its default branch, in the root the planning file's
-`## Specs` section names. In one, an automated test that shows something users or operators were promised cites claims,
-and never the requirement or operations expectation: the claim's `Serves` entry leads there.
+`## Specs` section names. In one, an automated test never cites a requirement or an operations expectation. It cites the
+claims it protects, and a claim's `Serves` entry leads to what was promised.
 
 - An **automated test** is a committed check that runs or type-checks the product's code as part of a test suite or the
   build. End-to-end tests and behaviour scenarios are automated tests. Everything else is evidence outside them, such as
   a manual accessibility review, a recovery drill, a look at production telemetry, a policy check of a configuration or
   a check of a deployed environment. It cites the requirement or operations expectation, as
   `formal-specs:acceptance-evidence` says.
-- **A test that shows no such promise,** such as one of a module's own contract with a named consumer, cites neither.
-  `pathable-engineering:plan-verification` covers it.
+- **A test with neither a claim nor a promise behind it,** such as one of a module's own contract with a named consumer,
+  cites neither. `pathable-engineering:plan-verification` covers it.
 - **A repository has moved over** when its `## Tests` section holds the line `Tests have moved over to the spec.`
   Without that line it has not. Until it has, a test that cites a requirement or an operations expectation is reported
   and does not fail. After that, it fails.
-- **A new test cites claims,** whether or not the repository has moved over. When a requirement or operations
-  expectation promises what it would enforce and no claim states it, report the [spec
-  gap](moving-citations.md#spec-gaps). Before the repository has moved over, the test may cite the requirement until the
-  person answers.
+- **A new test cites the claims it protects,** whether or not the repository has moved over. When a requirement or
+  operations expectation promises what the test would check and no claim states it, report the
+  [spec gap](moving-citations.md#spec-gaps). Until the person answers, a test in a repository that has not moved over
+  may cite that requirement or expectation, and one in a repository that has moved over waits.
 - [moving-citations.md](moving-citations.md) says how to move a test that cites a requirement, and when a repository
   has moved over.
 

@@ -153,8 +153,8 @@ says so.
 
 **Severity.** Compare with `base`. A finding is blocking only when the change caused it: the change wrote the test, the
 citation, the mark or the gap record, changed or added the claim, removed what protected it, added the code that can
-break it, or added the line that says the tests have moved over while a test still cites a contract. Taking out
-a line that `base` has is blocking too, unless `task` or `previous` records the person's decision. These are advisory:
+break it, or added the line that says the tests have moved over while a test still cites a contract. Taking out that
+line when `base` has it is blocking too, unless `task` or `previous` records the person's decision. These are advisory:
 
 - what `base` already has. The `finding` starts with `already there:`. Put the ones outside your subject into one
   finding for each category, which lists them;
