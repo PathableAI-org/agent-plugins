@@ -101,9 +101,10 @@ When the plan includes verification, take these two decisions in order, after th
 1. **What shows each claim**: the seams or checks that will show the outcome, as the planning file's verification
    branch describes. Follow the `plan-verification` skill.
 2. **Durable or one-off**: for each check, whether it stays in the repository or runs once with its result in the pull
-   request. Ask it as its own question, never inside a batch of yeses. Recommend one-off unless you can name the
-   consumer that depends on the claim continuing. Tooling used only as part of CI infrastructure gets one-off evidence,
-   never durable tests. The `plan-verification` skill holds the rule.
+   request. A check that protects a claim in an accepted spec is durable: record it and do not ask. For any other, ask
+   it as its own question, never inside a batch of yeses. Recommend one-off unless you can name the consumer that
+   depends on the claim continuing. Tooling used only as part of CI infrastructure gets one-off evidence, never durable
+   tests. The `plan-verification` skill holds the rule.
 
 ## Sorting and parking
 

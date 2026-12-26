@@ -8,12 +8,12 @@ spec, element by element. This table is the mapping. Use the repository's own co
 | Glossary term | The name used in code for that concept |
 | Alloy signature and its fields | A domain type and its schema |
 | Alloy fact | A database constraint, with a test that the database rejects a violation; or, when the planning says so, a named operation that keeps it |
-| Alloy assertion | Nothing new: it follows from the facts. A failing assertion means a missing fact |
-| Evidence row | A type with one constructor, made only by its stage |
+| Alloy assertion | No code of its own: it follows from the facts, so what protects those facts protects its claim. A failing assertion means a missing fact |
+| Evidence row | A type with one constructor, made only by its stage, with its type test |
 | Stage | A function from the evidence it needs to the evidence it gives |
 | Handler row | A handler whose input is its evidence type |
 | Quint action and its outcomes | An operation and its error cases |
-| Quint invariant | A check on traces replayed against the running code, or a model-based property test |
+| Quint invariant | A test that forces the actors to overlap, with replayed model traces as a recommended extra |
 | Rule property | A property test against a simple reference |
 | Named example | An example test |
 | Decision table | A function with one case per row, an example test per row, and a property test per intent claim |
@@ -21,8 +21,9 @@ spec, element by element. This table is the mapping. Use the repository's own co
 
 ## Rules
 
-- **Cite claim IDs.** A task, a test and a pull request name the claims they deliver or check. A test that cites a
-  claim must observe that claim's violation, not only mention the ID.
+- **Cite claim IDs.** A task and a pull request name the claims they deliver. The
+  [claim-coverage](../claim-coverage/SKILL.md) skill says how tests and types protect and cite a claim, and what to use
+  when the language cannot express a protection this table names.
 - **The spec changes first.** When the code cannot meet the spec, stop and report the conflict. The person decides
   whether the spec or the design changes; the spec is updated before the code.
 - **Don't widen the spec in code.** Behaviour the spec does not mention is either out of scope (Limits) or a gap to

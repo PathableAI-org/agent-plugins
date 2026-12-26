@@ -47,12 +47,19 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    skill. Say in the observation which technique each
    claim uses, and keep named examples beside a property for the decisions it would hide.
 5. **Decide durable or one-off.** For each claim, say whether its check stays in the repository or runs once with its
-   result in the pull request. Make it durable only when you can name the consumer that depends on the claim
-   continuing, and no existing check already shows it. Default to one-off. Tooling used only as part of CI
-   infrastructure (check scripts, CI helpers, generators a check runs) gets one-off evidence, never durable tests.
-   Comparing old and new output, a mutation run or a scratch script is often the strongest evidence for a change and
-   needs no permanent test. Ask the person about durable tests as their own question, never inside a batch, and
-   recommend one-off unless a consumer is named.
+   result in the pull request.
+
+   **A spec claim is settled.** A spec claim is a numbered claim in the repository's accepted spec, not one written for
+   this change. Its protection is durable: do not ask the person, and name the claim ID where a consumer would go. Plan
+   a new test only for what no existing test protects. The `formal-specs:claim-coverage` skill says what a claim needs,
+   where to protect it, how a test cites it and who accepts leaving one unprotected.
+
+   **Everything else** is durable only when you can name the consumer that depends on the claim continuing, and no
+   existing check already shows it. Default to one-off. Tooling used only as part of CI infrastructure (check scripts,
+   CI helpers, generators a check runs) gets one-off evidence, never durable tests. Comparing old and new output, a
+   mutation run or a scratch script is often the strongest evidence for a change and needs no permanent test. Ask the
+   person about durable tests as their own question, never inside a batch, and recommend one-off unless a consumer is
+   named.
 6. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
    requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by
    a person's recorded decision.
@@ -82,7 +89,7 @@ matrix; there is no required count of happy, edge and error cases.
 
 - Count tests, or aim for coverage, as the measure of the plan.
 - Plan a durable test because code exists, because a layer exists or because a branch is uncovered. A durable test
-  needs a consumer who depends on its claim.
+  needs a spec claim it protects or a consumer who depends on its claim.
 - Plan durable tests that assert logs, spans or other telemetry. Telemetry is observed, not tested.
 - Weaken, skip or delete an existing check to make room for the change unless a person approved a change to the
   definition. Otherwise it is a suppression.

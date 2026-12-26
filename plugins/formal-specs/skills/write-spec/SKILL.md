@@ -173,4 +173,5 @@ Stop and ask the person when:
 ## After the merge
 
 Development starts from the accepted spec. `plan-verification` treats the claims as part of the definition, delivery
-issues cite claim IDs, and the code is derived using [from-spec-to-code](../spec-writing/from-spec-to-code.md).
+issues cite claim IDs, the code is derived using [from-spec-to-code](../spec-writing/SKILL.md#independence-from-development),
+and [claim-coverage](../claim-coverage/SKILL.md) says how the tests protect each claim.

@@ -35,7 +35,8 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
 - **Unrelated defects** become their own issues, filed as the repository says. Name each in your round summary. Never
   add one to the pull request's scope.
 - **No suppressions.** Never disable or loosen a lint, type, test or accessibility check to get green. Never skip or
-  quarantine a test.
+  quarantine a test. Never add or widen an accepted gap in a spec claim's protection (the
+  `formal-specs:claim-coverage` skill) without the person's answer.
 - **The oracle comes first.** The confirmed claims and the protected evidence are fixed before anything is built. Only
   the person changes what they mean. Answer a conflict the implementer reports; never press it for a passing run, which
   rewards whatever gets it green.
@@ -82,8 +83,9 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
 
 1. **Intake.** Follow the profile's `intake`. The result is a task with an outcome, scope, exclusions, acceptance
    criteria, the protected evidence and, when a verifier may run, numbered claims, each with its expected observation.
-   Mark the evidence for each criterion durable (committed, gating later changes, with its consumer) or one-off
-   (run once, result in the pull request). Default to one-off, and never plan durable tests for tooling used only as
+   Mark the evidence for each criterion durable (committed, gating later changes, with its consumer or spec claim ID) or
+   one-off (run once, result in the pull request). Evidence for a claim in an accepted spec is durable, without asking.
+   Default to one-off for the rest, and never plan durable tests for tooling used only as
    part of CI infrastructure.
    Draft claims and protected evidence with the `plan-verification` skill, using the repository's evidence channels
    (`docs.evidence-channels`). A filed issue is confirmed scope: its outcome, scope, exclusions and acceptance criteria
@@ -146,9 +148,10 @@ These are the only reasons to stop for a choice you would otherwise make yoursel
 
 - `no-recommendation`: you have no recommendation you would defend, or the options set two documented rules against
   each other;
-- `weakens-check`: the change would delete, skip or weaken a test, check or accessibility claim, or change protected
-  evidence in a way that weakens it. Moving a test, changing only its paths, making it stricter, or regenerated output
-  the task's claims predict is not weakening;
+- `weakens-check`: the change would delete, skip or weaken a test, check or accessibility claim, add or widen an
+  accepted gap in a spec claim's protection (one claim per question), or change protected evidence in a way that
+  weakens it. Moving a test, changing only its paths, making it stricter, or regenerated output the task's claims
+  predict is not weakening;
 - `criterion-cannot-hold`: a confirmed acceptance criterion cannot hold as written;
 - `dependency`: a new runtime dependency the task did not name, or any new dependency that is unmaintained or not
   widely used;
