@@ -58,7 +58,7 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | BOOK-002 | Only a current member of a room's team ever holds an active booking for it that has not started | Data, then several actors | REQ-BOOK-001 | domain.md, booking.md |
 | BOOK-003 | The slot of every booking was valid when it was booked | Data | REQ-BOOK-002 | domain.md, rules.md |
 | BOOK-004 | Cancelling a booking twice always has the same effect as cancelling it once | Computation | REQ-BOOK-004 | cancel.md |
-| BOOK-005 | A user who is not a current member of a room's team never cancels a booking for it | Computation | REQ-BOOK-004 | cancel.md |
+| BOOK-005 | A user who is not a current member of a room's team never cancels a booking for it | Computation | REQ-BOOK-004 | domain.md, cancel.md |
 | BOOK-006 | Whether a requester is refused never depends on whether the booking is already cancelled | Computation | design, visible | cancel.md |
 | BOOK-007 | Every request from a current member of a room's team for a valid slot that overlaps no active booking for the room stores an active booking of that room and slot for that member | Computation | REQ-BOOK-002 | rules.md |
 | BOOK-008 | Every request from a current member of a room's team for a slot that is not valid is refused, naming each validity condition the slot breaks | Computation | REQ-BOOK-002 | rules.md |
@@ -68,7 +68,7 @@ Members book team rooms for slots. Out of scope: time zones, recurring bookings,
 | BOOK-012 | Removing a member from a team never cancels a booking that has started | Computation | REQ-BOOK-001 | rules.md |
 | BOOK-013 | Every request to cancel a booking succeeds and leaves it cancelled when it comes from the booker, while a current member of the room's team, or from a team admin | Computation | REQ-BOOK-004 | cancel.md |
 | BOOK-014 | A team member who is neither the booker nor a team admin never cancels a booking | Computation | REQ-BOOK-004 | cancel.md |
-| BOOK-015 | No operation ever deletes a booking or changes its room, slot or booker | Computation | REQ-BOOK-001 | rules.md |
+| BOOK-015 | No operation ever deletes a booking or changes its room, slot or booker | Computation | REQ-BOOK-001, REQ-BOOK-002, REQ-BOOK-004 | rules.md |
 | BOOK-016 | Only a request to cancel it, or removing its booker from the room's team, ever cancels a booking | Computation | REQ-BOOK-002 | rules.md |
 
 ## Limits
@@ -127,7 +127,7 @@ a database constraint. The third depends on the time, so two operations keep it:
 that stores the booking, and removing a member cancels their bookings that have not started in the same step.
 
 ```alloy
--- BOOK-013: an admin is a current member, so removing one also ends their right to cancel.
+-- BOOK-005: an admin is a current member, so removing one also ends their right to cancel.
 fact adminsAreMembers { all t: Team | t.admins in t.members }
 -- BOOK-003
 fact slotsAreValid { all b: Booking | b.start >= 0 and b.start < b.end and b.end.minus[b.start] =< 16 }
@@ -335,13 +335,13 @@ At 08:30, room A has one active booking, 09:00 to 10:00, and Ana is a current me
 | Ana, 09:30 to 14:00 | Refused: over 4 hours, taken |
 | Cleo, never a member, 10:00 to 11:00 | Refused: not a member |
 
-Ana is removed from the team at 10:00.
+Ana is removed from the team at 10:00. The bookings are for room A unless the table says otherwise.
 
 | Booking | After the removal |
 | --- | --- |
 | Hers, 09:00 to 09:45 | Kept: ended |
 | Hers, 10:00 to 11:00 | Kept: starts at the moment of removal |
-| Hers, 10:15 to 11:00 | Cancelled, and still stored with its room, slot and booker |
+| Hers, 11:00 to 11:30 | Cancelled, and still stored with its room, slot and booker |
 | Hers, in another team's room, 12:00 to 13:00 | Kept |
 | Ben's, 12:00 to 13:00 | Kept: he is still a member |
 ````

@@ -28,10 +28,10 @@ a contract, include it and say why, since one left out is never judged.
 
 Leave out retired contracts. Then add the ID of each claim that no contract stands behind, when the change touches it,
 when it speaks of the area, or when the whole spec is assessed: a design claim, or one whose Serves names only contracts
-that have no file. Name each missing contract to the person and under `Not done`.
+that are retired or have no file. Name each such contract to the person and under `Not done`.
 
-Show the person the list, with the reason for each contract, and go on. **An area stops here** instead: ask whether to assess all of
-it, some of it or nothing. Start no reviewer before they answer.
+Show the person the list, with the reason for each contract, and go on. **An area stops here** instead: ask whether to assess
+all of it, some of it or nothing. Start no reviewer before they answer.
 
 When the list is empty, say so with where you looked, and stop.
 
@@ -72,9 +72,11 @@ subject: <the part's contract IDs, and the ID of every claim that serves one of 
 A claim that serves contracts of two parts is in the subject of both for the coverage reviewer, and of the first only
 for the translation reviewer, which gets no claim that is gone at `head`. A part with no claim needs no translation reviewer.
 
-**Requirement problems go to the person at once,** as soon as every coverage reviewer has made its first stop: each
-as the reviewer wrote it, with no wording and no reading of your own. The assessment itself is under way, so finish it;
-the promises that wait on a problem are listed as waiting. Start nothing else until the person says to continue.
+**Requirement problems go to the person before the report.** Collect them until every coverage reviewer has made its
+first stop, so that all parts' problems arrive together, then pass each on as the reviewer wrote it, with no wording and
+no reading of your own. The assessment itself is under way: go on with the blind readers and the report without waiting
+for an answer, and list the promises that wait on a problem as waiting. Start no other work until the person says to
+continue.
 
 ## 5. Report
 

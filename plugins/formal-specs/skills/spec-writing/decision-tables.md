@@ -67,8 +67,9 @@ run everyOutcomeUsed { all o: Outcome | some r: Requester, s: BookingState | Can
 ```
 
 Then the intent claims. Each is a property the person cares about, written without listing the rows, so a wrong row
-can break it. The claim map holds their sentences as BOOK-004 to BOOK-006, BOOK-013 and BOOK-014 ([example.md](example.md#bookingreadmemd));
-the spec file cites the IDs and says how each assertion encodes its claim, as the comments below do.
+can break it. The claim map holds their sentences as BOOK-004 to BOOK-006, BOOK-013 and BOOK-014
+([example.md](example.md#bookingreadmemd)); the spec file cites the IDs and says how each assertion encodes its claim, as
+the comments below do.
 
 ```alloy
 -- BOOK-005: no requester outside the current members has a row that cancels.
@@ -121,6 +122,8 @@ The usual bugs are one wrong row, or a missing one:
 | A removed member cancels their own active booking (the booker is checked before membership) | `outsidersNeverCancel`, `refusalIgnoresState` | `exactlyOneOutcome` |
 | Another member gets no change on a cancelled booking (the state is checked before who asks) | `refusalIgnoresState` | `exactlyOneOutcome`, `outsidersNeverCancel`, `cancelsExactlyWhenRows` |
 | A team admin is refused (the admin check is left out) | `namedRequestersCancel` | `exactlyOneOutcome`, `outsidersNeverCancel`, `refusalIgnoresState` |
+| Another member cancels an active booking (any member is let through) | `otherMembersNeverCancel`, `refusalIgnoresState` | `exactlyOneOutcome`, `outsidersNeverCancel` |
+| The booker's repeat cancels again (the state is not checked) | `secondCancelChangesNothing` | every other check except `cancelsExactlyWhenRows` |
 | The not-a-member, already-cancelled row is missing | `exactlyOneOutcome`, `refusalIgnoresState` | `outsidersNeverCancel` |
 
 An intent claim no realistic wrong row breaks is vacuous. As for every check, the checker reports the planted bugs and

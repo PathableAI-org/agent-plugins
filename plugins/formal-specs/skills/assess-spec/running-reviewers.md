@@ -21,7 +21,8 @@ The coverage reviewer stops twice and asks for a blind reader, `formal-specs:pro
    there are several. For a long reply, write it unchanged to a file outside the repository and pass the path. Never
    shorten, correct or comment on it.
 
-The first stop may carry requirement problems. Pass them to the person at once, and go on with both readers all the
-same: the review is already under way.
+The first stop may carry requirement problems. Pass them to the person at once, or, when several coverage reviewers
+run together, as soon as each has made its first stop. Go on with both readers all the same: the review is already under
+way.
 
 When a reader cannot be started, tell the coverage reviewer so. Its review is then not done.
