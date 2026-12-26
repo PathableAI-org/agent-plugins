@@ -97,6 +97,6 @@ TypeScript has no mark for a type test that is expected to fail, so the type tes
 order, which here is the type itself. `@ts-expect-error` is the assertion, not such a mark: leave it in place when the
 code is built. Vitest's `test.fails` has no effect on a type test either.
 
-Neither one needs behaviour. A change that delivers tests ahead of the behaviour may include the type, the signatures
-that use it and the type test, and they protect the order from then on. The claim stays pending while a part of it rests
-on code that is not built, such as the check inside the function that makes the type.
+Neither the type nor its type test needs behaviour. A change that delivers tests ahead of the behaviour may include the
+type, the signatures that use it and the type test, and they protect the order from then on. The claim stays pending
+while a part of it rests on code that is not built, such as the check inside the function that makes the type.
