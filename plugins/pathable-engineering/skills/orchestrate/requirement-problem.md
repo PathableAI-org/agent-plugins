@@ -1,8 +1,9 @@
 # Requirement problem
 
-Read this at the `requirement-problem` [stop point](SKILL.md#stop-points-that-stay): when a role reports a requirement
-problem, when you find one yourself, or when you coordinate a lead that reports one. The `formal-specs` plugin's
-spec-writing workflow follows it too.
+Shared by the `orchestrate`, `orchestrate-epic` and `orchestrate-milestone` skills and by the `formal-specs` plugin's
+`write-spec` and `acceptance-evidence` skills. Read it at the `requirement-problem`
+[stop point](SKILL.md#stop-points-that-stay): when a role reports a requirement problem, when you find one yourself, or
+when you coordinate a lead that reports one.
 
 [Requirement problems](../role-common/SKILL.md#requirement-problems) in `role-common` says what one is and gives the
 form of the report. Write one you find yourself in that form.
@@ -19,21 +20,29 @@ form of the report. Write one you find yourself in that form.
 4. **Nothing new starts**, not even independent work: no other part of the task, no other issue and no session. This
    holds until the person says to continue.
 
+A problem the person has already answered does not reopen the stop when another role reports it: apply the recorded
+answer and give it to that role as the answer to its report.
+
 No other [stop point](SKILL.md#stop-points) holds back new independent work.
 
 ## Answers
 
 Offer these three:
 
-- **Say which reading holds.** The dependent work goes on by that reading. The contract's text stays as it is; the pull
-  request names it as still to be corrected.
+- **Say which reading holds.** The dependent work goes on by that reading, and work that follows it does not contradict
+  the contract. The contract's text stays as it is; the pull request names it as still to be corrected.
 - **Start a requirement session.** The person runs the workflow that writes the contract, and the dependent work waits
   until the changed contract merges. Ask in the same question whether other new work may start meanwhile.
 - **Continue without it.** The dependent work is left out. Name what the task then does not deliver, such as an
   acceptance criterion.
 
-The first and the third say to continue. The second does so only when the person also says that other work may start.
-Recommend an answer, never a reading or a wording. No answer lets you or a role edit the contract.
+The stop ends when the person says to continue. The first and the third answers say so. The second does only when the
+person also says that other work may start; the dependent work still waits for the changed contract. Recommend an
+answer, never a reading or a wording. No answer lets you or a role edit the contract.
+
+After the first answer, start each reviewer or observer that listed work under `waiting` again, on that work, with the
+answer in `previous`, even when the diff has not changed. The loop is not [clean](review.md#clean-loop) before it
+replies.
 
 ## Coordinated runs
 
@@ -44,7 +53,11 @@ Recommend an answer, never a reading or a wording. No answer lets you or a role 
   to make room for one. Leads already working on independent issues go on, through their merges, and a parked one may
   resume. It sends the report to each lead whose issue depends on the contract; that lead stops its dependent work and
   does not ask the person again.
-- **An epic session that a milestone session started** also reports the stop, and later the answer, to the milestone
-  session. The milestone session starts no new issue, and tells each other running epic session to start none until it
-  says that the stop has ended.
+- **An epic session that a milestone session started** also reports the stop, with the report, and later the answer, to
+  the milestone session.
+- **The milestone session** passes the report to each other running epic session and tells it to start no new issue
+  until the stop has ended. That epic session passes the report to its own leads whose issues depend on the contract.
+- **The question** names every issue known to depend on the contract, and its answer covers every issue that does. The
+  answer goes back, word for word, to every session that received the report. An epic session with more than one such
+  child records it as a [standing decision](parallel-delivery.md#standing-decisions).
 - The answer [blocks](parallel-delivery.md#questions-that-block-work) every issue the stop keeps from starting.

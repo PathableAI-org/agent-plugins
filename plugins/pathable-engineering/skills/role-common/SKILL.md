@@ -77,9 +77,9 @@ escalation: <a design trade-off or a conflict between documented rules, or none>
 ## Requirement problems
 
 A **contract** here is an accepted requirement or operations expectation. It has a **requirement problem** when careful
-readers would expect different outcomes from its text, or when it contradicts itself or another contract. Only the
-person settles one. Report each one you meet in a contract your work relies on, under `escalation`, or under Open when
-your reply has no `escalation`:
+readers would expect different outcomes from its text, or when it contradicts itself or another contract. A contract the
+task itself writes or changes is not one of these. Only the person settles a requirement problem. Report each one you
+meet in a contract your work relies on, under `escalation`, or under Open when your reply has no `escalation`:
 
 ```text
 - for the person: requirement problem in <contract ID>: "<the contract's own words>"
@@ -88,7 +88,9 @@ your reply has no `escalation`:
 ```
 
 - Propose no wording for the contract, recommend no reading, and never edit the contract.
-- Do no more of the work that depends on it. Finish the rest of your request and reply.
+- When you build, do no more of the work that depends on it, finish the rest of what you had started, and reply.
+- When you check, review or observe, finish your whole request. Judge the dependent work by what holds under every
+  reading, and list under `waiting` what you could not judge.
 
 ## Core marker
 

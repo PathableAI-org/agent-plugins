@@ -36,7 +36,8 @@ coordinating session that receives that report tells the person and starts no mo
   counting even when its pull request is open. Resuming it takes a free slot, like starting a new session.
 - Apart from a budget drop, a coordinating session parks a lead that is waiting on the person when no slot is free
   and another issue is ready that [may run beside](#when-to-parallelise) that lead's issue and every running one, and
-  only then. Once the person has answered, that lead takes the next free slot, ahead of any new issue.
+  only then, never at a [requirement problem](requirement-problem.md#coordinated-runs). Once the person has
+  answered, that lead takes the next free slot, ahead of any new issue.
 - A milestone frees an epic's slots by lowering the epic's budget, never by parking the epic session. An epic session
   whose budget drops below its working leads parks the not-yet-enqueued leads furthest from merging until it is within
   the new budget, waits for enqueued ones to merge or be dropped when that is not enough, and reports the freed slots

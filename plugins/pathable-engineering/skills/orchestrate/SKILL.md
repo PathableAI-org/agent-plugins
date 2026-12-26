@@ -138,7 +138,7 @@ After the merge, remove any worktree you or your subagents left, and run the pro
 Stop for the person only when their answer could change what ships and you cannot stand behind one answer. Stop as
 soon as the stop is known, not after the reviews finish: send the person one line that leads with what they must act
 on, then the open findings or questions, your options and your recommendation, and wait. Work that does not depend on
-the answer may go on, and new independent work may start, meanwhile, except at `requirement-problem`.
+the answer may go on meanwhile, and more of it may start, except that nothing new starts at `requirement-problem`.
 
 ### Reasons to ask
 

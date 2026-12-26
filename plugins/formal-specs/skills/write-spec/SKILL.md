@@ -145,8 +145,9 @@ Stop and ask the person when:
 - a requirement or operations expectation has a requirement problem, whether you or an agent found it at any step.
   `pathable-engineering:role-common` says what one is and gives the report, and the `requirement-problem.md` reference
   of `pathable-engineering:orchestrate` says what stops, what may continue and the three answers to offer. Here the
-  dependent work is each claim that waits on it, with the models, tables and rules that hold it, and new work is any
-  further claim, file or step. A claim left out goes to the pull request body as an open question;
+  dependent work is each claim that waits on it, with the models, tables and rules that hold it, work already
+  under way is a check or review already running and the files already begun, and new work is any further claim, file or
+  step. A claim left out goes to the pull request body as an open question;
 - a design claim, or anything Limits or a rule calls a design choice, is one someone in the boundary test's first two
   rows would have to be told about before it changed. Offer the two answers in
   [design claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
