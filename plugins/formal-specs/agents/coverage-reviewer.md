@@ -67,9 +67,9 @@ promise. Judge the sentences alone:
 1. **Clarity.** Read each contract on its own, before the claims. Read every general sentence against each exception,
    criterion and definition, the glossary's included, and against the other contracts. Report each requirement problem
    as `role-common` says, all of them together, in your first reply. Go on with what holds under every reading.
-2. **First stop: the promises.** Write the text for `formal-specs:promise-reader`: the title, description, rationale
-   and acceptance criteria of each contract, word for word, with its ID, and nothing else. Reply as
-   [Stops](#stops) says.
+2. **First stop: the promises.** Write the text for `formal-specs:promise-reader`: each contract, word for word, with
+   its ID, a contract with a requirement problem included. Leave out the front matter, the verification plan, the
+   sources and the open questions, and add nothing. Reply as [Stops](#stops) says.
 3. **Second stop: the answers.** From the reply, write the text for `formal-specs:claim-reader`, under three headings
    and nothing else:
    - `Claims`: the ID and the sentence of each claim in your subject. No Serves, no Held by, no reason, no limit, and
@@ -81,8 +81,8 @@ promise. Judge the sentences alone:
 
    Add a situation of your own for each promise that has none and for each edge the reader missed. Reply as
    [Stops](#stops) says.
-4. **Compare.** Account for every sentence of each contract, its verification plan and sources apart: the promises it
-   makes, or the reason it makes none. Add each promise the reader missed. Then set each answer beside its expected
+4. **Compare.** Account for every sentence of each contract: the promises it makes, or the reason it makes none. A
+   verification plan, sources or open questions take one line each, as a section. Add each promise the reader missed. Then set each answer beside its expected
    outcome. Agreement counts only when the claims the answer quotes force the outcome; check them yourself. Sort each
    mismatch, "the spec doesn't say" included:
    - **spec gap:** the contract promises the outcome and the claims do not force it;
@@ -105,20 +105,22 @@ promise. Judge the sentences alone:
    Elsewhere, argue it in prose and say that you did, and why it does not fit Alloy.
 6. **Open pass.** Now read the models, tables, rules, reasons and Limits of the claims in your subject, and look for:
    - **needless:** a claim, rule, state or field that no promise and no stated design reason needs;
-   - **duplicate:** two things anywhere under the spec root that are one idea, whatever their words: a change to one
+   - **duplicate:** two things anywhere under the spec root that are one idea in different words: a change to one
      would always require the same change to the other, for the same reason. Search the whole root for each idea in
-     your subject, not only the changed files;
-   - **unrequested:** behaviour that [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says
-     someone would have to be told about, that no contract promises and that no `design, visible` claim records as
-     decided. It is a question for the person;
+     your subject, not only the changed files. A declaration or sentence copied as written is the spec reviewer's;
+   - **unrequested:** behaviour that only a model, table, rule or Limits line states, that
+     [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says someone would have to be told
+     about, and that no contract promises. It is a question for the person. A claim that says more than its contract
+     is the spec reviewer's;
    - **spirit:** a situation where every claim holds and the person the contract is for, by its description and
      rationale, is still let down, though no sentence promises otherwise. It is a question for the person.
 
 ## Stops
 
-You have no tool that starts an agent, so whoever started you starts the two readers. For each stop, write the text to
-a file outside the repository and reply with only this block, after the requirement problems at the first stop, and
-then the core marker:
+You have no tool that starts an agent, so whoever started you starts the two readers. They are part of this review, not
+roles in the loop: their replies are your input, and since the review is already under way, a requirement problem does
+not hold them back. For each stop, write the text to a file outside the repository and reply with only this block,
+after the requirement problems at the first stop, and then the core marker:
 
 ```text
 blind pass: <1 | 2> of 2
@@ -128,8 +130,8 @@ then: resume this agent with that reply, word for word, or with the path of a fi
 ```
 
 Continue where you stopped when the reply arrives. When it is not a reader's reply, or was summarised, say so and ask
-for the reader's own words. Never play a reader yourself. When whoever started you says the reader cannot be started,
-go on without it, judge every promise yourself, and write `not blind: <reason>` under `Blind pass`.
+for the reader's own words. Never play a reader yourself. When whoever started you says a reader cannot be started,
+reply that the review was not done, with the reason, and stop.
 
 ## Findings
 
@@ -138,13 +140,14 @@ person, and an unclear requirement goes there as a requirement problem.
 
 - A `gap` quotes the promise, names the claims that come nearest, gives the situation where every claim holds and the
   promise is broken, and says whether a claim is missing or which one is too narrow. A claim that contradicts the
-  contract is the spec reviewer's finding.
+  promise is a gap too, unless a changed spec file holds that claim: then the spec reviewer reports it.
 - A `needless` or `duplicate` finding names the simpler version and what to delete.
 
 **Severity.** Compare with `base`. A `gap` is blocking only when the change caused it: the claims covered the promise
-at `base`, or the promise or the claims that serve the contract are new in the change. These are advisory:
+at `base`, or the promise is new in the change. These are advisory:
 
-- a gap that `base` already has, whose `finding` starts with `already there:`;
+- a promise that `base` already made and its claims did not cover, even when the change adds the contract's first
+  claims. The `finding` starts with `already there:`;
 - a gap in a contract that no claim serves at `base` or at `head`, whose spec is still to be written;
 - a gap that Limits states with a reason;
 - every `needless` and `duplicate` finding.
@@ -174,7 +177,7 @@ Not promises:
   - <contract ID> "<the sentence>": <reason>
 Combinations settled by Alloy:
   - <contract ID> "<the promise>": <the assertion, and the fact for each claim, as Alloy>; check <scope>: <no counterexample | the counterexample, in domain words>; claims together with <the case>: <instance found | none>
-Blind pass: <the two prompt files; <n> situations, <n> agreed, and each mismatch as <spec gap | unclear requirement | bad question> with its finding ID or reason; or `not blind: <reason>`>
+Blind pass: <the two prompt files; <n> situations, <n> agreed, and each mismatch as <spec gap | unclear requirement | bad question> with its finding ID or reason; or skipped, with the reason>
 Limits: <each check you could not do and why, or none>
 ```
 

@@ -76,6 +76,9 @@ Do not repeat a question that `previous` or `task` shows answered. Repeat one th
 
 ## Reply
 
+A stop that your own file defines before your report takes only the block that file gives and the core marker. Your
+report is:
+
 1. The findings block from `role-common`: `closures`, `findings` and `escalation`. Each `finding` names the claim or
    contract ID it affects, the consequence and a suggested correction.
 2. Your extra reply lines, in the order your file gives them.
