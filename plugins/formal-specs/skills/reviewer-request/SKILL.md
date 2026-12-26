@@ -38,7 +38,10 @@ cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the 
 - `subject` names what to judge in place of the changed files, whether or not the change touches it. Take from it the
   IDs your own file judges, and find their files yourself, as they are at `head`, or on disk with `files`. `base` and
   `head` may then be the same commit. The changed files only decide severity.
-- `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer.
+- `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer. When you have
+  already reported and are resumed with only this field, it belongs to the same round and the rest of the request
+  stands. Reply with an `escalation` block, your `Cheats` lines and the core marker, and nothing you have already
+  reported.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
 You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no
