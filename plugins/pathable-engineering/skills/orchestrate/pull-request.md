@@ -20,6 +20,7 @@ be the head the approval names.
 
 Selection: required: code, scope, verifier (final selection output below)
 Specialists: <each `builders` and `reviewers` entry that applied, with the path or the `when` reason it matched and the part each builder wrote; or none applied; leave the line out when the profile has no `builders` and no `reviewers` entry with `paths` or `when`>
+Test gate: <with `test-gate`, the entries that applied, the rounds, each time it ran again after it was clear and why, and each finding in the table below; or did not run: reason; leave the line out when the profile has no `test-gate`>
 Checks: final check pass green on <short SHA>; red on base: <result, or not applicable: reason>
 Reviews: code, scope, verifier; <n> rounds
 Check passes: <short SHA> <count>, ...

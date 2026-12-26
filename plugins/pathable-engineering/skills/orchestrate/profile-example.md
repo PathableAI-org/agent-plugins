@@ -40,6 +40,9 @@ reviewers:
     extra-fields: [capture, previous capture]
     prepare: node scripts/visual-capture.mjs --base {base} --head {head} --classify
     skip: 3
+test-gate:
+  - agent: test-strength-reviewer
+    paths: ["apps/**/*.test.ts"]
 merge: routine-self-merge
 merge-rules: .agents/git-workflow.md#merge-timing
 merge-route: queue

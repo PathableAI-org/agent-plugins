@@ -60,6 +60,23 @@ After [Round](SKILL.md#round) step 5 batches the accepted fixes through step 1:
   clean. It re-establishes only what the change could affect.
 - Rerun the selection on the new head. A role the list gains reviews the whole diff.
 
+## Claim problems
+
+A claim in an accepted spec has a **claim problem** when careful readers would test it in different ways, when it
+contradicts itself or another claim, or when no check could fail for it. Only the person settles one. No role or lead
+edits the claim or picks a reading.
+
+- When the requirement or operations expectation the claim serves has the same problem, stop at
+  [requirement-problem.md](requirement-problem.md) instead, where nothing new starts.
+- Otherwise stop at `claim-problem`: pass the report on as written, with its readings and what waits, and recommend
+  no reading. Only the tests and code that depend on the claim wait. Other work may go on, and more of it may start,
+  other issues included. The task's pull request is not [ready](merging.md#ready) while any of its work waits.
+- When the answer changes the claim's text, the workflow that writes the spec changes it, and the dependent work waits
+  for that change to merge. Then merge the default branch in, as
+  [Keeping up to date](merging.md#keeping-up-to-date) says, where the changed claim counts as a changed contract.
+- Once the dependent work is built by the answer, start each reviewer or observer that listed it under `waiting`, or had
+  already judged it, again, with the answer in `previous` and `since: none`, even when the diff has not changed.
+
 ## Findings format
 
 Every reviewer replies in the findings format of the `role-common` skill
@@ -80,7 +97,8 @@ The loop is clean, and you may push, when:
 - every chosen check passed on the head you will push, or was carried forward to it as
   [build.md](build.md#scoped-fix-rounds) allows;
 - every reviewer and observer other than the verifier that a requirement problem
-  [restarts](requirement-problem.md#answers) has replied, when the dependent work went on;
+  [restarts](requirement-problem.md#answers), or that a [claim problem](#claim-problems) does, has replied,
+  when the dependent work went on;
 - every change in the diff that is a [reason to ask](SKILL.md#reasons-to-ask) has the person's answer, and every
   other deleted, moved or changed check, change to protected evidence and new dependency is listed under
   `Decided without asking`, both recorded in the Evidence section.

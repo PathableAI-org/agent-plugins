@@ -53,7 +53,8 @@ and audit checks for `/pathable-engineering:orchestrate-epic` and `/pathable-eng
 The code reviewer, the scope reviewer and the check pass run on every task. A repo adds reviewers through its
 profile and its own `.claude/agents/`; it cannot remove those three. It declares specialist builders,
 and the skills a kind of work needs, under `builders`; each entry says which paths or which type of task it covers, and
-a reviewer's entry may say so too. A repo extends a core role without copying it:
+a reviewer's entry may say so too. Reviews listed under `test-gate` judge a task's new tests before its code is
+written; a repo that lists none has no such step. A repo extends a core role without copying it:
 an addendum file named under `roles` in the profile, or, when the role needs different tools, hooks or permissions,
 its own agent that preloads the plugin's role skills. The core rules stay in the role skills here. When you change the skill or a core agent,
 answer the questions in `skills/orchestrate/scenarios.md` from the files alone and update an expected answer only
@@ -189,7 +190,17 @@ reviewers:
   - agent: formal-specs:claim-breaker
     kind: observer
     paths: ["<spec root>/**/*.md", "<tests folder>/**", "<files with types or constraints that cite a claim>"]
+test-gate:
+  - agent: formal-specs:claim-breaker
+    paths: ["<tests folder>/**", "<files with types or constraints that cite a claim>"]
+  - agent: formal-specs:test-reviewer
+    paths: ["<tests folder>/**", "<files with types or constraints that cite a claim>"]
+    extra-fields: [cheats]
 ```
+
+`test-gate` is optional. It runs those two agents once the tests are written and before the code, so a weak test is fixed
+while nothing depends on it. They stay under `reviewers` too, since the planted bugs need the code. A repo without the
+key has no gate.
 
 `spec-checker` is an `observer`, so its slower run starts once static review is clean. It repeats checks the repo's own
 check command may already run. What it adds is the planted bugs and the judgement of what each check is worth, so a repo
