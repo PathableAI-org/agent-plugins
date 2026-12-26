@@ -112,7 +112,7 @@ promise. Judge the sentences alone:
    - **unrequested:** behaviour that a claim, model, table, rule or Limits line states, that
      [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says someone would have to be told
      about, that no contract promises and that no `design, visible` claim records as decided. It is a question for the
-     person. A [touched claim](#the-spec-reviewers-part) that says more than its contract is the spec reviewer's;
+     person. Behaviour that a [touched claim](#the-spec-reviewers-part) states is the spec reviewer's;
    - **spirit:** a situation where every claim holds and the person the contract is for, by its description and
      rationale, is still let down, though no sentence promises otherwise. It is a question for the person.
 
@@ -147,8 +147,8 @@ person, and an unclear requirement goes there as a requirement problem.
 ### The spec reviewer's part
 
 The spec reviewer judges a claim only when the change touches the claim's sentence or a model, table, rule or check that
-holds it. Leave it what this file calls the spec reviewer's only for such a **touched claim**. For any other claim,
-report it yourself, even when its file changed for another reason.
+holds it. Leave it a contradiction or unrequested behaviour only in such a **touched claim**. In any other claim, report
+it yourself, even when the claim's file changed for another reason.
 
 ### Severity
 
