@@ -25,7 +25,7 @@ round: <n>
 previous: <your earlier findings, and any questions, each with the lead's answer; or none>
 since: <SHA you reviewed last round, or none>
 task: <path to a task file, an issue URL or the person's text; or none>
-files: <only with `head: none`: the uncommitted files to review, as paths, scratch copies included>
+files: <only with `head: none`: the files to review as they are on disk, committed or not, as paths, scratch copies included>
 locations: <optional: the roots, ID format, areas, template, glossary and check commands the person gave>
 cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the diff and the case with its input and what the code gave, without what the claim-breaker concluded; or none>
 ```

@@ -58,7 +58,8 @@ before you edit.
 1. Order the parts so that each comes after the parts it depends on. Run the builders one at a time in that order.
 2. Send each builder the [implementer brief](build.md#implementer-brief) for its part alone, with the part's skills
    under `skills` and, after the `brief-extras`, the `extra-fields` of the entry that names it.
-3. List every file an earlier builder left uncommitted under `earlier work`, as `keep`.
+3. List every file an earlier builder left uncommitted under `earlier work`, as `keep`, apart from the signature files
+   [the test gate](test-gate.md#after-the-gate) lists as `rework`.
 4. Run the [check pass](build.md#check-pass) once, after the last builder has replied. The reviews then read the whole
    diff, not a part of it.
 

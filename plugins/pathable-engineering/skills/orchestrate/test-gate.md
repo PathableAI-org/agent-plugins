@@ -70,7 +70,9 @@ answered, those tests go through the gate before their code. At a [requirement p
 
 The gate is **clear** when every reviewer that applies has replied on the tests as they stand, no blocking finding is
 open and no escalation is open. Tests that wait for the person's answer to a `claim-problem` or `test-gate` stop do not
-count: the gate clears without them, and only the code that depends on them waits. A fix for a blocking finding, and any other change to what a test asserts, takes a new
+count: the gate clears without them, and only the code that depends on them waits. Move them, with the helpers and
+signatures that only they need, out of the tree into your scratchpad, so that the rest can pass its checks and be
+committed. Bring them back for their own gate round once the person has answered. A fix for a blocking finding, and any other change to what a test asserts, takes a new
 round from every reviewer that applies. A blocking finding you justify goes back only to the reviewer that raised it. An
 advisory fix that changes no assertion takes no round.
 
@@ -84,9 +86,9 @@ Keep a copy of the cleared tests, helpers, fixtures, types and signatures in you
 
 - **A tests-only task** has no code part. Go on to the check pass, as
   [Tests before their code](build.md#tests-before-their-code) says.
-- **Any other task:** brief a fresh builder for the code part. Under `earlier work`, list the tests, helpers and
-  fixtures as `keep`, and each file that holds a signature as `rework`: keep the signature, replace the body. Under
-  `protected`, name what the cleared tests assert, and the types and signatures.
+- **Any other task:** brief a fresh builder for the code part. Under `earlier work`, list the tests part's
+  files as `keep`, apart from a file with a signature body still to be built. For the builder whose part holds it, that
+  file is `rework`: keep the signature, replace the body. Under `protected`, name what the cleared tests assert, and the types and signatures.
 
 **Nobody changes what a cleared test asserts while the code is built,** you included. When a builder replies, compare
 the tests with your copy. Moving a test file, fixing an import or taking off a mark that says the test waits for its code

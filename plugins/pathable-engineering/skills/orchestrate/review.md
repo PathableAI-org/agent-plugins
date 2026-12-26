@@ -70,10 +70,10 @@ edits the claim or picks a reading.
   [requirement-problem.md](requirement-problem.md) instead, where nothing new starts.
 - Otherwise stop at `claim-problem`: pass the report on as written, with its readings and what waits, and recommend
   no reading. Only the tests and code that depend on the claim wait. Other work may go on, and more of it may start,
-  other issues included.
+  other issues included. The task's pull request is not [ready](merging.md#ready) while any of its work waits.
 - When the answer changes the claim's text, the workflow that writes the spec changes it, and the dependent work waits
-  for that change to merge. Then merge the default branch in, as [Keeping up to date](merging.md#keeping-up-to-date)
-  says.
+  for that change to merge. Then merge the default branch in, as
+  [Keeping up to date](merging.md#keeping-up-to-date) says, where the changed claim counts as a changed contract.
 - Once the dependent work is built by the answer, start each reviewer or observer that listed it under `waiting`, or had
   already judged it, again, with the answer in `previous` and `since: none`, even when the diff has not changed.
 
