@@ -73,8 +73,9 @@ area: Deployment
 
 ## Description
 
-An operator can return all production services to their previous releases within the rollback time of starting the
-rollback, with no code change. An operator can tell which release each production service is running.
+An operator can return all production services to the previous release within the rollback time of starting the
+rollback, with no code change. A release must be considered the previous release if production ran it immediately before
+the release that production runs now. An operator can tell which release each production service is running.
 
 ## Rationale
 
@@ -87,10 +88,10 @@ is not a fast fix, and an operator who cannot see which release is running canno
 
 ## Acceptance criteria
 
-1. An operator can return all production services to their previous releases within the rollback time of starting the
+1. An operator can return all production services to the previous release within the rollback time of starting the
    rollback, using only the release pipeline.
 2. No migration has to be reversed for a rollback: every released schema serves the release it ships with and the release
-   before that one.
+   that production ran immediately before that one.
 3. An operator can tell which release each production service is running.
 
 ## Limits
