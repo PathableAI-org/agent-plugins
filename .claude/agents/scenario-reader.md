@@ -20,18 +20,38 @@ The fields under Reviewer request in `role-common`, plus `scenarios`: the paths 
 
 ## Work
 
-1. Make a detached worktree at `head` in your scratchpad (`git worktree add --detach <dir> <head>`) and read only the
-   files there. Remove it before you reply.
-2. For each `scenarios.md`, read the skill folder it sits in, every other skill its preamble says to answer from, and
-   the agent definitions those skills name, at `head`.
-3. For each scenario, cover the expected answer, answer the question from those files alone, and quote the sentence
-   that decides it. Then compare your answer with the expected one.
-4. A scenario whose answer differs is a finding. When the diff changed its expected answer, read the task: if the
+Write every answer before you see any expected one. Until step 5, open no `scenarios.md`, no diff, no commit and no
+`task`, and read files only in the worktree of step 1. The command in step 2 is the one way you read a `scenarios.md`.
+
+1. Make a detached worktree at `head` in your scratchpad (`git worktree add --detach <dir> <head>`).
+2. For each path in `scenarios`, take out the opening lines, the IDs and the questions, and nothing else. Run it as
+   given, with only the path filled in:
+
+   ```sh
+   awk -F'|' '/^(## |\|)/ {rows = 1} /^\|/ {print $2 "|" $3} !rows' <dir>/<path>
+   ```
+
+   Then delete every `scenarios.md` from the worktree (`find <dir> -name scenarios.md -delete`), so that no search of
+   yours finds one.
+3. For each `scenarios.md`, read the skill folder it sits in, every other skill its opening lines say to answer from,
+   and the agent definitions those skills name.
+4. Answer every question from those files alone, in a new file in your scratchpad: the ID, your answer, the sentence
+   that decides it, quoted, and the file that sentence is in. Where the files cannot decide a question, or decide it two
+   ways, write that as the answer. `previous` may show an expected answer; answer that scenario from the files all the
+   same. Go on only when the file holds an answer for every ID, and change none of them after that.
+5. Now take out the expected answers, and compare each with yours:
+
+   ```sh
+   git show <head>:<path> | awk -F'|' '/^\|/ {print $2 "|" $4}'
+   ```
+
+6. A scenario whose answer differs is a finding. When its expected answer is not the one at `base`, read the task: if the
    task says that rule changes and names the scenario ID outside its `Lead's notes`, compare with the new answer; if
    not, the change to the expected answer is the finding.
-5. A question the files cannot decide, or decide two ways, is a finding too.
+7. A question the files cannot decide, or decide two ways, is a finding too.
+8. Remove the worktree (`git worktree remove --force <dir>`) and keep the file of answers.
 
-Never read the diff beyond what step 4 needs, and never judge whether a rule is good.
+Never read the diff beyond what step 6 needs, and never judge whether a rule is good.
 
 ## Findings
 
@@ -40,5 +60,5 @@ blocking. In `evidence`, give your answer, the expected answer and the quoted se
 
 ## Reply
 
-The findings block from `role-common`, then a line `Answered: <n> of <m> scenarios matched`, then
-`core: role-common`.
+The findings block from `role-common`, then a line `Answered: <n> of <m> scenarios matched`, then a line
+`Answers: <path of the file step 4 wrote>`, then `core: role-common`.

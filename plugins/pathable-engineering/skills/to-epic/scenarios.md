@@ -1,11 +1,10 @@
 # Scenarios
 
 Fixed questions with expected answers, answered from the `to-epic`, `to-tickets` and `to-milestone` skills, this
-folder's [issue-rules.md](issue-rules.md), and the `orchestrate` skill files they link. Run them when any of those
-planning skills or issue-rules.md changes: a fresh reader answers each question from the files, quoting the sentence
-that decides it, and the answer must match. A change that alters a rule on purpose updates that scenario's expected
-answer in the same pull request. Never change an expected answer to make a scenario pass when the rule was not meant
-to change.
+folder's [issue-rules.md](issue-rules.md), and the `orchestrate` skill files they link. A change that alters a rule on
+purpose updates that scenario's expected answer in the same pull request. Never change an expected answer to make a
+scenario pass when the rule was not meant to change. A new scenario takes the next free number, and an ID never changes.
+No cell holds a `|`, so that a command can take out the IDs and questions alone.
 
 | ID | Question | Expected answer |
 | --- | --- | --- |
