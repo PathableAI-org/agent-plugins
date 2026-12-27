@@ -23,9 +23,9 @@ serves:
 
 For a booking request that does not result in a booking, an operator can tell which one of the following caused it:
 
-- a taken slot, if the slot is valid;
-- an invalid slot;
-- any other cause, if the slot is valid and not taken.
+- a refusal because a valid slot is taken;
+- a refusal because the slot is not valid, whether or not it is also taken;
+- any other cause.
 
 An operator can tell how many booking requests ended in each of these causes, for each room, over a period they choose.
 
@@ -43,9 +43,9 @@ tell a busy room from an outage.
 
 1. For every booking request that does not result in a booking, an operator can tell which one of the following caused
    it:
-   - a taken slot, if the slot is valid;
-   - an invalid slot;
-   - any other cause, if the slot is valid and not taken.
+   - a refusal because a valid slot is taken;
+   - a refusal because the slot is not valid, whether or not it is also taken;
+   - any other cause.
 2. An operator can tell how many booking requests ended in each cause that criterion 1 lists, for each room, over a
    period they choose.
 3. No diagnostic record of a booking request carries any of the following:
