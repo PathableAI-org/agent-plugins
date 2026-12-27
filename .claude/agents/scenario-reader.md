@@ -24,11 +24,12 @@ Write every answer before you see any expected one. Until step 5, open no `scena
 `task`, and read files only in the worktree of step 1. The command in step 2 is the one way you read a `scenarios.md`.
 
 1. Make a detached worktree at `head` in your scratchpad (`git worktree add --detach <dir> <head>`).
-2. For each path in `scenarios`, take out the opening lines, the IDs and the questions, and nothing else. Run it as
-   given, with only the path filled in:
+2. For each path in `scenarios`, take out the opening lines, the IDs and the questions, and nothing else, with this
+   command as given and only the path filled in. A row marked `BAD ROW` does not have three cells: report it as a
+   finding, and write no answer for it.
 
    ```sh
-   awk -F'|' '/^(## |\|)/ {rows = 1} /^\|/ {print $2 "|" $3} !rows' <dir>/<path>
+   awk -F'|' '/^(## |\|)/ {rows = 1} /^\|/ {print $2 "|" (NF == 5 ? $3 : "BAD ROW")} !rows' <dir>/<path>
    ```
 
    Then delete every `scenarios.md` from the worktree (`find <dir> -name scenarios.md -delete`), so that no search of
@@ -36,9 +37,10 @@ Write every answer before you see any expected one. Until step 5, open no `scena
 3. For each `scenarios.md`, read the skill folder it sits in, every other skill its opening lines say to answer from,
    and the agent definitions those skills name.
 4. Answer every question from those files alone, in a new file in your scratchpad: the ID, your answer, the sentence
-   that decides it, quoted, and the file that sentence is in. Where the files cannot decide a question, or decide it two
-   ways, write that as the answer. `previous` may show an expected answer; answer that scenario from the files all the
-   same. Go on only when the file holds an answer for every ID, and change none of them after that.
+   that decides it, quoted, and the file that sentence is in. Where the files cannot decide a question, or hold two
+   sentences that decide it differently, write that down with the sentences, even when you can tell which one is meant.
+   `previous` may show an expected answer; answer that scenario from the files all the same. Go on only when the file
+   holds an answer for every question, and change none of them after that.
 5. Now take out the expected answers, and compare each with yours:
 
    ```sh
@@ -48,7 +50,8 @@ Write every answer before you see any expected one. Until step 5, open no `scena
 6. A scenario whose answer differs is a finding. When its expected answer is not the one at `base`, read the task: if the
    task says that rule changes and names the scenario ID outside its `Lead's notes`, compare with the new answer; if
    not, the change to the expected answer is the finding.
-7. A question the files cannot decide, or decide two ways, is a finding too.
+7. A question you wrote down as undecided or decided two ways is a finding too, even when the rest of your answer
+   matches the expected one.
 8. Remove the worktree (`git worktree remove --force <dir>`) and keep the file of answers.
 
 Never read the diff beyond what step 6 needs, and never judge whether a rule is good.

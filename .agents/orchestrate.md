@@ -93,6 +93,9 @@ editing. Pass the reader as `scenarios` the path of every `scenarios.md` under `
 it reports is blocking: fix the rule text, or, when the issue names that scenario as changing
 ([Protected scenarios](#protected-scenarios)), the expected answer.
 
+When the change adds a scenario or moves a rule to another file, read the file of answers that the reply's `Answers:`
+line names. Each scenario the change affects sits in the group that names the file its deciding sentence is in.
+
 ## Consumers
 
 These repositories use the plugins through their own `.agents/` files:
