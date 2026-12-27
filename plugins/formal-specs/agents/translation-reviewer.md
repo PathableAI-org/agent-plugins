@@ -75,9 +75,8 @@ evidence table with or without its Alloy, or a Quint invariant.
   unmentioned assumptions, unless they rule out every violation of the sentence.
 - **Names a table defines.** "Every handler" or "every stage" means every row of the evidence table that defines those
   names. A row the table lacks is not a difference.
-
-Whether a check can fail, and whether the models are consistent, is for the spec reviewer and the spec checker. Whether
-the sentence is the right promise is not yours either.
+- **What another agent reports.** [Who reports what](../skills/spec-writing/who-reports.md) says which problems those
+  are. Read it before you report.
 
 ## Findings
 
