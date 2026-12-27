@@ -57,3 +57,26 @@ Merge with a squash merge pinned to the approved head SHA, and only with every c
 ```sh
 gh api -X PUT repos/PathableAI-org/agent-plugins/pulls/<number>/merge -f merge_method=squash -f sha=<head SHA>
 ```
+
+### Keeping a branch up to date
+
+`main` accepts a pull request only when `CI result` passed and the branch holds the current tip of `main`. When the
+branch is behind, merge `origin/main` into it as the `orchestrate` skill's `merging.md` says.
+
+A merge can leave two rules that disagree, even without a conflict. After each merge of `main`, list the **merged
+files** before you push:
+
+- each file that both sides changed: `main`, by `git diff --name-only <branch head before the merge>...origin/main`,
+  and the pull request, by `git diff --name-only origin/main...HEAD`;
+- each file that one side changed and that links to, is linked from, or names a file the other side changed, together
+  with that other file.
+
+A `plugin.json` where the two sides differ only in `version` is not a merged file.
+
+- **With merged files,** the last code review does not cover the new head, with or without a conflict. Start a code
+  review round on it, with the new tip of `main` as `base` and the head reviewed last as `since`, and push only when it
+  is clean. `merging.md` still says whether an approval covers the new head: a clean round that leads to no change does
+  not end one.
+- **With none,** the last code review covers the new head as `merging.md` says.
+
+Record each merge of `main` on the Evidence section's `Reviews:` line, with the round it took or `no merged files`.
