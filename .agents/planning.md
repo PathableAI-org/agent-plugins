@@ -1,26 +1,30 @@
 # Planning
 
-This is the planning file the `pathable-engineering` planning skills read (`grilling`, `grill-me`, `grill-with-docs`
-and `domain-modeling`). The skills hold the method; this file holds what is specific to agent-plugins. Links are
-relative to `.agents/`.
+This is the planning file the `pathable-engineering` planning skills read (`grilling`, `grill-me`, `grill-with-docs`,
+`domain-modeling`, `to-epic` and `to-tickets`). The skills hold the method; this file holds what is specific to
+agent-plugins. Links are relative to `.agents/`.
 
 ## Plans
 
-### Change
+### Delivery
 
-A change to one or more existing plugins: a new or changed rule, skill, agent, profile key or field. The task headings
-in [the `to-task` skill](../.claude/skills/to-task/SKILL.md) are what this plan settles; do not restate them.
+A change to one or more existing plugins, or to how this repository is developed.
 
-1. **Outcome**: what an agent will do differently, in which repositories, and why the person wants it. Everything else
-   depends on it.
-2. **Scope** and **Out of scope**: the plugins and files that change. Read those files and
+1. **Outcome** and **Consumer**: what an agent will do differently, in which repositories, and why the person wants it.
+   Everything else depends on it.
+2. **Scope** and **Out of scope**: the plugins and rules that change. Read those files and
    [plugin-rules.md](plugin-rules.md) before recommending. Recommend where each new rule lives, in one file only.
-3. **Consumers**: which repositories in [the consumers list](orchestrate.md#consumers) the change reaches, whether it
-   breaks a name they use, and the follow-up each needs.
-4. **Version change**: recommend patch, minor or major for each plugin, as [Versions](git-workflow.md#versions) says.
-5. **Verification**: the acceptance criteria and what shows each one: the check script, a scenario a fresh reader
-   answers from the files, or a trial run in a consumer session. Name the scenario IDs whose expected answers the change
-   alters on purpose. Then whether any new scenario is durable or the evidence is one-off.
+3. **Dependencies**: what blocks starting, kept apart from what blocks release.
+4. **Consumer follow-ups**: which repositories in [the consumers list](orchestrate.md#consumers) the change reaches,
+   whether it breaks a name they use, and what each has to do.
+5. **Version change**: recommend patch, minor or major for each plugin, as [Versions](git-workflow.md#versions) says.
+6. **Implementation approach**: what is reused, and any ordering, migration or rollback concern. Recommend a split when
+   the change passes the `size-limit` in [the profile](orchestration.yml).
+7. **Verification**: what shows each outcome: the check script, a scenario a fresh reader answers from the files, or
+   [a trial](#issues). Then whether any new scenario is durable.
+8. **Protected scenarios**: the scenario IDs whose expected answers the change alters on purpose, with the new answers.
+
+**Completion evidence** follows from the earlier answers; confirm it last.
 
 ### New plugin
 
@@ -31,16 +35,37 @@ A new plugin in this marketplace.
 3. **Skills and agents**: each one's name, trigger description and job, and which is the workflow a person runs.
 4. **Repository file**: what a consumer adds to use it (a section of `.agents/planning.md`, a profile key or its own
    convention file), with its fields.
-5. **Verification**, as for a change. A new plugin starts at version `0.1.0`.
+5. **Verification**, as for a delivery. A new plugin starts at version `0.1.0`.
 
 ## Seeding from an issue
 
-Treat an issue's task headings as seed. Treat a comment from the repository owner as fixed unless they reopen it.
+Treat an issue's body as seed. Treat a comment from the repository owner as fixed unless they reopen it.
 
 ## After grilling
 
-- Change: run `/to-task` to file the settled plan as an issue, then `/pathable-engineering:orchestrate <issue URL>`.
-- New plugin: run `/to-task`, which files one issue per pull request when the plugin needs more than one.
+- Delivery and new plugin: run `/pathable-engineering:to-epic`. When the plan needs more than one pull request, run
+  `/pathable-engineering:to-tickets <epic URL>` next. Then deliver it: `/pathable-engineering:orchestrate <issue URL>`
+  for an epic that fits one pull request, or `/pathable-engineering:orchestrate-epic <epic URL>` for one with child
+  issues.
+
+## Issues
+
+- **Labels**: none, apart from the plan-approval marker the profile names.
+- **Risk tiers**: none.
+- **Slice layers**: the rule in its skill or agent file, the files that link to or repeat its terms, its scenarios, and
+  the `README.md` row.
+- **Trials**: a change to what a lead, a role or a reviewer does needs a one-off trial with fresh agents, named under
+  Verification. A change that only moves or rewords text needs one only when its epic asks for it.
+- **Wording**: the repository is public. Leave out private details, client and partner names, and anything from Notion
+  beyond what the person says may be public.
+- **Template additions**: three sections, in both the epic and the child issue template. A child issue holds only its
+  own part.
+
+| Heading | Follows, in an epic | Follows, in a child issue | Guidance comment |
+| --- | --- | --- | --- |
+| `## Version change` | `## Out of scope` | `## What to build` | `<!-- Each plugin that changes, with its current version and its new one; or none. -->` |
+| `## Protected scenarios` | `## Verification` | `## Acceptance criteria` | `<!-- The scenario IDs whose expected answers this change alters on purpose, each with its new answer; or none. Every other expected answer is protected. -->` |
+| `## Consumer follow-ups` | `## Protected scenarios` | `## Protected scenarios` | `<!-- What each consumer repository has to do once this is merged; or none. -->` |
 
 ## Vocabulary
 
