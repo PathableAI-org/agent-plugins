@@ -15,7 +15,7 @@ tests have [moved over](#automated-tests-cite-only-the-spec). Without it, follow
 
 ## Covered
 
-A claim is **covered** when something permanent would fail if the code broke it.
+A claim is **covered** when something permanent would fail for every [likely mistake](#likely-mistakes) in it.
 
 - **Permanent** means committed and run on later changes: a test, a type the build checks, or a stored constraint with
   a test that a violation is rejected. A check that ran once does not count. Neither does a check of the spec's own
@@ -31,6 +31,36 @@ A claim is **covered** when something permanent would fail if the code broke it.
   that builds the code removes the mark. Marking a claim pending when its code exists, or leaving the mark on, is adding
   an [accepted gap](#accepted-gaps).
 
+### Likely mistakes
+
+A mistake that breaks a claim is **likely** when both hold:
+
+1. A developer trying to keep the claim could plausibly write that code.
+2. The case that breaks the claim could come up in ordinary use. When the claim refuses access to someone, ordinary use
+   includes what a person would try on purpose to get around it.
+
+| Mistake | Result |
+| --- | --- |
+| A slot that overlaps a booking from its middle is allowed | Likely |
+| Room names are matched by how they start, so "Room 1" also matches "Room 10" | Likely |
+| Recursive code runs out of stack at 10,000 bookings | Not likely |
+| A no-break space is treated as a space in a room name | Not likely, but it may be in a claim that refuses access |
+
+A gap that only a mistake that is not likely gets through is a **reported-only gap**. The claim is still covered. The
+gap is reported, is not an [accepted gap](#accepted-gaps) and needs no answer from the person. A gap that a likely
+mistake gets through needs that answer when it is to stay, whatever severity a review gives it.
+
+A cheat that passes a claim's tests is judged by two agents, `formal-specs:claim-breaker` and
+`formal-specs:test-reviewer`, neither of which sees the other's view. It counts as likely only when both call it likely.
+When they differ, the gap is a reported-only gap, and the report gives both views. In a repository that runs only the
+claim breaker, that agent's view stands.
+
+### Broad words
+
+Words such as "any length" or "character for character" are covered by varied generated inputs. They need no test of
+their own and are no question for the person. When a size matters, the spec gives the number, and that number gets a
+test.
+
 ## Durable by default
 
 Accepting a claim settles that its protection is durable. Plan it as durable, and do not ask the person whether to
@@ -39,7 +69,7 @@ keep it.
 - **A new test protects something no existing test does.** Search the existing tests for the claim ID and for the
   behaviour before you add one. When an existing test nearly protects the part, strengthen that test.
 - **Tests that could only fail together are a finding.** Say which one could be deleted and what still protects the
-  claim. Tests at two levels are not duplicates when a realistic break would fail one and pass the other.
+  claim. Tests at two levels are not duplicates when a likely mistake would fail one and pass the other.
 - **Every durable test has a reason:** a spec claim, or a claim of its own with a consumer who depends on it. Until the
   repository has [moved over](#automated-tests-cite-only-the-spec), a requirement or operations expectation the test
   cites is a reason too. A test with none of these is a finding.
@@ -55,8 +85,8 @@ page text and selectors are how a test reaches an outcome, and come from the pro
 
 ## Choose the protection
 
-For each part, describe a realistic way the code could break it, then use the smallest thing that would fail. The
-break picks the row, not the shape the claim map gives the claim:
+For each part, describe the [likely mistakes](#likely-mistakes) in it, then use the smallest thing that would fail for
+them. The mistake picks the row, not the shape the claim map gives the claim:
 
 | What could break | Protection |
 | --- | --- |
@@ -142,7 +172,8 @@ claims it protects, and a claim's `Serves` entry leads to what was promised.
 
 ## Accepted gaps
 
-An **accepted gap** is a claim, or a part of one, that the person agreed to leave unprotected.
+An **accepted gap** is a claim, or a part of one, that the person agreed to leave open to a
+[likely mistake](#likely-mistakes).
 
 - **Only the person accepts one,** one claim at a time and with a reason. Ask about each claim as its own question,
   saying what could break unnoticed. A yes to a batch, an approved plan or an approved merge accepts none.
