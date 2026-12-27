@@ -28,8 +28,8 @@ rows that changed.
 - **a changed claim map** (`translation-reviewer`): every claim it has a row for, changed or not;
 - **a dependent claim** (`translation-reviewer` and `assess-spec`): each claim held by a file that opens or imports a
   changed one, directly or through another file, when the change could alter what the claim's check says;
-- **an affected claim that serves no contract,** other than a dependent claim (`coverage-reviewer`): the contracts under
-  both roots that speak of the same things;
+- **a claim that serves no contract** and that another item here gives `coverage-reviewer` (`coverage-reviewer`): the
+  contracts under both roots that speak of the same things;
 - **a claim that no contract stands behind** (`assess-spec`, whose step 1 says which those are): the claim, when the
   change touches its sentence, model, table, rule or check, or retires or deletes a contract it serves.
 
