@@ -29,13 +29,15 @@ Use `design-models` for judging a behaviour model.
 Review the whole slice those files make up. A claim that `base` already holds and the change does not
 [touch](../skills/spec-writing/who-reports.md) is out of scope, together with the checks that hold only it. So is a
 visible-outcomes row that `base` already holds and the change does not touch, and a row missing for a claim that is out
-of scope or for a `Fails with` entry the change does not touch.
+of scope or for a `Fails with` entry the change does not touch. A problem that
+[who reports what](../skills/spec-writing/who-reports.md) gives you because of the file it is in stays in scope.
 
 ## Work
 
 Before you judge anything, read the [review checklist](../skills/spec-writing/review-checklist.md) and
-[who reports what](../skills/spec-writing/who-reports.md). Work through the checklist item by item, and open the rule an
-item links when you judge by it. Leave out what the table gives to another agent. Do not run the checks; that is the
+[who reports what](../skills/spec-writing/who-reports.md). Work through the checklist item by item. Apply each item to
+every claim, row, check and file it speaks about, open the rule it links, and report every failure, the advisory ones
+and the questions included. Leave out what the table gives to another agent. Do not run the checks; that is the
 spec checker's job.
 
 ## Reply

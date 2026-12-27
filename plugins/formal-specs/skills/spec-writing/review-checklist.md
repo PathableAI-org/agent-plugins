@@ -36,8 +36,8 @@ When several agents review one spec, [who-reports.md](who-reports.md) says which
 
 ## Contracts and design choices
 
-For each ID under Serves, in the claim map and the visible-outcomes table, read the accepted text of the contract, its
-description and acceptance criteria, beside the claim or row.
+For each claim and each visible-outcomes row, and for each ID it serves, read the accepted text of that contract, its
+description and acceptance criteria, beside the claim or row, and compare them word by word.
 
 - [ ] **Served ID.** An ID under Serves that is retired, or that exists under neither the requirements root nor the
       operations root. Blocking.
@@ -73,8 +73,9 @@ description and acceptance criteria, beside the claim or row.
 For **Restating check**, **One outcome** and **Witness**, the finding gives a stronger wording: an intent claim that a
 wrong design would break.
 
-- [ ] **Order.** An ordering rule that is not an evidence table, or a piece of evidence that no stage or more than one
-      stage gives ([rules](evidence-tables.md#rules)).
+- [ ] **Order.** An ordering rule that is not an evidence table, an entry point of the run that the table leaves out, or
+      a piece of evidence that no stage or more than one stage gives ([rules](evidence-tables.md#rules),
+      [pipelines](layout.md#pipelines)).
 - [ ] **Run over time.** A claim about one run over time that is not in a temporal Alloy model beside its evidence table
       ([one run over time](evidence-tables.md#one-run-over-time)).
 - [ ] **Interleaving.** A claim the behaviour model holds that fails [the interleaving
@@ -100,9 +101,9 @@ wrong design would break.
 ## Shared files
 
 - [ ] **Copies.** A signature, enum, evidence row or component behaviour written in two places instead of opened or
-      imported ([rules](layout.md#rules)). Search the whole spec root for each signature, enum and evidence row the
-      slice declares. One that also appears elsewhere is blocking; cite both places. Without a spec root, say so in an
-      advisory finding and search only the files you review.
+      imported ([rules](layout.md#rules)). Search the whole spec root for each one the slice declares, and cite both
+      places. A copied signature, enum or evidence row is blocking. Without a spec root, say so in an advisory finding
+      and search only the files you review.
 - [ ] **Composition file.** A composition file, or a claim that belongs in one, that breaks its
       [rules](layout.md#composition-files). That includes a value one feature or a mechanism gives and another feature
       takes as given, inside one kind of run, with no claim there.
