@@ -88,7 +88,8 @@ system to be built.
    - **A slip:** fix it. A check corrected to say what its sentence says is one.
    - **A change to a claim, a decision or a limit:** put it to the person. For a `gap`, that is a new or wider claim or
      row, or a line in Limits with the reason. For a `needless` or `duplicate` finding, offer its simpler version. Offer
-     a stronger wording for a restating check too: such a check is rewritten or deleted, never moved to Limits.
+     the stronger wording for a check that restates the model too
+     ([Meaningful checks](../spec-writing/SKILL.md#meaningful-checks)).
    - **A question marked `for the person`** under `escalation`: pass it on as written. A requirement problem is a
      [stop point](#stop-points) as soon as it arrives.
    - **A finding marked `already there`,** outside this slice: leave it, and name it under Open questions in the pull request body.
