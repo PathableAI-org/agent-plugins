@@ -112,9 +112,10 @@ never drops the Verification Plan, and it holds no section for operator needs.
 
 Write each sentence of the Description and the acceptance criteria with the `rule-writing` skill:
 
-- **Description.** A sentence that restricts something or defines a term is a rule, and uses one of the skill's
-  sentence forms. A sentence that says what happens is an outcome statement.
-- **Acceptance criteria.** Every criterion is an outcome statement. A definition or a limit that a criterion needs is
+- **Description.** It holds rules and outcome statements, as
+  [that skill tells them apart](../rule-writing/SKILL.md#when-the-forms-apply). A sentence that restricts something or
+  defines a term, and is not an outcome statement, is a rule and uses one of the sentence forms.
+- **Acceptance criteria.** Every criterion is an outcome statement, whatever its shape. A definition or a limit that a criterion needs is
   stated in the Description, and the criterion uses its term.
 - **Checks.** A rule takes every check, and an outcome statement takes
   [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement).

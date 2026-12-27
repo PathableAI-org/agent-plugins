@@ -21,13 +21,13 @@ serves:
 
 ## Description
 
-When a booking request does not result in a booking, an operator can tell which one of the following caused it:
+For a booking request that does not result in a booking, an operator can tell which one of the following caused it:
 
 - a taken slot;
 - an invalid slot;
 - another failure.
 
-An operator can see how often each of these causes occurs for each room.
+An operator can see how often each of these causes occurs for each room, over a period they choose.
 
 ## Rationale
 
@@ -73,8 +73,8 @@ area: Deployment
 
 ## Description
 
-An operator can return production to the previous release within the rollback time, with no code change. An operator can
-tell which release is running.
+An operator can return production to the previous release within the rollback time of starting the rollback, with no code
+change. An operator can tell which release each production service is running.
 
 ## Rationale
 
@@ -87,8 +87,8 @@ is not a fast fix, and an operator who cannot see which release is running canno
 
 ## Acceptance criteria
 
-1. An operator can return every production service to its previous release within the rollback time, using only the
-   release pipeline.
+1. An operator can return every production service to its previous release within the rollback time of starting the
+   rollback, using only the release pipeline.
 2. A rollback needs no migration to be reversed: every released schema serves the release it ships with and the release
    before that one.
 3. An operator can tell which release each production service is running.

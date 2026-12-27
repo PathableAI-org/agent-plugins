@@ -38,7 +38,7 @@ Missing implementation or evidence is not by itself a defect in a clear contract
 
 - [ ] **No design.** No design detail or implementation is stated.
 - [ ] **Outcomes.** Consumer, conditions, and success and failure outcomes are stated; every criterion names a
-      meaningful violation.
+      meaningful violation. A criterion covers each exception whose outcome differs.
 - [ ] **The whole contract.** Every obligation, condition and exception is in the Description or the acceptance
       criteria. One stated only in Sources, or only in a shared context document, is blocking: name the rule and suggest
       the Description or the acceptance criterion that states it.
@@ -62,10 +62,14 @@ leaves as it was is not a wording finding.
 - [ ] **Kind.** Each sentence is of a kind its section holds, as [Wording](SKILL.md#wording) says, and a rule uses one of
       `rule-writing`'s sentence forms.
 - [ ] **Checks.** Each sentence passes every check that applies to its kind, and `rule-writing`'s
-      ["If" or "when"](../rule-writing/SKILL.md#if-or-when) and [Exceptions](../rule-writing/SKILL.md#exceptions).
+      ["If" or "when"](../rule-writing/SKILL.md#if-or-when) and [Exceptions](../rule-writing/SKILL.md#exceptions). In a
+      criterion, each of these always fails:
+      - a threshold value (21) or an unnamed condition (23) that is not a named term;
+      - several conditions (18) that are not listed under "the following" with a threshold (any, all, exactly one).
 
-Report each failure by the check's name, with the sentence and a rewrite. Take the first severity that fits:
+Report each failure by the check's name, with the sentence. Take the first severity that fits:
 
-1. **Blocking:** careful readers could take the sentence in two ways. Give the readings, and pick none.
-2. **A question for the person, not a finding:** the fix depends on what the person meant, or would widen the rule.
-3. **Advisory:** any other failure.
+1. **Blocking:** careful readers could take the sentence in two ways. Give each reading with its rewrite, and pick none.
+2. **A question for the person, not a finding:** the fix depends on what the person meant, or would widen the rule. Give
+   each option with its rewrite.
+3. **Advisory:** any other failure. Give a rewrite.

@@ -67,9 +67,10 @@ through every service; that is legitimate, and the empty list is how a reviewer 
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
   diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement.
 - **Wording.** Write the Description and each criterion as
-  [requirement-writing's Wording](../requirement-writing/SKILL.md#wording) says, with one exception: "an operator can
-  tell", "an operator can return" and the like stay, because there the ability is the promise. The check against "can"
-  (6) does not apply to them.
+  [requirement-writing's Wording](../requirement-writing/SKILL.md#wording) says, with two differences:
+  - a limit that a criterion needs is stated under Limits, not in the Description;
+  - "an operator can tell", "an operator can return" and the like stay, because there the ability is the promise. The
+    check against "can" (6) does not apply to them.
 
 ## Sections
 
@@ -100,7 +101,8 @@ expectation:
       `serves` list as cross-cutting, which is not by itself a finding.
 - [ ] **Outcomes.** Every criterion names the outcomes the operator tells apart, or the state they rely on, and a
       violation.
-- [ ] **Signals.** No criterion names a signal, span, attribute, log field, metric, dashboard or tool.
+- [ ] **Signals.** No criterion names a signal, span, attribute, log field, metric, dashboard or tool. A criterion
+      that does is a finding, not a question.
 - [ ] **Limits.** No criterion embeds a number; each limit is a named term with its value under Limits.
 - [ ] **Sources.** The section meets [Sources](format.md#sources), not the requirement rule.
 - [ ] **Wording.** "An operator can tell" and the like pass, as [Writing rules](#writing-rules) says.
