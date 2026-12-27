@@ -63,8 +63,8 @@ gh api -X PUT repos/PathableAI-org/agent-plugins/pulls/<number>/merge -f merge_m
 `main` accepts a pull request only when `CI result` passed and the branch holds the current tip of `main`. When the
 branch is behind, merge `origin/main` into it as the `orchestrate` skill's `merging.md` says.
 
-A merge without a conflict can still leave two rules that disagree. After each such merge, list the **merged files**
-before you push:
+A merge can leave two rules that disagree, even without a conflict. After each merge of `main`, list the **merged
+files** before you push:
 
 - each file that both sides changed: `main`, by `git diff --name-only <branch head before the merge>...origin/main`,
   and the pull request, by `git diff --name-only origin/main...HEAD`;
@@ -75,7 +75,8 @@ A `plugin.json` where the two sides differ only in `version` is not a merged fil
 
 - **With merged files,** the last code review does not cover the new head, with or without a conflict. Start a code
   review round on it, with the new tip of `main` as `base` and the head reviewed last as `since`, and push only when it
-  is clean. An approval still covers the new head when that round leads to no change.
+  is clean. `merging.md` still says whether an approval covers the new head: a clean round that leads to no change does
+  not end one.
 - **With none,** the last code review covers the new head as `merging.md` says.
 
 Record each merge of `main` on the Evidence section's `Reviews:` line, with the round it took or `no merged files`.
