@@ -9,6 +9,21 @@ Besides the diff, read `.agents/plugin-rules.md`, and `.agents/orchestrate.md#co
 plugins. When a changed file links to or is linked from another file in its plugin, read that file too: most defects
 here are two files that now disagree.
 
+## Merged text
+
+On a round where `since..head` holds a merge of `main`, review the merged text too, even when the merge had no conflict
+and no other commit is new. For each merge `M` in `git rev-list --merges --first-parent <since>..<head>`:
+
+1. List what `main` brought in, `git diff --name-only M^1...M^2`, and what the task changes,
+   `git diff --name-only <base>...<head>`. `.agents/git-workflow.md#keeping-a-branch-up-to-date` says which of these are
+   the merged files.
+2. Read each merged file whole, at `head`, and both sides' changes to it.
+3. Look for text that was right on each side and is wrong together: two rules that disagree, one rule stated twice, a
+   name, number or step that one side changed and the other still uses, and a paragraph that no longer follows from the
+   one before it.
+
+A defect that the merge creates is in your scope, even in lines the task did not write.
+
 ## Reading prose as code
 
 The core categories apply to prose: `correctness` is a rule an agent would apply wrongly or could not apply,
