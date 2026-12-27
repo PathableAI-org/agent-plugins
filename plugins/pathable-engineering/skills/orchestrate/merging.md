@@ -1,7 +1,10 @@
 # Merging
 
-Read this at [Round](SKILL.md#round) step 8. The profile's `merge` says who approves; its `merge-route` says how the
-pull request reaches the default branch. Read [plan-approval.md](plan-approval.md) as well only under
+Read this at [Round](SKILL.md#round) step 8, and before a coordinating session answers an approval request. The
+`orchestrate`, `orchestrate-epic` and `orchestrate-milestone` skills share this file.
+
+It owns the rules for merge approval that every run needs. The profile's `merge` says who approves; its `merge-route`
+says how the pull request reaches the default branch. Read [plan-approval.md](plan-approval.md) as well only under
 `merge: plan-approved` or when the task reverts a pull request, and [merge-queue.md](merge-queue.md) only under
 `merge-route: queue`. The repository's `merge-rules` document and `docs.git-workflow` win for the exact commands and
 anything else they state more specifically.
@@ -19,11 +22,10 @@ A pull request is **ready** when, for its current head:
 ## Approval
 
 Every pull request is approved for the head it merges or enqueues, before it does. Ask for approval only once the
-pull request is ready apart from approval. The request for approval names the head SHA, lists or links the Evidence
-section's `Decided without asking` entries, and asks the approver to approve that head including those decisions. A
-decision the approver reverses is a finding: fix it through the loop, then ask again for the new head. Record a
-reversal by the person on the `Stops for the person` line as a `merge-approval` stop whose answer changed what shipped,
-naming the reversed entry's category, such as `merge-approval: reversed wording entry`.
+pull request is ready apart from approval, with [the approval request](#the-approval-request). A decision the
+approver reverses is a finding: fix it through the loop, then ask again for the new head. Record a reversal by the
+person on the `Stops for the person` line as a `merge-approval` stop whose answer changed what shipped, naming the
+reversed entry's category, such as `merge-approval: reversed wording entry`.
 
 - **`merge: person`, or a pull request `merge-rules` says needs a person under `merge: routine-self-merge`.** The
   person approves. Ask once, as
@@ -42,9 +44,9 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
   enqueueing it, is that ask. An approving review left without any such request leaves the merge to the person.
 - **A routine pull request under `merge: routine-self-merge` or `merge: plan-approved`.** In every
   `plan-approval.mode`, a pull request `merge-rules` classes as routine takes this approval and no
-  [Plan approval](plan-approval.md). The session that coordinates you approves it (see
-  [parallel-delivery.md](parallel-delivery.md#approving-a-leads-pull-request)). With no coordinating session, you
-  approve your own. The approver confirms each of these and otherwise does not approve:
+  [Plan approval](plan-approval.md). The session that coordinates you approves it, as
+  [Approving a lead's pull request](#approving-a-leads-pull-request) says. With no coordinating session, you approve
+  your own. The approver confirms each of these and otherwise does not approve:
   1. `merge-rules` classes the pull request as routine, and its recorded tier or class says so;
   2. the lead reports every local review round clean, with no escalation open, and, when the verifier is selected,
      every claim `established` on the named head SHA;
@@ -55,11 +57,40 @@ naming the reversed entry's category, such as `merge-approval: reversed wording 
 
   The approver replies `approved <head SHA>`. Record `Approved by <session or person> at <SHA>` in the pull request
   body.
-- **Any other pull request under `merge: plan-approved`.** [Plan approval](plan-approval.md) says who approves it, by
-  which items, in each mode. With no `merge-rules`, that is every pull request.
+- **Any other pull request under `merge: plan-approved`.** [Modes](plan-approval.md#modes) says who approves it in each
+  mode, and by which items. With no `merge-rules`, that is every pull request.
 
 An approval covers a later head only as [Approval across merges of the default branch](#approval-across-merges-of-the-default-branch)
 says. Otherwise ask again.
+
+## The approval request
+
+Every request for approval, to a person or to a coordinating session, carries:
+
+- the pull request URL and the head SHA;
+- the pull request's recorded tier or class, or that the repository has none;
+- that every local review round is clean, with no escalation open;
+- when the verifier is selected, that every claim is `established` on that head;
+- the Evidence section's `Decided without asking` entries, listed or linked, or that there are none.
+
+It asks the approver to approve that head including those decisions. A request to a person also:
+
+- asks for an approving review on that head, giving the `approve <head SHA>` form for when GitHub refuses the person's
+  approving review, to be submitted as a review or a comment on the pull request;
+- states that such a review approves merging or enqueueing that head, including those decisions.
+
+## Approving a lead's pull request
+
+A coordinating session answers each approval request from a lead it started:
+
+1. Read the pull request on GitHub.
+2. For a routine pull request under `merge: routine-self-merge` or `merge: plan-approved`, confirm the five items in
+   [Approval](#approval). For any other pull request under `merge: plan-approved`, follow
+   [Modes](plan-approval.md#modes).
+3. Reply `approved <head SHA>`, or name the first item that fails.
+
+It never approves a pull request that [Approval](#approval), or the mode it points to, leaves to a person. The
+starting skill says whether it puts that request to the person or the lead does.
 
 ## Asking a person for approval
 
@@ -68,12 +99,8 @@ Exactly one session puts each approval question to the person, once:
 1. The lead asks, as its prompt routes questions for a person. When the prompt routes them through a coordinating
    session, that session asks the person and the lead does not ask as well. With no coordinating session, the lead
    asks the person directly.
-2. The request names the pull request and its head SHA, lists or links the `Decided without asking` entries, and asks
-   for an approving review on that head, giving the `approve <head SHA>` form for when GitHub refuses the person's
-   approving review, to be submitted as a review or a comment on the pull request. It states that such a review
-   approves merging or enqueueing that head, including those decisions.
-   The session that asks sends one push notification with it when it can.
-   Put the request to the person in a session, never on GitHub: no session writes a review, review comment or pull
+2. The session that asks sends [the approval request](#the-approval-request), and one push notification with it when it
+   can. Put the request to the person in a session, never on GitHub: no session writes a review, review comment or pull
    request comment, and no session writes the `approve <head SHA>` form anywhere on GitHub.
 3. End the turn and wait. When a pull request event or your one check-in wakes you, read the pull request's reviews
    (`gh api repos/<owner>/<repo>/pulls/<number>/reviews`: `user.login`, `user.type`, `commit_id`, `state`, `body`),
