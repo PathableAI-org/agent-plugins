@@ -55,21 +55,16 @@ Each reviewer still searches the whole spec for duplicates and for claims that h
 
 ## 4. Run the reviewers
 
-For each part, start `formal-specs:coverage-reviewer` and `formal-specs:translation-reviewer` with the request below, as
-[running-reviewers.md](running-reviewers.md) says. Start every part's reviewers before you act on any reply, so that
-every contract is read for clarity first and the person gets the requirement problems together.
+For each part, start `formal-specs:coverage-reviewer` and `formal-specs:translation-reviewer` as
+[running-reviewers](../reviewer-request/running-reviewers.md) says, with only these fields different from the defaults:
 
-```text
-base: <from step 2>
-head: <from step 2>
-round: 1
-previous: none
-since: none
-task: none
-files: <only with `head: none`: the uncommitted files>
-locations: <what the person gave for the planning file's gaps, or none>
-subject: <the part's contract IDs, and the ID of every claim that serves one of them at `base` or at `head`, or that step 3 put in the part>
-```
+- `base`, `head` and `files`: from step 2.
+- `task`: `none`.
+- `subject`: the part's contract IDs, and the ID of every claim that serves one of them at `base` or at `head`, or that
+  step 3 put in the part.
+
+Start every part's reviewers before you act on any reply, so that every contract is read for clarity first and the person
+gets the requirement problems together.
 
 A claim that serves contracts of two parts is in the subject of both for the coverage reviewer, and of the first only
 for the translation reviewer, which gets no claim that is gone at `head`. A part with no claim needs no translation reviewer.

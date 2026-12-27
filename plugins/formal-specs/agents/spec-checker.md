@@ -30,7 +30,8 @@ and stop.
   the contracts' roots. When neither it nor `locations` gives check commands, use the standard ones in `spec-check`.
 - **Prefix:** `SPC`.
 
-You take one more optional field, `planted`: planted bugs from an earlier report, or `none`.
+You take one more request field, `planted`: the planted bugs of an earlier report of yours, to plant again beside your
+own, or `none`.
 
 In a later round, run again only the files that changed, every file that opens one of them, and each step that failed,
 could not run or left a planted bug uncaught. Under `Files`, name the files you did not run again as `unchanged since

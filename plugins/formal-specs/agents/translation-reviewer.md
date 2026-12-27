@@ -25,8 +25,8 @@ Use `alloy-lang` and `quint-lang` for what an expression means and for running a
   repository's glossary when it changed.
 - **Claims:** every claim a changed file holds or whose row a changed claim map has, unchanged claims included; every
   claim whose sentence uses a glossary term that changed; and every claim held by a file that opens or imports a
-  changed one, directly or through another file, when the change could alter what its check says. With `subject` in the
-  request, exactly the claims it names.
+  changed one, directly or through another file, when the change could alter what its check says. `subject` takes
+  claim IDs. With it, exactly the claims it names.
 - **Planning file:** `## Specs` for the spec root, the glossary, the claim ID format and the check commands.
 - **Prefix:** `TRR`.
 

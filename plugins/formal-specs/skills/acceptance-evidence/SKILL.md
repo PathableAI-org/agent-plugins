@@ -69,23 +69,12 @@ run, and installed monitoring from monitoring shown to work. Never invent a resu
 ## Review
 
 In the `orchestrate` loop, skip this section when the profile lists the reviewer: the lead starts it. Otherwise, when
-you have written or changed evidence that cites a requirement, start the `formal-specs:acceptance-reviewer` agent with
-only these fields, never your reasoning or what you expect.
-[reviewer-request](../reviewer-request/SKILL.md#request) defines them.
+you have written or changed evidence that cites a requirement, start the `formal-specs:acceptance-reviewer` agent as
+[running-reviewers](../reviewer-request/running-reviewers.md) says, with only these fields different from the defaults:
 
-```text
-acceptance-reviewer
-base: <the default-branch commit to compare against>
-head: none
-round: 1
-previous: none
-since: none
-task: <the task file or issue the evidence is for, or none>
-files: <the evidence files you wrote or changed, as paths>
-locations: <the roots and ID format the person gave when the planning file does not say; or none>
-```
-
-When the evidence is already committed, send the commit as `head` and leave `files` out.
+- `task`: the task file or issue the evidence is for.
+- `head`: `none`, and `files`: the evidence files you wrote or changed. When the evidence is already committed, keep the
+  default for both.
 
 Answer each finding with a fix or a reason, and put each question marked `for the person` to the person as written,
 before you report the evidence as done. At a requirement problem, stop as the `requirement-problem.md` reference of

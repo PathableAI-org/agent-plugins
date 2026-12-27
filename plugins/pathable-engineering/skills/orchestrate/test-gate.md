@@ -53,24 +53,25 @@ commit yet.
    <each of the entry's extra-fields, or none for one with nothing to carry>
    ```
 
-   The gate reads uncommitted files, so no one edits the tree until every reviewer has replied.
-3. When a reviewer's `extra-fields` take evidence another gate reviewer produced, such as code that passed the tests
-   and still broke a claim, resume it, or start it again, with that evidence before you answer the finding it came from.
-   Send the evidence alone, without what the other reviewer concluded.
+   The gate reads uncommitted files, so no one edits the tree until every review is
+   [finished](review.md#stop-replies).
+3. Pass evidence one gate reviewer produced to another that takes it, as
+   [Evidence for another reviewer](review.md#evidence-for-another-reviewer) says.
 4. Answer every finding, as [review.md](review.md#answering-findings) says for a blocking or an advisory one, except
    that a fix goes to the builder of the tests part and that [a new round](#clear) replaces the commit. Brief a fix by the
    part of the claim the tests miss, with the case that shows it, so that the test enforces the claim and does not only
    refuse that one case.
 
-A gate reviewer's findings, core marker and escalations are treated as any reviewer's are. A
+A gate reviewer's findings, [stop replies](review.md#stop-replies), core marker and escalations are treated as any
+reviewer's are. A
 [claim problem](review.md#claim-problems) holds back only the tests and code that depend on the claim. Once that work
 may go on, those tests go through the gate before their code. At a [requirement problem](requirement-problem.md), the
 code part does not start.
 
 ### Clear
 
-The gate is **clear** when every reviewer that applies has replied on the tests as they stand, no blocking finding is
-open and no escalation is open. Tests that wait for the person's answer to a `claim-problem` or `test-gate` stop do not
+The gate is **clear** when every reviewer that applies has [finished](review.md#stop-replies) its review of the tests
+as they stand, no blocking finding is open and no escalation is open. Tests that wait for the person's answer to a `claim-problem` or `test-gate` stop do not
 count: the gate clears without them, and only the code that depends on them waits. Move them, with the helpers and
 signatures that only they need, out of the tree into your scratchpad, so that the rest can pass its checks and be
 committed, and restore the version at `base` of any that existed there. Bring them back for their own gate round once
