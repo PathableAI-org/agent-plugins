@@ -2,7 +2,7 @@
   "name": "formal-specs",
   "displayName": "Formal specs and planning",
   "description": "Plan a change before development: durable requirements for users, clients and auditors, operations expectations for the people who run and change a system, and checked feature specs (claims sorted by shape, a glossary, an Alloy domain model, evidence tables, Quint behaviour models, rules and limits, in literate Markdown). Includes the write-requirement, write-operations-expectation and write-spec workflows, a skill that assesses whether a spec states its requirements completely, faithfully and simply, one that assesses whether the tests protect the spec's claims, style guides, rules for evidence outside the automated tests that cites a requirement, how tests protect and cite a spec's claims and how to move a test from a requirement to claims, with a skill each for Vitest, Cucumber and TypeScript types, how to check a spec and what a result proves, sentence patterns for rules, an Alloy reference, and clean-context reviewers of requirements, specs and the tests that protect claims, a spec checker and an agent that tries to break a claim while its tests pass.",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "author": {
     "name": "PathAble"
   },

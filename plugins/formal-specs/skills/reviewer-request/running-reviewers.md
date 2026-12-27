@@ -26,9 +26,9 @@ them on together, as soon as each has made its first stop.
 ## A successful cheat
 
 When `formal-specs:claim-breaker` reports code that passes a claim's tests and breaks the claim, wait until the test
-reviewer has given its report, then resume it with only a `cheats` field, put together as
-[its definition](../../agents/test-reviewer.md#cheats) says. It is the same round. The test reviewer's verdict decides: a
-rejected cheat is no gap.
+reviewer has given its report, then resume it with only a `cheats` field, put together as [its
+definition](../../agents/test-reviewer.md#cheats) says. It is the same round. A cheat the test reviewer rejects is no
+gap. Whether an accepted one is [likely](../claim-coverage/SKILL.md#likely-mistakes) takes both agents.
 
 ## A review that cannot be done
 
