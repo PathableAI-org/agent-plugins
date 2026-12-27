@@ -69,10 +69,10 @@ system to be built.
 5. **Check.** Start the `formal-specs:spec-checker` agent with the fields under [Requests to the
    agents](#requests-to-the-agents). The files are not committed yet, so its `files` are every file the slice changes
    and every file that opens one of them, directly or through another file, composition files and boundaries included.
-   For each accepted claim its report lists under [`Worth`](../../agents/spec-checker.md#reply) as held by nothing and
-   Limits does not list, write the part that holds it and run this step again. A claim that has to stay unchecked is a
-   limit: ask the person. After the first check, show the person each runnable model's constants, the reason its header
-   gives and the planted bugs that need them. The constants the person accepts are limits of the spec.
+   For each accepted claim its report lists under [`Worth`](../spec-check/SKILL.md#report) as held by nothing and Limits
+   does not list, write the part that holds it and run this step again. A claim that has to stay unchecked is a limit:
+   ask the person. After the first check, show the person each runnable model's constants, the reason its header gives
+   and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, correct the claim, or treat it as a
    product decision. **Stop for the person.** A claim held by a product decision goes in the pull request body as an

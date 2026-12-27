@@ -14,8 +14,8 @@ gives the steps, the tables, the parts, the requests and the report.
 
 - **In doubt.** When unsure of an item, include it and say why, since one left out is never judged.
 - **Show it.** Show the person the list, with the reason for each item, and go on.
-- **An area stops there.** Do not go on: ask whether to assess all of it, some of it or nothing. Start no agent before
-  they answer.
+- **An area stops there.** Do not go on: ask whether to assess all of it, some of it or nothing. Start none of the
+  agents your skill runs before they answer.
 - **An empty list:** say so with where you looked, and stop.
 
 ## The commits
@@ -29,12 +29,12 @@ gives the steps, the tables, the parts, the requests and the report.
 ## Running the agents
 
 - **Start every part's agents before you act on any reply.**
-- **Problems go to the person before the report.** Collect the problems your skill names until every reviewer it names
-  has made its first reply, so that all parts' problems arrive together. Then pass each on as the agent wrote it, with
-  no wording and no reading of your own.
-- **The assessment goes on.** It is already under way: go on with the blind readers and the report without waiting for
-  an answer, and list what waits on a problem as waiting. After a requirement problem, start no other work until the
-  person says to continue.
+- **Problems go to the person before the report.** Collect the problems your skill names until every reviewer it waits
+  for has made its first reply, so that all parts' problems arrive together. Then pass each on as the agent wrote it,
+  with no wording and no reading of your own. Do the same with a problem that a later reply brings.
+- **The assessment goes on.** It is already under way: go on with it, the blind readers and the report included, without
+  waiting for an answer, and list what waits on a problem as waiting. After a requirement problem, start no other work
+  until the person says to continue.
 
 ## The report
 

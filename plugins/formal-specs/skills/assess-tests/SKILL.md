@@ -64,8 +64,8 @@ says:
   [whether the claim's code is built](../../agents/claim-breaker.md#cheat-or-planted-bug). A part with no claim needs no
   claim breaker.
 - A [successful cheat](../reviewer-request/running-reviewers.md#a-successful-cheat) goes to the same part's test reviewer.
-- The problems to collect are the claim problems and requirement problems in every test reviewer's first reply. Pass on
-  any problem that a later reply brings in the same way.
+- The problems to collect are claim problems and requirement problems, from either agent. The reviewers to wait for are
+  the test reviewers.
 
 ## 5. Report
 
