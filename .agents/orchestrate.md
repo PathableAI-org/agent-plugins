@@ -15,23 +15,59 @@ point a subagent at the working tree's copy of a role skill to make it follow th
 
 ## Intake
 
-The argument is a person's prose, an issue in this repository, or an existing branch.
+The argument is an issue in this repository, a person's prose, or an existing branch.
 
-An issue filed by the `to-task` skill already holds the task headings and the person's confirmation: copy it to the
-task file and skip step 4.
+An issue whose title starts with `draft:` is not a task. Do not start on it: tell the person it needs a grilling
+session and `/pathable-engineering:to-epic` first.
 
-1. Read the request where it was given. Read the plugin files it touches and their `README.md` row, and list the
-   consumers it affects ([Consumers](#consumers)).
+1. Read the request where it was given, and an issue's comments. For a child issue, read its parent epic too. Read the
+   plugin files the request touches and their `README.md` row.
 2. Write the task to `.git/orchestrate/<branch>.md` in the main clone (create the folders), which is never
-   committed, with these headings: Outcome, Scope (plugins and files), Out of scope, Acceptance criteria, Protected evidence and Version
-   change. For an issue, copy its text and keep its URL at the top.
-3. Protected evidence is the expected answers in every `scenarios.md` the task touches, unless the task changes that
-   rule on purpose and names the scenario IDs it changes. Mark each criterion's evidence one-off unless a person asks
-   for a new scenario.
-4. If you wrote any of the task, send it to the person and wait for their confirmation before building. Record their
-   answer at the end of the file.
+   committed, as [The task file](#the-task-file) says.
+3. Search the consumers when the task removes or renames a name ([Consumers](#consumers)).
+4. A filed epic or child issue is a confirmed task: start without asking for confirmation. When the argument is prose
+   with no issue, send the person the task file, wait for their confirmation before building, and record their answer at
+   the end of the file.
 
 Pass the task file's absolute path as `task` to the scope reviewer and the scenario reader.
+
+### The task file
+
+For an issue, put its URL at the top and copy its body unchanged. For a child issue, add the parent's URL and copy the
+parent's Outcome, Out of scope, Verification and Implementation approach after it. The sections serve as the task like
+this:
+
+| The task's | In an epic | In a child issue |
+| --- | --- | --- |
+| Outcome | Outcome | the parent's Outcome |
+| Scope | In scope | What to build |
+| Exclusions | Out of scope | the parent's Out of scope |
+| Acceptance criteria | Verification and Completion evidence | Acceptance criteria |
+| Version change | Version change | Version change |
+| Protected evidence | [Protected scenarios](#protected-scenarios) | Protected scenarios |
+| Consumer follow-ups | Consumer follow-ups | Consumer follow-ups |
+
+For prose, write the epic's headings from this table yourself.
+
+Then add a `Lead's notes` section with the files the task changes and what you worked out yourself:
+
+- When an issue has no Version change, Protected scenarios or Consumer follow-ups section, work its content out from the
+  rest of the issue and the files, and do not stop. Record it under `Decided without asking` as `drafted-claims`.
+- When a plugin's version on `main` is no longer the one the issue gives, keep the issue's step (patch, minor or
+  major) and take the next number.
+- Mark each criterion's evidence one-off unless the issue asks for a new scenario.
+
+### Protected scenarios
+
+Every expected answer in every `scenarios.md` is protected, except those the issue names by scenario ID as changing on
+purpose.
+
+- **Named by the issue.** The change is not loosened evidence, and the issue is the person's answer to it. Record it on
+  the `Test changes:` line as `<ID>: changed as the issue says`, with no `Decided without asking` entry.
+- **Any other** changed, reworded or removed scenario is loosened evidence: stop for the person (`weakens-check`). An ID
+  you put in the task file yourself does not count as named by the issue.
+
+A new scenario changes no existing one and is not loosened evidence.
 
 ## Red on base
 
@@ -42,20 +78,39 @@ other task records `red on base: not applicable: no behaviour tests`.
 
 ## Scenarios
 
-`plugins/pathable-engineering/skills/orchestrate/scenarios.md` is the loop's regression set, and
-`plugins/pathable-engineering/skills/to-epic/scenarios.md` is the planning skills'. The selection runs the
-`scenario-reader` reviewer when the orchestrate skill, the `orchestrate-epic` or `orchestrate-milestone` skill, a role
-skill, a core agent, or the `to-epic`, `to-tickets` or `to-milestone` skill changes. Pass it as `scenarios` the
-path of every `scenarios.md` under `plugins/`, and the task file. A mismatch it reports is blocking; fix the rule
-text, or, when the task changes that rule on purpose, the expected answer.
+Each `scenarios.md` under `plugins/` is a regression set of fixed questions, and its opening lines name the files that
+answer them. `select.table` in the profile is the only list of paths that start a run of the `scenario-reader`.
+
+- A path is on that list when a scenario is answered from it, and only then. A change to any other path starts no run.
+- Whoever adds a scenario adds each path it is answered from to the list, in the same pull request.
+
+Pass the reader as `scenarios` the path of every `scenarios.md` under `plugins/`, and the task file. A mismatch it
+reports is blocking: fix the rule text, or, when the issue names that scenario as changing, the expected answer.
 
 ## Consumers
 
-These repositories use the plugins through their own `.agents/` files, and a merge here reaches them in their next
-session with no release step:
+These repositories use the plugins through their own `.agents/` files:
 
-- `PathableAI-org/styles` uses `pathable-engineering`, with a profile, role addenda and a repository verifier.
-- `PathableAI-org/Pre-ETS` uses `pathable-engineering`, with a profile, role addenda and a repository verifier.
+| Repository | Plugins it enables |
+| --- | --- |
+| `PathableAI-org/styles` | `pathable-engineering`, `effect` |
+| `PathableAI-org/Pre-ETS` | `pathable-engineering`, `formal-specs` |
+| `PathableAI-org/github-workflows` | `pathable-engineering`, `pathable-context` |
+
+Each one pins an agent-plugins commit in its `.claude/settings.json`, so a merge here reaches it when a change there
+moves the pin. A session that loads the plugins from a claude.ai account follows `main` instead, so do not count on the
+pin to hold back a break.
+
+When a task removes or renames a name (a skill, agent, file, heading, profile key, request field or reply line), search
+the agent files of all three on their default branches, read-only, for the old name. In a clone:
+
+```sh
+git fetch origin main
+git grep -n -F -e '<old name>' origin/main -- .agents .claude ':(glob)**/AGENTS.md' ':(glob)**/CLAUDE.md'
+```
+
+With no clone, read the same files with `gh api`. Record in the task file and under the pull request's Consumer
+follow-ups what you searched for in each repository and each file that uses it, or that none does.
 
 A change that removes or renames a profile key, request field, reply line, skill, agent or file name a consumer names
 is breaking. Keep the old name working, marked deprecated, as `profile.md` does for `agents`, or stop for the person.
@@ -63,7 +118,8 @@ Never write to a consumer repository from this task; list the follow-up there in
 
 ## Stop points
 
-Besides the skill's stop points, stop for the person when:
+Besides the skill's stop points, stop for the person when one of these holds and the issue has not already accepted that
+exact change. Accepting it in the issue removes the stop, not the merge approval a person-only class needs:
 
 - the change removes or renames something a consumer names, with no deprecation path;
 - the change edits a rule in `role-common` or a role skill that loosens what a role must do;

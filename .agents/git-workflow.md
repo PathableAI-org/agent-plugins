@@ -47,6 +47,13 @@ Each change a consumer repository must make, or none.
 
 ## Merge
 
-The profile sets `merge: person`. A merge here reaches every consumer at once, so a person approves and merges, or
-asks the lead to merge after approving the current head. When asked, merge with a squash merge pinned to the head
-SHA, and only with every check on that head passed.
+The profile sets `merge: plan-approved` with the mode `on`. A pull request whose issue, or that issue's parent epic,
+carries the `merge:agent` label merges without the person when every item of the `orchestrate` skill's plan approval
+holds. The repository has no routine class, so any other pull request needs the person's approval of its current head.
+`.agents/orchestrate.md#protected-scenarios` says which scenario changes count as loosened evidence.
+
+Merge with a squash merge pinned to the approved head SHA, and only with every check on that head passed:
+
+```sh
+gh api -X PUT repos/PathableAI-org/agent-plugins/pulls/<number>/merge -f merge_method=squash -f sha=<head SHA>
+```

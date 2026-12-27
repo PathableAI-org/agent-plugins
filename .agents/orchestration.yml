@@ -39,7 +39,17 @@ reviewers:
     kind: static
     extra-fields: [task, scenarios]
 
-merge: person
+# A pull request whose plan the repository owner approved merges without them
+# when its evidence holds (the plugin's skills/orchestrate/plan-approval.md).
+# Mode `off` brings back their approval of every merge. The classes below add to
+# the plugin's own.
+merge: plan-approved
+plan-approval:
+  mode: on
+  marker: merge:agent
+  person-only:
+    - A change that lets a role do less checking, see more context or write where it could not before
+    - A change a consumer has to act on, such as a removed or renamed name it uses or a major version
 
 size-limit: one reviewable pull request, normally one plugin; propose a split when it changes unrelated rules in more than one plugin or passes about 25 changed files
 
