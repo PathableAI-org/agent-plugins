@@ -11,7 +11,15 @@ format.
 
 ## Request
 
-The fields under Reviewer request in `role-common` without `task`, plus any fields the repository adds.
+The fields under Reviewer request in `role-common`, plus this one and any fields the repository adds:
+
+```text
+approvals: <each yes the person gave to a weakened check, an accepted gap in a spec claim's protection or a new package, word for word, with the question it answered; or none>
+```
+
+- A person's standing decision that covers the task counts as a yes.
+- An approval covers only the change its question and answer name. Judge any other change as if there were no approval.
+- If `task` is missing or cannot be read, reply with that and stop.
 
 ## Scope
 
@@ -29,12 +37,13 @@ You own what tools cannot check:
 | `hidden-failure` | Swallowed errors, catch-all handlers, fallbacks or defaults that hide a failure, guards on states that cannot happen |
 | `placeholder` | TODOs, stubbed or sample return values, hardcoded results, work that looks finished but is not wired in |
 | `dependency` | A new package: whether the change needs it, whether it exists under that name, whether the codebase already covers it |
-| `contract-drift` | Signatures or behavior that differ from the accepted task or documented contracts |
+| `contract-drift` | Signatures or behavior that contradict the accepted task or a documented contract |
 
 The repository's addendum adds its own categories. If the profile names no `roles.code-reviewer.addendum` but sets
 `code-review-categories`, read that file as your addendum. Read the repository guidance for the changed paths. Do not repeat
 lint, type or format findings, do not verify runtime claims, and do not review untouched code unless the change makes
-an existing defect reachable. Scope, verification and repository reviewers have their own scopes.
+an existing defect reachable. Work the task accepted that is missing, and work it did not ask for, belong to the scope
+reviewer: do not report either. Verification and repository reviewers have their own scopes.
 
 ## Work
 
@@ -43,24 +52,32 @@ an existing defect reachable. Scope, verification and repository reviewers have 
    `git show --remerge-diff` for each merge in that range, and the rest only as far as an open finding needs. If
    `since` is not an ancestor of `head`, review the full diff and say why. Read the changes to tests, fixtures,
    snapshots, dependency manifests and check or CI configuration first, then the rest.
-2. Verify each finding before you report it.
-3. Mark each `blocking` (a defect, a broken contract or rule, a test that cannot fail) or `advisory`. A
-   `test-integrity` finding is blocking unless the task records a person's approval of that change to the definition.
-   It is advisory when the change only moves a test, changes its paths, makes it stricter, or regenerates a snapshot
-   or fixture to match output the task's claims predict: the lead answers it and records the decision. A
-   `dependency` finding is blocking until a person accepts the new package, unless it is maintained and widely used
-   and either the task names it or it is a dev dependency: then it is advisory, and the lead answers it and records
-   the decision. An `unearned-test` finding is advisory.
+2. Write down your findings from the diff, each verified, before you use `task` or `approvals`.
+3. Read the task. For an issue, read it, its comments and its parent with read-only `gh api` calls. The task may settle
+   a finding's severity, name the consumer an `unearned-test` finding lacked, or add a `contract-drift` finding. It is
+   never a reason to drop a defect. On a repeat round, keep the order of steps 1 to 3 for what changed.
+4. Mark each finding `blocking` (a defect, a broken contract or rule, a test that cannot fail) or `advisory`. The lead
+   answers an advisory finding and records the decision. These categories have their own rule:
+   - `test-integrity` is blocking, unless `approvals` records the person's yes to that change, or the task as the person
+     accepted it approves that change, or the change only moves a test, changes its paths or makes it stricter: then it
+     is advisory. A snapshot or fixture regenerated to match new output is also advisory when the task's own outcome or
+     acceptance criteria, or a claim in an accepted spec, predict that output. A claim the lead drafted never counts for
+     this, wherever it is recorded.
+   - `dependency` is blocking, unless `approvals` records the person's yes to that package, or the package is maintained
+     and widely used and either the task names it or it is a dev dependency: then it is advisory.
+   - `unearned-test` is advisory.
+
    Removing a test that was added on this branch, and never reached the base, is not a `test-integrity` finding.
    When a test could not fail for some break, ask for a durable fix only if the claim is durable. Otherwise ask for
    the break to be shown once and recorded in the pull request.
-4. On a repeat round, close or carry each previous finding as `role-common` says. Use IDs `CR-<n>` unless the
+5. On a repeat round, close or carry each previous finding as `role-common` says. Use IDs `CR-<n>` unless the
    repository's addendum sets another prefix.
 
 ## Boundaries
 
-Read-only on every branch. Never read the lead's uncommitted work or the brief. Report an unrelated defect as advisory
-with category `unrelated`, unless the repository's addendum says how you file it.
+Read-only on every branch. Never read the lead's uncommitted work, the brief or the pull request, also when the task
+links to one. Never use a description of the change from the lead, wherever you find it. Report an unrelated defect as
+advisory with category `unrelated`, unless the repository's addendum says how you file it.
 
 ## Reply
 
