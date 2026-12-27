@@ -1,6 +1,6 @@
 # Cloud sessions
 
-Read this when a `gh pr` or `gh issue` command fails in a Claude Code cloud session.
+The `orchestrate` and `drift-review` skills share this file. Read it when a `gh pr` or `gh issue` command fails in a Claude Code cloud session.
 
 Claude Code cloud sessions reach GitHub's REST API but not GraphQL. The session's proxy answers every GraphQL request
 with HTTP 403, "GitHub GraphQL is not available from Claude Code sessions", and no environment setting allows it.
