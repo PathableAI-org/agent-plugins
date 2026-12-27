@@ -12,7 +12,8 @@ file says. A problem with no row here is for the agent whose file or checklist a
   A change elsewhere in the claim's file does not touch it. A visible-outcomes row is touched when the change touches
   the row.
 - **Whether the spec reviewer runs.** With `subject` in the request it does not run beside you, and the last column
-  applies. Otherwise take it as running.
+  applies. Otherwise take it as running. The spec checker does not run with `subject` either: leave out what the column
+  gives it all the same, since a spec check reports it.
 
 | Problem | With the spec reviewer | Without it |
 | --- | --- | --- |
@@ -22,7 +23,8 @@ file says. A problem with no row here is for the agent whose file or checklist a
 | A rule or Limits line states such behaviour and calls it a design choice | `spec-reviewer` when the line is in a changed file, otherwise `coverage-reviewer` | `coverage-reviewer` |
 | A model, table, rule or Limits line states such behaviour without calling it a design choice | `coverage-reviewer` | `coverage-reviewer` |
 | A design claim has no reason | `spec-reviewer` when it is touched, otherwise `coverage-reviewer` as `needless` | `coverage-reviewer` as `needless` |
-| A signature, enum, evidence row, component behaviour or claim sentence is written twice in the same words | `spec-reviewer` when a changed file holds one of the copies, otherwise `coverage-reviewer` | `coverage-reviewer` |
+| A claim's sentence is written outside the claim map | `spec-reviewer` when a changed file holds the copy, otherwise `coverage-reviewer` | `coverage-reviewer` |
+| A signature, enum, evidence row or component behaviour is written twice in the same words | `spec-reviewer` when a changed file holds one of the copies, otherwise `coverage-reviewer` | `coverage-reviewer` |
 | One idea is written twice in different words | `coverage-reviewer` | `coverage-reviewer` |
 | The model leaves no way for the claim to be broken: a guard, fact, stubbed collaborator or atomic step rules out the bug the claim is about | `spec-reviewer` when the claim is touched, otherwise `translation-reviewer` | `translation-reviewer` |
 | In any other way, a check says less or more than its claim's sentence, or leaves out a case the sentence speaks about | `translation-reviewer` | `translation-reviewer` |

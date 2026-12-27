@@ -114,8 +114,8 @@ the promise. Judge the sentences alone:
    Elsewhere, argue it in prose and say that you did, and why it does not fit Alloy.
 6. **Open pass.** Now read the models, tables, rules, reasons and Limits of the claims in your subject, and look for:
    - **needless:** a claim, rule, state or field that no promise and no stated design reason needs;
-   - **duplicate:** two things anywhere under the spec root that are one idea in different words: a change to one
-     would always require the same change to the other, for the same reason. Search the whole root for each idea in
+   - **duplicate:** two things anywhere under the spec root that are one idea, in the same words or others: a change to
+     one would always require the same change to the other, for the same reason. Search the whole root for each idea in
      your subject, not only the changed files;
    - **unrequested:** behaviour that a claim, model, table, rule or Limits line states, that
      [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says someone would have to be told
@@ -176,7 +176,7 @@ Subject:
   - <contract or claim ID> (<file>): <what in the change brings it in, `named in the request`, or `included in doubt: <reason>`>
 Promises:
   - <contract ID> "<the words that make the promise>": covered by <every claim ID it needs, and each visible-outcomes row by its outcome>, <settled by Alloy | argued in prose: <why no system breaks it>>
-  - <contract ID> "<the words that make the promise>": <not covered, with the finding ID | waits on a requirement problem>
+  - <contract ID> "<the words that make the promise>": <not covered, with the finding ID or `the spec reviewer's` | waits on a requirement problem>
 Not promises:
   - <contract ID> "<the sentence>": <reason>
 Combinations settled by Alloy:
