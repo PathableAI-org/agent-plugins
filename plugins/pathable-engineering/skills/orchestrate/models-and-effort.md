@@ -1,7 +1,8 @@
 # Models and effort
 
 Read this when you start a lookup, or when a result shows a role missed: a check failure, a blocking finding or
-failed claim in implementer code, or a failed subagent run.
+failed claim in implementer code, or a failed subagent run. Shared by the `orchestrate`, `orchestrate-epic`,
+`orchestrate-milestone`, `epic-milestone`, `grilling` and `to-epic` skills.
 
 ## Roles
 
