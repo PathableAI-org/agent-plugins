@@ -1,0 +1,45 @@
+name: CI
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  result:
+    name: CI result
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: |
+          npm install --global @anthropic-ai/claude-code@latest
+          claude --version
+
+      # The version check compares with the base branch tip. Merging it first
+      # keeps a branch that is behind from being blamed for newer versions there.
+      - name: Merge the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: >-
+          git -c user.name=ci -c user.email=ci@example.invalid
+          merge --no-edit "origin/$BASE_REF"
+
+      - name: Check plugins
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/check-plugins.mjs --base "origin/$BASE_REF"

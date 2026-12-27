@@ -31,7 +31,8 @@ Apply these to every file under `plugins/`.
 - A skill an agent should never invoke directly, such as a role skill, sets `user-invocable: false`.
 - An agent definition holds only what the agent needs that its preloaded skills do not, and names its core marker when
   it plays an orchestrate role.
-- A new skill, agent or plugin gets its `README.md` row updated in the same pull request.
+- `README.md` names every plugin, every agent and every skill in backticks, except a skill that sets
+  `user-invocable: false`. A new or renamed one gets its row updated in the same pull request.
 
 ### Size budget
 
@@ -43,13 +44,16 @@ the first 5,000 tokens of each skill it re-attaches, and a file read with Read i
   20 KB (20,480 bytes). Under its title it has one line that says when to read it.
 - A `SKILL.md` holds what every run of the skill needs. What only some runs need goes in a reference file that the
   step, or the profile value, that needs it links.
-- A skill links into another skill's folder only for that skill's `SKILL.md` or for a file whose opening line says it
-  is shared and names the skills that use it. Where it needs one fact from another skill, it names that skill and the
-  heading. This narrows "Other files link to it" under [Written for agents](#written-for-agents) for links across
+- A skill links into another skill's folder only for that skill's `SKILL.md` or for a shared reference. Where it needs
+  one fact from another skill, it names that skill and the heading. This narrows "Other files link to it" under [Written for agents](#written-for-agents) for links across
   skills.
+- A shared reference is a reference file that another skill links. Before its first `##` heading it has one sentence in
+  the form ``Shared by the `first`, `second` and `third` skills.`` that names every skill with a link to it, its own
+  skill included. Links from agent definitions do not count.
+- A skill may link to an agent's definition for the reply it acts on. That file needs no "Shared by" sentence.
 - A skill that only an agent preloads has a `description` of one short sentence.
 - A file that no skill links, such as a `scenarios.md`, has no budget.
-- The two size limits hold for every file. The other rules here hold for a file once a task writes or changes it.
+- The two size limits and the "Shared by" rule hold for every file. The other rules here hold for a file once a task writes or changes it.
 
 ## Plugin manifests
 

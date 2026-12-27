@@ -1,6 +1,7 @@
 # Plan approval
 
-Read this when the profile sets `merge: plan-approved`, or when the task reverts a pull request.
+Read this when the profile sets `merge: plan-approved`, or when the task reverts a pull request. Shared by the
+`orchestrate` and `to-epic` skills.
 
 Under `merge: plan-approved`, a person approved the plan before work started, and a pull request whose evidence shows
 the work stayed inside that plan merges without a person's approval at its head. The profile's `plan-approval` block

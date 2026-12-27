@@ -1,9 +1,12 @@
 # Parallel delivery
 
-The `pathable-engineering:orchestrate-epic` and `pathable-engineering:orchestrate-milestone` skills deliver several
-issues at once, each led in its own cloud session by this skill, within a session budget, `max-sessions=N`. Each of
-those skills owns its arguments, its order of work and the prompts it sends. This file owns the rules both follow, and
-the rules a lead follows when one of them coordinates it.
+Read this when your session coordinates others, or another coordinates yours. Shared by the `orchestrate`,
+`orchestrate-epic`, `orchestrate-milestone` and `epic-milestone` skills.
+
+The `orchestrate-epic` and `orchestrate-milestone` skills deliver several issues at once, each led in its own cloud
+session by this skill, within a session budget, `max-sessions=N`. Each of those skills owns its arguments, its order of
+work and the prompts it sends. This file owns the rules both follow, and the rules a lead follows when one of them
+coordinates it.
 
 A **coordinating session** is an epic or milestone session. It coordinates and relays: it never implements, reviews,
 merges or closes anything itself, except that an epic session closes its own epic after a clean audit, as
