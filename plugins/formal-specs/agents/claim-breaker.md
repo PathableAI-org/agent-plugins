@@ -137,8 +137,8 @@ earlier-tests: <a folder with every file in the previous round's `files` as it w
 ```
 
 To rebuild that round's tree, check out its base, put the folder's files over it and remove the deleted paths. When a
-gate that was clear runs again, or you run after a gate, the field holds the cleared tests. With a `since` SHA, use the
-tests at that commit instead.
+gate that was clear runs again, or you run after a gate, the field holds the cleared tests. With a `since` SHA, the field
+is `none` and you use the tests at that commit.
 
 The **previous round's tests** are the ones in `earlier-tests` or, without that field, the tests at `since`. A claim is
 in a **later round** when they already cited it and neither its sentence nor a term, row or rule it rests on has changed

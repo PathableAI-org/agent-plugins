@@ -55,9 +55,6 @@ and still broke a claim, resume it once its own review is [finished](#stop-repli
 before you answer the finding it came from. Send the evidence alone, without what the other one concluded: evidence may
 pass between them, findings never do. This holds in every round, and in the [test gate](test-gate.md).
 
-Its judgement of the evidence lowers the finding or leaves it, and never raises it. A finding it calls not blocking is
-advisory from then on, and needs no closure from the one that raised it. One that was raised as advisory stays advisory.
-
 ## Stop replies
 
 A reviewer may answer with a **stop reply**: in place of its report, it asks for something its review needs, such as

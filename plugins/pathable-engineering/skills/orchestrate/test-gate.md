@@ -62,7 +62,10 @@ commit yet.
    The gate reads uncommitted files, so no one edits the tree until every review is
    [finished](review.md#stop-replies).
 4. Pass evidence one gate reviewer produced to another that takes it, as
-   [Evidence for another reviewer](review.md#evidence-for-another-reviewer) says.
+   [Evidence for another reviewer](review.md#evidence-for-another-reviewer) says. In the gate, the second reviewer's
+   judgement of that evidence lowers a finding or leaves it, and never raises one: a finding it calls not blocking is
+   advisory from then on, and needs no closure from the reviewer that raised it. One that was raised as advisory stays
+   advisory.
 5. Answer every finding, as [review.md](review.md#answering-findings) says for a blocking or an advisory one, except
    that a fix goes to the builder of the tests part and that [a new round](#clear) replaces the commit. Brief a fix by the
    part of the claim the tests miss, with the case that shows it, so that the test enforces the claim and does not only
