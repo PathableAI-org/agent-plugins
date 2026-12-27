@@ -58,7 +58,8 @@ written; a repo that lists none has no such step. A repo extends a core role wit
 an addendum file named under `roles` in the profile, or, when the role needs different tools, hooks or permissions,
 its own agent that preloads the plugin's role skills. The core rules stay in the role skills here.
 
-Fixed questions in each `scenarios.md` protect the rules of the loop and of the planning skills. In this repository,
+Fixed questions in each `scenarios.md` protect the rules of the loop, of the planning skills and of how the
+`formal-specs` agents work together. In this repository,
 `select.table` in `.agents/orchestration.yml` says which changes start a run of them, and
 `.agents/orchestrate.md#scenarios` says how a run goes.
 

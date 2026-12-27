@@ -85,15 +85,55 @@ Each `scenarios.md` under `plugins/` is a regression set of fixed questions. `se
 list of paths that start a run of the `scenario-reader`.
 
 - A path is on that list when the reader answers a scenario from it: the skill folder the `scenarios.md` sits in, each
-  other skill its opening lines name, and the core agents and role skills those start. No other path is on the list,
-  and a change to one starts no run, even when it repeats a sentence that a scenario tests.
+  other skill its opening lines name, and the agents and role skills that those name or start. No other path is on the
+  list, and a change to one starts no run, even when it repeats a sentence that a scenario tests.
 - Whoever adds a scenario adds each path it is answered from to the list, in the same pull request.
 
-Every run answers every scenario, whichever group the change touches: the groups in a `scenarios.md` are for reading and
-editing. Pass the reader as `scenarios` the path of every `scenarios.md` under `plugins/`, and the task file. Each finding
-it reports is blocking: fix the rule text, or, when the issue names that scenario as changing
+Pass the reader the task file, and as `scenarios` the paths of the files the whole diff calls for:
+
+| The diff touches | `scenarios` |
+| --- | --- |
+| `plugins/pathable-engineering/`, whatever else it touches | Every `scenarios.md` under `plugins/`, since `formal-specs` builds on that plugin |
+| `plugins/formal-specs/` and not `plugins/pathable-engineering/` | Every `scenarios.md` under `plugins/formal-specs/` |
+
+A run answers every scenario in the files it gets: the groups in a `scenarios.md` are for reading and editing. Each
+finding the reader reports is blocking: fix the rule text, or, when the issue names that scenario as changing
 ([Protected scenarios](#protected-scenarios)), the expected answer. For a `BAD ROW`, fix the row's cells and keep their
 text. The reply's `Answers:` line names the file that holds every answer, for a finding that needs a closer look.
+
+### What a pass proves
+
+A pass shows that, for one reader in one pass, the text still gives the expected answers. It does not show that an agent
+follows the text in a real session, or that a rule without a scenario still holds.
+
+### A new scenario fails once
+
+A scenario that any text would satisfy protects nothing, so each new one is seen to fail once before it merges. Start a
+fresh reader, and do not tell it what was altered or that anything was:
+
+- **The change adds the rule:** in a throwaway copy of the base, add only the new rows of the `scenarios.md` and commit
+  them, so that the request's `base` and `head` are both that commit. The reader's answer differs from the expected one,
+  or it finds none.
+- **The rule was already there:** alter it in a throwaway copy of the repository, everywhere the copy states it, and
+  commit so that the request's `base` and `head` both hold the alteration. The reader reports the scenario.
+
+Rewrite or leave out a scenario that the reader does not report. Record each result in the pull request, as one-off
+evidence.
+
+## One-off trials
+
+A trial shows whether agents follow changed text. When a task's evidence includes one:
+
+- Start fresh agents that follow the changed files, not the installed plugin.
+- Where the trial looks for a finding, plant the mistake to be found.
+- Tell no agent what you expect.
+- Run each trial twice.
+- Report every result as it is, a miss or a disagreement between the two runs included.
+
+## Code examples
+
+A change to an Alloy, Quint or TypeScript example in a skill runs that example once, as the changed file gives it, and
+records the result in the pull request as one-off evidence.
 
 ## Consumers
 

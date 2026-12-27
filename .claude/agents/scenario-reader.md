@@ -1,6 +1,6 @@
 ---
 name: scenario-reader
-description: Answers the fixed scenario questions of the agent-plugins orchestrate loop from the plugin files at one local head, with a clean context, and reports each answer that differs from the expected one. Pass only the request fields; never describe the change or what you expect. Read-only.
+description: Answers the fixed scenario questions of agent-plugins from the plugin files at one local head, with a clean context, and reports each answer that differs from the expected one. Pass only the request fields; never describe the change or what you expect. Read-only.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: high
@@ -35,7 +35,7 @@ Write every answer before you see any expected one. Until step 5, open no `scena
    Then delete every `scenarios.md` from the worktree (`find <dir> -name scenarios.md -delete`), so that no search of
    yours finds one.
 3. For each `scenarios.md`, read the skill folder it sits in, every other skill its opening lines say to answer from,
-   and the agent definitions those skills name.
+   and the agent definitions those lines and skills name.
 4. Answer every question from those files alone, in a new file in your scratchpad: the ID, your answer, the sentence
    that decides it, quoted, and the file that sentence is in. Where the files cannot decide a question, or hold two
    sentences that decide it differently, write that down with the sentences, even when you can tell which one is meant.
