@@ -1,6 +1,6 @@
 ---
 name: coverage-reviewer
-description: Reviews whether a spec's claims promise everything the requirements and operations expectations promise, and no more than they need, read-only with a clean context; start it once requirement, expectation, claim or glossary files are written or changed, with only the request fields formal-specs:reviewer-request defines. It stops twice for a blind pass - start the agent its reply names with the text it gives, then resume it with that agent's reply word for word.
+description: Reviews whether a spec's claims promise everything the requirements and operations expectations promise, and no more than they need, read-only with a clean context; start it once requirement, expectation, claim or glossary files are written or changed, with only the request fields formal-specs:reviewer-request defines. It stops twice for a blind pass before its report, and each of those replies says what to do.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -41,7 +41,7 @@ From the changed files, list the contracts and claims the change affects, on bot
 - **a changed model, table or rules file:** every claim it holds, and the contracts those serve;
 - **a claim that serves no contract:** the contracts under both roots that speak of the same things.
 
-With `subject` in the request, list the contracts and claims it names instead.
+`subject` takes contract IDs and claim IDs. With it, list the contracts and claims it names instead.
 
 Then add every claim that serves one of the contracts listed, and every other claim in the spec that could keep one of
 their promises, whatever its Serves says. When you are unsure of a contract or a claim, include it and say why.

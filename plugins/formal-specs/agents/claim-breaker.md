@@ -26,8 +26,8 @@ file. If one is not there, load it with the Skill tool (`pathable-engineering:ro
 - **Claims:** each claim whose sentence, or a visible-outcomes row that names it, is new or changed, each one whose
   pending mark is removed, and each one cited by a test that is new or changed, or that uses a changed helper or
   fixture. When a test is deleted, or loses a citation, the claims it cited at `base` count. Read each claim's sentence
-  in the claim map, and the glossary terms, visible-outcomes rows and rules files it relies on. With `subject` in the
-  request, take the claims it names instead.
+  in the claim map, and the glossary terms, visible-outcomes rows and rules files it relies on. `subject` takes claim
+  IDs. With it, take the claims it names instead.
 - **Tests:** every test that cites one of those claims, changed or not.
 - **Planning file:** `## Specs` for the spec root and the ID format, and `## Tests` for where tests live, how they
   cite a claim, the pending mark and the accepted gaps. With no `## Tests` section, follow the tests already there

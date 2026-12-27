@@ -54,9 +54,8 @@ commit yet.
    ```
 
    The gate reads uncommitted files, so no one edits the tree until every reviewer has replied.
-3. When a reviewer's `extra-fields` take evidence another gate reviewer produced, such as code that passed the tests
-   and still broke a claim, resume it, or start it again, with that evidence before you answer the finding it came from.
-   Send the evidence alone, without what the other reviewer concluded.
+3. Pass evidence one gate reviewer produced to another that takes it, as
+   [Evidence for another reviewer](review.md#evidence-for-another-reviewer) says.
 4. Answer every finding, as [review.md](review.md#answering-findings) says for a blocking or an advisory one, except
    that a fix goes to the builder of the tests part and that [a new round](#clear) replaces the commit. Brief a fix by the
    part of the claim the tests miss, with the case that shows it, so that the test enforces the claim and does not only
