@@ -70,7 +70,7 @@ Every request for approval, to a person or to a coordinating session, carries:
 - the pull request URL and the head SHA;
 - the pull request's recorded tier or class, or that the repository has none;
 - that every local review round is clean, with no escalation open;
-- when the verifier ran, that every claim is `established` on that head;
+- when the verifier is selected, that every claim is `established` on that head;
 - the Evidence section's `Decided without asking` entries, listed or linked, or that there are none.
 
 It asks the approver to approve that head including those decisions. A request to a person also:

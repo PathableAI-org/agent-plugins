@@ -82,9 +82,9 @@ review, a guardrail stop, or a pull request waiting for a person's approval):
 - Put it to the person as one clear question: which issue and pull request, what is being decided, the options, and
   a recommendation with its reason. Say what the answer blocks, as
   [Questions that block work](#questions-that-block-work) says.
-- Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a routine pull
-  request is the coordinating session's own decision, not the person's. An epic session first follows
-  [Standing decisions](#standing-decisions).
+- Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a pull
+  request that [Approval](merging.md#approval) leaves to the coordinating session is its own decision, not the person's.
+  An epic session first follows [Standing decisions](#standing-decisions).
 - Pass the person's answer to the lead with `send_message`, word for word.
 - Put a pull request waiting for a person's approval to the person as
   [Asking a person for approval](merging.md#asking-a-person-for-approval) says. Ask each question once: never re-post
