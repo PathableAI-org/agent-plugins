@@ -30,8 +30,8 @@ Serves names only contracts that are retired or have no file. For a diff, add th
 reference's list. For an area, add those that speak of it, and for the whole spec, all of them. Name each retired or
 missing contract that a claim serves to the person and under `Not done`.
 
-For a diff, also add each **dependent claim** in that list, unless it or a contract it serves is already on yours. It is
-for the translation review alone and brings no contract with it.
+For a diff, also add each **dependent claim** in that list, with the changed file as its reason. It is for the
+translation review alone and brings no contract with it.
 
 Then show the list, or stop, as [The list](assessment-rules.md#the-list) says.
 
@@ -44,8 +44,8 @@ contracts and the glossary.
 
 Four or fewer contracts are one part, with every claim on the list. More are split into parts of at most four. Keep
 together contracts that depend on each other or share claims, and put a claim that no contract stands behind in the part
-whose contracts speak of the same things, or in any part when none does. Put a dependent claim in any part. When the
-list holds only dependent claims, they are one part.
+whose contracts speak of the same things, or in any part when none does. Put a dependent claim in a part that has a
+contract it serves, or else in any part. When the list holds only dependent claims, they are one part.
 
 Each reviewer still searches the whole spec for duplicates and for claims that help to cover a promise.
 
@@ -57,7 +57,8 @@ For each part, start `formal-specs:coverage-reviewer` and `formal-specs:translat
 - `base`, `head` and `files`: from step 2.
 - `task`: `none`.
 - `subject`: the part's contract IDs, and the ID of every claim that serves one of them at `base` or at `head`, or that
-  step 3 put in the part. A dependent claim goes to the translation reviewer only.
+  step 3 put in the part. A dependent claim goes to the translation reviewer only, unless it also serves a contract of
+  the part.
 
 A claim that serves contracts of two parts is in the subject of both for the coverage reviewer, and of the first only
 for the translation reviewer, which gets no claim that is gone at `head`. A part with no claim needs no translation

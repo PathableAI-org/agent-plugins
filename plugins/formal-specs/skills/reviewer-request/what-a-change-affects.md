@@ -10,8 +10,9 @@ part of an item that follows one, is only for the one named. Everything else is 
 ## Contracts and claims
 
 A **contract** is a requirement or operations expectation. `assess-spec` takes every contract that `coverage-reviewer`
-takes. Of the claims, it lists only those of the two items that name it, since it reaches every other claim through its
-contract. In a claim map, it counts only the rows that changed.
+takes. Of the claims, it lists only those of the two items that name it. The others reach its reviewers through the
+contracts on the list, so one whose contracts are all off the list is not judged. In a claim map, it counts only the
+rows that changed.
 
 - **a changed contract** (`coverage-reviewer`): the contract, every claim that serves it, and every contract that
   depends on it for what it promises;
@@ -20,8 +21,8 @@ contract. In a claim map, it counts only the rows that changed.
   `base` or at `head`;
 - **a changed row of the visible-outcomes table** (`coverage-reviewer`): the claims it names, and every contract the row
   or those claims serve;
-- **a changed glossary term:** every claim whose sentence uses it, and (`coverage-reviewer`) every contract that uses
-  it;
+- **a changed glossary term:** every claim that uses it, for `translation-reviewer` in its sentence, and
+  (`coverage-reviewer`) every contract that uses it;
 - **a changed model, table or rules file:** every claim it holds, changed or not, and (`coverage-reviewer`) the
   contracts those serve;
 - **a changed claim map** (`translation-reviewer`): every claim it has a row for, changed or not;
@@ -45,3 +46,5 @@ contract. In a claim map, it counts only the rows that changed.
 - **the line that says the tests have moved over** added or taken out: every test that cites a requirement or operations
   expectation, even beside a claim;
 - **product code:** every claim the changed lines could break, such as one about an operation the change adds.
+
+Then add every test that cites one of those claims, changed or not, and every claim those tests cite.

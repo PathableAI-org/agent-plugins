@@ -30,8 +30,8 @@ Turn what the person gave into one list of claim IDs, each with its file and the
 | The whole suite, or nothing | Every claim |
 
 Leave out retired claims. Then add the **loose tests**: those that cite no claim, or cite an ID that is unknown or
-retired. For a diff, add each test that the same reference puts on the list. For an area, add those that exercise it,
-and for the whole suite, all of them. A list of claims has none.
+retired. For a diff, add each such test the same reference gives, and each test that cites a contract when it gives
+those. For an area, add those that exercise it, and for the whole suite, all of them. A list of claims has none.
 
 Then show the list, or stop, as [The list](../assess-spec/assessment-rules.md#the-list) says. A diff that takes out the
 line that says the tests have moved over is a finding even when the list is empty: report it, since only the person

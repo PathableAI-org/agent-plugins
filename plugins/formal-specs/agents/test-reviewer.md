@@ -36,10 +36,7 @@ You judge by reading. Whether a test fails when the code is broken is for `forma
 - **Prefix:** `TSR`.
 
 Without `subject`, read [what a change affects](../skills/reviewer-request/what-a-change-affects.md#claims-and-tests)
-and list the claims and tests it gives.
-
-Then add every test that cites one of those claims, changed or not, and every claim those tests cite. When you are
-unsure of one, include it and say why.
+and list the claims and tests it gives. When you are unsure of one, include it and say why.
 
 `subject` takes claim IDs, and tests as file and title. With it, list the claims and tests it names instead, and add every test that cites one of those
 claims. Judge no other claim, even one those tests cite. In steps 5 and 6, report only on that subject, with each
