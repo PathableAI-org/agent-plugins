@@ -48,7 +48,8 @@ description and acceptance criteria, beside the claim or row, and compare them w
       identifiers and log content, from its claims, rules, reasons and Limits. Search every active contract under both
       roots for each kind. Blocking; cite both places. Without a root, say so in an advisory finding and read only the
       contracts the claims cite.
-- [ ] **Beyond the contract.** A claim that says more than the text it serves ([a served sentence bounds the
+- [ ] **Beyond the contract.** Any part of a claim that the text it serves does not promise, however sensible it is: a
+      claim about every booking says more than a contract about some bookings ([a served sentence bounds the
       claim](claims.md#design-claims)). Question: split it off as a visible design claim, with the two answers.
 - [ ] **Visible design.** A claim marked `design`, or anything Limits or a rule calls a design choice, that someone in
       the first two rows of the boundary test would have to be told about, such as one that fixes what an API client may
