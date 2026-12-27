@@ -64,24 +64,25 @@ says:
   [whether the claim's code is built](../../agents/claim-breaker.md#cheat-or-planted-bug). A part with no claim needs no
   claim breaker.
 - A [successful cheat](../reviewer-request/running-reviewers.md#a-successful-cheat) goes to the same part's test reviewer.
+  One that either agent calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
 - The problems to collect are claim problems and requirement problems, from either agent. The reviewers to wait for are
   the test reviewers.
 
 ## 5. Report
 
 Follow [The report](../assess-spec/assessment-rules.md#the-report). Merge a finding that both agents made, too. For a
-planted bug, what the run showed wins over what the test reviewer read; for a cheat, the test reviewer's verdict
-decides.
+planted bug, what the run showed wins over what the test reviewer read; for a cheat, step 4 decides.
 
 ```text
 Assessed: <the full SHA of `head`, or "uncommitted changes on <base>">; for a diff, compared with <base>
 
 Problems in claims: <the agent's text for each: the quoted words, the readings, what waits; requirement problems first; or none>
-Unprotected claims: <each claim, or part of one, that nothing permanent protects: a realistic break nobody would notice, and the smallest protection; or none>
-Tests that can't fail for their claim: <each test, the claim, and the break it passes: the bug planted, the cheat accepted, or what the test enforces instead; or none>
+Unprotected claims: <each claim, or part of one, that a likely mistake breaks unnoticed: that mistake, and the smallest protection; or none>
+Tests that can't fail for their claim: <each test, the claim, and the break it passes: the bug planted, the likely cheat accepted, or what the test enforces instead; or none>
 Wrong citations and values: <each unknown or retired ID, wrong pending mark, expected value copied from the code, test that refuses a correct product, test that cites a requirement in a repository that has moved over, accepted gap whose record is wrong or lacks who accepted it, and a diff that takes out the line that says the tests have moved over; or none>
 Tests that already fail: <each test that fails with nothing changed, unless its claim is pending; or none>
 Advisory findings: <duplicate tests, tests with no reason and needless setup, each with what to delete and what still protects the claim; tests that cite a requirement in a repository that has not moved over; each other advisory finding; or none>
+Reported-only gaps: <one short line each: the claim, the mistake and why it is not likely, with both views when the agents differ; or none>
 Questions for you: <the agents' other questions, as they wrote them; or none>
 
 Claims:
@@ -90,9 +91,12 @@ Not done: <each limit an agent reported, each end-to-end test that waits for its
 ```
 
 - **Caused by the change or already there:** say it of every finding.
+- A [reported-only gap](../claim-coverage/SKILL.md#likely-mistakes) goes in its own list and in none of the lists above
+  it.
 - A pending claim is never reported as protected. An accepted gap with a sound record is listed under Claims with its
   reason, and is no finding.
-- **"No findings":** when every list above Claims is empty. Then give the commit and the claims.
+- **"No findings":** when every list above Claims is empty, apart from Reported-only gaps. Then give the commit, any
+  reported-only gaps and the claims.
 - **Out of date:** after a change to a claim, a term or row it rests on, a test or the code.
 - **Next step:** `write-spec` for a problem in a claim, or a task that adds or fixes tests. Leaving a claim unprotected
   is an [accepted gap](../claim-coverage/SKILL.md#accepted-gaps), which the person decides one claim at a time.

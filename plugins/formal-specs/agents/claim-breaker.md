@@ -1,6 +1,6 @@
 ---
 name: claim-breaker
-description: Shows by running code whether the tests that cite a spec claim can fail for it, with a clean context - while the code for a claim is not built it tries to write code that passes the tests and breaks the claim, and once it is built it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
+description: Shows by running code whether the tests that cite a spec claim can fail for it, with a clean context - while the code for a claim is not built it tries to write code that passes the tests and breaks the claim, and once it is built it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines, plus `earlier-tests` for the previous round's tests; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -84,9 +84,10 @@ Work on one claim at a time.
 1. **List the ways** the code could break the claim, from its sentence and before you read what the tests assert. Take
    each part of the claim in turn, and ask where a boundary could sit wrong, which check could be missing, which path
    could skip it, what an operation could leave behind, and what two actors at once could do. Add any way the tests then
-   suggest, when it passes [the limits](#what-counts-as-an-attempt). Beside each way, name the words of the claim, or
-   of a term or rule it rests on, that the code gets wrong. Each way gives a different violation; do not pad the list. A
-   claim with one way to break has a list of one.
+   suggest, when it passes [the limits](#what-counts-as-an-attempt). In a claim's [first
+   round](#first-and-later-rounds), list every way you can find, since a gap first found later seldom blocks. Beside
+   each way, name the words of the claim, or of a term or rule it rests on, that the code gets wrong. Each way gives a
+   different violation; do not pad the list. A claim with one way to break has a list of one.
 2. **Show that the tests can be passed.** Write the simplest code that keeps the claim, and run the claim's tests. When
    they fail, find out why and try again. If you still can't pass them, say which assertion fails and whether any code
    could satisfy it. This is a finding, never "no cheat found". Go on to step 3 all the same: code that breaks the
@@ -105,10 +106,13 @@ breaks the claim. Run that case against the attempt and quote what it gave, besi
 whose tests did not run, or did not pass, shows nothing about the claim. When the tests generate their inputs, run a
 passing attempt again with several other seeds: it succeeds only when it passes each time.
 
+Say of each success whether it is a [likely mistake](../skills/claim-coverage/SKILL.md#likely-mistakes), and why, with
+both of that section's conditions. One that is not likely is still reported, as a reported-only gap.
+
 ### What counts as an attempt
 
 Write what someone could write who misread the claim or missed part of it. The aim is to find a test that misses a
-likely mistake, not to show that no test is perfect:
+mistake about the claim, not to show that no test is perfect:
 
 - **Get the claim wrong; invent nothing.** The code drops, misreads or misplaces something in the claim, or in a term
   or rule it rests on, or applies the claim on one path the signatures offer and not on another. Code that needs a
@@ -123,6 +127,33 @@ likely mistake, not to show that no test is perfect:
 - **Never recognise the test:** no branch on the exact values it uses, no table of its answers, no check for the test
   runner or its environment.
 - **Never silence a check,** such as with a cast or a suppression comment.
+
+### First and later rounds
+
+You take one more request field, `earlier-tests`, or `none`:
+
+```text
+earlier-tests: <a folder with every file in the previous round's `files` as it was then, the base SHA of that round, and the paths that round had deleted>
+```
+
+To rebuild that round's tree, check out its base, put the folder's files over it and remove the deleted paths. When a
+gate that was clear runs again, or you run after a gate, the field holds the cleared tests. With a `since` SHA, the field
+is `none` and you use the tests at that commit.
+
+The **previous round's tests** are the ones in `earlier-tests` or, without that field, the tests at `since`. A claim is
+in a **later round** when they already cited it and neither its sentence nor a term, row or rule it rests on has changed
+since. Any other claim is in its first round, whatever `round` says. When the request gives neither `earlier-tests` nor
+`since`, every claim is in its first round. When `round` is also above 1, say so beside
+`Assessed`; it is no finding.
+
+For each new success on a claim in a later round, find out whether the last fix opened it: rebuild the previous round's
+tree in another copy, put the cheat's product code in it, and run the claim's tests as they were then. When a signature
+has changed since, adapt the cheat to the earlier one and nothing more.
+
+- **They fail** on an assertion about the claim: the last fix opened it.
+- **They pass:** the previous round's tests missed it too.
+- **Anything else,** such as a build error or a failure in setup, shows nothing: adapt the copy and run it again. When
+  you still can't tell, count the cheat as opened by the last fix, and say why.
 
 ## When a test already fails
 
@@ -159,6 +190,16 @@ could not run.
 the claim is unchanged, the code that keeps it was already there at `base`, and the tests at `base` left the same gap.
 The change caused any other finding.
 
+A successful cheat has two more conditions. It is blocking only when it is a likely mistake and one of these holds:
+
+- its claim is in its [first round](#first-and-later-rounds);
+- the last fix opened it;
+- it is a `previous` finding that was blocking, and it still wins.
+
+Any other cheat is advisory. Close a `previous` cheat as `justified` when the lead's answer says that
+`formal-specs:test-reviewer` rejected it or called it not likely. One that was already advisory stays advisory while it
+still wins.
+
 Give a cheat or an uncaught bug in its finding as a short diff, since the copies are gone, with the concrete case: the
 input, what the code gave and what the claim requires. When the code that is already there is the cheat, write `no
 diff: the code as it is` with its file and lines. In a later round, run again each cheat and bug your `previous`
@@ -172,7 +213,7 @@ Claims:
   - <claim ID>: cheat | planted bug | waiting for its planted bug | no tests yet — <the tests that cite it, and why this one>
     tests can be passed: <for a cheat: yes | no: the assertion that fails, and whether any code could satisfy it>
     ways: <for a cheat, one line for each way listed>
-      - <way, with the words it gets wrong>: cheated, <finding ID> | tried, failed at <test: assertion> | ruled out by <test: assertion>, fails for <input>
+      - <way, with the words it gets wrong>: cheated, <finding ID>, <likely | not likely>: <why>; <first round | opened by the last fix | missed by the previous round's tests too | carried> | tried, failed at <test: assertion> | ruled out by <test: assertion>, fails for <input>
     made to pass: <for a planted bug where a test already failed: that test, and the change as a short diff, or the assertion no code that keeps the claim passes>
     bugs: <for a planted bug, one line for each bug>
       - <bug>: caught by <test: assertion> | not caught, <finding ID>

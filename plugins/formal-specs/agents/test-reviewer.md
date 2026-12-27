@@ -86,11 +86,16 @@ fail together with one of the subject's.
      For tests outside your subject, the list is enough;
    - for a claim that changed while its tests did not, or the other way round, say whether they still match.
 6. **Overcomplication.** Look across the whole suite, not only your subject, for what could go:
-   - **duplicate:** tests that could only fail together. Before you report a pair, look for a realistic break that
-     fails one and passes the other, and drop the pair when you find one;
+   - **duplicate:** tests that could only fail together. Before you report a pair, look for a
+     [likely mistake](../skills/claim-coverage/SKILL.md#likely-mistakes) that fails one and passes the other, and drop
+     the pair when you find one;
    - **needless:** a test with none of the reasons under
      [Durable by default](../skills/claim-coverage/SKILL.md#durable-by-default);
    - **setup:** setup or helpers that hide a simple rule, or that could not change the result.
+
+   Before you call a test, or one case in it, needless or a duplicate, list the likely mistakes it catches, in any
+   claim, and name the assertion that would still catch each one without it. When you find none for one of them, the
+   case stays and is no finding.
 7. **Cheats.** Judge each entry under `cheats`, as [Cheats](#cheats) says.
 
 ## Blind text
@@ -148,21 +153,27 @@ round, even when no changed file is your subject.
 3. Check that the diff keeps to [what counts as an attempt](claim-breaker.md#what-counts-as-an-attempt).
 
 **Accept** the cheat when the result breaks the claim under every reading and the diff keeps to those limits: the tests
-need a fix, and you name the assertion that would catch it. **Reject** it otherwise, and say which of the three fails.
-When only one reading of the claim makes it a break, neither accept nor reject: report the claim problem. A cheat is a
-verdict in your reply, not a finding of yours.
+miss it, and you name the assertion that would catch it. **Reject** it otherwise, and say which of the three fails.
+When only one reading of the claim makes it a break, neither accept nor reject: report the claim problem.
+
+Then say of each accepted cheat whether it is a [likely mistake](../skills/claim-coverage/SKILL.md#likely-mistakes), and
+why, with both of that section's conditions. Give your own view: that section says how it combines with the claim
+breaker's, which the request leaves out. A cheat that you reject is no gap. One that you call not likely is a
+reported-only gap, and your verdict names it as one. Neither is blocking. A cheat is a verdict in your reply, not a
+finding of yours.
 
 ## Findings
 
 Categories: `mismatch`, `too-strict`, `expected-value`, `unprotected`, `citation`, `contract-citation`, `accepted-gap`,
 `pending`, `duplicate`, `needless` and `setup`.
 
-- An `unprotected` finding names the claim and the part, and a realistic break that nothing would notice. It suggests
-  the smallest protection, as `claim-coverage` chooses it.
+- An `unprotected` finding names the claim and the part, and the most likely mistake that nothing would notice. It
+  suggests the smallest protection, as `claim-coverage` chooses it.
 - A `mismatch` finding quotes the rule the test enforces beside the claim, and gives a product that breaks the claim
   and passes the test.
 - A `citation` finding is an unknown or retired ID, or a citation that is missing from a test that protects a claim.
-- A `duplicate`, `needless` or `setup` finding names what to delete and what still protects the claim.
+- A `duplicate` or `needless` finding names what to delete and, for each likely mistake it catches, the assertion that
+  still does. A `setup` finding names what to delete and what still protects the claim.
 
 One cause is one finding: a test that enforces the wrong thing and so leaves its claim unprotected is a `mismatch` that
 says so.
@@ -174,6 +185,8 @@ contract. Taking out that line when `base` has it is blocking too, unless `task`
 decision. Put the findings that were already there and lie outside your subject into one finding for each category,
 which lists them. These are advisory too:
 
+- a [reported-only gap](../skills/claim-coverage/SKILL.md#likely-mistakes), whatever its category. The `finding` starts
+  with `reported-only gap:`;
 - every `contract-citation` finding while the repository has not moved over;
 - an `open` expected value, a missing citation and a hint from the static check;
 - every `duplicate`, `needless` and `setup` finding.
@@ -203,7 +216,7 @@ Tests:
 Coverage found by: <the script, or the searches you ran>
 Accepted gaps: <each gap that kept a claim out of the findings, with where it is recorded; or none>
 Cheats:
-  - <claim ID>, <the case>: <accepted: <the claim's words it breaks>; caught by <the assertion to add> | rejected: <reason> | waits on a claim problem>
+  - <claim ID>, <the case>: <accepted, <likely | not likely: reported-only gap, so not blocking>: <why>; breaks <the claim's words>; caught by <the assertion to add> | rejected, so no gap and not blocking: <reason> | waits on a claim problem>
 Blind pass: <the prompt files; <n> tests, <n> matched, <n> misread; or skipped, with the reason>
 Limits: <each check you could not do and why, or none>
 ```
