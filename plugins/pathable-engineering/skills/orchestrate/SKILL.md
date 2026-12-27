@@ -76,7 +76,7 @@ once more; if the marker is missing again, stop. The deprecated `agents` key's e
 how a role mapped through it is treated.
 
 Models and effort: [models-and-effort.md](models-and-effort.md). When an epic or milestone session started you, also
-follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-session). When a `gh pr` or `gh issue`
+follow [coordinated-lead.md](coordinated-lead.md). When a `gh pr` or `gh issue`
 command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-sessions.md](cloud-sessions.md).
 
 ## Start
