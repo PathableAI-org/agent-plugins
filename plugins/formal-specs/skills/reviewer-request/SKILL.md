@@ -130,6 +130,11 @@ escalation:
 Word it so that the lead can pass it on as written, with no reference to this review. A design trade-off or a conflict
 between documented rules that the lead can settle goes under `escalation` too, without `for the person`.
 
+**Findings the change did not cause.** When your own file says that this rule applies to you, compare with `base`. A
+finding is blocking only when the change caused it. One that `base` already has is advisory, and its `finding` starts
+with `already there:`. Your own file says which findings the rule covers, what counts as caused by the change and what
+the exceptions are.
+
 **Requirement problems.** When you read a requirement or operations expectation, judge whether its text has a
 requirement problem, and report one in the form `role-common` gives, under `escalation`, in place of the form above.
 List under `waiting` each claim that serves the contract and depends on the answer. These are not requirement

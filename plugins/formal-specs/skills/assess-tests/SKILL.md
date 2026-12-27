@@ -6,10 +6,10 @@ description: Assess whether a repository's tests protect the claims of its spec,
 # Assess the tests of a spec
 
 You run two agents and give the person one report. `formal-specs:test-reviewer` judges by reading, and
-`formal-specs:claim-breaker` by running code that breaks a claim. Change no file in the repository, file no issue and
-post nothing: the report is the whole result, and it is not stored.
+`formal-specs:claim-breaker` by running code that breaks a claim.
 
-Run this in the session the person talks to. A subagent may not be able to start the agents it needs.
+Read [assessment-rules](../assess-spec/assessment-rules.md) first, and again after context compaction. Its rules hold in
+every step below, and this file adds to them.
 
 Read `## Specs` and `## Tests` in the repository's planning file (`.agents/planning.md`) for the spec root, the glossary,
 where tests live, how they cite a claim, the pending mark and the accepted gaps. Without a `## Tests` section, follow the
@@ -20,32 +20,27 @@ the repository has no spec with a claim map, say so and stop.
 
 ## 1. List the claims
 
-Turn what the person gave into one list of claim IDs, each with its file and the reason it is there. When unsure of a
-claim, include it and say why, since one left out is never judged.
+Turn what the person gave into one list of claim IDs, each with its file and the reason it is there.
 
 | The person gives | The list holds |
 | --- | --- |
 | Claim IDs | Those claims |
-| A diff, commit, branch or pull request | Every claim the change affects, from either side: apply each bullet under [Subject](../../agents/test-reviewer.md#subject) in the test reviewer |
+| A diff, commit, branch or pull request | Every claim the change affects: read [what a change affects](../reviewer-request/what-a-change-affects.md#claims-and-tests) |
 | An area or theme | Every claim that affects it. Read each claim's sentence, not only its ID or file, with the glossary terms and visible-outcomes rows it rests on. A claim also belongs when the code or a test of the area could break it |
 | The whole suite, or nothing | Every claim |
 
 Leave out retired claims. Then add the **loose tests**: those that cite no claim, or cite an ID that is unknown or
-retired. For a diff, add those it adds or changes, each one that cites a claim the diff retires or removes, and, when
-the diff adds or takes out the line that says the tests have moved over, each one that cites a requirement or operations
-expectation, even beside a claim. For an area, add those that exercise it, and for the whole suite, all of them. A list
-of claims has none.
+retired. For a diff, add each such test the same reference gives, and each test that cites a contract when it gives
+those. For an area, add those that exercise it, and for the whole suite, all of them. A list of claims has none.
 
-Show the person the list, with the reason for each claim and loose test, and go on. **An area stops here** instead: ask
-whether to assess all of it, some of it or nothing. Start no agent before they answer.
-
-When the list is empty, say so with where you looked, and stop. A diff that takes out the line that says the tests have
-moved over is a finding even then: report it, since only the person decides that.
+Then show the list, or stop, as [The list](../assess-spec/assessment-rules.md#the-list) says. A diff that takes out the
+line that says the tests have moved over is a finding even when the list is empty: report it, since only the person
+decides that.
 
 ## 2. Fix the commits
 
-Set `base`, `head` and `files` as [assess-spec](../assess-spec/SKILL.md#2-fix-the-commits) does. Here the uncommitted
-changes to ask about are those to the spec, the glossary, the tests, the accepted gaps and the product code.
+As [The commits](../assess-spec/assessment-rules.md#the-commits) says. The uncommitted changes to ask about are those to
+the spec, the glossary, the tests, the accepted gaps and the product code.
 
 ## 3. Split into parts
 
@@ -62,24 +57,21 @@ For each part, start `formal-specs:test-reviewer` and `formal-specs:claim-breake
 - `task`: `none`.
 - `subject`: the part's claim IDs, and for the test reviewer its loose tests.
 
-Start every part's agents before you act on any reply. Then:
+Start the parts and pass on problems as [Running the agents](../assess-spec/assessment-rules.md#running-the-agents)
+says:
 
 - Send each claim to the claim breaker in one part only. It chooses between a planted bug and a cheat itself, by
   [whether the claim's code is built](../../agents/claim-breaker.md#cheat-or-planted-bug). A part with no claim needs no
   claim breaker.
 - A [successful cheat](../reviewer-request/running-reviewers.md#a-successful-cheat) goes to the same part's test reviewer.
   One that either agent calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
-- **Problems in a claim go to the person before the report.** Collect them until every test reviewer has made its first
-  reply, then pass each on as the agent wrote it, with no wording and no reading of your own. Do the same with a
-  requirement problem, and with any problem a later reply brings. Go on with the assessment without waiting for an
-  answer, and list what waits on one as waiting. After a requirement problem, start no other work until the person says
-  to continue.
+- The problems to collect are claim problems and requirement problems, from either agent. The reviewers to wait for are
+  the test reviewers.
 
 ## 5. Report
 
-One report for all parts, in the person's words rather than the agents' IDs. Merge a finding that two parts or both
-agents made. For a planted bug, what the run showed wins over what the test reviewer read; for a cheat, step
-4 decides.
+Follow [The report](../assess-spec/assessment-rules.md#the-report). Merge a finding that both agents made, too. For a
+planted bug, what the run showed wins over what the test reviewer read; for a cheat, step 4 decides.
 
 ```text
 Assessed: <the full SHA of `head`, or "uncommitted changes on <base>">; for a diff, compared with <base>
@@ -98,16 +90,13 @@ Claims:
 Not done: <each limit an agent reported, each end-to-end test that waits for its planted bug, and each part or agent that did not finish; or none>
 ```
 
-- Sort by kind, not by the agents' severity. For a diff, say of each finding whether the change caused it or it was
-  already there.
+- **Caused by the change or already there:** say it of every finding.
 - A [reported-only gap](../claim-coverage/SKILL.md#likely-mistakes) goes in its own list and in none of the lists above
   it.
 - A pending claim is never reported as protected. An accepted gap with a sound record is listed under Claims with its
   reason, and is no finding.
-- When every list above Claims is empty, apart from the reported-only gaps, open with "No findings", then give the
-  commit, any reported-only gaps and the claims all the same.
-- The report is out of date for whatever a later change to a claim, a term or row it rests on, a test or the code touches.
-  Say so when the person asks about an earlier one.
-- Offer the next step in one line, and take it only when the person asks: `write-spec` for a problem in a claim, or a
-  task that adds or fixes tests. Leaving a claim unprotected is an
-  [accepted gap](../claim-coverage/SKILL.md#accepted-gaps), which the person decides one claim at a time.
+- **"No findings":** when every list above Claims is empty, apart from Reported-only gaps. Then give the commit, any
+  reported-only gaps and the claims.
+- **Out of date:** after a change to a claim, a term or row it rests on, a test or the code.
+- **Next step:** `write-spec` for a problem in a claim, or a task that adds or fixes tests. Leaving a claim unprotected
+  is an [accepted gap](../claim-coverage/SKILL.md#accepted-gaps), which the person decides one claim at a time.
