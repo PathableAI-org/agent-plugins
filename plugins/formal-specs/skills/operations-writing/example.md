@@ -1,8 +1,8 @@
 # Example: room booking
 
-Two operations expectations for the imaginary room-booking app that the `requirement-writing` and `spec-writing` examples
-use. The ID format here is `OPS-<NNN>`, which keeps expectation IDs apart from requirement IDs such as `REQ-BOOK-002`
-and spec claim IDs such as `BOOK-001`; use the planning file's format.
+Two operations expectations for the imaginary room-booking app that the `requirement-writing` and `spec-writing`
+examples use. The ID format here is `OPS-<NNN>`, which keeps expectation IDs apart from requirement IDs such as
+`REQ-BOOK-002` and spec claim IDs such as `BOOK-001`; use the planning file's format.
 
 ## OPS-001
 
@@ -25,15 +25,15 @@ For a booking request that does not result in a booking, an operator can tell wh
 
 - a taken slot, if the slot is valid;
 - an invalid slot;
-- another failure.
+- any other cause.
 
-An operator can see how often each of these causes occurs for each room, over a period they choose.
+An operator can tell how many booking requests ended in each of these causes, for each room, over a period they choose.
 
 ## Rationale
 
 Members see a refusal either way, but the fixes differ. Many taken-slot refusals for one room mean the team needs
-another room; failures for another reason mean the system is broken. An operator who sees only "refused" cannot tell a
-busy room from an outage.
+another room; a rise in the other causes can mean that the system is broken. An operator who sees only "refused" cannot
+tell a busy room from an outage.
 
 ## Sources
 
@@ -45,7 +45,7 @@ busy room from an outage.
    it:
    - a taken slot, if the slot is valid;
    - an invalid slot;
-   - another failure.
+   - any other cause.
 2. An operator can tell how many booking requests ended in each cause that criterion 1 lists, for each room, over a
    period they choose.
 3. No diagnostic record of a booking request carries any of the following:
@@ -73,8 +73,8 @@ area: Deployment
 
 ## Description
 
-An operator can return production to the previous release within the rollback time of starting the rollback, with no code
-change. An operator can tell which release each production service is running.
+An operator can return every production service to its previous release within the rollback time of starting the
+rollback, with no code change. An operator can tell which release each production service is running.
 
 ## Rationale
 
@@ -99,13 +99,13 @@ is not a fast fix, and an operator who cannot see which release is running canno
 
 ## Verification Plan
 
-Criterion 2 is a spec claim checked before code, serving this expectation. Criteria 1 and 3 are shown by a rollback
-drill in staging, run by a person, and a deployed-environment check of the running release. Limit: a staging drill does
-not prove production has the same capacity.
+Criteria 1 to 3 are shown by a rollback drill in staging, run by a person across a release that holds a migration, and a
+deployed-environment check of the running release. Limit: a staging drill does not prove production has the same
+capacity.
 ````
 
 Points to notice: no criterion names a span, a metric or a dashboard, and the rollback time is a named term with its
 value under Limits. Criterion 3 of OPS-001 limits this diagnosis only; a rule that no signal carries member data would
-be a requirement. So would "bookings made after a release survive a rollback", since a member would have to be told before bookings could be lost;
-OPS-002 would then serve it. The operator need for member removals in REQ-BOOK-001 would be a third expectation, in
-its own file.
+be a requirement. So would "bookings made after a release survive a rollback", since a member would have to be told
+before bookings could be lost; OPS-002 would then serve it. The operator need for member removals in REQ-BOOK-001 would
+be a third expectation, in its own file.

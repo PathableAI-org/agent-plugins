@@ -57,7 +57,7 @@ A missing optional section is not a finding.
 
 Open `rule-writing`'s [checks](../rule-writing/pairs.md) on every review. Check each sentence of the Description and the
 acceptance criteria that the change adds or rewords, which is every one of them in a new contract. A sentence the change
-leaves as it was is not a wording finding.
+leaves as it was is not a wording finding. That limit holds for this part only: the other parts cover the whole file.
 
 - [ ] **Kind.** Each sentence is of a kind its section holds, as [Wording](SKILL.md#wording) says, and a rule uses one of
       `rule-writing`'s sentence forms.

@@ -38,13 +38,13 @@ A slot must be considered valid if all of the following are true:
 - it has not started when the member asks for it.
 
 The maximum slot length must be 4 hours. A time must be considered a slot boundary if the time from midnight to it
-is a whole multiple of 15 minutes. A slot must be considered free in a room if no active booking for that room overlaps
+is a whole multiple of the slot interval. The slot interval must be 15 minutes. A slot must be considered free in a room if no active booking for that room overlaps
 it. A slot must be considered back-to-back with another slot if one of them ends as the other starts. A slot must not be
 considered to overlap a slot that it is back-to-back with.
 
-A request for a slot that is not valid is refused, and the member is told every validity condition that the slot breaks.
-A request for a slot that overlaps an active booking for the same room is refused, and the member is told that the slot
-is taken. When two requests for overlapping slots in one room arrive together, at most one of them succeeds.
+When the member asks for a slot that is not valid, the request is refused, and the member is told every validity
+condition that the slot breaks. When the member asks for a slot that overlaps an active booking for the same room, the
+request is refused, and the member is told that the slot is taken. When two requests for overlapping slots in one room arrive together, at most one of them succeeds.
 
 ## Rationale
 
@@ -55,19 +55,19 @@ and the member who booked second has no warning.
 
 1. A current member of a team who asks for a free, valid slot in one of the team's rooms gets a booking that holds that
    room for that slot, and is told the room and the slot.
-2. A request for a slot that overlaps an active booking for the same room is refused, and the member is told that the
-   slot is taken.
+2. When a current member of a team asks for a slot that overlaps an active booking for the same room, the request is
+   refused, and the member is told that the slot is taken.
 3. When two requests for overlapping slots in one room arrive together, at most one booking results.
 4. No request is refused because the requested slot is back-to-back with another slot.
-5. A request for a slot that is not valid is refused, and the member is told every validity condition that the slot
-   breaks.
+5. When a current member of a team asks for a slot that is not valid, the request is refused, and the member is told
+   every validity condition that the slot breaks.
 
 ## Verification Plan
 
 - Behaviour scenarios at the application boundary for criteria 1, 2, 4 and 5: a free slot, an overlapping slot,
   back-to-back slots, and one invalid slot for each validity condition.
-- Criterion 3 needs concurrent requests. A scenario that sends two requests at once shows only one interleaving; the
-  design's race is the spec's to check. Limit: a passing scenario does not prove every interleaving.
+- Criterion 3 needs concurrent requests: a scenario that sends two requests at once. Limit: a passing scenario shows
+  only one interleaving and does not prove every other.
 ````
 
 ## REQ-BOOK-001
@@ -84,11 +84,11 @@ classifications:
 
 ## Description
 
-The holder of an active booking that has not started must be a current member of the team that the booked room belongs
-to. When an admin of a team removes a member from that team, every booking that the member holds for one of the team's
-rooms is cancelled if the booking has not started by the time of the removal. A booking of the removed member that has
-started by then is kept, whether or not it has ended. When the removed member asks to book one of the team's rooms, the
-request is refused.
+A booking must be considered upcoming if its slot has not started. The holder of an active upcoming booking must be a
+current member of the team that the booked room belongs to. When an admin of a team removes a member from that team,
+every upcoming booking that the member holds for one of the team's rooms is cancelled. A booking of the removed member
+that has started by the time of the removal is kept, whether or not it has ended. While the removed member is not a
+current member of the team, a request from them to book one of the team's rooms is refused.
 
 ## Rationale
 
@@ -99,7 +99,7 @@ team meets. Bookings that have started are the team's history.
 
 1. A request from someone who is not a current member of a room's team to book that room is refused.
 2. After a member is removed from a team, no booking that they held for one of the team's rooms remains active if the
-   booking had not started by the time of the removal.
+   booking was upcoming at the time of the removal.
 3. A booking of the removed member that had started by the time of the removal is kept, whether or not it had ended.
 4. When a member asks to book one of a team's rooms while their removal from the team is happening, exactly one of the
    following happens:
@@ -172,7 +172,7 @@ classifications:
 
 ## Description
 
-A request may read or change a team's data only if the user who sent it has signed in. A record must be considered part
+A request may read or change a team's data only if the user who sent it is signed in. A record must be considered part
 of a team's data if it is any of the following:
 
 - one of the team's members;
@@ -186,7 +186,7 @@ may see.
 
 ## Acceptance criteria
 
-1. A request from someone who has not signed in reads none of a team's data and changes none of it.
+1. A request from someone who is not signed in reads none of a team's data and changes none of it.
 
 ## Verification Plan
 
