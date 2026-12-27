@@ -69,10 +69,10 @@ system to be built.
 5. **Check.** Start the `formal-specs:spec-checker` agent with the fields under [Requests to the
    agents](#requests-to-the-agents). The files are not committed yet, so its `files` are every file the slice changes
    and every file that opens one of them, directly or through another file, composition files and boundaries included.
-   For each accepted claim its report lists under `Worth` as held by nothing and Limits does not list, write the part
-   that holds it and run this step again. A claim that has to stay unchecked is a limit: ask the person.
-   After the first check, show the person each runnable model's constants, the reason its header gives and the planted
-   bugs that need them. The constants the person accepts are limits of the spec.
+   For each accepted claim its report lists under [`Worth`](../spec-check/SKILL.md#report) as held by nothing and Limits
+   does not list, write the part that holds it and run this step again. A claim that has to stay unchecked is a limit:
+   ask the person. After the first check, show the person each runnable model's constants, the reason its header gives
+   and the planted bugs that need them. The constants the person accepts are limits of the spec.
 6. **Resolve counterexamples.** For each failure, explain the trace in domain words and give the person the options
    `spec-check` lists: change the design, add a constraint the real system has, correct the claim, or treat it as a
    product decision. **Stop for the person.** A claim held by a product decision goes in the pull request body as an
@@ -86,13 +86,15 @@ system to be built.
    `formal-specs:translation-reviewer` (whether each check says what its claim says). Once all three
    have reported, answer every finding:
    - **A slip:** fix it. A check corrected to say what its sentence says is one.
-   - **A change to a claim, a decision or a limit:** put it to the person. For a `gap`, that is a new or wider claim or
-     row, or a line in Limits with the reason. For a `needless` or `duplicate` finding, offer its simpler version. Offer
-     the stronger wording for a check that restates the model too
-     ([Meaningful checks](../spec-writing/SKILL.md#meaningful-checks)).
-   - **A question marked `for the person`** under `escalation`: pass it on as written. A requirement problem is a
-     [stop point](#stop-points) as soon as it arrives.
-   - **A finding marked `already there`,** outside this slice: leave it, and name it under Open questions in the pull request body.
+   - **A change to a claim, a decision or a limit:** put it to the person. For a
+     [`gap`](../../agents/coverage-reviewer.md#findings), that is a new or wider claim or row, or a line in Limits with
+     the reason. For a [`needless` or `duplicate`](../../agents/coverage-reviewer.md#findings) finding, offer its
+     simpler version. Offer the stronger wording for a check that restates the model too ([Meaningful
+     checks](../spec-writing/SKILL.md#meaningful-checks)).
+   - **A question marked [`for the person`](../reviewer-request/SKILL.md#reply)** under `escalation`: pass it on as
+     written. A requirement problem is a [stop point](#stop-points) as soon as it arrives.
+   - **A finding marked [`already there`](../reviewer-request/SKILL.md#reply),** outside this slice: leave it, and name
+     it under Open questions in the pull request body.
 
    If a claim, visible outcome, glossary term or model changed, go back to step 5, then run round 2: the same three
    agents again, so each closes its round 1 findings and reviews only what changed. Answer round 2's findings the same way, and run step 5 again if one of those changed, but start no

@@ -136,7 +136,8 @@ static check still fails a claim that no test cites, so moving a test also clear
 Run `/formal-specs:assess-spec` with one of these:
 
 - requirement or operations-expectation files or IDs;
-- a diff, commit, branch or pull request, to see its effect on the spec;
+- a diff, commit, branch or pull request, to see its effect on the spec, claims in other files that build on a changed
+  model included;
 - an area or theme, such as "cancelling": it first lists every requirement and expectation that affects the area, with
   the reason for each, and waits for you to go on or stop;
 - nothing, for the whole spec.

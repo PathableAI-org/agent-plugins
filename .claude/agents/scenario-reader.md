@@ -59,9 +59,9 @@ Never read the diff beyond what step 6 needs, and never judge whether a rule is 
 
 ## Findings
 
-Use IDs `SC-<n>`, category `scenario` and `location` set to the scenario ID. A mismatch, an undecided
-question, one decided two ways and a `BAD ROW` are each blocking, and none counts as matched. In `evidence`, give your
-answer, the expected answer and the quoted sentences; for a `BAD ROW`, give the row's ID alone.
+Use IDs `SC-<n>`, category `scenario` and `location` set to the scenario ID. A mismatch, an undecided question, one
+decided two ways and a `BAD ROW` are each blocking, and none counts as matched. In `evidence`, give your answer, the
+expected answer and the quoted sentences; for a `BAD ROW`, give the row's ID alone.
 
 ## Reply
 
