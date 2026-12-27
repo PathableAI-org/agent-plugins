@@ -45,15 +45,17 @@ the first 5,000 tokens of each skill it re-attaches, and a file read with Read i
 - A `SKILL.md` holds what every run of the skill needs. What only some runs need goes in a reference file that the
   step, or the profile value, that needs it links.
 - A skill links into another skill's folder only for that skill's `SKILL.md` or for a shared reference. Where it needs
-  one fact from another skill, it names that skill and the heading. This narrows "Other files link to it" under [Written for agents](#written-for-agents) for links across
-  skills.
+  one fact from another skill, it names that skill and the heading. This narrows "Other files link to it" under [Written
+  for agents](#written-for-agents) for links across skills.
 - A shared reference is a reference file that another skill links. Before its first `##` heading it has one sentence in
   the form ``Shared by the `first`, `second` and `third` skills.`` that names every skill with a link to it, its own
-  skill included. Links from agent definitions do not count.
+  skill included. It may also name a skill that uses the file without a link to it. Links from agent definitions do not
+  count.
 - A skill may link to an agent's definition for the reply it acts on. That file needs no "Shared by" sentence.
 - A skill that only an agent preloads has a `description` of one short sentence.
 - A file that no skill links, such as a `scenarios.md`, has no budget.
-- The two size limits and the "Shared by" rule hold for every file. The other rules here hold for a file once a task writes or changes it.
+- The two size limits and the "Shared by" rule hold for every file. The other rules here hold for a file once a task
+  writes or changes it.
 
 ## Plugin manifests
 

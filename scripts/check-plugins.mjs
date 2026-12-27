@@ -395,7 +395,7 @@ function sharedSentence(text) {
   }
   const match = preamble
     .join('\n')
-    .match(/(?:^|[.!?]\s+|\n[ \t\r]*\n)\s*(Shared by\b[\s\S]*?(?:\.(?=\s|$)|$))/);
+    .match(/(?:^|[.!?]\s+|\n[ \t\r]*\n)\s*(Shared\s+by\b[\s\S]*?(?:\.(?=\s|$)|$))/);
   return match?.[1];
 }
 
