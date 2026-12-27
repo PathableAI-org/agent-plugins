@@ -39,6 +39,7 @@ Write every answer before you see any expected one. Until step 5, open no `scena
 4. Answer every question from those files alone, in a new file in your scratchpad: the ID, your answer, the sentence
    that decides it, quoted, and the file that sentence is in. Where the files cannot decide a question, or hold two
    sentences that decide it differently, write that down with the sentences, even when you can tell which one is meant.
+   A rule and an exception to it that the files state do not decide it differently.
    `previous` may show an expected answer; answer that scenario from the files all the same. Go on only when the file
    holds an answer for every question, and change none of them after that.
 5. Now take out the expected answers, and compare each with yours:
@@ -58,8 +59,9 @@ Never read the diff beyond what step 6 needs, and never judge whether a rule is 
 
 ## Findings
 
-Use IDs `SC-<n>`, category `scenario` and `location` set to the scenario ID. A mismatch or an undecidable question is
-blocking. In `evidence`, give your answer, the expected answer and the quoted sentence.
+Use IDs `SC-<n>`, category `scenario` and `location` set to the scenario ID. A mismatch, an undecided
+question, one decided two ways and a `BAD ROW` are each blocking, and none counts as matched. In `evidence`, give your
+answer, the expected answer and the quoted sentences; for a `BAD ROW`, give the row's ID alone.
 
 ## Reply
 

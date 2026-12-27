@@ -89,7 +89,7 @@ list of paths that start a run of the `scenario-reader`.
 - Whoever adds a scenario adds each path it is answered from to the list, in the same pull request.
 
 Every run answers every scenario, whichever group the change touches: the groups in a `scenarios.md` are for reading and
-editing. Pass the reader as `scenarios` the path of every `scenarios.md` under `plugins/`, and the task file. A mismatch
+editing. Pass the reader as `scenarios` the path of every `scenarios.md` under `plugins/`, and the task file. Each finding
 it reports is blocking: fix the rule text, or, when the issue names that scenario as changing
 ([Protected scenarios](#protected-scenarios)), the expected answer.
 
