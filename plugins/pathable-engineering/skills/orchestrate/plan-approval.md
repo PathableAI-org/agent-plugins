@@ -1,7 +1,7 @@
 # Plan approval
 
-Read this when the profile sets `merge: plan-approved`, or when the task reverts a pull request. The `orchestrate`,
-`orchestrate-epic`, `orchestrate-milestone`, `to-epic`, `to-tickets` and `to-milestone` skills share this file.
+Read this when the profile sets `merge: plan-approved`, or when the task reverts a pull request. Shared by the
+`orchestrate`, `orchestrate-epic`, `orchestrate-milestone`, `to-epic`, `to-tickets` and `to-milestone` skills.
 
 It holds only what `merge: plan-approved` adds to [merging.md](merging.md).
 

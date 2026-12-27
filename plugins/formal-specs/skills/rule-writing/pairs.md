@@ -1,5 +1,7 @@
 # Checks, before and after
 
+Read when checking or fixing a sentence that states a rule. Shared by the `rule-writing` and `spec-writing` skills.
+
 One pair per check. Each check has a name to cite in a review and the question to ask when the fix depends on what
 the person meant.
 
