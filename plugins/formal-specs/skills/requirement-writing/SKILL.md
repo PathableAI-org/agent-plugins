@@ -103,12 +103,22 @@ never drops the Verification Plan, and it holds no section for operator needs.
 - **No implementation.** No tables, endpoints, libraries, metric names or test steps. Preserve a design constraint only
   when a person explicitly approved it, and say so.
 - **Code is not a source.** Current behaviour explains what exists; it never establishes what is required.
-- **Rule patterns.** Write and review the Description and each acceptance criterion with the `rule-writing`
-  skill. Criteria stay outcome statements: apply its checks, not its
-  "must" and "only" keywords.
+- **Wording.** The kind of each sentence decides its wording, as [Wording](#wording) says.
 - **Don't invent policy.** A failure policy, scope or condition the sources don't settle is a question for the person.
 - **Stop asking when it is clear.** Once the contract is clear, recommend finishing and list non-blocking uncertainty
   under Open questions.
+
+## Wording
+
+Write each sentence of the Description and the acceptance criteria with the `rule-writing` skill:
+
+- **Description.** A sentence that restricts something or defines a term is a rule, and uses one of the skill's
+  sentence forms. A sentence that says what happens is an outcome statement.
+- **Acceptance criteria.** Every criterion is an outcome statement. A definition or a limit that a criterion needs is
+  stated in the Description, and the criterion uses its term.
+- **Checks.** A rule takes every check, and an outcome statement takes
+  [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement).
+- **Exceptions.** When the outcome differs in the case an exception names, a criterion covers that case.
 
 ## Changing a requirement
 
@@ -124,23 +134,5 @@ cite the claims that serve the requirement instead, as `claim-coverage` says.
 
 ## Review checklist
 
-- [ ] Each new or changed criterion passes [the boundary test](#the-boundary-test) by itself: the review names who
-      would have to be told before it changed, and finds no criterion that states a mechanism.
-- [ ] No design detail, implementation or test seam.
-- [ ] No spec file, claim ID or spec work is cited.
-- [ ] One coherent contract; any split is independently adoptable.
-- [ ] Consumer, conditions, and success and failure outcomes are stated; every criterion names a meaningful violation.
-- [ ] No criterion embeds a threshold value or an unnamed condition; each is a named term.
-- [ ] A criterion with several conditions lists them under "the following" with a threshold (any, all, exactly one).
-- [ ] ID follows the planning file's format, is unique across active and retired requirements and is never reused.
-- [ ] Dependencies are hard prerequisites only, with none missing, circular or retired.
-- [ ] Every obligation and exception is in the Description or the acceptance criteria, never only in Sources or a
-      shared context document.
-- [ ] Sources meets [sources.md](sources.md): links only, no decision history, a regulatory duty links its regulation,
-      nothing invented.
-- [ ] The Rationale says why the obligation exists and, when a regulation is involved, whether it is a direct duty, a
-      product decision informed by the regulation or a client practice.
-- [ ] No client or partner is named anywhere in the file, its links or its filename.
-- [ ] No operator need is stated in the requirement; each is an operations expectation.
-- [ ] The Verification Plan names external evidence categories, claims and limits, or records a person's waiver.
-- [ ] No status fields, evidence inventories or test steps.
+[review-checklist.md](review-checklist.md) holds every check a requirement must pass. Work through it before you send a
+requirement to review, and when you review one.

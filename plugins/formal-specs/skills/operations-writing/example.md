@@ -21,8 +21,13 @@ serves:
 
 ## Description
 
-When a booking request is refused or fails, an operator can tell whether the slot was taken, the slot was invalid, or
-the booking failed for another reason, and can see how often each happens for each room.
+When a booking request does not result in a booking, an operator can tell which one of the following caused it:
+
+- a taken slot;
+- an invalid slot;
+- another failure.
+
+An operator can see how often each of these causes occurs for each room.
 
 ## Rationale
 
@@ -36,10 +41,16 @@ busy room from an outage.
 
 ## Acceptance criteria
 
-1. For every booking request that does not result in a booking, an operator can tell which one of the following
-   caused it: a taken slot, an invalid slot, or another failure.
-2. An operator can tell how many requests ended in each of those outcomes for each room, over a period they choose.
-3. No diagnostic record of a booking request carries the member's name or the meeting's title.
+1. For every booking request that does not result in a booking, an operator can tell which one of the following caused
+   it:
+   - a taken slot;
+   - an invalid slot;
+   - another failure.
+2. An operator can tell how many booking requests ended in each cause that criterion 1 lists, for each room, over a
+   period they choose.
+3. No diagnostic record of a booking request carries any of the following:
+   - the member's name;
+   - the meeting's title.
 
 ## Verification Plan
 
@@ -62,7 +73,7 @@ area: Deployment
 
 ## Description
 
-An operator can return production to the previous release without a code change and within the rollback time, and can
+An operator can return production to the previous release within the rollback time, with no code change. An operator can
 tell which release is running.
 
 ## Rationale
@@ -78,8 +89,8 @@ is not a fast fix, and an operator who cannot see which release is running canno
 
 1. An operator can return every production service to its previous release within the rollback time, using only the
    release pipeline.
-2. A rollback never needs a migration to be reversed: every released schema serves both the new release and the one
-   before it.
+2. A rollback needs no migration to be reversed: every released schema serves the release it ships with and the release
+   before that one.
 3. An operator can tell which release each production service is running.
 
 ## Limits

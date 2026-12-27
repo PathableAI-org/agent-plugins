@@ -66,8 +66,10 @@ through every service; that is legitimate, and the empty list is how a reviewer 
   Limits.
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
   diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement.
-- **Rule patterns.** When the `formal-specs` plugin is installed, write and review the Description and each criterion
-  with the `rule-writing` skill, as `formal-specs:requirement-writing` says for requirements.
+- **Wording.** Write the Description and each criterion as
+  [requirement-writing's Wording](../requirement-writing/SKILL.md#wording) says, with one exception: "an operator can
+  tell", "an operator can return" and the like stay, because there the ability is the promise. The check against "can"
+  (6) does not apply to them.
 
 ## Sections
 
@@ -85,17 +87,20 @@ repository that keeps a spec, automated tests cite the claims that serve the exp
 
 ## Review checklist
 
-- [ ] Only an operator, on-call or the team shipping a change would have to be told before it changed; no user, API
-      client or auditor would.
-- [ ] Each new or changed criterion passes
-      [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) by itself, and nothing cites a spec, as
-      the `requirement-writing` checklist says for criteria.
-- [ ] One coherent contract, in one area the planning file allows.
-- [ ] Every `serves` ID exists and is not retired; an empty `serves` list is a cross-cutting need.
-- [ ] Every criterion names the outcomes the operator tells apart, or the state they rely on, and a violation.
-- [ ] No criterion names a signal, span, attribute, log field, metric, dashboard, tool or test seam.
-- [ ] No criterion embeds a number; each limit is a named term with its value under Limits.
-- [ ] No regulatory or audit duty is stated as an expectation.
-- [ ] ID, verification plan and lifecycle meet the `formal-specs:requirement-writing` checklist.
-- [ ] Sources meets [Sources](format.md#sources).
-- [ ] No status fields, evidence inventories or test steps.
+Work through the "Every contract" and "Wording" parts of the shared
+[review checklist](../requirement-writing/review-checklist.md), then these, which hold only what differs for an
+expectation:
+
+- [ ] **Who must be told.** Only an operator, on-call or the team shipping a change would have to be told before it
+      changed. A statement a user, API client or auditor would have to be told about, a regulatory or audit duty
+      included, is a missing requirement. It is a question for the person, not a finding: name it and suggest the
+      requirement that would state it.
+- [ ] **Area.** The expectation is in one area the planning file allows.
+- [ ] **Serves.** Every `serves` ID exists under the requirements root and is not retired. Name each expectation with no
+      `serves` list as cross-cutting, which is not by itself a finding.
+- [ ] **Outcomes.** Every criterion names the outcomes the operator tells apart, or the state they rely on, and a
+      violation.
+- [ ] **Signals.** No criterion names a signal, span, attribute, log field, metric, dashboard or tool.
+- [ ] **Limits.** No criterion embeds a number; each limit is a named term with its value under Limits.
+- [ ] **Sources.** The section meets [Sources](format.md#sources), not the requirement rule.
+- [ ] **Wording.** "An operator can tell" and the like pass, as [Writing rules](#writing-rules) says.
