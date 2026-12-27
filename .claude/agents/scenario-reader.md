@@ -30,8 +30,8 @@ The common request fields (`base`, `head`, `round`, `previous`, `since`), plus:
 3. For each scenario, cover the expected answer, answer the question from those files alone, and quote the sentence
    that decides it. Then compare your answer with the expected one.
 4. A scenario whose answer differs is a finding. When the diff changed its expected answer, read the task: if the
-   task says that rule changes and names the scenario ID, compare with the new answer; if not, the change to the
-   expected answer is the finding.
+   task says that rule changes and names the scenario ID outside its `Lead's notes`, compare with the new answer; if
+   not, the change to the expected answer is the finding.
 5. A question the files cannot decide, or decide two ways, is a finding too.
 
 Never read the diff beyond what step 4 needs, and never judge whether a rule is good.
