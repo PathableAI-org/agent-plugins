@@ -111,8 +111,9 @@ follows the text in a real session, or that a rule without a scenario still hold
 A scenario that any text would satisfy protects nothing, so each new one is seen to fail once before it merges. Start a
 fresh reader, and do not tell it what was altered or that anything was:
 
-- **The change adds the rule:** the reader answers from the files as they are at the base. Its answer differs from the
-  expected one, or it finds none.
+- **The change adds the rule:** in a throwaway copy of the base, add only the new rows of the `scenarios.md` and commit
+  them, so that the request's `base` and `head` are both that commit. The reader's answer differs from the expected one,
+  or it finds none.
 - **The rule was already there:** alter it in a throwaway copy of the repository, everywhere the copy states it, and
   commit so that the request's `base` and `head` both hold the alteration. The reader reports the scenario.
 
