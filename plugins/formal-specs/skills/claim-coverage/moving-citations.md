@@ -2,6 +2,7 @@
 
 Read when a test in a repository that keeps a spec cites a requirement or an operations expectation, called a
 **contract** below, or when saying that a repository has [moved over](SKILL.md#automated-tests-cite-only-the-spec).
+Shared by the `claim-coverage` and `acceptance-evidence` skills.
 
 ## Move one test
 

@@ -1,9 +1,12 @@
 # Parallel delivery
 
-The `pathable-engineering:orchestrate-epic` and `pathable-engineering:orchestrate-milestone` skills deliver several
-issues at once, each led in its own cloud session by this skill, within a session budget, `max-sessions=N`. Each of
-those skills owns its arguments, its order of work and the prompts it sends. This file owns the rules both follow, and
-the rules a lead follows when one of them coordinates it.
+Read this when your session coordinates others, or another coordinates yours. Shared by the `orchestrate`,
+`orchestrate-epic`, `orchestrate-milestone` and `epic-milestone` skills.
+
+The `orchestrate-epic` and `orchestrate-milestone` skills deliver several issues at once, each led in its own cloud
+session by this skill, within a session budget, `max-sessions=N`. Each of those skills owns its arguments, its order of
+work and the prompts it sends. This file owns the rules both follow, and the rules a lead follows when one of them
+coordinates it.
 
 A **coordinating session** is an epic or milestone session. It coordinates and relays: it never implements, reviews,
 merges or closes anything itself, except that an epic session closes its own epic after a clean audit, as
@@ -74,30 +77,6 @@ An issue may start once every issue it is blocked by is **merged**:
 
 A blocked issue never waits for an epic's audit, its closure, or a person's answer to that audit.
 
-## Approving a lead's pull request
-
-A coordinating session approves its own leads' routine pull requests, as [merging.md](merging.md#approval) says,
-when the profile's `merge` is `routine-self-merge`, and when it is `plan-approved` for a pull request `merge-rules`
-classes as routine:
-
-1. Read the pull request on GitHub.
-2. Confirm the five items in [Approval](merging.md#approval): routine under `merge-rules`, every local review round
-   reported clean with no escalation open and, when the verifier is selected, every claim established on the named
-   head SHA, every CI check on that head passed, no veto, and no `Decided without asking` entry that is a reason to
-   ask.
-3. Reply `approved <head SHA>`, or say which item fails.
-
-For any other pull request under `merge: plan-approved`, it reads `plan-approval.mode` from the profile on the latest
-`origin/<default branch>` for each request, as [Modes](plan-approval.md#modes) says, never from its earlier read. When the
-mode is `on`, it approves its own leads' pull requests by the six items of [Plan approval](plan-approval.md#the-six-items)
-instead, read on GitHub for the named head, and replies `approved <head SHA>` or names the first item that fails. In
-`shadow` or `off` mode it approves none of those: it replies `mode is <mode>`, the lead records the `Plan approval:` line as
-that mode says, and the person approves.
-
-It never approves a pull request that needs a person under `merge: routine-self-merge`, one that plan approval
-leaves to a person, or any pull request under `merge: person`. It relays those to
-the person, or the lead asks the person directly, as the starting skill says.
-
 ## Relaying to the person
 
 When something reaches a coordinating session that only a person can decide (a stop point, an escalation from
@@ -106,9 +85,9 @@ review, a guardrail stop, or a pull request waiting for a person's approval):
 - Put it to the person as one clear question: which issue and pull request, what is being decided, the options, and
   a recommendation with its reason. Say what the answer blocks, as
   [Questions that block work](#questions-that-block-work) says.
-- Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a routine pull
-  request is the coordinating session's own decision, not the person's. An epic session first follows
-  [Standing decisions](#standing-decisions).
+- Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a pull
+  request that [Approval](merging.md#approval) leaves to the coordinating session is its own decision, not the person's.
+  An epic session first follows [Standing decisions](#standing-decisions).
 - Pass the person's answer to the lead with `send_message`, word for word.
 - Put a pull request waiting for a person's approval to the person as
   [Asking a person for approval](merging.md#asking-a-person-for-approval) says. Ask each question once: never re-post
@@ -199,11 +178,9 @@ second reminder, and one whose answer blocks nothing gets none.
 When a coordinating session started you, lead the issue with this skill as usual, and:
 
 1. Take the pull request to [ready](merging.md#ready), apart from approval.
-2. Ask for its [approval](merging.md#approval), naming the head SHA: from the person, routed as your prompt says,
-   when [Approval](merging.md#approval) leaves it to a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
-   SHA, its tier or class, that every local review round is clean with no escalation open, that every verifier claim
-   is established on that head when the verifier is selected, and the `Decided without asking` entries. End your
-   turn while you wait.
+2. Ask for its approval with [the approval request](merging.md#the-approval-request): from the person, routed as your
+   prompt says, when [Approval](merging.md#approval) leaves it to a person; otherwise from the coordinating session your
+   prompt names. End your turn while you wait.
 3. Merge or enqueue it, and follow it until it merges or is dropped, as [merging.md](merging.md#routes) and, under
    `merge-route: queue`, [merge-queue.md](merge-queue.md) say. Merge the default branch in only as
    [Keeping up to date](merging.md#keeping-up-to-date) says.
@@ -229,10 +206,10 @@ Its blockers are merged: <each blocker issue and its merged pull request URL or 
 Close <issue URL> from the pull request body with "Closes #<issue number>", never "Contributes to".
 Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
 parallel-delivery.md says, and merge it as its merging.md says.
-Approval, naming the head SHA:
+Ask for approval with "The approval request" in merging.md:
 - When merging.md's Approval leaves the pull request to a person, <person approval>
-- Otherwise <approver> <this session's ID> approves: send it the pull request URL, head SHA, tier or class, and
-  that every local review round is clean with no escalation open. It replies "approved <head SHA>".
+- Otherwise <approver> <this session's ID> approves: send it the request. It replies "approved <head SHA>",
+  or says why not.
 <questions and reports>
 ```
 
