@@ -55,28 +55,20 @@ any part when none does.
 
 ## 4. Run the agents
 
-For each part, start `formal-specs:test-reviewer` and `formal-specs:claim-breaker` with the request below, as
-[running-reviewers.md](../assess-spec/running-reviewers.md) says. Start every part's agents before you act on any reply.
+For each part, start `formal-specs:test-reviewer` and `formal-specs:claim-breaker` as
+[running-reviewers](../reviewer-request/running-reviewers.md) says, with only these fields different from the defaults:
 
-```text
-base: <from step 2>
-head: <from step 2>
-round: 1
-previous: none
-since: none
-task: none
-files: <only with `head: none`: the uncommitted files>
-locations: <what the person gave for the planning file's gaps, or none>
-subject: <the part's claim IDs, and for the test reviewer its loose tests, each as file and title>
-```
+- `base`, `head` and `files`: from step 2.
+- `task`: `none`.
+- `subject`: the part's claim IDs, and for the test reviewer its loose tests.
+
+Start every part's agents before you act on any reply. Then:
 
 - Send each claim to the claim breaker in one part only. It chooses between a planted bug and a cheat itself, by
   [whether the claim's code is built](../../agents/claim-breaker.md#cheat-or-planted-bug). A part with no claim needs no
   claim breaker.
-- **A successful cheat goes to the test reviewer.** Once both have replied, resume the part's test reviewer with only a
-  `cheats` field, [as the same round](../reviewer-request/SKILL.md#request). It holds the claim, the diff and the case
-  of each cheat, and nothing of what the claim breaker concluded. A cheat it rejects is no gap. One that either agent
-  calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
+- A [successful cheat](../reviewer-request/running-reviewers.md#a-successful-cheat) goes to the same part's test reviewer.
+  One that either agent calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
 - **Problems in a claim go to the person before the report.** Collect them until every test reviewer has made its first
   reply, then pass each on as the agent wrote it, with no wording and no reading of your own. Do the same with a
   requirement problem, and with any problem a later reply brings. Go on with the assessment without waiting for an

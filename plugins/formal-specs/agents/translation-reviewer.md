@@ -25,8 +25,8 @@ Use `alloy-lang` and `quint-lang` for what an expression means and for running a
   repository's glossary when it changed.
 - **Claims:** every claim a changed file holds or whose row a changed claim map has, unchanged claims included; every
   claim whose sentence uses a glossary term that changed; and every claim held by a file that opens or imports a
-  changed one, directly or through another file, when the change could alter what its check says. With `subject` in the
-  request, exactly the claims it names.
+  changed one, directly or through another file, when the change could alter what its check says. `subject` takes
+  claim IDs. With it, exactly the claims it names.
 - **Planning file:** `## Specs` for the spec root, the glossary, the claim ID format and the check commands.
 - **Prefix:** `TRR`.
 
@@ -75,9 +75,8 @@ evidence table with or without its Alloy, or a Quint invariant.
   unmentioned assumptions, unless they rule out every violation of the sentence.
 - **Names a table defines.** "Every handler" or "every stage" means every row of the evidence table that defines those
   names. A row the table lacks is not a difference.
-
-Whether a check can fail, and whether the models are consistent, is for the spec reviewer and the spec checker. Whether
-the sentence is the right promise is not yours either.
+- **What another agent reports.** [Who reports what](../skills/spec-writing/who-reports.md) says which problems those
+  are. Read it before you report.
 
 ## Findings
 

@@ -1,12 +1,13 @@
 # Parallel delivery
 
-Read this when your session coordinates others, or another coordinates yours. Shared by the `orchestrate`,
-`orchestrate-epic`, `orchestrate-milestone` and `epic-milestone` skills.
+Read this when your session coordinates others. Shared by the `orchestrate`, `orchestrate-epic`,
+`orchestrate-milestone` and `epic-milestone` skills. `epic-milestone` uses only
+[Starting a session](#starting-a-session) and [Waiting](#waiting). A lead reads
+[Leading under a coordinating session](coordinated-lead.md) instead.
 
 The `orchestrate-epic` and `orchestrate-milestone` skills deliver several issues at once, each led in its own cloud
-session by this skill, within a session budget, `max-sessions=N`. Each of those skills owns its arguments, its order of
-work and the prompts it sends. This file owns the rules both follow, and the rules a lead follows when one of them
-coordinates it.
+session by the `orchestrate` skill, within a session budget, `max-sessions=N`. Each of them owns its arguments, its
+order of work and the prompts it sends. This file owns the rules both follow.
 
 A **coordinating session** is an epic or milestone session. It coordinates and relays: it never implements, reviews,
 merges or closes anything itself, except that an epic session closes its own epic after a clean audit, as
@@ -35,8 +36,8 @@ coordinating session that receives that report tells the person and starts no mo
   leads building, reviewing, waiting on CI or a person, or following their pull request in the merge queue. A lead
   whose pull request is enqueued counts until it merges or is dropped. Coordinating sessions do not count.
 - A coordinating session may **park** a lead so other work can go first, but only before its pull request is
-  enqueued, never while it is in the queue. A parked lead ends its turn and leaves its branch as it is, and stops
-  counting even when its pull request is open. Resuming it takes a free slot, like starting a new session.
+  enqueued, never while it is in the queue. A parked lead stops counting even when its pull request is open. Resuming
+  it takes a free slot, like starting a new session.
 - Apart from a budget drop, a coordinating session parks a lead that is waiting on the person when no slot is free
   and another issue is ready that [may run beside](#when-to-parallelise) that lead's issue and every running one, and
   only then, never at a [requirement problem](requirement-problem.md#coordinated-runs). Once the person has
@@ -87,38 +88,12 @@ review, a guardrail stop, or a pull request waiting for a person's approval):
   [Questions that block work](#questions-that-block-work) says.
 - Never approve, answer or choose on the person's behalf, even when the answer looks obvious. Approving a pull
   request that [Approval](merging.md#approval) leaves to the coordinating session is its own decision, not the person's.
-  An epic session first follows [Standing decisions](#standing-decisions).
+  An epic session first follows [Standing decisions](standing-decisions.md).
 - Pass the person's answer to the lead with `send_message`, word for word.
 - Put a pull request waiting for a person's approval to the person as
   [Asking a person for approval](merging.md#asking-a-person-for-approval) says. Ask each question once: never re-post
   one the person has not answered, at a check-in or otherwise. [One reminder](#one-reminder) is a notification, not a
   second posting.
-
-## Standing decisions
-
-A **standing decision** is a person's answer that they say also covers other children of the epic. A merge approval is
-never one: it covers one head SHA. The epic session keeps each as a **record**, a comment on the epic:
-
-- **Reach.** When another open child could meet the same question, the epic session asks, as part of the question,
-  whether the answer covers this issue only or every child that meets it. No session widens the reach the person
-  states; an answer that states none covers this issue only.
-- **Writing.** Only the epic session writes records, each a new comment whose first line is `Standing decision`, posted
-  before it passes the answer to any lead. It never edits one: a changed answer is a new record that links the one it
-  replaces, and the newest applies.
-- **Content.** A record holds the question, the person's answer word for word, the children it covers, the issue where
-  it came up, a link to the session where the person answered, and any criterion whose wording it replaces. A generic
-  description replaces text that must not be on GitHub, such as a client name, and the record says so. When the answer
-  states a rule that outlives the epic, the record says the rule belongs in an owning document.
-- **Reading.** Sessions use only records posted by the GitHub account the epic session posts as.
-- **Leads.** A lead reads the records when it starts and again before it sends a question or an approval request. It
-  applies one that covers the question without asking, and cites it as
-  [pull-request.md](pull-request.md#evidence-section) says. When a record it applied has since been replaced, it applies
-  the newest one before it sends the request. When coverage is unclear, it sends the question. It sends an answer the
-  person gives it directly to the epic session, word for word.
-- **Epic session.** It reads the records before it puts a question to the person. When one covers the question, it
-  answers the lead with a link to it. When coverage is unclear, it asks the person and quotes the record. When the same
-  question already waits for an answer, it adds the second child to that question instead of asking twice.
-- **Issue wording.** A record wins over the wording of the issues it covers. No session edits an issue because of it.
 
 ## Reporting to the person
 
@@ -152,7 +127,8 @@ An answer **blocks** work when an issue cannot start until it comes, or a free s
 not come. A slot the waiting lead still holds is not a free slot; a free slot that only a parked lead waiting for the
 answer could take is one.
 
-- Every question put to the person says what its answer blocks: each such issue, or that it blocks nothing else.
+- Every question a coordinating session puts to the person says what its answer blocks: each such issue, or that it
+  blocks nothing else.
   GitHub lists the issues an issue blocks (`gh api --paginate repos/<owner>/<repo>/issues/<n>/dependencies/blocking`).
   A question about an epic's child also blocks every issue outside the epic that the epic or any of its children
   blocks, since that issue waits for the whole epic.
@@ -173,26 +149,6 @@ The reminder names what is blocked and for how long, and links to the question. 
 children's questions and its own, and a milestone session for its standalone issues' and its own. No question gets a
 second reminder, and one whose answer blocks nothing gets none.
 
-## Leading under a coordinating session
-
-When a coordinating session started you, lead the issue with this skill as usual, and:
-
-1. Take the pull request to [ready](merging.md#ready), apart from approval.
-2. Ask for its approval with [the approval request](merging.md#the-approval-request): from the person, routed as your
-   prompt says, when [Approval](merging.md#approval) leaves it to a person; otherwise from the coordinating session your
-   prompt names. End your turn while you wait.
-3. Merge or enqueue it, and follow it until it merges or is dropped, as [merging.md](merging.md#routes) and, under
-   `merge-route: queue`, [merge-queue.md](merge-queue.md) say. Merge the default branch in only as
-   [Keeping up to date](merging.md#keeping-up-to-date) says.
-4. Report "merged" to the session that started you, with the pull request URL, a one-line summary and each trivial
-   conflict you resolved with its resolution, or none. Report "dropped from the queue and not recoverable", with the
-   reason, to the same session.
-5. Say what the answer blocks in each question you put to the person yourself, as
-   [Questions that block work](#questions-that-block-work) says.
-6. While you are parked, do not act on an answer from the person that you see first, such as an approving review on
-   GitHub. Report it to the session that parked you, and wait until that session resumes you.
-7. When your issue is an epic's child, follow [Standing decisions](#standing-decisions).
-
 ## Lead prompt
 
 A coordinating session starts a lead for one issue with this prompt. The starting skill gives the value of each
@@ -204,8 +160,8 @@ If that skill is not available in this session, stop and report
 "pathable-engineering not loaded" to session <this session's ID> with send_message.
 Its blockers are merged: <each blocker issue and its merged pull request URL or URLs, or none>.<blocker links>
 Close <issue URL> from the pull request body with "Closes #<issue number>", never "Contributes to".
-Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
-parallel-delivery.md says, and merge it as its merging.md says.
+Lead it under a coordinating session, as the orchestrate skill's coordinated-lead.md says, and merge it as that
+skill's merging.md says.
 Ask for approval with "The approval request" in merging.md:
 - When merging.md's Approval leaves the pull request to a person, <person approval>
 - Otherwise <approver> <this session's ID> approves: send it the request. It replies "approved <head SHA>",
@@ -244,12 +200,11 @@ approval: line.
 
 ## Trivial conflicts
 
-A lead judges and resolves trivial conflicts as
-[Approval across merges of the default branch](merging.md#approval-across-merges-of-the-default-branch) says.
-Getting them to the person works the same in every run:
+A lead's "merged" report names each [trivial](merging.md#approval-across-merges-of-the-default-branch) conflict it
+resolved. Getting them to the person works the same in every run:
 
-- Every "merged" report names each trivial conflict resolved while merging the default branch, with its resolution,
-  or says there were none. An epic session's report that its work is done carries its leads'.
+- An epic session's report that its work is done carries the trivial conflicts its leads reported, with their
+  resolutions, or says there were none.
 - The coordinating session that receives a report passes the conflicts and resolutions to the person in its next
   update, each pull request's once, even when a report repeats them. Nothing waits on an answer: each conflict was
   already resolved.

@@ -70,13 +70,14 @@ preloads. A repository extends a role through its profile's `roles` entry
 ([profile.md](profile.md#extending-a-core-role)); the role still takes the same request fields, plus any the profile
 adds, and replies in the same format. No profile removes the code reviewer, the scope reviewer or the check pass.
 
-**Core marker.** Every core role's reply ends with `core: <role skill>`. When a
+**Core marker.** Every core role's reply ends with `core: <role skill>`, also one that
+[does not finish its review](review.md#stop-replies). When a
 reply lacks it, or names another role's skill, the core rules were not loaded: do not use the reply. Start that role
 once more; if the marker is missing again, stop. The deprecated `agents` key's entry in [profile.md](profile.md) says
 how a role mapped through it is treated.
 
 Models and effort: [models-and-effort.md](models-and-effort.md). When an epic or milestone session started you, also
-follow [parallel-delivery.md](parallel-delivery.md#leading-under-a-coordinating-session). When a `gh pr` or `gh issue`
+follow [coordinated-lead.md](coordinated-lead.md). When a `gh pr` or `gh issue`
 command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-sessions.md](cloud-sessions.md).
 
 ## Start

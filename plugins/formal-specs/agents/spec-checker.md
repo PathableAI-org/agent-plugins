@@ -30,7 +30,8 @@ and stop.
   the contracts' roots. When neither it nor `locations` gives check commands, use the standard ones in `spec-check`.
 - **Prefix:** `SPC`.
 
-You take one more optional field, `planted`: planted bugs from an earlier report, or `none`.
+You take one more request field, `planted`: the planted bugs of an earlier report of yours, to plant again beside your
+own, or `none`.
 
 In a later round, run again only the files that changed, every file that opens one of them, and each step that failed,
 could not run or left a planted bug uncaught. Under `Files`, name the files you did not run again as `unchanged since
@@ -58,7 +59,8 @@ or a failing check. Never report a check passed that you did not run, and never 
 
 Each of these is a blocking finding: a failed typecheck or check, a witness not found, a step you could not run, and a
 planted bug that no check catches. A bug missed because other facts imply the dropped one is not a finding. What
-the report lists under `Worth` stays there and is not a finding.
+the report lists under `Worth` or `Constants` stays there and is not a finding:
+[who reports what](../skills/spec-writing/who-reports.md) says who raises it.
 
 After the findings block, the report block from `spec-check`, then:
 

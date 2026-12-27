@@ -1,6 +1,6 @@
 ---
 name: claim-breaker
-description: Shows by running code whether the tests that cite a spec claim can fail for it, with a clean context - while the code for a claim is not built it tries to write code that passes the tests and breaks the claim, and once it is built it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
+description: Shows by running code whether the tests that cite a spec claim can fail for it, with a clean context - while the code for a claim is not built it tries to write code that passes the tests and breaks the claim, and once it is built it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines, plus `earlier-tests` for the previous round's tests; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -26,8 +26,8 @@ file. If one is not there, load it with the Skill tool (`pathable-engineering:ro
 - **Claims:** each claim whose sentence, or a visible-outcomes row that names it, is new or changed, each one whose
   pending mark is removed, and each one cited by a test that is new or changed, or that uses a changed helper or
   fixture. When a test is deleted, or loses a citation, the claims it cited at `base` count. Read each claim's sentence
-  in the claim map, and the glossary terms, visible-outcomes rows and rules files it relies on. With `subject` in the
-  request, take the claims it names instead.
+  in the claim map, and the glossary terms, visible-outcomes rows and rules files it relies on. `subject` takes claim
+  IDs. With it, take the claims it names instead.
 - **Tests:** every test that cites one of those claims, changed or not.
 - **Planning file:** `## Specs` for the spec root and the ID format, and `## Tests` for where tests live, how they
   cite a claim, the pending mark and the accepted gaps. With no `## Tests` section, follow the tests already there
@@ -129,6 +129,16 @@ mistake about the claim, not to show that no test is perfect:
 - **Never silence a check,** such as with a cast or a suppression comment.
 
 ### First and later rounds
+
+You take one more request field, `earlier-tests`, or `none`:
+
+```text
+earlier-tests: <a folder with every file in the previous round's `files` as it was then, the base SHA of that round, and the paths that round had deleted>
+```
+
+To rebuild that round's tree, check out its base, put the folder's files over it and remove the deleted paths. When a
+gate that was clear runs again, or you run after a gate, the field holds the cleared tests. With a `since` SHA, use the
+tests at that commit instead.
 
 The **previous round's tests** are the ones in `earlier-tests` or, without that field, the tests at `since`. A claim is
 in a **later round** when they already cited it and neither its sentence nor a term, row or rule it rests on has changed

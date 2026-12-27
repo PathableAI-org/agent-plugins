@@ -8,45 +8,36 @@ user-invocable: false
 
 Shared by the agents `spec-reviewer`, `translation-reviewer`, `coverage-reviewer`, `spec-checker`,
 `requirements-reviewer`, `operations-reviewer`, `acceptance-reviewer`, `test-reviewer` and `claim-breaker`, which follow
-it, and by the skills that start them: `write-spec`, `assess-spec`, `assess-tests`, `write-requirement`,
-`write-operations-expectation` and `acceptance-evidence`. The `orchestrate` loop starts the same agents as repository reviewers, with the request it
-sends every reviewer.
+it. Whoever starts one outside the `orchestrate` loop reads [running-reviewers](running-reviewers.md), which no agent
+needs. The loop starts the same agents as repository reviewers, with the request it sends every reviewer.
 
 "You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
 and core marker. Your own file names your subject, the planning file sections you read, your finding prefix, when a
-finding is blocking, what you look for and your extra reply lines.
+finding is blocking, what you look for, any field only you take and your extra reply lines.
 
 ## Request
+
+Each line gives the field's default:
 
 ```text
 base: <SHA of the default-branch commit to compare against>
 head: <SHA of the commit to review, or none when `files` is sent>
-round: <n>
-previous: <your earlier findings, and any questions, each with the lead's answer; or none>
-since: <SHA you reviewed last round, or none>
-task: <path to a task file, an issue URL or the person's text; or none>
-files: <only with `head: none`: the files to review as they are on disk, committed or not, as paths, scratch copies included>
-locations: <optional: the roots, ID format, areas, template, glossary and check commands the person gave>
-subject: <optional, from `assess-spec` to the coverage and translation reviewers: the contract and claim IDs to judge; from `assess-tests` to `test-reviewer` and `claim-breaker`: the claim IDs, and for `test-reviewer` also tests>
-cheats: <only for `test-reviewer`: for each successful cheat, the claim ID, the diff and the case with its input and what the code gave, without what the claim-breaker concluded; or none>
-earlier-tests: <only for `claim-breaker`: a folder with every file in the previous round's `files` as it was then, the base SHA of that round, and the paths that round had deleted; or none>
+round: <1; in a later round, the next number>
+previous: <none; in a later round, your own earlier findings and questions, each with its answer>
+since: <none; in a later round, the SHA you reviewed last>
+task: <the issue the person passed, as a task file's path, an issue URL or the person's text; or none>
+files: <none; with `head: none`, the files to review as they are on disk, committed or not, as paths, scratch copies included>
+locations: <the roots, ID format, areas, template, glossary and check commands the person gave because the planning file does not say; or none>
+subject: <none; or the IDs to judge in place of the changed files>
 ```
 
 - `base`, `head` and `round` are required. Any other field left out means `none`.
 - `files` and `head: none` come together. When only one of them is there, reply with that and stop.
 - `task` never changes what you look for or how you judge it. Read it only when you are about to put a question to the
   person, and drop the question when the task already records its answer.
-- `subject` names what to judge in place of the changed files, whether or not the change touches it. Take from it the
-  IDs your own file judges, and find their files yourself, as they are at `head`, or on disk with `files`. `base` and
-  `head` may then be the same commit. The changed files only decide severity.
-- `cheats` is evidence to judge, like the verifier's check report, not another role's findings to answer. When you have
-  already reported and are resumed with only this field, it belongs to the same round and the rest of the request
-  stands. Reply with an `escalation` block, your `Cheats` lines and the core marker, and nothing you have already
-  reported. Your verdict on whether a cheat counts wins over the claim breaker's. Whether it is
-  [likely](../claim-coverage/SKILL.md#likely-mistakes) takes both of you.
-- `earlier-tests` rebuilds the tree of the previous round: check out its base, put the folder's files over it and
-  remove the deleted paths. When a gate that was clear runs again, or the agent runs after a gate, it holds the cleared
-  tests. With a `since` SHA, the tests at that commit are used instead, and the field is `none`.
+- `subject` holds what to judge whether or not the change touches it. Your own file says which IDs you accept. Leave
+  the others, and find the files of yours yourself, as they are at `head`, or on disk with `files`. `base` and `head`
+  may then be the same commit. The changed files only decide severity.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
 You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no
@@ -95,21 +86,26 @@ Do not repeat a question that `previous` or `task` shows answered. Repeat one th
 reviewer writes for it. You have no tool that starts an agent, so whoever started you starts the reader. Readers are
 part of your review, not roles in the loop: their replies are your input, and since the review is already under way, a
 requirement problem does not hold them back. For each stop, write the text to a file in a new folder of its own,
-made with `mktemp -d` outside the repository, since other reviewers may run beside you, and reply with only this block, after the requirement problems and claim problems at the first stop, and then the core marker:
+made with `mktemp -d` outside the repository, since other reviewers may run beside you. With several files for one stop,
+give one `prompt` line each. Reply with only the requirement problems and claim problems, at the first stop, then this
+block, then the core marker. Whoever started you may know nothing about readers but what this block says, so copy its
+fixed words as they are:
 
 ```text
-blind pass: <n> of <how many stops your own file names>
-start: <the reader>
-prompt: <path of the file; its whole content is the prompt, word for word, with nothing added>
-then: resume this agent with that reply, word for word, or with the path of a file that holds it
+blind pass: <n> of <how many stops your own file names>. This is a stop, not my report: the review is not finished.
+start: <the reader>, a new one for each prompt line
+prompt: <path of the file>
+adding: nothing. The file's whole content is the agent's prompt, word for word, with no path, greeting or word about this review.
+then: resume me once with every reply, word for word, each beside its prompt's path. Pass a long reply as the path of a file outside the repository that holds it unchanged. Never shorten, correct or comment on a reply.
+if it cannot be started: resume me with the reason, and write no reply in its place. The review is then not done.
+meanwhile: a requirement problem or claim problem above goes to the person at once, and does not hold back this step.
 ```
 
-With several files for one stop, give one `prompt` line each, and write the last line as `then: start a new reader for
-each prompt, then resume this agent once with every reply, word for word, each beside its prompt's path`.
+Leave the `meanwhile` line out when you report no such problem.
 
 Continue where you stopped when the reply arrives. When it is not a reader's reply, or was summarised, say so and ask
-for the reader's own words. Never play a reader yourself. When whoever started you says a reader cannot be started,
-reply that the review was not done, with the reason, and stop.
+for the reader's own words. Never play a reader yourself. When you hear that a reader cannot be started, reply that the
+review was not done, with the reason and no findings block, and stop.
 
 ## Reply
 

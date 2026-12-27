@@ -48,6 +48,30 @@ Add these per role:
 - **A repository reviewer**: `task` as above, plus each field in its `extra-fields`.
 - **A core role the profile extends** with `request-extras`: those fields too.
 
+### Evidence for another reviewer
+
+When a reviewer's `extra-fields` take evidence another reviewer or observer produced, such as code that passed the tests
+and still broke a claim, resume it once its own review is [finished](#stop-replies), or start it again, with that evidence
+before you answer the finding it came from. Send the evidence alone, without what the other one concluded: evidence may
+pass between them, findings never do. This holds in every round, and in the [test gate](test-gate.md).
+
+Its judgement of the evidence lowers the finding or leaves it, and never raises it. A finding it calls not blocking is
+advisory from then on, and needs no closure from the one that raised it. One that was raised as advisory stays advisory.
+
+## Stop replies
+
+A reviewer may answer with a **stop reply**: in place of its report, it asks for something its review needs, such as
+another agent's answer. This is not a [stop point](SKILL.md#stop-points), and nothing waits for the person.
+
+- Do exactly what the reply says, adding nothing and leaving nothing out, then resume that reviewer. An agent the reply
+  has you start takes only what the reply gives it. It is part of the review, not a role in the loop.
+- The stop replies, what they ask for and the report that follows are one round. They belong to a review already under
+  way, so a requirement problem does not hold them back.
+- A review is **finished** only when a reply holds its findings block. The core marker does not finish one: it shows that
+  the reviewer loaded its rules, so it ends every reply, a stop reply included.
+- A reviewer that replies that it could not do its review has failed. Start it once more; a second failure is the
+  `subagent` [stop point](SKILL.md#stop-points-that-stay).
+
 ## Answering findings
 
 After [Round](SKILL.md#round) step 5 batches the accepted fixes through step 1:
@@ -90,7 +114,7 @@ finding.
 
 The loop is clean, and you may push, when:
 
-- no finding is open as blocking;
+- every review other than the verifier's is [finished](#stop-replies), and no finding is open as blocking;
 - every scope finding is answered and every advisory finding is fixed or justified;
 - every observer other than the verifier ran on the head you will push, or on a head whose later changes it could not
   affect;
