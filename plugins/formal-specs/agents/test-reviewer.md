@@ -35,17 +35,8 @@ You judge by reading. Whether a test fails when the code is broken is for `forma
   show a test citing a contract.
 - **Prefix:** `TSR`.
 
-From the changed files, list the claims and tests the change affects, whichever side changed:
-
-- **a claim** added, reworded, removed or given a new pending mark, or one whose mark is removed;
-- **a glossary term, table or rule** that changed: every claim that rests on it, and for a row of the visible-outcomes
-  table, every claim it names;
-- **a test** added, changed or deleted, or one that uses a changed helper or fixture: every claim it cites at `base` or
-  at `head`, and the test itself when it cites none;
-- **an accepted gap** added, changed or removed: the claim it names;
-- **the line that says the tests have moved over** added or taken out: every test that cites a requirement or operations
-  expectation;
-- **product code:** every claim the changed lines could break, such as one about an operation the change adds.
+Without `subject`, read [what a change affects](../skills/reviewer-request/what-a-change-affects.md#claims-and-tests)
+and list the claims and tests it gives.
 
 Then add every test that cites one of those claims, changed or not, and every claim those tests cite. When you are
 unsure of one, include it and say why.
@@ -176,13 +167,13 @@ Categories: `mismatch`, `too-strict`, `expected-value`, `unprotected`, `citation
 One cause is one finding: a test that enforces the wrong thing and so leaves its claim unprotected is a `mismatch` that
 says so.
 
-**Severity.** Compare with `base`. A finding is blocking only when the change caused it: the change wrote the test, the
-citation, the mark or the gap record, changed or added the claim, removed what protected it, added the code that can
-break it, or added the line that says the tests have moved over while a test still cites a contract. Taking out that
-line when `base` has it is blocking too, unless `task` or `previous` records the person's decision. These are advisory:
+**Severity.** `reviewer-request`'s rule for findings the change did not cause covers every finding. The change caused
+one when it wrote the test, the citation, the mark or the gap record, changed or added the claim, removed what protected
+it, added the code that can break it, or added the line that says the tests have moved over while a test still cites a
+contract. Taking out that line when `base` has it is blocking too, unless `task` or `previous` records the person's
+decision. Put the findings that were already there and lie outside your subject into one finding for each category,
+which lists them. These are advisory too:
 
-- what `base` already has. The `finding` starts with `already there:`. Put the ones outside your subject into one
-  finding for each category, which lists them;
 - every `contract-citation` finding while the repository has not moved over;
 - an `open` expected value, a missing citation and a hint from the static check;
 - every `duplicate`, `needless` and `setup` finding.

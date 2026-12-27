@@ -29,17 +29,9 @@ Use `alloy-lang` for writing and running a scratch model.
   the requirements root.
 - **Prefix:** `CVR`.
 
-From the changed files, list the contracts and claims the change affects, on both sides:
-
-- **a changed contract:** the contract, every claim that serves it, and every contract that depends on it for what it
-  promises;
-- **a changed claim,** one added, reworded, removed or given other IDs under Serves: the claim, and every contract it
-  serves at `base` or at `head`;
-- **a changed row of the visible-outcomes table:** the claims it names, and every contract the row or those claims
-  serve;
-- **a changed glossary term:** every claim and contract that uses it;
-- **a changed model, table or rules file:** every claim it holds, and the contracts those serve;
-- **a claim that serves no contract:** the contracts under both roots that speak of the same things.
+Without `subject`, read [what a change
+affects](../skills/reviewer-request/what-a-change-affects.md#contracts-and-claims) and list the contracts and claims it
+gives the coverage review.
 
 `subject` takes contract IDs and claim IDs. With it, list the contracts and claims it names instead.
 
@@ -146,11 +138,11 @@ covered, with `the spec reviewer's` in place of the finding ID.
 
 ### Severity
 
-Compare with `base`. A `gap` is blocking only when the change caused it: the sentences covered the promise
-at `base`, or the promise is new in the change, even when the change touches no spec file. These are advisory:
+`reviewer-request`'s rule for findings the change did not cause covers every `gap`. The change caused one when the
+sentences covered the promise at `base`, or the promise is new in the change, even when the change touches no spec file.
+A promise that `base` already made and its sentences did not cover was there before, even when the change adds the
+contract's first claims. These are advisory too:
 
-- a promise that `base` already made and its sentences did not cover, even when the change adds the contract's first
-  claims. The `finding` starts with `already there:`;
 - a gap in a contract that no claim serves at `base` or at `head`, whose spec is still to be written;
 - a gap that Limits states with a reason;
 - every `needless` and `duplicate` finding.

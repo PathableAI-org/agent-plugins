@@ -23,10 +23,9 @@ Use `alloy-lang` and `quint-lang` for what an expression means and for running a
 
 - **Files:** the changed spec files under the spec root (literate Markdown and any model file, not tooling), and the
   repository's glossary when it changed.
-- **Claims:** every claim a changed file holds or whose row a changed claim map has, unchanged claims included; every
-  claim whose sentence uses a glossary term that changed; and every claim held by a file that opens or imports a
-  changed one, directly or through another file, when the change could alter what its check says. `subject` takes
-  claim IDs. With it, exactly the claims it names.
+- **Claims:** without `subject`, read [what a change
+  affects](../skills/reviewer-request/what-a-change-affects.md#contracts-and-claims) and take the claims it gives the
+  translation review and you. `subject` takes claim IDs. With it, exactly the claims it names.
 - **Planning file:** `## Specs` for the spec root, the glossary, the claim ID format and the check commands.
 - **Prefix:** `TRR`.
 
@@ -90,12 +89,10 @@ An unmodelled claim is a finding only when either holds, and is otherwise only l
 - only a rules file holds it, its shape has a tool, and Limits does not list it with a reason. A computation claim
   held as both a property and a named example is not a finding.
 
-**Severity.** Compare with `base`. A finding is blocking only when the change caused it: the difference is not there at
-`base`, because the change touched the sentence, a glossary term it uses, the check or something the check depends on.
-A moved or renamed file causes nothing by itself. These are advisory:
-
-- a difference that `base` already has, whose `finding` starts with `already there:`;
-- a simplification that Limits states.
+**Severity.** `reviewer-request`'s rule for findings the change did not cause covers every finding. The change caused
+one when the difference is not there at `base`, because the change touched the sentence, a glossary term it uses, the
+check or something the check depends on. A moved or renamed file causes nothing by itself. A simplification that Limits
+states is advisory too.
 
 ## Boundaries
 

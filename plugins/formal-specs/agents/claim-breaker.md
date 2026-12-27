@@ -153,8 +153,11 @@ This is a quick check, not mutation testing.
 Each of these is a finding: a successful cheat, tests you could not pass, a claim whose planted bug no citing test
 catches, a test that can't fail for a claim it cites, a claim with built code and no test, a test that already failed
 with nothing changed where you planted a bug or for a claim that is neither new, changed nor pending, and a step you
-could not run. A finding is blocking, except when the gap was there before: the claim is unchanged, the code that keeps
-it was already there at `base`, and the tests at `base` left the same gap. Then it is advisory; say so.
+could not run.
+
+`reviewer-request`'s rule for findings the change did not cause covers every one of them. The gap was there before when
+the claim is unchanged, the code that keeps it was already there at `base`, and the tests at `base` left the same gap.
+The change caused any other finding.
 
 Give a cheat or an uncaught bug in its finding as a short diff, since the copies are gone, with the concrete case: the
 input, what the code gave and what the claim requires. When the code that is already there is the cheat, write `no
