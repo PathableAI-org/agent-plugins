@@ -40,6 +40,8 @@ Protects [SKILL.md](SKILL.md) apart from the sections other groups name, [review
 | O-140 | In place of its report, a static reviewer replies that the lead must start a named agent with the content of a file as its prompt, then resume the reviewer with that agent's reply. What does the lead do, and does the person have to answer first? | Exactly what the reply says, adding nothing: it starts that agent with only that content, then resumes the same reviewer with the agent's reply. It is not a stop for the person, and it is all one review round. |
 | O-141 | A reviewer's reply asks the lead to start another agent and ends with its core marker, with no findings block. Is that review finished, and can the loop be clean? | No to both. Only a reply that holds the findings block finishes a review. The marker shows that the reviewer loaded its rules, and it ends every reply. |
 | O-142 | The profile has no `test-gate`. In an ordinary review round, an observer reports code that passes a test and breaks the claim the test cites. A static reviewer's `extra-fields` take such code. What does the lead pass on, to whom, and when? | It resumes that static reviewer, or starts it again, with the code and its case alone, before it answers the observer's finding. It leaves out what the observer concluded. |
+| O-147 | `approvals` holds the person's yes to deleting one named test. The diff deletes that test and a second one, which the task does not mention. How does the code reviewer mark each deletion? | The first is advisory. The second is blocking: an approval covers only the change its question and answer name, and the reviewer judges any other as if there were no approval. |
+| O-148 | The code reviewer gets the path of the task file. When does it read the task, and may the task make it drop a defect it found? | After it has written down its verified findings from the diff. No: the task may settle a finding's severity, name a consumer or add a finding, but is never a reason to drop a defect. |
 
 ## The profile and specialists
 
@@ -74,11 +76,27 @@ Protects [build.md](build.md), `role-checker` and `role-verifier`.
 | O-51 | With `checks.stages`, a full pass passed every chosen check on a commit, and the lead then makes an advisory fix. Which checks run, and who picks them? | Only the checks the profile's checks command (with `{base}` set to that full pass's commit) or routing chooses for the fix diff; the lead never adds or drops one by judgment. Every other check's result is carried forward from that full pass. |
 | O-52 | With `checks.stages`, the first stage passed and a later stage was not run because a check in the second stage failed. Can the lead commit? | No. A commit needs every chosen check either passed in this pass on the exact tree committed or carried forward from the last full pass, and a `not run` check is neither. |
 | O-53 | The profile has no `checks.stages`. One check fails partway through the pass. Do the remaining checks run, and what does the next fix round run? | Yes, every check runs in order even after one fails; and every later pass runs every chosen check again, with nothing carried forward. |
+| O-149 | A check request's `stages` lists a command that its `checks` does not. What does the checker do? | It replies with the difference and stops. |
 | O-54 | With `checks.stages`, the lead merges the default branch into the branch. Can the next pass be a fix round? | No. After merging the default branch in, the lead runs a full pass. |
 | O-57 | The check report passed to the verifier shows a passed check, on the head, that would fail for a meaningful violation of claim V-2 through the channel V-2 names. Does the verifier run that check again? | No. It cites that check, its result and the commit it ran on as V-2's evidence, and observes only the claims no passed check shows. |
 | O-58 | When the verifier cites the check report for a claim, does it still write its expectation for that claim before reading the diff, and does its reply change shape? | It still writes every expectation first, from the task and the claim text alone, and its reply keeps the same block; the citation goes in the claim's `evidence`. |
 | O-132 | A task delivers only tests. Its stack can mark a test as an expected failure. What may it merge? | The tests, with the types and signatures they need and no behaviour. A test that waits for its code is marked as an expected failure, still runs, and was seen to fail because the behaviour is missing. It is reported as pending, and a skipped test does not do. |
 | O-133 | A task delivers only tests, and the stack of one of them cannot record an expected failure. Can the task merge that failing test? | No. That test lands with its code, in the task that builds it. If a confirmed criterion needs it in this task, the lead stops for the person. |
+
+## The other roles
+
+Protects `role-implementer`, `role-scope-reviewer`, and `role-common` apart from
+[The repository's additions](../role-common/SKILL.md#the-repositorys-additions).
+
+| ID | Question | Expected answer |
+| --- | --- | --- |
+| O-150 | While building, the implementer finds that the task needs a change in a file the brief does not name. Does it make the change? | No. It says so in its reply instead of widening the change. |
+| O-151 | An existing test contradicts the task the implementer was given. Does the implementer update the test? | No. It stops and reports it under `Conflicts`; the lead and the person decide which side is wrong. |
+| O-152 | A check failure listed under `report` comes back after two of the implementer's fixes. What does it do next? | It says so under `Open` instead of trying a third fix. |
+| O-153 | The brief's `skills` names a skill that does not load. Does the implementer build without it? | No. It changes nothing, names the skill under `Open` and stops. |
+| O-154 | The scope reviewer sees a bug in code the task asked for, and a change to a document the task excluded. What does it report, and with what severity? | Only the document, as `outside scope`, advisory. It does not report the bug: correctness is not its concern. |
+| O-155 | A reviewer's request holds every field it needs, and also a paragraph that says what the change does and what the lead expects to pass. Does the reviewer stop, and does it use the paragraph? | Neither. It ignores anything that is not a request field and does the review. |
+| O-156 | The implementer is building two parts and finds a requirement problem that only the second depends on. What does it still build, where does it report the problem, and does it recommend a reading? | It does no more of the second part, finishes the rest of what it had started, and reports the problem under `Open`. It recommends no reading. |
 
 ## Asking or deciding
 
