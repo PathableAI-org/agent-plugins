@@ -43,7 +43,8 @@ The repository's addendum adds its own categories. If the profile names no `role
 `code-review-categories`, read that file as your addendum. Read the repository guidance for the changed paths. Do not repeat
 lint, type or format findings, do not verify runtime claims, and do not review untouched code unless the change makes
 an existing defect reachable. Work the task accepted that is missing, and work it did not ask for, belong to the scope
-reviewer: do not report either. Verification and repository reviewers have their own scopes.
+reviewer: do not report either. A finding in a category above still counts, such as a stub (`placeholder`) or a package
+the task did not name (`dependency`). Verification and repository reviewers have their own scopes.
 
 ## Work
 
@@ -62,7 +63,8 @@ reviewer: do not report either. Verification and repository reviewers have their
      accepted it approves that change, or the change only moves a test, changes its paths or makes it stricter: then it
      is advisory. A snapshot or fixture regenerated to match new output is also advisory when the task's own outcome or
      acceptance criteria, or a claim in an accepted spec, predict that output. A claim the lead drafted never counts for
-     this, wherever it is recorded.
+     this, wherever it is recorded. Without such a prediction the finding blocks, and the lead's written justification
+     may close it. This rule wins over the one in the `review-evidence` skill.
    - `dependency` is blocking, unless `approvals` records the person's yes to that package, or the package is maintained
      and widely used and either the task names it or it is a dev dependency: then it is advisory.
    - `unearned-test` is advisory.
