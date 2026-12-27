@@ -25,7 +25,7 @@ For a booking request that does not result in a booking, an operator can tell wh
 
 - a taken slot, if the slot is valid;
 - an invalid slot;
-- any other cause.
+- any other cause, if the slot is valid and not taken.
 
 An operator can tell how many booking requests ended in each of these causes, for each room, over a period they choose.
 
@@ -45,7 +45,7 @@ tell a busy room from an outage.
    it:
    - a taken slot, if the slot is valid;
    - an invalid slot;
-   - any other cause.
+   - any other cause, if the slot is valid and not taken.
 2. An operator can tell how many booking requests ended in each cause that criterion 1 lists, for each room, over a
    period they choose.
 3. No diagnostic record of a booking request carries any of the following:
@@ -73,9 +73,9 @@ area: Deployment
 
 ## Description
 
-An operator can return every production service to the release that it ran before the latest deploy, within the rollback
-time of starting the rollback and with no code change. An operator can tell which release each production service is
-running.
+An operator can return every production service to the release that it was running when the latest deploy to production
+started, within the rollback time of starting the rollback and with no code change. An operator can tell which release
+each production service is running.
 
 ## Rationale
 
@@ -88,8 +88,8 @@ is not a fast fix, and an operator who cannot see which release is running canno
 
 ## Acceptance criteria
 
-1. An operator can return every production service to the release that it ran before the latest deploy, within the
-   rollback time of starting the rollback and using only the release pipeline.
+1. An operator can return every production service to the release that it was running when the latest deploy to
+   production started, within the rollback time of starting the rollback and using only the release pipeline.
 2. No migration has to be reversed for a rollback: every released schema serves the release it ships with and the release
    that this one replaces.
 3. An operator can tell which release each production service is running.
