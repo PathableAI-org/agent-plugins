@@ -27,7 +27,8 @@ exit code, record its verdict line as that round's evidence for the reviewer and
 A role's own files define its fields. Before you write the first requests, read these sections and no more of the files:
 
 - [Reviewer request](../role-common/SKILL.md#reviewer-request) in `role-common`, the fields of every reviewer, static or
-  observer. It says which roles receive `task`.
+  observer.
+- [Request](../role-code-reviewer/SKILL.md#request) in `role-code-reviewer`, the field the code reviewer adds.
 - [Request](../role-verifier/SKILL.md#request) in `role-verifier`, the fields the verifier adds, when it is selected.
 
 A repository reviewer also receives each field in its `extra-fields`, and a core role the profile extends with
@@ -36,6 +37,10 @@ A repository reviewer also receives each field in its `extra-fields`, and a core
 - Take full SHAs from `git rev-parse`. Reviewers read the local commits; only the verifier may still be running once the
   head is pushed.
 - `previous` holds only that reviewer's own findings, with your answers.
+- `approvals` comes from the person's own answers, such as those at the `weakens-check` and `dependency`
+  [stops](SKILL.md#reasons-to-ask), given in your session or relayed to you, and from the
+  [standing decisions](standing-decisions.md) that cover the task. Copy each question and answer, and add nothing of
+  your own. An answer that comes after a round goes in the next request.
 - `check report` is `none` when you ran the check pass yourself, or when the report does not cover the head. The
   verifier then observes every claim itself.
 

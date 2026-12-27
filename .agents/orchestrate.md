@@ -29,7 +29,8 @@ session and `/pathable-engineering:to-epic` first.
    asking for confirmation. With no issue, whether the argument is prose or a branch, send the person the task file,
    wait for their confirmation before building, and record their answer at the end of the file.
 
-Pass the task file's absolute path as `task` to the scope reviewer and the scenario reader.
+Pass the task file's absolute path as `task` to the code reviewer, the scope reviewer and the scenario
+reader.
 
 ### The task file
 

@@ -26,8 +26,7 @@ since: <40-character SHA you reviewed last round; or none>
 task: <path to the task file, the issue URL, or the person's task text quoted verbatim>
 ```
 
-- `task` goes to the scope reviewer, the verifier and every repository reviewer. The code reviewer does not receive it.
-  A repository reviewer whose work does not use `task` goes on when it is missing.
+- Every one of them receives `task`. A repository reviewer whose work does not use `task` goes on when it is missing.
 - No other field may be left out: one with nothing to carry says `none`.
 - A role's own skill or agent file names the fields it adds. For an agent that plays no core role, its own file or
   another skill it preloads may also change a field here, such as `head: none` with a list of files to read on disk, or
