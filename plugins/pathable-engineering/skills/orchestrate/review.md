@@ -24,29 +24,20 @@ exit code, record its verdict line as that round's evidence for the reviewer and
 
 ## Requests
 
-Pass these fields and nothing else. Reviewers read the local commits with `git diff <base>...<head>`; only the
-verifier may still be running once the head is pushed. Pass full SHAs from `git rev-parse`.
+A role's own files define its fields. Before you write the first requests, read these sections and no more of the files:
 
-Every reviewer, static or observer:
+- [Reviewer request](../role-common/SKILL.md#reviewer-request) in `role-common`, the fields of every reviewer, static or
+  observer. It says which roles receive `task`.
+- [Request](../role-verifier/SKILL.md#request) in `role-verifier`, the fields the verifier adds, when it is selected.
 
-```text
-base: <40-character base SHA>
-head: <40-character local head SHA>
-round: <n>
-previous: <its own earlier findings with your answers, or none>
-since: <40-character SHA it reviewed last round, or none>
-```
+A repository reviewer also receives each field in its `extra-fields`, and a core role the profile extends with
+`request-extras` receives those fields. Pass these fields and nothing else, and fill them like this:
 
-Add these per role:
-
-- **Scope reviewer**: `task: <path to the task file, or the issue URL, or the person's task text quoted verbatim>`.
-- **Verifier**: `task` as above, `claims: <the numbered claims, each with its observation and evidence channel>`,
-  `run instructions changed: <what, or none>`, and `check report: <the head SHA the checked tree was committed as,
-  then the latest reply of the checker subagent for that tree, word for word, with each carried-forward check's reply
-  and the commit of its full pass; or none>`. The report is `none` when you ran the check pass yourself, or when it
-  does not cover the head; the verifier then observes every claim itself.
-- **A repository reviewer**: `task` as above, plus each field in its `extra-fields`.
-- **A core role the profile extends** with `request-extras`: those fields too.
+- Take full SHAs from `git rev-parse`. Reviewers read the local commits; only the verifier may still be running once the
+  head is pushed.
+- `previous` holds only that reviewer's own findings, with your answers.
+- `check report` is `none` when you ran the check pass yourself, or when the report does not cover the head. The
+  verifier then observes every claim itself.
 
 ### Evidence for another reviewer
 

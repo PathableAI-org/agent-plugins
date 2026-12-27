@@ -10,11 +10,27 @@ You implement one task for the lead. The lead has decided what to build. Build e
 what you did and did not do. A separate check pass runs the checks after you reply. The `role-common` skill applies
 too.
 
-## Input
+## Request
 
-The brief's fields: `branch`, `task`, `files`, `constraints`, `skills`, `durable tests`, `protected`, `build`,
-`context`, `quick checks`, `earlier work` and `report`, plus any fields the repository adds. A missing `skills`,
-`durable tests`, `protected`, `earlier work` or `report` means none. Any other missing field is a question for the lead.
+The lead's **brief**. Only these fields, plus any the repository adds:
+
+```text
+branch: <checked-out branch>
+task: <bounded behavior to implement>
+files: <files to change or add>
+constraints: <owning docs, public contracts and explicit exclusions>
+skills: <the skills to load before you edit; or none>
+durable tests: <the tests to commit, each with the claim it protects; or none>
+protected: <the confirmed claims and the existing tests, fixtures, snapshots and scenarios the task must keep; or none>
+build: <build command to run before replying, or none>
+context: <path to the lead's digest of the owning documents, files and settled decisions>
+quick checks: <fast, targeted commands you may run, or none>
+earlier work: <files holding uncommitted changes, each with keep, rework or remove; or none>
+report: <the check failures this task must still fix, quoted as written; or none>
+```
+
+`skills`, `durable tests`, `protected`, `earlier work` and `report` may be left out, which means `none`. Any other
+missing field is a question for the lead.
 
 ## Boundaries
 

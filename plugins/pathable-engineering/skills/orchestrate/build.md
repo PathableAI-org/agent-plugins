@@ -26,27 +26,19 @@ as `context`. Never pass it to the checker or a reviewer: it carries your reason
 
 ## Implementer brief
 
-```text
-branch: <checked-out branch>
-task: <bounded behavior to implement>
-files: <files to change or add>
-constraints: <owning docs, public contracts and explicit exclusions>
-skills: <the skills the builder loads before it edits, from the profile's `builders` entries; or none>
-durable tests: <the tests the confirmed task marks durable, each with the claim it protects; or none>
-protected: <the confirmed claims and the existing tests, fixtures, snapshots and scenarios the task must keep; or none>
-build: <build command to run before replying, or none>
-context: <path to the digest>
-quick checks: <fast, targeted commands the implementer may run, or none>
-earlier work: <files holding uncommitted changes, each with keep, rework or remove; or none>
-report: <the check failures this task must still fix, quoted as written; or none>
-```
+[`role-implementer`](../role-implementer/SKILL.md#request) defines the brief's fields. Before you write the first one,
+read that Request section and no more of the file. Then fill it like this:
 
-Fill `durable tests` and `protected` from the confirmed task, never from the diff. When the task cites spec claim
-IDs, list them in `protected` and `constraints`, name the spec files in `constraints`, and tell the implementer to
-derive the code from them as the `spec-writing` skill's from-spec-to-code reference maps it. The verifier request
-carries the same claim IDs. Add the profile's `brief-extras`
-fields after these. `quick checks` are lint or format checks on the changed files or one test file, never a full suite. When a change needs
-a changeset or other release note the repository requires, whoever writes the code writes it: put it in `files`.
+- `durable tests` and `protected` come from the confirmed task, never from the diff. `durable tests` lists the tests
+  the task marks durable.
+- When the task cites spec claim IDs, list them in `protected` and `constraints`, name the spec files in `constraints`,
+  and tell the implementer to derive the code from them as the `spec-writing` skill's from-spec-to-code reference maps
+  it. The verifier request carries the same claim IDs.
+- `skills` come from the profile's `builders` entries, and `context` is the path to the [digest](#digest).
+- `quick checks` are lint or format checks on the changed files or one test file, never a full suite.
+- When a change needs a changeset or other release note the repository requires, whoever writes the code writes it: put
+  it in `files`.
+- The profile's `brief-extras` fields go after the others.
 
 When a fresh implementer starts on a tree that still holds uncommitted work, leave it in place and say under
 `earlier work` what to do with each file. Under `report`, pass only failures that still apply.
@@ -65,16 +57,15 @@ The profile's `checks` decides who runs the checks and how they are chosen. Neve
 when the profile names a command that chooses them. With `checks.routing` instead, take every command those documents
 route for the changed paths and the task's recorded properties, row by row, and list them in the request in order.
 
-- **`runner: lead`.** Run `checks.command` yourself on the tree you will commit, in the background with its output in
-  a file, once per pass. Without `checks.stages` it must run every check even after one fails. With stages, run the
-  chosen checks [stage by stage](#staged-passes) yourself.
+- **`runner: lead`.** Run the chosen checks yourself on the tree you will commit, once per pass, by the steps under
+  [Work in `role-checker`](../role-checker/SKILL.md#work). `checks.command` is the one check when it runs the checks
+  itself.
 - **`runner: checker`.** Start a new `checker` for every pass, never a resumed one, with the
   [check request](#check-request).
 
-Either way, when the work adds or changes a check at an agreed seam (a contract, fixture, unit or behavior test), run
-`checks.red-on-base` on the new or changed test paths only. A result other than red on the base is a failed check.
-Work with no behavior change says "not applicable" with a reason and runs those checks expecting green. So does a change
-that commits [tests before their code](#tests-before-their-code), for the tests marked as expected failures.
+Either way, when the work adds or changes a check at an agreed seam (a contract, fixture, unit or behavior test),
+`red on base` is `checks.red-on-base` on the new or changed test paths only. Work with no behavior change says "not
+applicable" with a reason. So does a change that commits [tests before their code](#tests-before-their-code), for the tests marked as expected failures.
 
 ### Tests before their code
 
@@ -94,20 +85,16 @@ brief's `task`, and under `protected` name what those tests assert, not the whol
 
 ### Without stages
 
-A profile with no `checks.stages` keeps the serial pass: every pass is a full pass that runs every chosen check, in
-order, even after one fails. Every later pass, including one for an answer to findings or an advisory fix, runs
-every chosen check again. Nothing is carried forward.
+With no `checks.stages`, every pass is a full pass. Each later pass, including one for an answer to findings or an
+advisory fix, runs every chosen check again. Nothing is carried forward.
 
 ### Staged passes
 
 With `checks.stages`, sort the chosen checks into the profile's stages, from fast to slow, as
-[profile.md](profile.md#check-stages) says. Never move a check to another stage or drop one by judgment.
+[profile.md](profile.md#check-stages) says, keeping the order the command or routing gave them within a stage. Never
+move a check to another stage or drop one by judgment.
 
-- Run the stages in order. Within a stage marked `together`, run its checks at once; otherwise run them in the order
-  the command or routing gave them. Run every check of a stage even after one of them fails.
-- When any check in a stage fails, do not start the later stages. The report names each check of a later stage as
-  `not run`.
-- A `not run` check is not passed. Fix the failure, then run the pass again from the first stage.
+A check reported `not run` is not passed. Fix the failure that stopped the pass, then run it again from the first stage.
 
 ### Scoped fix rounds
 
@@ -130,15 +117,17 @@ Record the commit of the full pass and the checks carried forward on the Evidenc
 
 ### Check request
 
-```text
-branch: <checked-out branch>
-checks: <the commands checks.command prints, or every command the repository routes for the changed paths, in order>
-stages: <with checks.stages, the chosen checks grouped by stage from fast to slow, each stage marked together or in order; or none>
-red on base: <the red-on-base command and paths, or not applicable: <reason>>
-```
+[`role-checker`](../role-checker/SKILL.md#request) defines the fields. Before you write the first request, read that
+Request section and no more of the file. Then fill it like this:
 
-In a fix round, `checks` and `stages` hold only the checks chosen for the fix diff; you keep the carried-forward
-results. Leave out the task, the brief, the implementer's reply and any expected result.
+- `checks` holds the commands `checks.command` prints, or every command the repository routes for the changed paths,
+  in order.
+- `stages` holds them sorted as [Staged passes](#staged-passes) says, or `none` without `checks.stages`.
+- `red on base` is as [Check pass](#check-pass) says.
+- In a fix round, `checks` and `stages` hold only the checks chosen for the fix diff; you keep the carried-forward
+  results.
+
+Leave out the task, the brief, the implementer's reply and any expected result.
 
 ## When a check fails
 

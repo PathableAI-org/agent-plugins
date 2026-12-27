@@ -1,7 +1,7 @@
 # Scenarios
 
-Fixed questions with expected answers, answered from this skill's files and the `orchestrate-epic` and
-`orchestrate-milestone` skills alone. Run them when this skill, either of those skills or a core agent definition
+Fixed questions with expected answers, answered from this skill's files, the `orchestrate-epic` and
+`orchestrate-milestone` skills and the role skills alone. Run them when one of those skills or a core agent definition
 changes: a fresh reader answers each question from the files, quoting the sentence that decides it, and the answer
 must match. A change that alters a rule on purpose updates that scenario's expected answer in the same pull
 request. Never change an expected answer to make a scenario pass when the rule was not meant to change.
