@@ -17,10 +17,11 @@ never ask it for more.
 
 This session is a coordinating session under the orchestrate skill's
 [parallel-delivery.md](../orchestrate/parallel-delivery.md), which owns the budget, when issues run in parallel,
-approval of leads' routine pull requests, relaying and reporting to the person, reminders, trivial conflicts,
-archiving and waiting. Read it and the repository's profile (`.agents/orchestration.yml`) before step 1; if the
-repository has no profile, stop and tell the person. Each child is led by the `pathable-engineering:orchestrate`
-skill, which owns the roles that lead starts and their models.
+relaying and reporting to the person, reminders, trivial conflicts, archiving and waiting. It approves its leads' pull
+requests as [merging.md](../orchestrate/merging.md#approving-a-leads-pull-request) says. Read
+parallel-delivery.md and the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no
+profile, stop and tell the person. Each child is led by the `pathable-engineering:orchestrate` skill, which owns the
+roles that lead starts and their models.
 
 The epic's [standing decisions](../orchestrate/parallel-delivery.md#standing-decisions) are comments on the epic. This
 command reads them, with `<account>` the login this session posts as (`gh api user --jq .login`):
@@ -30,8 +31,8 @@ gh api --paginate "repos/<owner>/<repo>/issues/<n>/comments?per_page=100" --jq '
   | select(.user.login == "<account>" and (.body | test("^Standing decision\\r?(\n|$)"))) | {html_url, body}'
 ```
 
-After context compaction, and when you start on an epic already under way, read parallel-delivery.md and every record
-before you answer, ask or start anything.
+After context compaction, and when you start on an epic already under way, read parallel-delivery.md, merging.md and
+every record before you answer, ask or start anything.
 
 ## 1. Work out the order
 
@@ -89,7 +90,7 @@ unless a [requirement problem](../orchestrate/requirement-problem.md#coordinated
 
 3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says.
 4. Answer each approval request as
-   [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says, and
+   [Approving a lead's pull request](../orchestrate/merging.md#approving-a-leads-pull-request) says, and
    relay each question for a person as
    [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says. Read the
    records before you relay a question, and write one after the person answers, only as

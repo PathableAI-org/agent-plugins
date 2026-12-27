@@ -74,30 +74,6 @@ An issue may start once every issue it is blocked by is **merged**:
 
 A blocked issue never waits for an epic's audit, its closure, or a person's answer to that audit.
 
-## Approving a lead's pull request
-
-A coordinating session approves its own leads' routine pull requests, as [merging.md](merging.md#approval) says,
-when the profile's `merge` is `routine-self-merge`, and when it is `plan-approved` for a pull request `merge-rules`
-classes as routine:
-
-1. Read the pull request on GitHub.
-2. Confirm the five items in [Approval](merging.md#approval): routine under `merge-rules`, every local review round
-   reported clean with no escalation open and, when the verifier is selected, every claim established on the named
-   head SHA, every CI check on that head passed, no veto, and no `Decided without asking` entry that is a reason to
-   ask.
-3. Reply `approved <head SHA>`, or say which item fails.
-
-For any other pull request under `merge: plan-approved`, it reads `plan-approval.mode` from the profile on the latest
-`origin/<default branch>` for each request, as [Modes](plan-approval.md#modes) says, never from its earlier read. When the
-mode is `on`, it approves its own leads' pull requests by the six items of [Plan approval](plan-approval.md#the-six-items)
-instead, read on GitHub for the named head, and replies `approved <head SHA>` or names the first item that fails. In
-`shadow` or `off` mode it approves none of those: it replies `mode is <mode>`, the lead records the `Plan approval:` line as
-that mode says, and the person approves.
-
-It never approves a pull request that needs a person under `merge: routine-self-merge`, one that plan approval
-leaves to a person, or any pull request under `merge: person`. It relays those to
-the person, or the lead asks the person directly, as the starting skill says.
-
 ## Relaying to the person
 
 When something reaches a coordinating session that only a person can decide (a stop point, an escalation from
@@ -199,11 +175,9 @@ second reminder, and one whose answer blocks nothing gets none.
 When a coordinating session started you, lead the issue with this skill as usual, and:
 
 1. Take the pull request to [ready](merging.md#ready), apart from approval.
-2. Ask for its [approval](merging.md#approval), naming the head SHA: from the person, routed as your prompt says,
-   when [Approval](merging.md#approval) leaves it to a person; otherwise from the coordinating session your prompt names, with the pull request URL, head
-   SHA, its tier or class, that every local review round is clean with no escalation open, that every verifier claim
-   is established on that head when the verifier is selected, and the `Decided without asking` entries. End your
-   turn while you wait.
+2. Ask for its approval with [the approval request](merging.md#the-approval-request): from the person, routed as your
+   prompt says, when [Approval](merging.md#approval) leaves it to a person; otherwise from the coordinating session your
+   prompt names. End your turn while you wait.
 3. Merge or enqueue it, and follow it until it merges or is dropped, as [merging.md](merging.md#routes) and, under
    `merge-route: queue`, [merge-queue.md](merge-queue.md) say. Merge the default branch in only as
    [Keeping up to date](merging.md#keeping-up-to-date) says.
@@ -229,10 +203,10 @@ Its blockers are merged: <each blocker issue and its merged pull request URL or 
 Close <issue URL> from the pull request body with "Closes #<issue number>", never "Contributes to".
 Lead it under a coordinating session, as "Leading under a coordinating session" in the orchestrate skill's
 parallel-delivery.md says, and merge it as its merging.md says.
-Approval, naming the head SHA:
+Ask for approval with "The approval request" in merging.md:
 - When merging.md's Approval leaves the pull request to a person, <person approval>
-- Otherwise <approver> <this session's ID> approves: send it the pull request URL, head SHA, tier or class, and
-  that every local review round is clean with no escalation open. It replies "approved <head SHA>".
+- Otherwise <approver> <this session's ID> approves: send it the request. It replies "approved <head SHA>",
+  or says why not.
 <questions and reports>
 ```
 
