@@ -16,7 +16,7 @@ This session is a coordinating session under the orchestrate skill's
 [parallel-delivery.md](../orchestrate/parallel-delivery.md), which owns the budget, when issues run in parallel,
 reporting to the person, reminders, trivial conflicts, archiving and waiting. Read it and
 the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no profile, stop
-and tell the person.
+and tell the person. After context compaction, read parallel-delivery.md again before you answer, ask or start anything.
 
 It does not relay questions from the issue sessions: each puts its own questions to the person directly. It approves
 only its standalone issues' pull requests, as [merging.md](../orchestrate/merging.md#approving-a-leads-pull-request)

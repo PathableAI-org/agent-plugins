@@ -1,6 +1,6 @@
 ---
 name: test-reviewer
-description: Reviews by reading whether the tests protect the spec claims they cite and which claims nothing protects, read-only with a clean context; start it once tests, types or constraints that cite a claim, or the claims themselves, are written or changed, or the product code a claim is about, and again when formal-specs:claim-breaker reports a successful cheat, with only the request fields formal-specs:reviewer-request defines. It stops once for a blind pass - start the agent its reply names with the text it gives, then resume it with that agent's reply word for word.
+description: Reviews by reading whether the tests protect the spec claims they cite and which claims nothing protects, read-only with a clean context; start it once tests, types or constraints that cite a claim, or the claims themselves, are written or changed, or the product code a claim is about, and again when formal-specs:claim-breaker reports a successful cheat, with only the request fields formal-specs:reviewer-request defines, plus `cheats` for each such cheat's claim ID, diff and case. It stops once for a blind pass before its report, and that reply says what to do.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -50,7 +50,7 @@ From the changed files, list the claims and tests the change affects, whichever 
 Then add every test that cites one of those claims, changed or not, and every claim those tests cite. When you are
 unsure of one, include it and say why.
 
-With `subject` in the request, list the claims and tests it names instead, and add every test that cites one of those
+`subject` takes claim IDs, and tests as file and title. With it, list the claims and tests it names instead, and add every test that cites one of those
 claims. Judge no other claim, even one those tests cite. In steps 5 and 6, report only on that subject, with each
 accepted gap or pending mark that names an unknown or retired claim, and each test anywhere in the suite that could only
 fail together with one of the subject's.
@@ -130,8 +130,26 @@ helpers its tests use, and keep tests that may be duplicates together.
 
 ## Cheats
 
-`cheats` holds code that passed a claim's tests, with one case. Judge each from the claim's sentence and the spec, not
-from the fact that the tests passed. Judge them in any round, even when no changed file is your subject.
+You take one more request field, `cheats`: code that `formal-specs:claim-breaker` wrote, which passes a claim's tests and
+breaks the claim, or `none`. It has one entry for each such cheat:
+
+```text
+cheats:
+  - claim: <claim ID>
+    diff: <the code, as a diff against `head`, or against the files on disk with `files`; or `no diff: the code as it is`, with its file and lines>
+    case: <the input, and what the code gave for it>
+```
+
+An entry leaves out what the claim-breaker concluded, such as what the claim requires, which test is weak or how to fix
+it. Ignore any of that you are sent.
+
+It is evidence to judge, like the verifier's check report, not another role's findings to answer. When you have already
+reported and are resumed with only this field, it belongs to the same round and the rest of the request stands. Reply
+with the findings block, with `none` under `closures` and `findings`, then your `Cheats` lines and the core marker, and
+repeat nothing you have already reported.
+
+Judge each cheat from the claim's sentence and the spec, not from the fact that the tests passed. Judge them in any
+round, even when no changed file is your subject.
 
 1. Trace the case through the diff, and confirm the result the entry gives.
 2. Say what the claim requires for that case, and quote the words. The case lies in the range the spec gives, or is one

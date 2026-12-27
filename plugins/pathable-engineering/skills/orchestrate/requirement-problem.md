@@ -64,7 +64,7 @@ has ended:
 - **The milestone session** passes the report to each other running epic session and tells it to start no new issue
   until the stop has ended. That epic session passes the report to its own leads whose issues depend on the contract.
 - **The question** names every issue known to depend on the contract and asks which of them the answer covers, as
-  [Standing decisions](parallel-delivery.md#standing-decisions) says. A dependent issue the answer does not cover stays
+  [Standing decisions](standing-decisions.md) says. A dependent issue the answer does not cover stays
   stopped, and is put to the person in a question of its own.
 - **The answer** goes, word for word, from each session to every session it sent the report to or had it from,
   other than the one the answer came from, and so does the news that the changed contract merged or that the stop has
