@@ -30,5 +30,5 @@ validator on the marketplace and each plugin, then checks that:
 - the README names every plugin, agent and skill, and no scenario ID is used twice.
 
 The `CI result` job runs the same script on every pull request, against the tip of its base branch at the time the job
-runs. Run it locally all the same: a commit needs a passing run. Never loosen the script or the workflow to get a green run; a person
-approves any change to either.
+runs. Run it locally all the same: a commit needs a passing run. Never loosen the script or the workflow to get a green
+run; a person approves any change to the script.

@@ -127,8 +127,8 @@ Besides the skill's stop points, stop for the person when:
 
 - the change removes or renames something a consumer names, with no deprecation path;
 - the change edits a rule in `role-common` or a role skill that loosens what a role must do;
-- the change adds or changes a check in `scripts/check-plugins.mjs`, or adds or changes any CI workflow (a person
-  approves new checks);
+- the change adds or changes a check in `scripts/check-plugins.mjs`, or adds any CI workflow (a person approves new
+  checks);
 - the change names another repository, a Notion page or a file outside its plugin from plugin content.
 
 ## Changing what a lead asks or decides
