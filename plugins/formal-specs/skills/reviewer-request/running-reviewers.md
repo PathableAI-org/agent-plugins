@@ -20,8 +20,8 @@ by line, then resume the same reviewer. Its stops, the readers and its report ar
 only when a reply holds the findings block.
 
 The first stop may carry requirement problems, and the test reviewer's also claim problems. Pass them to the
-person at once. When several of the same reviewer run together, pass them on together, as soon as each has made its first
-stop.
+person at once. When several of the same reviewer run together, this replaces the block's `meanwhile` line: pass
+them on together, as soon as each has made its first stop.
 
 ## A successful cheat
 

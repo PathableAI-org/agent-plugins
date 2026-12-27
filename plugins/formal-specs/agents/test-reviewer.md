@@ -136,7 +136,7 @@ breaks the claim, or `none`. It has one entry for each such cheat:
 ```text
 cheats:
   - claim: <claim ID>
-    diff: <the code, as a diff against `head`; or `no diff: the code as it is`, with its file and lines>
+    diff: <the code, as a diff against `head`, or against the files on disk with `files`; or `no diff: the code as it is`, with its file and lines>
     case: <the input, and what the code gave for it>
 ```
 
