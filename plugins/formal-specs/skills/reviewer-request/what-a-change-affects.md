@@ -46,5 +46,3 @@ rows that changed.
 - **the line that says the tests have moved over** added or taken out: every test that cites a requirement or operations
   expectation, even beside a claim;
 - **product code:** every claim the changed lines could break, such as one about an operation the change adds.
-
-Then add every test that cites one of those claims, changed or not, and every claim those tests cite.

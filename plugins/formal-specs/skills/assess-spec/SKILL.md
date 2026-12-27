@@ -30,8 +30,9 @@ Serves names only contracts that are retired or have no file. For a diff, add th
 reference's list. For an area, add those that speak of it, and for the whole spec, all of them. Name each retired or
 missing contract that a claim serves to the person and under `Not done`.
 
-For a diff, also add each **dependent claim** in that list, with the changed file as its reason. It is for the
-translation review alone and brings no contract with it.
+For a diff, also add each **dependent claim** in that list, with the changed file as its reason, unless the claim is
+already on the list as one that no contract stands behind. It is for the translation review alone and brings no contract
+with it.
 
 Then show the list, or stop, as [The list](assessment-rules.md#the-list) says.
 
