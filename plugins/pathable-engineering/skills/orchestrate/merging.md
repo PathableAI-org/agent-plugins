@@ -1,7 +1,7 @@
 # Merging
 
-Read this at [Round](SKILL.md#round) step 8, and before a coordinating session answers an approval request. The
-`orchestrate`, `orchestrate-epic` and `orchestrate-milestone` skills share this file.
+Read this at [Round](SKILL.md#round) step 8, and before a coordinating session answers an approval request. Shared
+by the `orchestrate`, `orchestrate-epic` and `orchestrate-milestone` skills.
 
 It owns the rules for merge approval that every run needs. The profile's `merge` says who approves; its `merge-route`
 says how the pull request reaches the default branch. Read [plan-approval.md](plan-approval.md) as well only under

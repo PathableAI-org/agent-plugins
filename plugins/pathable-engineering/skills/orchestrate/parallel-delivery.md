@@ -1,12 +1,13 @@
 # Parallel delivery
 
-The `orchestrate-epic`, `orchestrate-milestone` and `epic-milestone` skills share this file; `epic-milestone` uses only
-[Starting a session](#starting-a-session) and [Waiting](#waiting). Read it when you run a session of one of those
-skills. A lead does not read it: [Leading under a coordinating session](coordinated-lead.md) holds what a lead follows.
+Read this when your session coordinates others. Shared by the `orchestrate`, `orchestrate-epic`,
+`orchestrate-milestone` and `epic-milestone` skills. `epic-milestone` uses only
+[Starting a session](#starting-a-session) and [Waiting](#waiting). A lead reads
+[Leading under a coordinating session](coordinated-lead.md) instead.
 
-The first two skills deliver several issues at once, each led in its own cloud session by the `orchestrate` skill,
-within a session budget, `max-sessions=N`. Each of them owns its arguments, its order of work and the prompts it sends.
-This file owns the rules both follow.
+The `orchestrate-epic` and `orchestrate-milestone` skills deliver several issues at once, each led in its own cloud
+session by the `orchestrate` skill, within a session budget, `max-sessions=N`. Each of them owns its arguments, its
+order of work and the prompts it sends. This file owns the rules both follow.
 
 A **coordinating session** is an epic or milestone session. It coordinates and relays: it never implements, reviews,
 merges or closes anything itself, except that an epic session closes its own epic after a clean audit, as

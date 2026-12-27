@@ -1,5 +1,8 @@
 # Planning file
 
+Read when reading or writing a repository's planning file. Shared by the `grilling`, `domain-modeling` and `to-epic`
+skills.
+
 Each repository that uses the planning skills (`grilling`, `grill-me`, `grill-with-docs` and `domain-modeling`,
 and `write-spec`, `write-requirement` and `write-operations-expectation` from the `formal-specs` plugin)
 keeps one planning file at `.agents/planning.md`. It holds everything specific to the repository: which plans it makes, the

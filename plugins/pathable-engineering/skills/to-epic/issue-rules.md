@@ -1,9 +1,10 @@
 # Issue rules
 
-The rules `to-epic`, `to-tickets`, `to-milestone` and `epic-milestone` share. Each skill links here rather than restate
-them. The repository adds to them through the `## Issues` section of its planning file at `.agents/planning.md`
-([planning-file.md](../grilling/planning-file.md)); where that section and this file disagree, the section wins for
-its field. Without the section, issues carry no labels and no risk tiers, and use the base templates.
+Read when writing or changing an issue, or asking for a plan approval. Shared by the `to-epic`, `to-tickets`,
+`to-milestone`, `epic-milestone`, `grilling` and `orchestrate` skills. The repository adds to these rules through the
+`## Issues` section of its planning file at `.agents/planning.md` ([planning-file.md](../grilling/planning-file.md));
+where that section and this file disagree, the section wins for its field. Without the section, issues carry no labels
+and no risk tiers, and use the base templates.
 
 ## Terms
 

@@ -1,7 +1,7 @@
 # Standing decisions
 
-The `orchestrate` and `orchestrate-epic` skills share this file. Read it when you run an epic session, or when you lead
-an issue that is an epic's child.
+Read this when you run an epic session, or when you lead an issue that is an epic's child. Shared by the `orchestrate`
+and `orchestrate-epic` skills.
 
 A **standing decision** is a person's answer that they say also covers other children of the epic. A merge approval is
 never one: it covers one head SHA. The epic session keeps each as a **record**, a comment on the epic:

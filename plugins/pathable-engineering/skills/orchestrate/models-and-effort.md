@@ -1,8 +1,8 @@
 # Models and effort
 
-The `orchestrate`, `orchestrate-epic`, `orchestrate-milestone`, `epic-milestone`, `grilling`, `to-epic`, `to-tickets`
-and `to-milestone` skills share this file. Read it when you start a session or a lookup, or when a result shows a role
-missed: a check failure, a blocking finding or failed claim in implementer code, or a failed subagent run.
+Read this when you start a lookup, or when a result shows a role missed: a check failure, a blocking finding or
+failed claim in implementer code, or a failed subagent run. Shared by the `orchestrate`, `orchestrate-epic`,
+`orchestrate-milestone`, `epic-milestone`, `grilling` and `to-epic` skills.
 
 ## Roles
 

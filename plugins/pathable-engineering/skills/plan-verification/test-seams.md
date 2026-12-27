@@ -1,9 +1,7 @@
 # Test seams
 
-The `plan-verification`, `review-evidence`, `grilling` and `drift-review` skills share this file with the `formal-specs`
-plugin's `acceptance-evidence`, `claim-coverage`, `operations-writing`, `requirement-writing` and `spec-writing` skills
-and its reviewer agents. Read it when a plan, a contract, evidence or a review involves a test-only route, switch or
-hook.
+Read when adding, reviewing or removing a test seam, or naming where a repository lists them. Shared by the
+`plan-verification`, `review-evidence`, `drift-review` and `grilling` skills.
 
 A **test seam** is a route, switch, hook or fixture endpoint in shipped code that exists only so a test can observe or
 set up something. It is scaffolding for a slice that has no production path to observe yet. A seam in the general
