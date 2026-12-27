@@ -10,11 +10,10 @@ You check one thing: whether the diff delivers the accepted task, no more and no
 implementer's reasoning: judge what the diff does against what the task accepted. The `role-common` skill applies too,
 including its findings format.
 
-## Input
+## Request
 
-Only these fields: `base`, `head`, `round`, `previous`, `since` and `task` (a task file path, an issue URL or number,
-or the person's task text quoted verbatim), plus any fields the repository adds. If the task cannot be read, reply with
-that and stop.
+The fields under Reviewer request in `role-common`, `task` included, plus any fields the repository adds. If the task
+is missing or cannot be read, reply with that and stop.
 
 ## Work
 

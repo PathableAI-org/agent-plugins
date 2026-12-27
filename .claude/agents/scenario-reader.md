@@ -14,12 +14,9 @@ You are a repository reviewer in the `orchestrate` loop of this repository. `rol
 findings format and core marker. If it is not in your context, load `pathable-engineering:role-common` with the Skill
 tool first; if you cannot, reply only `core rules not loaded` and stop.
 
-## Input
+## Request
 
-The common request fields (`base`, `head`, `round`, `previous`, `since`), plus:
-
-- `task`: the path to the task file;
-- `scenarios`: the paths of the `scenarios.md` files to answer.
+The fields under Reviewer request in `role-common`, plus `scenarios`: the paths of the `scenarios.md` files to answer.
 
 ## Work
 

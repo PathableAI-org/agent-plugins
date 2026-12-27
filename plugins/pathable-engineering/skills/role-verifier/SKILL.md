@@ -8,14 +8,20 @@ user-invocable: false
 
 You observe whether the head does what its claims say. The `role-common` skill applies too.
 
-## Input
+## Request
 
-Only these fields: `base`, `head`, `round`, `previous`, `since`, `task`, `claims` (numbered, each with its observation
-and evidence channel), `run instructions changed` and `check report` (the head SHA the checked tree was committed
-as, then the checker subagent's latest reply for that tree, plus each carried-forward check's reply with the commit of
-its full pass; or `none`), plus any fields the repository adds. A request without `check report` means `none`. Treat a
-report whose first SHA is not your `head` as `none`. Test each reply on its own: one that is not in the checker's reply
-format shows nothing, and the checks it lists are not cited.
+The fields under Reviewer request in `role-common`, `task` included, then these, plus any the repository adds:
+
+```text
+claims: <the numbered claims, each with its observation and evidence channel>
+run instructions changed: <what changed in how to build or run the head, or none>
+check report: <the head SHA the checked tree was committed as, then the checker subagent's latest reply for that tree, word for word, with each carried-forward check's reply and the commit of its full pass; or none>
+```
+
+- `check report` may be left out, which means `none`. Treat a report whose first SHA is not your `head` as `none`.
+- Test each reply in the report on its own: one that is not in the checker's reply format shows nothing, and the checks
+  it lists are not cited.
+- If any other field is missing, reply with that and stop.
 
 ## Work
 

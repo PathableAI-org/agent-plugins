@@ -1,6 +1,8 @@
 # Checks, before and after
 
-Read when checking or fixing a sentence that states a rule. Shared by the `rule-writing` and `spec-writing` skills.
+Read when writing, checking or fixing a sentence with `rule-writing`. Shared by the `rule-writing`,
+`requirement-writing` and `spec-writing` skills. [SKILL.md](SKILL.md#checks-for-an-outcome-statement) says which checks
+an outcome statement takes.
 
 One pair per check. Each check has a name to cite in a review and the question to ask when the fix depends on what
 the person meant.

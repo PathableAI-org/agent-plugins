@@ -18,11 +18,9 @@ and `comment-drift` skills, preloaded into your context, and this file.
 If one of those skills is not in your context, load it with the Skill tool (`pathable-engineering:<skill>`) before you
 do anything else. If you cannot load all three, reply only `core rules not loaded` and stop.
 
-## Input
+## Request
 
-Only these fields: `base` and `head` (40-character SHAs of local commits), `round`, `previous` (your earlier findings
-with the lead's answers, or `none`) and `since` (the SHA you reviewed last round, or `none`), plus any fields the
-repository adds.
+The fields under Reviewer request in `role-common`, plus any fields the repository adds. Your work does not use `task`.
 
 ## Work
 

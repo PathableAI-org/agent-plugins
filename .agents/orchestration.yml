@@ -37,7 +37,7 @@ roles:
 reviewers:
   - agent: scenario-reader
     kind: static
-    extra-fields: [task, scenarios]
+    extra-fields: [scenarios]
 
 # A pull request whose plan the repository owner approved merges without them
 # when its evidence holds (the plugin's skills/orchestrate/plan-approval.md).
