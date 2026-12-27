@@ -14,8 +14,8 @@ skill alone and set its own scope.
 
 ## Reviewer request
 
-Every reviewer and observer, the verifier included, receives these fields. The implementer and the checker receive none
-of them.
+Every reviewer and observer, the verifier included, receives these fields. This section does not apply to the
+implementer and the checker, whose own skills define their whole requests.
 
 ```text
 base: <40-character SHA the change starts from>
@@ -29,8 +29,8 @@ task: <path to the task file, the issue URL, or the person's task text quoted ve
 - `task` goes to the scope reviewer, the verifier and every repository reviewer. The code reviewer does not receive it.
   A repository reviewer whose work does not use `task` goes on when it is missing.
 - No other field may be left out: one with nothing to carry says `none`.
-- A role's own skill or agent file names the fields it adds. The file of an agent that preloads this skill and no role's
-  own skill may also change a field here for that agent, such as `head: none` with a list of files to read on disk, or
+- A role's own skill or agent file names the fields it adds. For an agent that plays no core role, its own file or
+  another skill it preloads may also change a field here, such as `head: none` with a list of files to read on disk, or
   let one be left out.
 
 ## Input
@@ -48,8 +48,9 @@ A repository extends a role without copying it. Before you start, read `.agents/
 - **`addendum`**: a file of rules for your role in this repository. Read it and follow it with this skill and your
   role's skill. It may add input fields, categories, boundaries, reply lines and owning files, and it may make a rule
   stricter.
-- An addendum cannot remove an input field or a reply line, drop a category, or loosen a boundary in these skills. If
-  it seems to, follow the stricter rule and say so under Open or `escalation`.
+- An addendum cannot remove an input field, except as [Reviewer request](#reviewer-request) allows, or a reply line,
+  drop a category, or loosen a boundary in these skills. If it seems to, follow the stricter rule and say so under Open
+  or `escalation`.
 - If you were started from a repository agent definition, its own text is an addendum too, under the same limits.
 
 ## Guidance to read

@@ -18,7 +18,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `intake.input` | Yes | `task-file` or `issue`: what the loop's confirmed task is |
 | `intake.guide` | Yes | The repository file that says how to turn an argument into a confirmed task |
 | `checks.runner` | Yes | `lead` (you run the checks) or `checker` (a checker subagent runs them) |
-| `checks.command` | One of these | The command that chooses and runs, or prints, the checks for the changed paths. One that runs them runs every check, even after one fails. `{base}` is filled in |
+| `checks.command` | One of these | The command that chooses and runs, or prints, the checks for the changed paths. Without `checks.stages`, one that runs them must run every check, even after one fails. `{base}` is filled in |
 | `checks.routing` | One of these | Repository documents whose tables route checks by changed path or by task property, when no command chooses them |
 | `checks.red-on-base` | No | The command that runs new or changed tests against the base, expecting red |
 | `checks.stages` | No | Check stages from fast to slow, and which checks in a stage may run at once. Turns on staged passes and scoped fix rounds. See [Check stages](#check-stages) |
@@ -156,8 +156,8 @@ Set `model` and `effort` in it, and keep `Skill` in its `tools`, which it needs 
 A `test-gate` entry names an agent that judges tests before the code exists. [test-gate.md](test-gate.md) says when the
 gate runs, what blocks and how it clears.
 
-1. Use an agent that keeps the rules in [Adding a reviewer](#adding-a-reviewer) step 1 and whose own file says that it
-   also takes the [gate's request](test-gate.md#gate-round). It works from the `files` as they are on disk, and it makes
+1. Use an agent that keeps the rules in [Adding a reviewer](#adding-a-reviewer) step 1 and also takes the [gate's
+   request](test-gate.md#gate-round). It works from the `files` as they are on disk, and it makes
    any copy it runs code in outside the repository.
 2. Give the entry `paths`, `when` or both, which mean what they mean in a [`builders` entry](#adding-a-builder), to
    narrow it. With neither, it applies whenever the task adds or changes a durable test.
