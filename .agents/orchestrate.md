@@ -92,10 +92,8 @@ list of paths that start a run of the `scenario-reader`.
 Every run answers every scenario, whichever group the change touches: the groups in a `scenarios.md` are for reading and
 editing. Pass the reader as `scenarios` the path of every `scenarios.md` under `plugins/`, and the task file. Each finding
 it reports is blocking: fix the rule text, or, when the issue names that scenario as changing
-([Protected scenarios](#protected-scenarios)), the expected answer.
-
-When the change adds a scenario or moves a rule to another file, read the file of answers that the reply's `Answers:`
-line names. Each scenario the change affects sits in the group that names the file its deciding sentence is in.
+([Protected scenarios](#protected-scenarios)), the expected answer. For a `BAD ROW`, fix the row's cells and keep their
+text. The reply's `Answers:` line names the file that holds every answer, for a finding that needs a closer look.
 
 ## Consumers
 
