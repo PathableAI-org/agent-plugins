@@ -56,9 +56,11 @@ and the skills a kind of work needs, under `builders`; each entry says which pat
 a reviewer's entry may say so too. Reviews listed under `test-gate` judge a task's new tests before its code is
 written; a repo that lists none has no such step. A repo extends a core role without copying it:
 an addendum file named under `roles` in the profile, or, when the role needs different tools, hooks or permissions,
-its own agent that preloads the plugin's role skills. The core rules stay in the role skills here. When you change the skill or a core agent,
-answer the questions in `skills/orchestrate/scenarios.md` from the files alone and update an expected answer only
-when the rule changed on purpose.
+its own agent that preloads the plugin's role skills. The core rules stay in the role skills here.
+
+Fixed questions in each `scenarios.md` protect the rules of the loop and of the planning skills. In this repository,
+`select.table` in `.agents/orchestration.yml` says which changes start a run of them, and
+`.agents/orchestrate.md#scenarios` says how a run goes.
 
 ## Use the planning skills and drift review in a repo
 
