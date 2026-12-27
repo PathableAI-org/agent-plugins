@@ -114,14 +114,13 @@ the promise. Judge the sentences alone:
    Elsewhere, argue it in prose and say that you did, and why it does not fit Alloy.
 6. **Open pass.** Now read the models, tables, rules, reasons and Limits of the claims in your subject, and look for:
    - **needless:** a claim, rule, state or field that no promise and no stated design reason needs;
-   - **duplicate:** two things anywhere under the spec root that are one idea in different words: a change to one
-     would always require the same change to the other, for the same reason. Search the whole root for each idea in
-     your subject, not only the changed files. A declaration or sentence that the change adds as an exact copy is the
-     spec reviewer's;
+   - **duplicate:** two things anywhere under the spec root that are one idea, in the same words or others: a change to
+     one would always require the same change to the other, for the same reason. Search the whole root for each idea in
+     your subject, not only the changed files;
    - **unrequested:** behaviour that a claim, model, table, rule or Limits line states, that
      [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says someone would have to be told
      about, that no contract promises and that no `design, visible` claim or row records as decided. It is a question
-     for the person. Behaviour that a [touched claim](#the-spec-reviewers-part) states is the spec reviewer's;
+     for the person;
    - **spirit:** a situation where every claim holds and the person the contract is for, by its description and
      rationale, is still let down, though no sentence promises otherwise. It is a question for the person.
 
@@ -136,17 +135,14 @@ person, and an unclear requirement goes there as a requirement problem.
 
 - A `gap` quotes the promise, names the claims and rows that come nearest, gives the situation where all of them hold
   and the promise is broken, and says whether a claim or a row is missing or which one is too narrow. A claim that
-  contradicts the promise is a gap too, unless it is a [touched claim](#the-spec-reviewers-part): then the spec reviewer
-  reports it.
+  contradicts the promise is a gap too.
 - A `needless` or `duplicate` finding names the simpler version and what to delete.
 
-### The spec reviewer's part
+### What another agent reports
 
-The spec reviewer judges a claim only when the change touches the claim's sentence or a model, table, rule or check that
-holds it, and a visible-outcomes row only when the change touches the row. Leave it a contradiction or unrequested
-behaviour only in such a **touched claim** or row. In any other, report it yourself, even when the claim's file changed
-for another reason. With `subject` in the request no spec reviewer runs beside you: report all of these yourself, exact
-copies included.
+Read [who reports what](../skills/spec-writing/who-reports.md) before you report, and leave out of `findings` and
+`escalation` each problem it gives to another agent. `Promises` still shows a promise that such a problem breaks as not
+covered, with `the spec reviewer's` in place of the finding ID.
 
 ### Severity
 
@@ -180,7 +176,7 @@ Subject:
   - <contract or claim ID> (<file>): <what in the change brings it in, `named in the request`, or `included in doubt: <reason>`>
 Promises:
   - <contract ID> "<the words that make the promise>": covered by <every claim ID it needs, and each visible-outcomes row by its outcome>, <settled by Alloy | argued in prose: <why no system breaks it>>
-  - <contract ID> "<the words that make the promise>": <not covered, with the finding ID | waits on a requirement problem>
+  - <contract ID> "<the words that make the promise>": <not covered, with the finding ID or `the spec reviewer's` | waits on a requirement problem>
 Not promises:
   - <contract ID> "<the sentence>": <reason>
 Combinations settled by Alloy:

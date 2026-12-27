@@ -172,11 +172,11 @@ target: a check counts only for what it says about a claim.
   computation claim a rules file holds as properties and named examples is held, not a gap.
 - **Every check earns its place.** Each invariant, assertion, property, observation, witness `run` and scenario test
   cites the claim it holds, or the outcome it shows is reachable. A check that cites nothing is deleted, not tagged.
-- **No check restates the model.** An invariant that repeats an action's guard, a fact that repeats its assertion, an
-  assertion that regroups a decision table's rows, or a test that replays the model's own steps and asserts what they
-  just did proves nothing. The claim must be able to fail if the design is wrong. A restating check is rewritten as an
-  intent claim or deleted, never moved to Limits; when review offers a stronger wording, the person sees it as an
-  option.
+- **No check restates the model.** An invariant that repeats an action's guard or a fact, a fact that repeats its
+  assertion, an assertion that regroups a decision table's rows, or a test that replays the model's own steps and
+  asserts what they just did proves nothing. The claim must be able to fail if the design is wrong. A restating check is
+  rewritten as an intent claim or deleted, never moved to Limits; when review offers a stronger wording, the person sees
+  it as an option.
 - **A scenario test is a named example,** such as "the two-request race ends with one booking". Write one when a reader
   would question the outcome, or to keep the counterexample behind a design choice checked, not to exercise every
   action.
