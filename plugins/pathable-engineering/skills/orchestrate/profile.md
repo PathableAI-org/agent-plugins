@@ -18,7 +18,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `intake.input` | Yes | `task-file` or `issue`: what the loop's confirmed task is |
 | `intake.guide` | Yes | The repository file that says how to turn an argument into a confirmed task |
 | `checks.runner` | Yes | `lead` (you run the checks) or `checker` (a checker subagent runs them) |
-| `checks.command` | One of these | The command that chooses and runs, or prints, the checks for the changed paths. `{base}` is filled in |
+| `checks.command` | One of these | The command that chooses and runs, or prints, the checks for the changed paths. Without `checks.stages`, one that runs them must run every check, even after one fails. `{base}` is filled in |
 | `checks.routing` | One of these | Repository documents whose tables route checks by changed path or by task property, when no command chooses them |
 | `checks.red-on-base` | No | The command that runs new or changed tests against the base, expecting red |
 | `checks.stages` | No | Check stages from fast to slow, and which checks in a stage may run at once. Turns on staged passes and scoped fix rounds. See [Check stages](#check-stages) |
@@ -112,9 +112,9 @@ Several entries may apply to one task. Put a narrower entry before a wider one t
 [specialists.md](specialists.md) says how the lead [matches](specialists.md#match) the entries and
 [assigns](specialists.md#assign) the work, and what `roles.implementer.agent` still builds.
 
-A builder agent takes the [implementer brief](build.md#implementer-brief), keeps the implementer's boundaries and gives
-the implementer's reply with the `core: role-implementer` marker. Its
-own file holds only its stack's knowledge:
+A builder agent preloads `role-common` and `role-implementer`, which define its brief, boundaries, reply and
+`core: role-implementer` marker. Its own file repeats none of that: it holds only its stack's knowledge and any fields
+the agent adds.
 
 ```yaml
 ---
@@ -139,11 +139,11 @@ Set `model` and `effort` in it, and keep `Skill` in its `tools`, which it needs 
 
 ## Adding a reviewer
 
-1. Write the agent definition in the repository's `.claude/agents/`. It is read-only, accepts the
-   [common request fields](review.md#requests) plus its `extra-fields`, and replies in the
-   [findings format](review.md#findings-format) with a core marker. Preload `pathable-engineering:role-common` in its
-   `skills` to get the shared input rules, boundaries, findings format and marker, and set its own scope and
-   `core: role-common` marker in its body.
+1. Write a read-only agent definition in the repository's `.claude/agents/`. Preload `pathable-engineering:role-common`
+   in its `skills`, which defines the [fields every reviewer receives](../role-common/SKILL.md#reviewer-request), the
+   boundaries, the [findings format](review.md#findings-format) and the marker. Its body repeats none of that: it holds
+   the reviewer's own scope, the `core: role-common` marker and what each of its `extra-fields` means. `task` is a
+   shared field, so it needs no entry in `extra-fields`.
 2. Add it under `reviewers` with its `kind`. A **static** reviewer reads the diff beside the code and scope reviewers.
    An **observer** looks at the built or running head, after static review is clean.
 3. Say when it runs: give the entry `paths`, `when` or both, add it to what `select.command` can print, or add a
@@ -156,9 +156,9 @@ Set `model` and `effort` in it, and keep `Skill` in its `tools`, which it needs 
 A `test-gate` entry names an agent that judges tests before the code exists. [test-gate.md](test-gate.md) says when the
 gate runs, what blocks and how it clears.
 
-1. Use an agent that keeps the rules in [Adding a reviewer](#adding-a-reviewer) step 1 and also takes the gate's request:
-   `head: none` with `files`, every file that differs from `base`, committed or not. It works from those files as they are on disk, and it
-   makes any copy it runs code in outside the repository.
+1. Use an agent that keeps the rules in [Adding a reviewer](#adding-a-reviewer) step 1 and also takes the [gate's
+   request](test-gate.md#gate-round). It works from the `files` as they are on disk, and it makes
+   any copy it runs code in outside the repository.
 2. Give the entry `paths`, `when` or both, which mean what they mean in a [`builders` entry](#adding-a-builder), to
    narrow it. With neither, it applies whenever the task adds or changes a durable test.
 3. List the agent under `reviewers` as well when it also has work to do once the code exists.
@@ -184,4 +184,4 @@ printing command or with routing.
 
 Setting `checks.stages` also states that `checks.command` or `checks.routing` chooses the right checks for any
 `{base}` on the branch, which [scoped fix rounds](build.md#scoped-fix-rounds) rely on. Without the key, every pass
-runs every chosen check in order, even after one fails, as [build.md](build.md#without-stages) says.
+is a full pass, as [build.md](build.md#without-stages) says.

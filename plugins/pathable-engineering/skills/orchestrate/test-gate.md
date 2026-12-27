@@ -42,18 +42,13 @@ commit yet.
 1. Match the entries again, against the files of the tests part as they are now. An entry that applied stays.
 2. Copy every file in the request's `files` to a folder for this round in your scratchpad, and note the round's `base`
    and the paths it deletes. Keep each round's copy until the pull request merges.
-3. Start every reviewer that applies, in parallel, each with only this request:
+3. Start every reviewer that applies, in parallel, each with the [request](review.md#requests) of a repository reviewer,
+   except that:
 
-   ```text
-   base: <40-character base SHA>
-   head: none
-   files: <every file that differs from base, committed or not, as paths>
-   round: <n of the gate>
-   previous: <its own earlier gate findings with your answers, or none>
-   since: none
-   task: <as review.md gives it to a repository reviewer>
-   <each of the entry's extra-fields, or none for one with nothing to carry>
-   ```
+   - `head` is `none`, and `files` follows it with every file that differs from `base`, committed or not, as paths;
+   - `since` is `none` in every round;
+   - `round` and `previous` count only the gate's own rounds and findings;
+   - the `extra-fields` are those of the `test-gate` entry, and one with nothing to carry says `none`.
 
    A reviewer with `earlier-tests` among its `extra-fields` gets the previous round's copy in it, with that round's
    `base` and deleted paths. In the first round it gets `none`, or, when the gate

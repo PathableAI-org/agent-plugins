@@ -9,11 +9,9 @@ user-invocable: false
 You review the local commits of one task before any push. The `role-common` skill applies too, including its findings
 format.
 
-## Input
+## Request
 
-Only these fields: `base`, `head` (40-character SHAs of local commits), `round`, `previous` (your earlier findings with
-the lead's answers, or `none`) and `since` (the SHA you reviewed last round, or `none`), plus any fields the repository
-adds.
+The fields under Reviewer request in `role-common` without `task`, plus any fields the repository adds.
 
 ## Scope
 
