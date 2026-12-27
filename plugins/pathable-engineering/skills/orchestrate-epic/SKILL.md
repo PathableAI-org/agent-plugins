@@ -18,21 +18,22 @@ never ask it for more.
 This session is a coordinating session under the orchestrate skill's
 [parallel-delivery.md](../orchestrate/parallel-delivery.md), which owns the budget, when issues run in parallel,
 relaying and reporting to the person, reminders, trivial conflicts, archiving and waiting. It approves its leads' pull
-requests as [merging.md](../orchestrate/merging.md#approving-a-leads-pull-request) says. Read
-parallel-delivery.md and the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no
+requests as [merging.md](../orchestrate/merging.md#approving-a-leads-pull-request) says, and records the person's
+answers as [standing-decisions.md](../orchestrate/standing-decisions.md) says. Read parallel-delivery.md,
+standing-decisions.md and the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no
 profile, stop and tell the person. Each child is led by the `pathable-engineering:orchestrate` skill, which owns the
 roles that lead starts and their models.
 
-The epic's [standing decisions](../orchestrate/parallel-delivery.md#standing-decisions) are comments on the epic. This
-command reads them, with `<account>` the login this session posts as (`gh api user --jq .login`):
+The epic's standing decisions are comments on the epic. This command reads them, with `<account>` the login this
+session posts as (`gh api user --jq .login`):
 
 ```bash
 gh api --paginate "repos/<owner>/<repo>/issues/<n>/comments?per_page=100" --jq '.[]
   | select(.user.login == "<account>" and (.body | test("^Standing decision\\r?(\n|$)"))) | {html_url, body}'
 ```
 
-After context compaction, and when you start on an epic already under way, read parallel-delivery.md, merging.md and
-every record before you answer, ask or start anything.
+After context compaction, and when you start on an epic already under way, read parallel-delivery.md, merging.md,
+standing-decisions.md and every record before you answer, ask or start anything.
 
 ## 1. Work out the order
 
@@ -85,7 +86,7 @@ unless a [requirement problem](../orchestrate/requirement-problem.md#coordinated
        word.
      The epic's standing decisions are the comments by <account> on <epic URL> whose first line is "Standing
      decision". Read them when you start and again before you send a question or an approval request, and use them as
-     "Standing decisions" in parallel-delivery.md says.
+     the orchestrate skill's standing-decisions.md says.
      ```
 
 3. End the turn and wait, as [Waiting](../orchestrate/parallel-delivery.md#waiting) says.
@@ -94,7 +95,7 @@ unless a [requirement problem](../orchestrate/requirement-problem.md#coordinated
    relay each question for a person as
    [Relaying to the person](../orchestrate/parallel-delivery.md#relaying-to-the-person) says. Read the
    records before you relay a question, and write one after the person answers, only as
-   [Standing decisions](../orchestrate/parallel-delivery.md#standing-decisions) says. When a lead reports
+   [standing-decisions.md](../orchestrate/standing-decisions.md) says. When a lead reports
    "dropped from the queue and not recoverable", tell the person.
 5. When a lead reports "merged", confirm on GitHub that the pull request merged
    (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`) and the child issue is closed before counting it
