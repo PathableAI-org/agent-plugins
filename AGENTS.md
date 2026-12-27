@@ -18,6 +18,17 @@ Read the owning file for the task in front of you, only when it is relevant.
 ## Before committing
 
 Run `node scripts/check-plugins.mjs --base <base>` with the branch's base commit. It runs Claude Code's plugin
-validator on the marketplace and each plugin, checks that the marketplace lists every plugin folder, that every changed
-plugin's version rose, and that links in plugin Markdown stay inside their plugin and resolve. Never loosen it to get a
-green run; a person approves any change to it.
+validator on the marketplace and each plugin, then checks that:
+
+- the marketplace lists every plugin folder;
+- every changed plugin's version rose;
+- links in plugin Markdown stay inside their plugin and resolve;
+- skill files and the references they link keep to their size limits;
+- every plugin-qualified skill or agent name exists;
+- a reference that another skill links names every skill that links it in its "Shared by" sentence;
+- links in the other Markdown files, and the paths and patterns in this file and the orchestration profile, resolve;
+- the README names every plugin, agent and skill, and no scenario ID is used twice.
+
+The `CI result` job runs the same script on every pull request, against the tip of its base branch at the time the job
+runs. Run it locally all the same: a commit needs a passing run. Never loosen the script or the workflow to get a green
+run; a person approves any change to the script.

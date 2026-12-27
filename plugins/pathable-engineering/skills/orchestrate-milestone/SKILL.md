@@ -14,13 +14,14 @@ The first argument is the milestone URL, `https://github.com/<owner>/<repo>/mile
 
 This session is a coordinating session under the orchestrate skill's
 [parallel-delivery.md](../orchestrate/parallel-delivery.md), which owns the budget, when issues run in parallel,
-approval of leads' routine pull requests, reporting to the person, reminders, trivial conflicts, archiving and
-waiting. Read it and the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no
-profile, stop and tell the person.
+reporting to the person, reminders, trivial conflicts, archiving and waiting. Read it and
+the repository's profile (`.agents/orchestration.yml`) before step 1; if the repository has no profile, stop
+and tell the person.
 
 It does not relay questions from the issue sessions: each puts its own questions to the person directly. It approves
-only the standalone issues' routine pull requests; an epic session approves its own leads'. Each epic is delivered by
-the [`orchestrate-epic`](../orchestrate-epic/SKILL.md) skill in its own session, which owns the sessions it starts.
+only its standalone issues' pull requests, as [merging.md](../orchestrate/merging.md#approving-a-leads-pull-request)
+says; an epic session approves its own leads'. Each epic is delivered by the
+[`orchestrate-epic`](../orchestrate-epic/SKILL.md) skill in its own session, which owns the sessions it starts.
 
 ## What this session tells the person
 
@@ -167,8 +168,8 @@ unless a [requirement problem](../orchestrate/requirement-problem.md#coordinated
    start any issue whose blockers are now all merged. Pass on any trivial conflicts a report
    names, as [Trivial conflicts](../orchestrate/parallel-delivery.md#trivial-conflicts) says.
 4. Answer each standalone issue's approval request as
-   [Approving a lead's pull request](../orchestrate/parallel-delivery.md#approving-a-leads-pull-request) says. Never
-   approve a pull request that [merging.md](../orchestrate/merging.md#approval) leaves to a person: that session asks the person directly. When a standalone issue session
+   [Approving a lead's pull request](../orchestrate/merging.md#approving-a-leads-pull-request) says. When
+   approval is left to a person, that session asks the person directly. When a standalone issue session
    reports "dropped from the queue and not recoverable", tell the person.
 5. Count a standalone issue delivered only when GitHub shows it closed and its pull request merged
    (`gh api repos/<owner>/<repo>/pulls/<n> --jq .merged` is `true`). Count an epic delivered once its session reports

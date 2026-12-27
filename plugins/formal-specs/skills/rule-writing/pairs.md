@@ -1,7 +1,7 @@
 # Checks, before and after
 
-Read this when you write or review a sentence with the `rule-writing` skill. Shared by the `requirement-writing`,
-`operations-writing` and `spec-writing` skills. [SKILL.md](SKILL.md#checks-for-an-outcome-statement) says which checks
+Read when writing, checking or fixing a sentence with `rule-writing`. Shared by the `rule-writing`,
+`requirement-writing` and `spec-writing` skills. [SKILL.md](SKILL.md#checks-for-an-outcome-statement) says which checks
 an outcome statement takes.
 
 One pair per check. Each check has a name to cite in a review and the question to ask when the fix depends on what

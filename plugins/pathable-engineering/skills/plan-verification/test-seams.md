@@ -1,5 +1,8 @@
 # Test seams
 
+Read when adding, reviewing or removing a test seam, or naming where a repository lists them. Shared by the
+`plan-verification`, `review-evidence`, `drift-review` and `grilling` skills.
+
 A **test seam** is a route, switch, hook or fixture endpoint in shipped code that exists only so a test can observe or
 set up something. It is scaffolding for a slice that has no production path to observe yet. A seam in the general
 sense, any point where a check observes the system as in the `grilling` skill, is not a test seam unless it exists only
