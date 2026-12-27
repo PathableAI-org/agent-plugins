@@ -111,7 +111,7 @@ finding.
 
 The loop is clean, and you may push, when:
 
-- every review is [finished](#stop-replies), and no finding is open as blocking;
+- every review other than the verifier's is [finished](#stop-replies), and no finding is open as blocking;
 - every scope finding is answered and every advisory finding is fixed or justified;
 - every observer other than the verifier ran on the head you will push, or on a head whose later changes it could not
   affect;
