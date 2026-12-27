@@ -83,8 +83,9 @@ other task records `red on base: not applicable: no behaviour tests`.
 Each `scenarios.md` under `plugins/` is a regression set of fixed questions. `select.table` in the profile is the only
 list of paths that start a run of the `scenario-reader`.
 
-- A path is on that list when a scenario is answered from it: the path holds a sentence that decides the answer. No
-  other path is on the list, and a change to one starts no run.
+- A path is on that list when the reader answers a scenario from it: the skill folder the `scenarios.md` sits in, each
+  other skill its opening lines name, and the core agents and role skills those start. No other path is on the list,
+  and a change to one starts no run, even when it repeats a sentence that a scenario tests.
 - Whoever adds a scenario adds each path it is answered from to the list, in the same pull request.
 
 Pass the reader as `scenarios` the path of every `scenarios.md` under `plugins/`, and the task file. A mismatch it
