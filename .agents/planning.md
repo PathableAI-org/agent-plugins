@@ -35,7 +35,7 @@ A new plugin in this marketplace.
 3. **Skills and agents**: each one's name, trigger description and job, and which is the workflow a person runs.
 4. **Repository file**: what a consumer adds to use it (a section of `.agents/planning.md`, a profile key or its own
    convention file), with its fields.
-5. **Verification**, as for a change. A new plugin starts at version `0.1.0`.
+5. **Verification**, as for a delivery. A new plugin starts at version `0.1.0`.
 
 ## Seeding from an issue
 

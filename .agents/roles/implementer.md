@@ -13,6 +13,7 @@ Read `.agents/plugin-rules.md` before you change anything under `plugins/`, and 
 - Bump the `version` in `.claude-plugin/plugin.json` of every plugin you change, as `.agents/git-workflow.md#versions`
   says, and update the plugin's `README.md` row when a skill or agent is added, removed or renamed. Both count as
   files the brief names.
-- Never change an expected answer in a `scenarios.md` file unless the brief's `task` says that rule changes and names
-  the scenario ID. A scenario that no longer matches your change is a conflict: report it under Conflicts.
+- Never change an expected answer in a `scenarios.md` file unless the brief's `task` says that the issue, or the task
+  the person confirmed, names that scenario ID as changing. A scenario that no longer matches your change is a conflict:
+  report it under Conflicts.
 - Run `node scripts/check-plugins.mjs --base <base>` only when the brief lists it under `quick checks`.

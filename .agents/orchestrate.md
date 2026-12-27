@@ -25,9 +25,9 @@ session and `/pathable-engineering:to-epic` first.
 2. Write the task to `.git/orchestrate/<branch>.md` in the main clone (create the folders), which is never
    committed, as [The task file](#the-task-file) says.
 3. Search the consumers when the task removes or renames a name ([Consumers](#consumers)).
-4. A filed epic or child issue is a confirmed task: start without asking for confirmation. When the argument is prose
-   with no issue, send the person the task file, wait for their confirmation before building, and record their answer at
-   the end of the file.
+4. A filed epic or child issue is a confirmed task, and so is any other filed issue that is not a draft: start without
+   asking for confirmation. With no issue, whether the argument is prose or a branch, send the person the task file,
+   wait for their confirmation before building, and record their answer at the end of the file.
 
 Pass the task file's absolute path as `task` to the scope reviewer and the scenario reader.
 
@@ -47,25 +47,27 @@ this:
 | Protected evidence | [Protected scenarios](#protected-scenarios) | Protected scenarios |
 | Consumer follow-ups | Consumer follow-ups | Consumer follow-ups |
 
-For prose, write the epic's headings from this table yourself.
+For an issue with other headings, such as a defect, use its own sections that hold the same content under another name.
+With no issue, write the epic's headings from this table yourself.
 
 Then add a `Lead's notes` section with the files the task changes and what you worked out yourself:
 
-- When an issue has no Version change, Protected scenarios or Consumer follow-ups section, work its content out from the
-  rest of the issue and the files, and do not stop. Record it under `Decided without asking` as `drafted-claims`.
+- When an issue has nothing under Version change, Protected scenarios or Consumer follow-ups, work the content out from
+  the rest of the issue and the files, and do not stop. Record it under `Decided without asking`: the protected
+  scenarios as `drafted-claims`, the other two as `other`.
 - When a plugin's version on `main` is no longer the one the issue gives, keep the issue's step (patch, minor or
-  major) and take the next number.
+  major) and take the next number. That follows the issue, so it needs no entry.
 - Mark each criterion's evidence one-off unless the issue asks for a new scenario.
 
 ### Protected scenarios
 
 Every expected answer in every `scenarios.md` is protected, except those the issue names by scenario ID as changing on
-purpose.
+purpose. With no issue, the task file the person confirmed takes the issue's place in this section.
 
 - **Named by the issue.** The change is not loosened evidence, and the issue is the person's answer to it. Record it on
   the `Test changes:` line as `<ID>: changed as the issue says`, with no `Decided without asking` entry.
 - **Any other** changed, reworded or removed scenario is loosened evidence: stop for the person (`weakens-check`). An ID
-  you put in the task file yourself does not count as named by the issue.
+  that only `Lead's notes` holds does not count as named by the issue.
 
 A new scenario changes no existing one and is not loosened evidence.
 
@@ -78,14 +80,16 @@ other task records `red on base: not applicable: no behaviour tests`.
 
 ## Scenarios
 
-Each `scenarios.md` under `plugins/` is a regression set of fixed questions, and its opening lines name the files that
-answer them. `select.table` in the profile is the only list of paths that start a run of the `scenario-reader`.
+Each `scenarios.md` under `plugins/` is a regression set of fixed questions. `select.table` in the profile is the only
+list of paths that start a run of the `scenario-reader`.
 
-- A path is on that list when a scenario is answered from it, and only then. A change to any other path starts no run.
+- A path is on that list when a scenario is answered from it: the path holds a sentence that decides the answer. No
+  other path is on the list, and a change to one starts no run.
 - Whoever adds a scenario adds each path it is answered from to the list, in the same pull request.
 
 Pass the reader as `scenarios` the path of every `scenarios.md` under `plugins/`, and the task file. A mismatch it
-reports is blocking: fix the rule text, or, when the issue names that scenario as changing, the expected answer.
+reports is blocking: fix the rule text, or, when the issue names that scenario as changing
+([Protected scenarios](#protected-scenarios)), the expected answer.
 
 ## Consumers
 
@@ -106,7 +110,7 @@ the agent files of all three on their default branches, read-only, for the old n
 
 ```sh
 git fetch origin main
-git grep -n -F -e '<old name>' origin/main -- .agents .claude ':(glob)**/AGENTS.md' ':(glob)**/CLAUDE.md'
+git grep -n -F -e '<old name>' origin/main -- .agents .claude .github ':(glob)**/AGENTS.md' ':(glob)**/CLAUDE.md'
 ```
 
 With no clone, read the same files with `gh api`. Record in the task file and under the pull request's Consumer
@@ -118,8 +122,7 @@ Never write to a consumer repository from this task; list the follow-up there in
 
 ## Stop points
 
-Besides the skill's stop points, stop for the person when one of these holds and the issue has not already accepted that
-exact change. Accepting it in the issue removes the stop, not the merge approval a person-only class needs:
+Besides the skill's stop points, stop for the person when:
 
 - the change removes or renames something a consumer names, with no deprecation path;
 - the change edits a rule in `role-common` or a role skill that loosens what a role must do;
