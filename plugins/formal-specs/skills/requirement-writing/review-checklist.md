@@ -57,7 +57,12 @@ A missing optional section is not a finding.
 
 Open `rule-writing`'s [checks](../rule-writing/pairs.md) on every review. Check each sentence of the Description and the
 acceptance criteria that the change adds or rewords, which is every one of them in a new contract. A sentence the change
-leaves as it was is not a wording finding. That limit holds for this part only: the other parts cover the whole file.
+leaves as it was is not a wording finding. That limit holds for this part only.
+
+Judge each sentence in its place, with the rest of the contract, the glossary and the contracts it depends on or serves.
+It has two readings when its words mean two things there and the outcome of some case differs between them. Name that
+case. A case that no sentence settles, or that is listed under Open questions, is a gap in the contract and not a second
+reading: judge it by the Outcomes item.
 
 - [ ] **Kind.** Each sentence is of a kind its section holds, as [Wording](SKILL.md#wording) says, and a rule uses one of
       `rule-writing`'s sentence forms.

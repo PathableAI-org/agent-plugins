@@ -49,7 +49,7 @@ tell a busy room from an outage.
 2. An operator can tell how many booking requests ended in each cause that criterion 1 lists, for each room, over a
    period they choose.
 3. No diagnostic record of a booking request carries any of the following:
-   - the member's name;
+   - the name of the member who sent the request;
    - the meeting's title.
 
 ## Verification Plan
@@ -73,7 +73,7 @@ area: Deployment
 
 ## Description
 
-An operator can return every production service to its previous release within the rollback time of starting the
+An operator can return all production services to their previous releases within the rollback time of starting the
 rollback, with no code change. An operator can tell which release each production service is running.
 
 ## Rationale
@@ -87,7 +87,7 @@ is not a fast fix, and an operator who cannot see which release is running canno
 
 ## Acceptance criteria
 
-1. An operator can return every production service to its previous release within the rollback time of starting the
+1. An operator can return all production services to their previous releases within the rollback time of starting the
    rollback, using only the release pipeline.
 2. No migration has to be reversed for a rollback: every released schema serves the release it ships with and the release
    before that one.
@@ -100,8 +100,8 @@ is not a fast fix, and an operator who cannot see which release is running canno
 ## Verification Plan
 
 Criteria 1 to 3 are shown by a rollback drill in staging, run by a person across a release that holds a migration, and a
-deployed-environment check of the running release. Limit: a staging drill does not prove production has the same
-capacity.
+deployed-environment check of the running release. Limits: a drill shows criterion 2 only for the release it
+rolls back, and staging does not prove production has the same capacity.
 ````
 
 Points to notice: no criterion names a span, a metric or a dashboard, and the rollback time is a named term with its
