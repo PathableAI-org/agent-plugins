@@ -1,5 +1,8 @@
 # IDs and lifecycle
 
+Read when giving a requirement its ID, or searching, changing or retiring one. Shared by the `requirement-writing` and
+`write-requirement` skills.
+
 ## IDs
 
 - Use the format the planning file names, typically a prefix, an area token and a three-digit number.
