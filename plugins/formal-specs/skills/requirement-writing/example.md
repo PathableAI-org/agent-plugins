@@ -37,10 +37,10 @@ A slot must be considered valid if all of the following are true:
   - its end;
 - it has not started when the member asks for it.
 
-The maximum slot length must be 4 hours. The time from midnight to a slot boundary must be a whole multiple of 15
-minutes. A slot must be considered free in a room if no active booking for that room overlaps it. A slot must be
-considered back-to-back with another slot if one of them ends as the other starts. A slot must not be considered to
-overlap a slot that it is back-to-back with.
+The maximum slot length must be 4 hours. A time must be considered a slot boundary if the time from midnight to it
+is a whole multiple of 15 minutes. A slot must be considered free in a room if no active booking for that room overlaps
+it. A slot must be considered back-to-back with another slot if one of them ends as the other starts. A slot must not be
+considered to overlap a slot that it is back-to-back with.
 
 A request for a slot that is not valid is refused, and the member is told every validity condition that the slot breaks.
 A request for a slot that overlaps an active booking for the same room is refused, and the member is told that the slot
@@ -149,8 +149,7 @@ have to work out what a failure means.
 ## Acceptance criteria
 
 1. When a user who is entitled to cancel an active booking cancels it, the booking is no longer active.
-2. When a user asks to cancel a booking that they are entitled to cancel and that is already cancelled, the request
-   succeeds and nothing changes.
+2. When an entitled user asks to cancel a booking that is already cancelled, the request succeeds and nothing changes.
 3. A cancel request from anyone who is not entitled to cancel the booking, a removed member who made it included, leaves
    the booking as it was.
 

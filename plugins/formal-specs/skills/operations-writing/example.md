@@ -23,7 +23,7 @@ serves:
 
 For a booking request that does not result in a booking, an operator can tell which one of the following caused it:
 
-- a taken slot;
+- a taken slot, if the slot is valid;
 - an invalid slot;
 - another failure.
 
@@ -43,7 +43,7 @@ busy room from an outage.
 
 1. For every booking request that does not result in a booking, an operator can tell which one of the following caused
    it:
-   - a taken slot;
+   - a taken slot, if the slot is valid;
    - an invalid slot;
    - another failure.
 2. An operator can tell how many booking requests ended in each cause that criterion 1 lists, for each room, over a
@@ -89,7 +89,7 @@ is not a fast fix, and an operator who cannot see which release is running canno
 
 1. An operator can return every production service to its previous release within the rollback time of starting the
    rollback, using only the release pipeline.
-2. A rollback needs no migration to be reversed: every released schema serves the release it ships with and the release
+2. No migration has to be reversed for a rollback: every released schema serves the release it ships with and the release
    before that one.
 3. An operator can tell which release each production service is running.
 

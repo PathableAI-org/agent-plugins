@@ -38,7 +38,7 @@ Missing implementation or evidence is not by itself a defect in a clear contract
 
 - [ ] **No design.** No design detail or implementation is stated.
 - [ ] **Outcomes.** Consumer, conditions, and success and failure outcomes are stated; every criterion names a
-      meaningful violation. A criterion covers each exception whose outcome differs.
+      meaningful violation.
 - [ ] **The whole contract.** Every obligation, condition and exception is in the Description or the acceptance
       criteria. One stated only in Sources, or only in a shared context document, is blocking: name the rule and suggest
       the Description or the acceptance criterion that states it.
@@ -63,9 +63,10 @@ leaves as it was is not a wording finding.
       `rule-writing`'s sentence forms.
 - [ ] **Checks.** Each sentence passes every check that applies to its kind, and `rule-writing`'s
       ["If" or "when"](../rule-writing/SKILL.md#if-or-when) and [Exceptions](../rule-writing/SKILL.md#exceptions). In a
-      criterion, each of these always fails:
+      criterion, each of these fails:
       - a threshold value (21) or an unnamed condition (23) that is not a named term;
       - several conditions (18) that are not listed under "the following" with a threshold (any, all, exactly one).
+- [ ] **Exceptions.** When the outcome differs in the case an exception names, a criterion covers that case.
 
 Report each failure by the check's name, with the sentence. Take the first severity that fits:
 

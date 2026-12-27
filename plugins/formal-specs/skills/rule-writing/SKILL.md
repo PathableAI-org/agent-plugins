@@ -19,8 +19,8 @@ The document's own style guide wins where it sets a wording: spec claims keep "e
 - A **step** in a procedure or skill ("Read the planning file first") stays an imperative. Do not rewrite steps as
   rules.
 - An **outcome statement** says what follows when someone does something or an event occurs ("the request is refused,
-  and the member is told why"), even when it limits the result ("at most one request succeeds"). An acceptance criterion
-  is always one, also when it states what someone finds to hold at any moment ("no record carries a member's name"). It
+  and the member is told why"), even when it limits the result ("at most one request succeeds"). Every acceptance
+  criterion is one, also when it states what someone finds to hold at any moment ("no record carries a member's name"). It
   keeps its shape: no rule keyword and no form. [Checks for an outcome statement](#checks-for-an-outcome-statement) says what applies.
 
 ## Checks for an outcome statement
