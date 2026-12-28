@@ -95,6 +95,9 @@ A test of an implementation rule:
 - has a title that states the rule in plain words;
 - has a comment beside it that says who depends on the rule, when that is not obvious.
 
+Whoever starts the agents that review such a test gives them its rule as a
+[stated claim](../reviewer-request/stated-claims.md).
+
 An implementation rule that nobody depends on gets a check that runs once, and no committed test.
 
 ## Expected values

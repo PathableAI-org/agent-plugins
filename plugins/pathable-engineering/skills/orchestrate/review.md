@@ -51,6 +51,29 @@ and still broke a claim, resume it once its own review is [finished](#stop-repli
 before you answer the finding it came from. Send the evidence alone, without what the other one concluded: evidence may
 pass between them, findings never do. This holds in every round, and in the [test gate](test-gate.md).
 
+### Stated claims
+
+Fill `stated-claims` for a reviewer whose `extra-fields` hold it. It gives the reviewer, in words, the claim that a test
+citing no ID is there to protect.
+
+1. List every new or changed test of the product that cites no ID. Leave out tests of tooling outside the product.
+2. Write one entry for each claim those tests protect, with four lines: `claim`, the sentence; `source`, where it comes
+   from; `tests`, each test meant to protect it, as file and title; and `new`, which is `no` when an earlier request for
+   this task, one in the test gate included, gave the claim in the same words, and otherwise `yes`.
+3. Quote the sentence from the task, or from the rule you gave in the brief. For a test the builder added on its own,
+   quote the rule its reply reports. For one you wrote yourself that the task does not cover, state the rule you wrote
+   it for. Never take the sentence from the test, and add nothing about the test, the change or what you expect.
+4. Write the entries down before you read any review of those tests, and pass the same words to every reviewer that
+   takes the field, in every round. A test that a later round adds gets its entry the same way.
+
+With no such test, the field is `none`.
+
+A reviewer may report an **unclear stated claim**, one that careful readers would test in two ways. It is no [claim
+problem](#claim-problems). Settle it from its source, and when the source does not settle it, ask the person
+(`no-recommendation`). Then give the claim in the words that settle it, quoted from the source or the answer, with
+`new: yes`, to every reviewer that takes the field. The loop is not [clean](#clean-loop), and a [test
+gate](test-gate.md#clear) not clear, until each has judged it.
+
 ## Stop replies
 
 A reviewer may answer with a **stop reply**: in place of its report, it asks for something its review needs, such as

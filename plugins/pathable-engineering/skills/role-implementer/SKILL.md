@@ -76,7 +76,7 @@ Only this block, plus any lines the repository adds, then the core marker:
 
 ```text
 Task: <one line>
-Changed: <each file, one line each, with a few words on what changed>
+Changed: <each file, one line each, with a few words on what changed; for each new or changed test that cites no ID and that the brief does not name, the rule it protects, in one sentence>
 Build: <passed | failed (first failing line) | not run>
 Quick checks: <each command: passed | failed (first failing line), or not run>
 Scaffolding: <each uncommitted test or script you ran to build or check the change, and what it showed; or none>

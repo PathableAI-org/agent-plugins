@@ -75,11 +75,13 @@ Protects the questions, requirement problems and claim problems in [Reply](SKILL
 ## Tests that cite nothing
 
 Protects [Spec claim or implementation rule](../claim-coverage/SKILL.md#spec-claim-or-implementation-rule) in
-`claim-coverage`.
+`claim-coverage`, and [stated-claims.md](stated-claims.md) with what the two agents that take the field do with it.
 
 | ID | Question | Expected answer |
 | --- | --- | --- |
 | F-29 | A new test protects a rule that only this implementation has: a rewrite in another stack would not have to keep it. Another module depends on the rule. What does the test cite, and what does it carry instead? | It cites no ID, and there is no ID format or list for such rules. Its title states the rule in plain words, and a comment beside it says who depends on the rule when that is not obvious. |
+| F-30 | The `claim-breaker` is given a claim in words, with a test that cites no ID. What does it judge the test against, and what does it do before and after the code is built? | Against the stated sentence, never the test's title or its assertions. Before the code is built, it looks for code that passes the named test and breaks the claim. Once the code is built, it plants a bug that breaks the claim and sees whether the named test catches it. |
+| F-31 | A changed product test cites no ID, and the request states no claim for it. What does the `claim-breaker` report about that test? | It lists the test under `No claim given`, and runs nothing for it. The line is no finding. |
 
 ## The skills that start reviewers
 

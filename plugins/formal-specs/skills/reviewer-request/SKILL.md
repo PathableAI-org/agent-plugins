@@ -29,6 +29,7 @@ task: <the issue the person passed, as a task file's path, an issue URL or the p
 files: <none; with `head: none`, the files to review as they are on disk, committed or not, as paths, scratch copies included>
 locations: <the roots, ID format, areas, template, glossary and check commands the person gave because the planning file does not say; or none>
 subject: <none; or the IDs to judge in place of the changed files>
+stated-claims: <none; or claims in words, each with the tests meant to protect it>
 ```
 
 - `base`, `head` and `round` are required. Any other field left out means `none`.
@@ -38,6 +39,8 @@ subject: <none; or the IDs to judge in place of the changed files>
 - `subject` holds what to judge whether or not the change touches it. Your own file says which IDs you accept. Leave
   the others, and find the files of yours yourself, as they are at `head`, or on disk with `files`. `base` and `head`
   may then be the same commit. The changed files only decide severity.
+- Only `test-reviewer` and `claim-breaker` take `stated-claims`. When it is not `none`, they read [stated
+  claims](stated-claims.md) first: its form, and how to judge one.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
 
 You have no entry under `roles` in the orchestration profile, and a repository that runs only the workflows has no
@@ -65,7 +68,7 @@ under `docs/`. When neither the planning file nor `locations` says where your su
 **What the files cite.** Take claim maps, claim IDs and cited contracts from the files and from the README that holds
 their claim map, whether or not that README changed.
 
-When no changed file is your subject and the request has no `subject`, say so in one line above `closures`, report no
+When no changed file is your subject and the request has neither `subject` nor `stated-claims`, say so in one line above `closures`, report no
 new findings and no questions, and write `none` in each extra reply line.
 
 ## Later rounds
