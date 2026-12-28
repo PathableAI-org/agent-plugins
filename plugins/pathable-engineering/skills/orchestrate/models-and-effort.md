@@ -12,7 +12,7 @@ builds part of the task sets its own.
 
 | Role | Model | Effort | Steps up |
 | --- | --- | --- | --- |
-| Lead | `claude-opus-5-5` | `medium` | No; a person sets it |
+| Lead | `opus` | `medium` | No; a person sets it |
 | Implementer | `sonnet` | `low` | On a failed round, effort only: `medium`, then `high` |
 | Checker | `sonnet` | `medium` | When a run did too little, once, to `high` |
 | Code, scope and repository static reviewers | `opus` | `high` | No |
@@ -24,8 +24,12 @@ builds part of the task sets its own.
 | Draft session started by `epic-milestone` | `opus` | `high` | No |
 | Milestone epic review | `opus` | `high` | No |
 
+Name a model by its family (`opus`, `sonnet`, `haiku`), never by a version, in this table, a profile's `models`, an
+agent definition and a session you start. By default, a family name selects that family's latest version. A subagent in
+the same family as the lead runs on the lead's version instead, so a lead pinned to a version pins those subagents too.
+
 Set effort explicitly. A person starts the lead session at its row, for example
-`claude --model claude-opus-5-5 --effort medium`.
+`claude --model opus --effort medium`.
 
 ## Stepping up
 
