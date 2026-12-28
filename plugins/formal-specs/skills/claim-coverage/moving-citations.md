@@ -17,8 +17,9 @@ Shared by the `claim-coverage` and `acceptance-evidence` skills.
 4. **Check each assertion.** It enforces one of the claims you kept, or a row that names one, and its expected value
    [comes from the spec](SKILL.md#expected-values). An assertion for which neither holds is a [spec gap](#spec-gaps)
    when a contract promises what it checks. Otherwise ask whether [its rule belongs in the
-   spec](SKILL.md#spec-claim-or-implementation-rule). When it does not, the assertion needs no citation and keeps its
-   place only when it has [a reason of its own](SKILL.md#durable-by-default). Report one with none.
+   spec](SKILL.md#spec-claim-or-implementation-rule). When the rule is a missing claim, report it, and leave the
+   assertion and its old citation as they are until the person answers. Otherwise the assertion needs no citation and
+   keeps its place only when it has [a reason of its own](SKILL.md#durable-by-default). Report one with none.
 5. **Swap the citations.** Add the claims you kept, in the form the `## Tests` section gives, and take the old citation
    out in the same change, with any partial marker that belongs to it. What the marker says is still open is a part of a
    claim that needs protection, or a spec gap.

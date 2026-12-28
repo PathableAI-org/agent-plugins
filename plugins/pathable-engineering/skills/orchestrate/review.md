@@ -116,7 +116,8 @@ Record the answer on the Evidence section's `Stops for the person` line. When a 
 this task, give it the recorded answer: the stop does not reopen.
 
 A spec gap, a rule that an accepted requirement or operations expectation promises and no claim states, is not a missing
-claim. Pass its report on to the person with its own two answers, never with "It is an implementation rule".
+claim. Put it to the person at the same stop, with the two answers its report gives and never with "It is an
+implementation rule". "Automated tests cite only the spec" in `formal-specs:claim-coverage` says which tests wait.
 
 ## Findings format
 

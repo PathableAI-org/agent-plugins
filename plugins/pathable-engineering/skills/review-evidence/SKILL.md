@@ -40,7 +40,8 @@ and the concrete reason (for example, the broken implementation it would still p
   ancestry or which internal API was called?
 - **Library left to the library.** Does a durable test of code that only configures a third-party library check what the
   code gives the library? One that checks what the library then does, such as sending through it to a stand-in server, is
-  a finding: that check runs once, as [step 3](../plan-verification/SKILL.md#steps) of `plan-verification` says.
+  a finding: that check runs once. An end-to-end test of a spec claim about how an outside system really behaves is not
+  one ([step 3](../plan-verification/SKILL.md#steps) of `plan-verification`).
 - **Gaps are closed once.** When a check could not fail for some break, the fix depends on the claim. For a durable
   claim, which every spec claim is, strengthen the durable check. Otherwise, show the break once (a mutation run or a
   one-off case, recorded in the pull request); do not add a durable test just to close the gap.

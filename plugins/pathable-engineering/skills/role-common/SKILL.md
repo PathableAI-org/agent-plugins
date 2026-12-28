@@ -127,7 +127,8 @@ Before you report one:
    it, cite that claim.
 2. Search the accepted requirements and operations expectations. When one promises the rule, it is a **spec gap**
    instead, in any area: report it as "Spec gaps" in the `moving-citations.md` reference of
-   `formal-specs:claim-coverage` says.
+   `formal-specs:claim-coverage` says, with the code in place of the assertion when only code relies on the rule. That
+   skill says what the test does meanwhile. The code that keeps the promise may be built.
 3. Check that a spec on the default branch already covers the area, with claims about the same feature or operation.
    In an area no spec covers, there is no missing claim to report.
 
