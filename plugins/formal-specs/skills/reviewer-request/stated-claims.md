@@ -15,7 +15,7 @@ keeps it: what stays is the test's title and comment.
 ```text
 stated-claims:
   - claim: "<the sentence, quoted from its source>"
-    source: <the issue, the pull request, the implementer's brief or the person's words>
+    source: <where it comes from: the issue, the pull request, the implementer's brief or reply, the person's words, or the lead for a test the lead wrote>
     tests: <each test meant to protect it, as file and title>
     new: <yes, or no when an earlier request for this task gave this claim in the same words>
 ```

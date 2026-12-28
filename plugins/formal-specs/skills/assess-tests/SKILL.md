@@ -53,8 +53,8 @@ the spec, the glossary, the tests, the accepted gaps and the product code.
 
 ## 3. Split into parts
 
-Six or fewer claims, stated ones included, are one part, with every loose test. More are split by claim into parts of at most six. Keep
-together claims that the same test cites, and put a loose test in the part whose claims speak of the same things, or in
+Six or fewer claims, stated ones included, are one part, with every loose test. More are split by claim into parts of at
+most six. Keep together claims that the same test cites, and put a loose test in the part whose claims speak of the same things, or in
 any part when none does.
 
 ## 4. Run the agents
@@ -77,8 +77,7 @@ says:
 - A [successful cheat](../reviewer-request/running-reviewers.md#a-successful-cheat) goes to the same part's test reviewer.
   One that either agent calls not [likely](../claim-coverage/SKILL.md#likely-mistakes) goes under Reported-only gaps.
 - The problems to collect are claim problems, requirement problems, missing claims, spec gaps and unclear stated claims,
-  from either agent. The reviewers to wait for are
-  the test reviewers.
+  from either agent. The reviewers to wait for are the test reviewers.
 
 ## 5. Report
 
@@ -109,7 +108,7 @@ Not done: <each limit an agent reported, each end-to-end test that waits for its
 - A [reported-only gap](../claim-coverage/SKILL.md#likely-mistakes) goes in its own list and in none of the lists above
   it.
 - A stated claim goes under Tests of implementation rules and in no other list but Problems in claims and Reported-only
-  gaps. A finding about its test's title, comment or values goes in the list for that kind.
+  gaps. A finding about its test's citation, title, comment or values goes in the list for that kind.
 - A pending claim is never reported as protected. An accepted gap with a sound record is listed under Claims with its
   reason, and is no finding.
 - **"No findings":** when every list above Claims is empty, apart from Reported-only gaps and lines under Tests of

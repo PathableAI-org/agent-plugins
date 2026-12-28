@@ -282,7 +282,7 @@ claim and whether the mistake is a likely one. It blocks only when both agents c
 `none` otherwise.
 
 A test of an implementation rule cites no ID, so the two agents can't look up what it is for. With `stated-claims` among
-their `extra-fields`, the lead gives both of them the claim in words, quoted from the task or the brief, with the tests
+their `extra-fields`, the lead gives both of them the claim in words, quoted from its source, such as the task, with the tests
 meant to protect it, and they judge those tests as they judge the tests of a spec claim. Without the field, or when the
 lead leaves a test out, `claim-breaker` lists the test under "No claim given".
 
