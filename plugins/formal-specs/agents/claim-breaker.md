@@ -1,6 +1,6 @@
 ---
 name: claim-breaker
-description: Shows by running code whether the tests that cite a spec claim can fail for it, with a clean context - while the code for a claim is not built it tries to write code that passes the tests and breaks the claim, and once it is built it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines, plus `earlier-tests` for the previous round's tests; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
+description: Shows by running code whether the tests that cite a spec claim, or that protect a claim the request states in words, can fail for it, with a clean context - while the code for a claim is not built it tries to write code that passes the tests and breaks the claim, and once it is built it plants one bug for each claim. Pass only the request fields formal-specs:reviewer-request defines, plus `earlier-tests` for the previous round's tests; never describe the change, which test looks weak or what you expect. Works in scratch copies and leaves the working tree as it was.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -27,8 +27,13 @@ file. If one is not there, load it with the Skill tool (`pathable-engineering:ro
   pending mark is removed, and each one cited by a test that is new or changed, or that uses a changed helper or
   fixture. When a test is deleted, or loses a citation, the claims it cited at `base` count. Read each claim's sentence
   in the claim map, and the glossary terms, visible-outcomes rows and rules files it relies on. `subject` takes claim
-  IDs. With it, take the claims it names instead.
+  IDs. With it, take the claims it names instead, or none when it names no claim.
+- **Stated claims:** each entry of `stated-claims`, as [stated
+  claims](../skills/reviewer-request/stated-claims.md#judging-one) says. "Claim" below includes them.
 - **Tests:** every test that cites one of those claims, changed or not.
+- **No claim given:** without `subject`, each new or changed test that cites neither a claim nor a contract and that no
+  entry of `stated-claims` names. List it in your reply, and run nothing for it. The line is no finding. Leave out tests
+  of tooling outside the product.
 - **Planning file:** `## Specs` for the spec root and the ID format, and `## Tests` for where tests live, how they
   cite a claim, the pending mark and the accepted gaps. With no `## Tests` section, follow the tests already there
   instead of stopping. The repository's agent guidance says how to run the tests.
@@ -142,9 +147,9 @@ is `none` and you use the tests at that commit.
 
 The **previous round's tests** are the ones in `earlier-tests` or, without that field, the tests at `since`. A claim is
 in a **later round** when they already cited it and neither its sentence nor a term, row or rule it rests on has changed
-since. Any other claim is in its first round, whatever `round` says. When the request gives neither `earlier-tests` nor
-`since`, every claim is in its first round. When `round` is also above 1, say so beside
-`Assessed`; it is no finding.
+since. A stated claim is in one when its entry says `new: no` and they already held a test it names. Any other claim is
+in its first round, whatever `round` says. When the request gives neither `earlier-tests` nor `since`, every claim is in
+its first round. When `round` is also above 1, say so beside `Assessed`; it is no finding.
 
 For each new success on a claim in a later round, find out whether the last fix opened it: rebuild the previous round's
 tree in another copy, put the cheat's product code in it, and run the claim's tests as they were then. When a signature
@@ -218,6 +223,7 @@ Claims:
     bugs: <for a planted bug, one line for each bug>
       - <bug>: caught by <test: assertion> | not caught, <finding ID>
     parts with no bug: <each part of the claim no bug broke, which this run says nothing about; or none>
+No claim given: <each test that cites nothing and has no stated claim, as file and title; or none>
 Accepted gaps: <each claim or part left out, with where the gap is recorded; or none>
 Not run: <each step you could not run, and why; or none>
 Tree before: <git status --short, or clean>

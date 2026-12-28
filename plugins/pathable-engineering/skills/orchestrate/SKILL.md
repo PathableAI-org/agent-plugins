@@ -152,9 +152,9 @@ These are the only reasons to stop for a choice you would otherwise make yoursel
 - `no-recommendation`: you have no recommendation you would defend, or the options set two documented rules against
   each other;
 - `weakens-check`: the change would delete, skip or weaken a test, check or accessibility claim, add or widen an
-  accepted gap in a spec claim's protection (one claim per question), or change protected evidence in a way that
-  weakens it. Moving a test, changing only its paths, making it stricter, or regenerated output the task's claims
-  predict is not weakening;
+  accepted gap in a spec claim's protection or leave a gap in a [stated claim](review.md#stated-claims)'s (one claim per
+  question), or change protected evidence in a way that weakens it. Moving a test, changing only its paths, making it
+  stricter, or regenerated output the task's claims predict is not weakening;
 - `criterion-cannot-hold`: a confirmed acceptance criterion cannot hold as written;
 - `dependency`: a new runtime dependency the task did not name, or any new dependency that is unmaintained or not
   widely used;

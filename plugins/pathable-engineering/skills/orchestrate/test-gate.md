@@ -67,7 +67,8 @@ commit yet.
    refuse that one case.
 6. Answer an advisory finding about a gap by adding the case, or by giving your reason in the pull request. The reason is
    enough for a **reported-only gap**, which a reviewer names as one, and the person is not asked. Any other gap
-   stays only as an accepted gap: ask the person, and go on with the gate meanwhile.
+   stays only as an accepted gap, or, for a stated claim, as [Stated claims](review.md#stated-claims) says: ask the
+   person, and go on with the gate meanwhile.
 
 A gate reviewer's findings, [stop replies](review.md#stop-replies), core marker and escalations are treated as any
 reviewer's are. A
@@ -90,7 +91,7 @@ changes no existing assertion.
 
 When a blocking finding, new or carried, is still open at the end of gate round three, which is after two fixes, stop
 for the person (`test-gate`). Give the case that shows the weak test, and offer another way to protect the claim, one
-more fix that you describe, or leaving that part of the claim unprotected, which is an accepted gap.
+more fix that you describe, or leaving that part of the claim unprotected, which for a spec claim is an accepted gap.
 
 ## After the gate
 

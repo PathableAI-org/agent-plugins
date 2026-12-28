@@ -144,7 +144,8 @@ which it needs to load the brief's `skills`.
    in its `skills`, which defines the [fields every reviewer receives](../role-common/SKILL.md#reviewer-request), the
    boundaries, the [findings format](review.md#findings-format) and the marker. Its body repeats none of that: it holds
    the reviewer's own scope, the `core: role-common` marker and what each of its `extra-fields` means. `task` is a
-   shared field, so it needs no entry in `extra-fields`.
+   shared field, so it needs no entry in `extra-fields`. For an agent that takes `stated-claims`, list that field there:
+   the lead fills it as [Stated claims](review.md#stated-claims) says.
 2. Add it under `reviewers` with its `kind`. A **static** reviewer reads the diff beside the code and scope reviewers.
    An **observer** looks at the built or running head, after static review is clean.
 3. Say when it runs: give the entry `paths`, `when` or both, add it to what `select.command` can print, or add a

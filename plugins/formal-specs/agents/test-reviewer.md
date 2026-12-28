@@ -1,6 +1,6 @@
 ---
 name: test-reviewer
-description: Reviews by reading whether the tests protect the spec claims they cite and which claims nothing protects, read-only with a clean context; start it once tests, types or constraints that cite a claim, or the claims themselves, are written or changed, or the product code a claim is about, and again when formal-specs:claim-breaker reports a successful cheat, with only the request fields formal-specs:reviewer-request defines, plus `cheats` for each such cheat's claim ID, diff and case. It stops once for a blind pass before its report, and that reply says what to do.
+description: Reviews by reading whether the tests protect the spec claims they cite, or a claim the request states in words, and which claims nothing protects, read-only with a clean context; start it once tests, types or constraints that cite a claim, or the claims themselves, are written or changed, or the product code a claim is about, and again when formal-specs:claim-breaker reports a successful cheat, with only the request fields formal-specs:reviewer-request defines, plus `cheats` for each such cheat's claim ID, diff and case. It stops once for a blind pass before its report, and that reply says what to do.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -41,6 +41,9 @@ and list the claims and tests it gives.
 Then add every test that cites one of those claims, changed or not, and every claim those tests cite. When you are
 unsure of one, include it and say why.
 
+Add each entry of `stated-claims` with the tests it names, with or without `subject`, as [stated
+claims](../skills/reviewer-request/stated-claims.md#judging-one) says. "Claim" below includes them.
+
 `subject` takes claim IDs, and tests as file and title. With it, list the claims and tests it names instead, and add every test that cites one of those
 claims. Judge no other claim, even one those tests cite. In steps 5 and 6, report only on that subject, with each
 accepted gap or pending mark that names an unknown or retired claim, and each test anywhere in the suite that could only
@@ -60,17 +63,24 @@ fail together with one of the subject's.
      every contract the test cites;
    - **misread:** the reader is wrong. Name the line that shows it.
 
-   Without `subject`, ask of each test that the change adds or changes and that cites neither a claim nor a contract
-   [whether its rule belongs in the spec](../skills/claim-coverage/SKILL.md#spec-claim-or-implementation-rule). When a
-   claim states the rule, the finding is the missing citation. When the rule is a missing claim or a spec gap, report
-   that under `escalation`, in place of any finding about that test's citation or reason. A test of an
-   implementation rule that lacks the title or the comment that section asks for is a `citation` finding.
+   Ask of each test that cites neither a claim nor a contract, and that a stated claim names or, without `subject`, the
+   change adds or changes, [whether its rule belongs in the
+   spec](../skills/claim-coverage/SKILL.md#spec-claim-or-implementation-rule). A stated claim is the rule of the tests
+   it names. When a spec claim states the rule, the finding is the missing citation. When the rule is a missing claim or
+   a spec gap, report that under `escalation`, in place of any finding about that test's citation or reason. A test of
+   an implementation rule that lacks the title or the comment that section asks for is a `citation` finding. For an
+   uncited test that only `subject` names, sort it by the same question under `Tests` in your reply, and report nothing
+   else about the answer.
+
+   Whatever the answer, judge a test that a stated claim names against that claim too, and compare its title with the
+   claim. A title that states another rule is a `citation` finding of its own.
 
    Then account for every part of every claim in the subject: the test whose rule fails when that part breaks, or that
    there is none. A test counts for a part even when it lacks the citation; the finding is then the missing citation.
 4. **Expected values.** For each value an assertion compares with, name the text it comes from: a claim, the glossary, a
-   table, a rule or a named example, or, for an assertion that no claim the test cites states, a contract it cites. A
-   value worked out in the test from that text is fine. These are findings:
+   table, a rule or a named example, or, for an assertion that no claim the test cites states, a contract it cites. For
+   a test of an implementation rule, it may also be its stated claim, or what the code that depends on the rule needs,
+   named by file and line. A value worked out in the test from that text is fine. These are findings:
    - **copied:** the value comes from the code, such as a call to the code under test, a constant the product exports,
      a recorded output, or a value that the code gives and the spec contradicts;
    - **open:** the spec leaves the value open, such as a status code that no row of the visible-outcomes table gives,
@@ -137,7 +147,7 @@ breaks the claim, or `none`. It has one entry for each such cheat:
 
 ```text
 cheats:
-  - claim: <claim ID>
+  - claim: <claim ID, or a stated claim's words>
     diff: <the code, as a diff against `head`, or against the files on disk with `files`; or `no diff: the code as it is`, with its file and lines>
     case: <the input, and what the code gave for it>
 ```
@@ -160,7 +170,8 @@ round, even when no changed file is your subject.
 
 **Accept** the cheat when the result breaks the claim under every reading and the diff keeps to those limits: the tests
 miss it, and you name the assertion that would catch it. **Reject** it otherwise, and say which of the three fails.
-When only one reading of the claim makes it a break, neither accept nor reject: report the claim problem.
+When only one reading of the claim makes it a break, neither accept nor reject: report the claim problem, or the
+unclear stated claim.
 
 Then say of each accepted cheat whether it is a [likely mistake](../skills/claim-coverage/SKILL.md#likely-mistakes), and
 why, with both of that section's conditions. Give your own view: that section says how it combines with the claim
@@ -178,7 +189,8 @@ Categories: `mismatch`, `too-strict`, `expected-value`, `unprotected`, `citation
 - A `mismatch` finding quotes the rule the test enforces beside the claim, and gives a product that breaks the claim
   and passes the test.
 - A `citation` finding is an unknown or retired ID, an ID that only an issue or pull request defines, a citation that is
-  missing from a test that protects a claim, or a missing title or comment on a test of an implementation rule.
+  missing from a test that protects a claim, a missing title or comment on a test of an implementation rule, or a title
+  that states another rule than the test's stated claim.
 - A `duplicate` or `needless` finding names what to delete and, for each likely mistake it catches, the assertion that
   still does. A `setup` finding names what to delete and what still protects the claim.
 
@@ -195,7 +207,8 @@ which lists them. These are advisory too:
 - a [reported-only gap](../skills/claim-coverage/SKILL.md#likely-mistakes), whatever its category. The `finding` starts
   with `reported-only gap:`;
 - every `contract-citation` finding while the repository has not moved over;
-- an `open` expected value, a missing citation, a missing title or comment, and a hint from the static check;
+- an `open` expected value, a missing citation, a missing title or comment, a title that states another rule than the
+  stated claim, and a hint from the static check;
 - every `duplicate`, `needless` and `setup` finding.
 
 ## Later rounds
@@ -217,13 +230,13 @@ Assessed: <the full `head` SHA, or `uncommitted files on <base>`>
 Subject:
   - <claim ID or test> (<file>): <what in the change brings it in, or `included in doubt: <reason>`>
 Claims:
-  - <claim ID>, <the part>: <protected by <test>, judged by reading | pending, tests <written | not written> | not protected, <finding ID> | accepted gap | waits on a claim problem>
+  - <claim ID>, <the part>: <protected by <test>, judged by reading | pending, tests <written | not written> | not protected, <finding ID> | accepted gap | waits on a claim problem or an unclear stated claim>
 Tests:
   - <T number> (<file>: <title>), cites <claim IDs and contract IDs, or none>: <the reader's rule>. <matches | implementation rule | no spec covers the area | missing claim | spec gap | <finding ID> | misread: <the line that shows it>>
 Coverage found by: <the script, or the searches you ran>
 Accepted gaps: <each gap that kept a claim out of the findings, with where it is recorded; or none>
 Cheats:
-  - <claim ID>, <the case>: <accepted, <likely | not likely: reported-only gap, so not blocking>: <why>; breaks <the claim's words>; caught by <the assertion to add> | rejected, so no gap and not blocking: <reason> | waits on a claim problem>
+  - <claim ID>, <the case>: <accepted, <likely | not likely: reported-only gap, so not blocking>: <why>; breaks <the claim's words>; caught by <the assertion to add> | rejected, so no gap and not blocking: <reason> | waits on a claim problem or an unclear stated claim>
 Blind pass: <the prompt files; <n> tests, <n> matched, <n> misread; or skipped, with the reason>
 Limits: <each check you could not do and why, or none>
 ```
