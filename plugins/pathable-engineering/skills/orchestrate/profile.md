@@ -35,7 +35,7 @@ Every file a profile names is read by agents, so point it at guidance written fo
 | `request-extras` | No | Extra request fields for a core role, by role |
 | `brief-extras` | No | Extra implementer brief fields |
 | `code-review-categories` | No | Deprecated: read as the code reviewer's addendum when `roles.code-reviewer.addendum` is not set |
-| `models` | No | Overrides a role's model and effort |
+| `models` | No | Overrides a role's model and effort, with each model [named by its family](models-and-effort.md#roles) |
 | `merge` | Yes | `person` (a person approves and merges, or asks you to after approving the head), `routine-self-merge` or `plan-approved` (a pull request whose plan a person approved before work started, judged by [Plan approval](plan-approval.md)) |
 | `merge-rules` | With `routine-self-merge` | The repository document that says which pull requests are routine, which need a person, any classes it names as person-only under plan approval, and any further vetoes. Optional with `plan-approved`, where the pull requests it classes as routine keep routine self-merge ([Approval](merging.md#approval)) |
 | `plan-approval.mode` | No | With `plan-approved`: `off`, `shadow` or `on`, as [Modes](plan-approval.md#modes) says. Default `shadow` |
@@ -135,7 +135,8 @@ the Skill tool first; if you cannot, reply only `core rules not loaded` and stop
 <What the agent needs to know about its stack, and any `extra-fields` it takes.>
 ```
 
-Set `model` and `effort` in it, and keep `Skill` in its `tools`, which it needs to load the brief's `skills`.
+Set `model`, [named by its family](models-and-effort.md#roles), and `effort` in it, and keep `Skill` in its `tools`,
+which it needs to load the brief's `skills`.
 
 ## Adding a reviewer
 
