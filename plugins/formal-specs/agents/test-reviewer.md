@@ -60,6 +60,13 @@ fail together with one of the subject's.
      every contract the test cites;
    - **misread:** the reader is wrong. Name the line that shows it.
 
+   Without `subject`, ask of each test that the change adds or changes and that cites neither a claim nor a contract
+   [whether its rule belongs in the spec](../skills/claim-coverage/SKILL.md#spec-claim-or-implementation-rule). When a
+   claim states the rule, the finding is the missing citation. Otherwise report the missing claim or the spec gap that
+   the section names under `escalation`, in place of any finding about that test's citation or reason. A test of an
+   implementation rule whose title does not state the rule, or that lacks the comment on who depends on it, is a
+   `citation` finding.
+
    Then account for every part of every claim in the subject: the test whose rule fails when that part breaks, or that
    there is none. A test counts for a part even when it lacks the citation; the finding is then the missing citation.
 4. **Expected values.** For each value an assertion compares with, name the text it comes from: a claim, the glossary, a
@@ -171,7 +178,8 @@ Categories: `mismatch`, `too-strict`, `expected-value`, `unprotected`, `citation
   suggests the smallest protection, as `claim-coverage` chooses it.
 - A `mismatch` finding quotes the rule the test enforces beside the claim, and gives a product that breaks the claim
   and passes the test.
-- A `citation` finding is an unknown or retired ID, or a citation that is missing from a test that protects a claim.
+- A `citation` finding is an unknown or retired ID, an ID that only an issue or pull request defines, a citation that is
+  missing from a test that protects a claim, or a missing title or comment on a test of an implementation rule.
 - A `duplicate` or `needless` finding names what to delete and, for each likely mistake it catches, the assertion that
   still does. A `setup` finding names what to delete and what still protects the claim.
 
@@ -188,7 +196,7 @@ which lists them. These are advisory too:
 - a [reported-only gap](../skills/claim-coverage/SKILL.md#likely-mistakes), whatever its category. The `finding` starts
   with `reported-only gap:`;
 - every `contract-citation` finding while the repository has not moved over;
-- an `open` expected value, a missing citation and a hint from the static check;
+- an `open` expected value, a missing citation, a missing title or comment, and a hint from the static check;
 - every `duplicate`, `needless` and `setup` finding.
 
 ## Later rounds
@@ -212,7 +220,7 @@ Subject:
 Claims:
   - <claim ID>, <the part>: <protected by <test>, judged by reading | pending, tests <written | not written> | not protected, <finding ID> | accepted gap | waits on a claim problem>
 Tests:
-  - <T number> (<file>: <title>), cites <claim IDs and contract IDs, or none>: <the reader's rule>. <matches | <finding ID> | misread: <the line that shows it>>
+  - <T number> (<file>: <title>), cites <claim IDs and contract IDs, or none>: <the reader's rule>. <matches | implementation rule | missing claim | spec gap | <finding ID> | misread: <the line that shows it>>
 Coverage found by: <the script, or the searches you ran>
 Accepted gaps: <each gap that kept a claim out of the findings, with where it is recorded; or none>
 Cheats:

@@ -74,6 +74,28 @@ keep it.
   repository has [moved over](#automated-tests-cite-only-the-spec), a requirement or operations expectation the test
   cites is a reason too. A test with none of these is a finding.
 
+## Spec claim or implementation rule
+
+Ask of each rule that a test or the code relies on and that no claim states: **if this were rewritten in another stack,
+would the new version have to keep this rule?**
+
+- **Yes:** it belongs in the spec. Where a requirement or operations expectation promises it, report the
+  [spec gap](moving-citations.md#spec-gaps). Otherwise it may be a **missing claim**: "Missing claims" in
+  `pathable-engineering:role-common` says when it is one, and how to report it.
+- **No:** it is an **implementation rule**, which only this implementation has.
+
+"Data goes to paths under the address the operator set" is a yes. "Each client object is given this URL" is a no. The
+question is about the rule, not about where the test looks: a test that checks the URL given to a client may protect the
+first rule, and then cites its claim.
+
+A test of an implementation rule:
+
+- cites no ID. Implementation rules have no ID format and no list;
+- has a title that states the rule in plain words;
+- has a comment beside it that says who depends on the rule, when that is not obvious.
+
+An implementation rule that nobody depends on gets a check that runs once, and no committed test.
+
 ## Expected values
 
 A test that cites a claim takes each expected value from the spec: a claim, the glossary, a table, a rule or a named
@@ -114,7 +136,8 @@ them. The mistake picks the row, not the shape the claim map gives the claim:
 Ask: could this be wrong even if every part, tested alone, is right? If yes, ask whether a test across the modules
 would fail for it. Use an end-to-end test when it would not, because the claim depends on the real system:
 
-- an assumption about something the team did not write, such as an external service or a browser;
+- an assumption about something the team did not write, such as an external service or a browser. For code that only
+  configures a library, step 3 of `pathable-engineering:plan-verification` says what to test;
 - separate processes or deployed parts that have to join up.
 
 Not every claim needs end-to-end coverage. A calculation gains nothing from being run through the whole system. When
@@ -159,7 +182,7 @@ claims it protects, and a claim's `Serves` entry leads to what was promised.
   a check of a deployed environment. It cites the requirement or operations expectation, as
   `formal-specs:acceptance-evidence` says.
 - **A test with neither a claim nor a promise behind it,** such as one of a module's own contract with a named consumer,
-  cites neither. `pathable-engineering:plan-verification` covers it.
+  cites neither. Ask [the question above](#spec-claim-or-implementation-rule) before you leave a test without a claim.
 - **A repository has moved over** when its `## Tests` section holds the line `Tests have moved over to the spec.`
   Without that line it has not. Until it has, a test that cites a requirement or an operations expectation is reported
   and does not fail. After that, it fails.
