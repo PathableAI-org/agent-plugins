@@ -63,8 +63,8 @@ fail together with one of the subject's.
    Without `subject`, ask of each test that the change adds or changes and that cites neither a claim nor a contract
    [whether its rule belongs in the spec](../skills/claim-coverage/SKILL.md#spec-claim-or-implementation-rule). When a
    claim states the rule, the finding is the missing citation. When the rule is a missing claim or a spec gap, report
-   that under `escalation`, in place of any finding about that test's citation or reason. A test that rightly cites
-   nothing and lacks the title or the comment that section asks for is a `citation` finding.
+   that under `escalation`, in place of any finding about that test's citation or reason. A test of an
+   implementation rule that lacks the title or the comment that section asks for is a `citation` finding.
 
    Then account for every part of every claim in the subject: the test whose rule fails when that part breaks, or that
    there is none. A test counts for a part even when it lacks the citation; the finding is then the missing citation.
@@ -178,7 +178,7 @@ Categories: `mismatch`, `too-strict`, `expected-value`, `unprotected`, `citation
 - A `mismatch` finding quotes the rule the test enforces beside the claim, and gives a product that breaks the claim
   and passes the test.
 - A `citation` finding is an unknown or retired ID, an ID that only an issue or pull request defines, a citation that is
-  missing from a test that protects a claim, or a missing title or comment on a test that rightly cites nothing.
+  missing from a test that protects a claim, or a missing title or comment on a test of an implementation rule.
 - A `duplicate` or `needless` finding names what to delete and, for each likely mistake it catches, the assertion that
   still does. A `setup` finding names what to delete and what still protects the claim.
 

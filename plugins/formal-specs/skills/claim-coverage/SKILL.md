@@ -82,7 +82,7 @@ would the new version have to keep this rule?**
 - **Yes:** it belongs in the spec. Where a requirement or operations expectation promises it, report the
   [spec gap](moving-citations.md#spec-gaps). Otherwise it may be a **missing claim**: "Missing claims" in
   `pathable-engineering:role-common` says when it is one, and how to report it. In an area that no spec covers it is
-  neither, and its test carries what a test of an implementation rule does.
+  neither, and there is nothing to report.
 - **No:** it is an **implementation rule**, which only this implementation has.
 
 "Data goes to paths under the address the operator set" is a yes. "Each client object is given this URL" is a no. The
