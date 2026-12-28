@@ -20,7 +20,8 @@ and the concrete reason (for example, the broken implementation it would still p
 
 - **Traced.** Which requirement part, acceptance criterion or claim does it support? Where the repository keeps an
   accepted spec, an automated test cites the spec claims it protects, never a requirement; a claim names the requirement
-  it serves, if any. A test of a module's own contract cites neither. A test there that cites a requirement is reported,
+  it serves, if any. A test of a module's own contract cites neither. No test carries an ID that only an issue or pull
+  request defines ([step 1](../plan-verification/SKILL.md#steps)). A test there that cites a requirement is reported,
   and is a finding that fails once the planning file says the tests have moved over. Evidence outside the automated
   tests, and any test where there is no spec, cites the requirement: the ID records which requirement it serves and does
   not establish the whole requirement. A check that cites a spec claim ID must fail for that claim's violation, not only
@@ -37,6 +38,10 @@ and the concrete reason (for example, the broken implementation it would still p
 - **Intent, not structure.** Does it assert the outcome the requirement names, through the interface the consumer
   uses (accessible roles and names, HTTP responses, the published artifact), rather than private helpers, DOM
   ancestry or which internal API was called?
+- **Library left to the library.** Does a durable test of code that only configures a third-party library check what the
+  code gives the library? One that checks what the library then does, such as sending through it to a stand-in server, is
+  a finding: that check runs once. An end-to-end test of a spec claim about how an outside system really behaves is not
+  one ([step 3](../plan-verification/SKILL.md#steps) of `plan-verification`).
 - **Gaps are closed once.** When a check could not fail for some break, the fix depends on the claim. For a durable
   claim, which every spec claim is, strengthen the durable check. Otherwise, show the break once (a mutation run or a
   one-off case, recorded in the pull request); do not add a durable test just to close the gap.

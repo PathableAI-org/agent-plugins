@@ -155,6 +155,9 @@ problem, report the requirement problem instead. Never pick a reading, recommend
   waiting: <each test or part of the task that depends on the answer>
 ```
 
+**Missing claims.** `test-reviewer` looks for missing claims, as its own file says. It reports each one as
+`role-common` says, under `escalation`, in place of the form above.
+
 ## Boundaries
 
 Read only, apart from the writes your own file allows. Never settle a question that is the person's.

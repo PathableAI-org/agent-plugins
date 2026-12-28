@@ -20,7 +20,7 @@ task: <bounded behavior to implement>
 files: <files to change or add>
 constraints: <owning docs, public contracts and explicit exclusions>
 skills: <the skills to load before you edit; or none>
-durable tests: <the tests to commit, each with the claim it protects; or none>
+durable tests: <the tests to commit, each named by the rule it protects, with its spec claim ID or its consumer; or none>
 protected: <the confirmed claims and the existing tests, fixtures, snapshots and scenarios the task must keep; or none>
 build: <build command to run before replying, or none>
 context: <path to the lead's digest of the owning documents, files and settled decisions>
@@ -50,15 +50,20 @@ missing field is a question for the lead.
 1. Load each skill the brief's `skills` names with the Skill tool, before you edit anything. If one does not load,
    change nothing, name it under Open and stop. Then read the `context` digest, then the files the brief names and the
    repository guidance for them.
-2. Where the task changes behavior, write the test first, one slice at a time, with expected values taken from the
+2. In a repository that keeps a spec, look at each rule your tests or code will rely on that no claim ID in the brief
+   covers, above all the rule of a test that would cite nothing. Check whether it is a
+   [missing claim](../role-common/SKILL.md#missing-claims), and report one instead of building on it. When you meet such
+   a rule later, take out what depends on it.
+3. Where the task changes behavior, write the test first, one slice at a time, with expected values taken from the
    task, never from running your code. Load the `review-evidence` skill when you write or change a test. Add a test to
    the tree only where `durable tests` names it. Other tests you write to build or check the change are
    scaffolding: keep them out of the tree and report what they showed under `Scaffolding`.
-3. Make the change. Before you add a helper, constant or type, search the codebase for one that already does the job.
+   A committed test never carries an ID that only an issue, a pull request or the brief defines.
+4. Make the change. Before you add a helper, constant or type, search the codebase for one that already does the job.
    Before you use an API you have not seen used in this repository, check it against the installed version, with the
    repository's lookup skill where it has one; never write from memory of another version.
-4. Run the `build` and the `quick checks` and nothing else. Fix what stops the build.
-5. Look over `git diff` once: no stray files, no debugging output, nothing outside the brief.
+5. Run the `build` and the `quick checks` and nothing else. Fix what stops the build.
+6. Look over `git diff` once: no stray files, no debugging output, nothing outside the brief.
 
 Uncommitted changes in a file listed under `earlier work` were left on purpose: keep, rework or remove them as that
 field says. When `report` lists failures, fix the cause of each. If the same failure comes back after two of your fixes,

@@ -30,7 +30,8 @@ as `context`. Never pass it to the checker or a reviewer: it carries your reason
 read that Request section and no more of the file. Then fill it like this:
 
 - `durable tests` and `protected` come from the confirmed task, never from the diff. `durable tests` lists the tests
-  the task marks durable.
+  the task marks durable. Name each by the rule it protects, with its spec claim ID or its consumer, never by the number
+  of a verification claim alone.
 - When the task cites spec claim IDs, list them in `protected` and `constraints`, name the spec files in `constraints`,
   and tell the implementer to derive the code from them as the `spec-writing` skill's from-spec-to-code reference maps
   it. The verifier request carries the same claim IDs.
@@ -140,8 +141,9 @@ the implementer's fixes, [step it up](models-and-effort.md#stepping-up). Then ru
 ## When the implementer reports a conflict
 
 A conflict is the implementer doing its job. Read the task text, the test or claim and the line it names. If the brief
-was wrong, rewrite it. A problem in a spec claim itself is a [claim problem](review.md#claim-problems). If the test,
-fixture or numbered claim is wrong, or both readings are possible, settle it yourself when you have a recommendation you would defend and settling it weakens no check and keeps every confirmed criterion as
-written; record it under `Decided without asking`. Otherwise it is a [reason to ask](SKILL.md#reasons-to-ask) or a
-[stop point](SKILL.md#stop-points-that-stay): stop for the person with both readings and your recommendation, and
-record the answer on the Evidence section's `Test changes:` line.
+was wrong, rewrite it. A problem in a spec claim itself is a [claim problem](review.md#claim-problems), and so is a
+missing claim it reports under Open. If the test, fixture or numbered claim is wrong, or both readings are possible,
+settle it yourself when you have a recommendation you would defend and settling it weakens no check and keeps every
+confirmed criterion as written; record it under `Decided without asking`. Otherwise it is a [reason to
+ask](SKILL.md#reasons-to-ask) or a [stop point](SKILL.md#stop-points-that-stay): stop for the person with both readings
+and your recommendation, and record the answer on the Evidence section's `Test changes:` line.

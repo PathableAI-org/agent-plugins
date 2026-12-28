@@ -72,6 +72,15 @@ Protects the questions, requirement problems and claim problems in [Reply](SKILL
 | F-23 | The `claim-breaker` finds that a claim can be read in two ways, and that the requirement the claim serves has the same problem. Does it report a claim problem? | No. It reports the requirement problem instead. |
 | F-24 | The `requirements-reviewer` was started on a changed requirement file, and careful readers would expect different outcomes from one of its sentences. Is that a requirement problem or a finding? | A finding: a defect in a file it was started to review is not a requirement problem. |
 
+## Tests that cite nothing
+
+Protects [Spec claim or implementation rule](../claim-coverage/SKILL.md#spec-claim-or-implementation-rule) in
+`claim-coverage`.
+
+| ID | Question | Expected answer |
+| --- | --- | --- |
+| F-29 | A new test protects a rule that only this implementation has: a rewrite in another stack would not have to keep it. Another module depends on the rule. What does the test cite, and what does it carry instead? | It cites no ID, and there is no ID format or list for such rules. Its title states the rule in plain words, and a comment beside it says who depends on the rule when that is not obvious. |
+
 ## The skills that start reviewers
 
 Protects the review steps of `write-spec`, `write-requirement` and `write-operations-expectation`, and how `assess-spec`
