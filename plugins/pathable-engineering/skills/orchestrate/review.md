@@ -68,12 +68,12 @@ citing no ID is there to protect.
    takes the field, in every round. A test that a later round adds gets its entry the same way.
 
 With no such test, the field is `none`. When a reviewer lists a product test that no claim was given for, write its
-entry and pass it to every reviewer that takes the field: the loop is not [clean](#clean-loop) before they have judged
-it.
+entry and pass it to every reviewer that takes the field. The loop is not [clean](#clean-loop), and a [test
+gate](test-gate.md#clear) not clear, until each has judged it.
 
 A gap in a stated claim's protection, other than one a reviewer names as a reported-only gap, is fixed or the person
-agrees to leave it. It is no accepted gap and has no record in the repository: put the answer on the Evidence section's
-`Stops for the person` line, and pass it in `previous`.
+agrees to leave it (`weakens-check`). It is no accepted gap and has no record in the repository: put the answer on the
+Evidence section's `Stops for the person` line, and pass it in `previous`.
 
 A reviewer may report an **unclear stated claim**, one that careful readers would test in two ways. It is no [claim
 problem](#claim-problems). Settle it from its source, and when the source does not settle it, ask the person
