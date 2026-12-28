@@ -168,10 +168,11 @@ claim, it tries to write code that passes the tests and breaks the claim. `test-
 only a mistake that both call likely counts against the tests. It needs to be able to install and run the repo's tests in a scratch copy.
 
 You get one report: problems in claims first, then unprotected claims, tests that can't fail for the claim they cite,
-wrong citations and values, tests of implementation rules, tests that already fail, advisory findings such as duplicate tests, and a short list of
-reported-only gaps, as `claim-coverage` defines them, with the commit assessed. It changes no file and files
-no issue. It reads the planning file's `## Specs` and `## Tests` sections. A repo runs both agents on every change to
-its spec, tests or code by [listing them in its profile](#run-the-formal-specs-reviewers-from-the-orchestration-loop).
+wrong citations and values, tests of implementation rules, tests that already fail, advisory findings such as duplicate
+tests, and a short list of reported-only gaps, as `claim-coverage` defines them, with the commit assessed. It changes no
+file and files no issue. It reads the planning file's `## Specs` and `## Tests` sections. A repo runs both agents on
+every change to its spec, tests or code by [listing them in its
+profile](#run-the-formal-specs-reviewers-from-the-orchestration-loop).
 
 ## Use the requirements and operations workflows in a repo
 
@@ -282,9 +283,9 @@ claim and whether the mistake is a likely one. It blocks only when both agents c
 `none` otherwise.
 
 A test of an implementation rule cites no ID, so the two agents can't look up what it is for. With `stated-claims` among
-their `extra-fields`, the lead gives both of them the claim in words, quoted from its source, such as the task, with the tests
-meant to protect it, and they judge those tests as they judge the tests of a spec claim. Without the field, or when the
-lead leaves a test out, `claim-breaker` lists the test under "No claim given".
+their `extra-fields`, the lead gives both of them the claim in words, quoted from its source, such as the task, with the
+tests meant to protect it, and they judge those tests as they judge the tests of a spec claim. Without the field, or
+when the lead leaves a test out, `claim-breaker` lists the test under "No claim given".
 
 ## Pointer for each repo
 

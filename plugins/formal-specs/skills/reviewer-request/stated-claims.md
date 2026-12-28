@@ -34,8 +34,8 @@ Your own rules for a spec claim apply to it, read like this:
   is not there, say so under `Limits` or `Not run`, and go on with the others.
 - **What the spec says or gives for it** is the sentence itself, with what the spec says about the same things and what
   the code that depends on the rule needs. Never open its `source`.
-- **Compared with `base`,** it counts as new when a test its entry names is new or changed since `base`, and as unchanged
-  when none is.
+- **Compared with `base`,** it counts as new when a test its entry names is new or changed since `base`, and as
+  unchanged when none is.
 - **Where your reply takes a claim ID,** write `stated: "<its words>"`, cut short once the whole sentence stands in the
   reply.
 - **Pending marks, accepted gaps and the static check** are about claims with an ID. It has none of them.

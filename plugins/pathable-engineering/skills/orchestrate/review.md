@@ -62,12 +62,14 @@ citing no ID is there to protect.
    this task, one in the test gate included, gave the claim in the same words, and otherwise `yes`.
 3. Quote the sentence from the task, or from the rule you gave in the brief. For a new or changed test
    that the brief does not name, quote the rule the builder's reply reports. For one you wrote yourself that the task
-   does not cover, state the rule you wrote it for. Never take the sentence from the test, and add nothing about the test, the change or what you expect.
+   does not cover, state the rule you wrote it for. Never take the sentence from the test, and add nothing about the
+   test, the change or what you expect.
 4. Write the entries down before you read any review of those tests, and pass the same words to every reviewer that
    takes the field, in every round. A test that a later round adds gets its entry the same way.
 
-With no such test, the field is `none`. When a reviewer lists a product test that no claim was given for, write its entry
-and pass it to every reviewer that takes the field: the loop is not [clean](#clean-loop) before they have judged it.
+With no such test, the field is `none`. When a reviewer lists a product test that no claim was given for, write its
+entry and pass it to every reviewer that takes the field: the loop is not [clean](#clean-loop) before they have judged
+it.
 
 A gap in a stated claim's protection, other than one a reviewer names as a reported-only gap, is fixed or the person
 agrees to leave it. It is no accepted gap and has no record in the repository: put the answer on the Evidence section's

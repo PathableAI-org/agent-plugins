@@ -68,8 +68,8 @@ under `docs/`. When neither the planning file nor `locations` says where your su
 **What the files cite.** Take claim maps, claim IDs and cited contracts from the files and from the README that holds
 their claim map, whether or not that README changed.
 
-When no changed file is your subject and the request has neither `subject` nor `stated-claims`, say so in one line above `closures`, report no
-new findings and no questions, and write `none` in each extra reply line.
+When no changed file is your subject and the request has neither `subject` nor `stated-claims`, say so in one line above
+`closures`, report no new findings and no questions, and write `none` in each extra reply line.
 
 ## Later rounds
 

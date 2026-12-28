@@ -40,11 +40,11 @@ decides that.
 
 ### A stated claim
 
-Quote the person's own sentence as a [stated claim](../reviewer-request/stated-claims.md), one entry for each claim, with
-their words or the place they point to as its `source`. When they name no test, search the tests for those that could
-protect it, and show them in the list with the reason for each. When you find none, show the claim with no test, start no
-agent for it, and report it under Tests of implementation rules as protected by nothing. A stated claim may come with
-anything else in the table. A test it names is no loose test.
+Quote the person's own sentence as a [stated claim](../reviewer-request/stated-claims.md), one entry for each claim,
+with their words or the place they point to as its `source`. When they name no test, search the tests for those that
+could protect it, and show them in the list with the reason for each. When you find none, show the claim with no test,
+start no agent for it, and report it under Tests of implementation rules as protected by nothing. A stated claim may
+come with anything else in the table. A test it names is no loose test.
 
 ## 2. Fix the commits
 
@@ -54,8 +54,8 @@ the spec, the glossary, the tests, the accepted gaps and the product code.
 ## 3. Split into parts
 
 Six or fewer claims, stated ones included, are one part, with every loose test. More are split by claim into parts of at
-most six. Keep together claims that the same test cites, and put a loose test in the part whose claims speak of the same things, or in
-any part when none does.
+most six. Keep together claims that the same test cites, and put a loose test in the part whose claims speak of the same
+things, or in any part when none does.
 
 ## 4. Run the agents
 
@@ -64,8 +64,8 @@ For each part, start `formal-specs:test-reviewer` and `formal-specs:claim-breake
 
 - `base`, `head` and `files`: from step 2.
 - `task`: `none`.
-- `subject`: the part's claim IDs, its loose tests and the tests its stated claims name. The claim breaker takes only the
-  claim IDs from it.
+- `subject`: the part's claim IDs, its loose tests and the tests its stated claims name. The claim breaker takes only
+  the claim IDs from it.
 - `stated-claims`: the part's stated claims, the same for both.
 
 Start the parts and pass on problems as [Running the agents](../assess-spec/assessment-rules.md#running-the-agents)

@@ -65,11 +65,12 @@ fail together with one of the subject's.
 
    Ask of each test that cites neither a claim nor a contract, and that a stated claim names or, without `subject`, the
    change adds or changes, [whether its rule belongs in the
-   spec](../skills/claim-coverage/SKILL.md#spec-claim-or-implementation-rule). A stated claim is the rule of the tests it
-   names. When a spec claim states the rule, the finding is the missing citation. When the rule is a missing claim or a
-   spec gap, report that under `escalation`, in place of any finding about that test's citation or reason. A test of an
-   implementation rule that lacks the title or the comment that section asks for is a `citation` finding. For an uncited test that only `subject` names, sort it by the same question under `Tests` in your reply, and
-   report nothing else about the answer.
+   spec](../skills/claim-coverage/SKILL.md#spec-claim-or-implementation-rule). A stated claim is the rule of the tests
+   it names. When a spec claim states the rule, the finding is the missing citation. When the rule is a missing claim or
+   a spec gap, report that under `escalation`, in place of any finding about that test's citation or reason. A test of
+   an implementation rule that lacks the title or the comment that section asks for is a `citation` finding. For an
+   uncited test that only `subject` names, sort it by the same question under `Tests` in your reply, and report nothing
+   else about the answer.
 
    Whatever the answer, judge a test that a stated claim names against that claim too, and compare its title with the
    claim. A title that states another rule is a `citation` finding of its own.
