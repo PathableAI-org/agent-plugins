@@ -120,8 +120,9 @@ Write each sentence of the Description and the acceptance criteria with the `rul
   uses its term.
 - **Checks.** A rule takes every check, and an outcome statement takes
   [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement).
-- **An ability that is the promise.** "An operator can tell", "an operator can return" and the like keep their "can",
-  because there the ability is the promise. The check against "can" (6) fits every other "can".
+- **An ability that is the promise.** "An operator can tell", "an operator can return" and any other ability promised to
+  an operator keep their "can", because there the ability is the promise. The check against "can" (6) fits every other
+  "can".
 - **Exceptions.** When the outcome differs in the case an exception names, a criterion covers that case.
 
 ## Changing a requirement

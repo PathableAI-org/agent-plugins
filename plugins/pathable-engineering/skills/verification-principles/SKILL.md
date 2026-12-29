@@ -122,11 +122,10 @@ Some deviations only appear in production: real traffic, real timing, real confi
 definition is checked there. That needs telemetry that speaks in the definition's terms: "a session expired" or "a
 cross-tenant request was denied", not only request spans and runtime metrics.
 
-For every part of the definition, someone decides whether it has a runtime signal, or is not observable at runtime and
-why. A requirement's Verification Plan records that where the repository keeps those plans, and otherwise the
-verification plan of the change does. Many parts will not be observable. Deciding that deliberately is what matters.
-Runtime signals follow the same data-safety rules as all telemetry; a fact that cannot be emitted safely is verified
-another way. Telemetry is observed, by people and verification agents, not asserted in durable tests.
+For every part of the definition, the verification plan of the change that builds it says whether it has a runtime
+signal, or is not observable at runtime and why. Many parts will not be observable. Deciding that deliberately is what
+matters. Runtime signals follow the same data-safety rules as all telemetry; a fact that cannot be emitted safely is
+verified another way. Telemetry is observed, by people and verification agents, not asserted in durable tests.
 
 ## The release is the unit of conformance
 
