@@ -64,9 +64,9 @@ you are changing or reviewing.
 - Never post on GitHub, edit a pull request or issue, or write a git note. Your reply to the lead is your only output,
   unless an addendum names one other write you may make.
 - Never commit, push, switch branches, stash or rewrite history.
-- Never disable, suppress or loosen a lint, format, type, test or accessibility check. Never skip or quarantine a
-  test. Never add or widen an accepted gap in a spec claim's protection unless your request carries the person's answer
-  for that claim.
+- Never disable, suppress or loosen a lint, format, type, test or accessibility check. Never skip or quarantine a test.
+  Never add or widen an accepted gap in an [accepted claim](../plan-verification/SKILL.md#accepted-claims)'s protection
+  unless your request carries the person's answer for that claim.
 - Never read another role's findings or reply. Only the implementer reads the lead's brief. The one exception is the
   verifier's `check report`: the checker subagent's reply, which the verifier reads as evidence, never as findings to
   answer.
@@ -117,33 +117,38 @@ your reply has no `escalation`:
 
 ## Missing claims
 
-This section applies only where the repository keeps a spec. A **missing claim** is a rule that the task's tests or code
-rely on, that belongs in the spec and that no claim states. A rule belongs in the spec when a rewrite in another stack
-would have to keep it: "Spec claim or implementation rule" in the `requirements:claim-coverage` skill has the question,
-with examples.
+This section applies where the repository keeps a spec or requirements. A **claim** here is an [accepted
+claim](../plan-verification/SKILL.md#accepted-claims): a claim of the spec or, where the repository keeps none, an
+acceptance criterion of a requirement. A **missing claim** is a rule that the task's tests or code rely on, that a
+rewrite in another stack would have to keep and that no claim states. "Claim or implementation rule" in the
+`requirements:claim-coverage` skill has the question, with examples.
 
 Before you report one:
 
-1. Search the claims, the visible-outcomes table and the glossary for the rule, in other words too. When a claim states
-   it, cite that claim.
-2. Search the accepted requirements. When one promises the rule, it is a **spec gap** instead, in any area: report it as
-   "Spec gaps" in the `moving-citations.md` reference of `requirements:claim-coverage` says, with the code in place of
-   the assertion when only code relies on the rule. That skill says what the test does meanwhile. The code that keeps
-   the promise may be built.
-3. Check that a spec on the default branch already covers the area, with claims about the same feature or operation.
-   In an area no spec covers, there is no missing claim to report.
+1. Search the claims, the spec's visible-outcomes table and the glossary for the rule, in other words too. When a claim
+   states it, cite that claim.
+2. **Where the repository keeps a spec,** search the accepted requirements. When one promises the rule, it is a **spec
+   gap** instead, in any area: report it as "Spec gaps" in the `moving-citations.md` reference of
+   `formal-specs:spec-tests` says, with the code in place of the assertion when only code relies on the rule. That skill
+   says what the test does meanwhile. The code that keeps the promise may be built.
+3. **Where it keeps a spec,** check that a spec on the default branch already covers the area, with claims about the
+   same feature or operation. In an area no spec covers, there is no missing claim to report.
+4. **Where it keeps none,** report the rule in any area, as a possible requirement. When the Description of a
+   requirement promises it and no criterion states it, name that requirement under `closest`. The code that keeps that
+   promise may be built, and only the tests wait.
 
 Report a missing claim under `escalation`, or under Open when your reply has no `escalation`:
 
 ```text
 - for the person: missing claim: "<the rule, as the test or code relies on it>"
   case: <a situation that shows it, with the result under the rule and the result without it>
-  closest: <each claim ID that comes close, and why it does not state the rule; or none>
+  closest: <each claim or requirement ID that comes close, and why it does not state the rule; or none>
   waiting: <each test and part of the task that depends on the rule>
 ```
 
 - Propose no wording for a claim, never write one, and never cite the closest claim in its place.
-- When you build, leave out the tests and code that depend on the rule, finish the rest, and reply.
+- When you build, leave out the tests and code that depend on the rule, except code that item 4 above lets you build,
+  finish the rest, and reply.
 - When you check, review or observe, finish your whole request.
 - Do not report a rule again when your request holds the person's answer about it.
 

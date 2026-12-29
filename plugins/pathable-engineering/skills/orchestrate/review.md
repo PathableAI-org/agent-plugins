@@ -111,24 +111,27 @@ After [Round](SKILL.md#round) step 5 batches the accepted fixes through step 1:
 
 There are two kinds of **claim problem**:
 
-- **A flawed claim:** a claim in an accepted spec that careful readers would test in different ways, that contradicts
-  itself or another claim, or that no check could fail for.
-- **A missing claim:** a rule that the task's tests or code rely on and that belongs in the spec, but that no claim
-  states. [Missing claims](../role-common/SKILL.md#missing-claims) in `role-common` says when a rule is one, and gives
-  the form of the report. Write one you find yourself in that form.
+- **A flawed claim:** an [accepted claim](../plan-verification/SKILL.md#accepted-claims), or, where the claims are the
+  acceptance criteria of requirements, a criterion that the task adds or rewords in a requirement, that careful readers
+  would test in different ways, that contradicts itself or another claim, or that no check could fail for.
+- **A missing claim:** a rule that the task's tests or code rely on and that a rewrite in another stack would have to
+  keep, but that no claim states. [Missing claims](../role-common/SKILL.md#missing-claims) in `role-common` says when a
+  rule is one, and gives the form of the report. Write one you find yourself in that form.
 
 Only the person settles one. No role or lead writes, rewords or picks a claim, or picks a reading.
 
-- When the requirement the claim serves has the same problem, stop at [requirement-problem.md](requirement-problem.md)
-  instead, where nothing new starts.
+- When the requirement the claim serves has the same problem, or the claim is an acceptance criterion with a
+  [requirement problem](../role-common/SKILL.md#requirement-problems), stop at
+  [requirement-problem.md](requirement-problem.md) instead, where nothing new starts.
 - Otherwise stop at `claim-problem`: pass the report on as written, with what waits, and send reports you hold at the
   same time together. For a flawed claim, give its readings and recommend none. For a missing claim, give the [three
   answers](#answers-to-a-missing-claim). Only the tests and code that depend on the claim or the rule wait. Other work
   may go on, and more of it may start, other issues included. The task's pull request is not [ready](merging.md#ready)
   while any of its work waits.
-- When the answer changes a claim's text or adds a claim, the workflow that writes the spec makes the change, and the
-  dependent work waits for it to merge. Then merge the default branch in, as [Keeping up to
-  date](merging.md#keeping-up-to-date) says, where the changed or added claim counts as a changed contract.
+- When the answer changes a claim's text or adds a claim, the workflow that writes the spec, or the requirement when the
+  claims are its criteria, makes the change, and the dependent work waits for it to merge. Then merge the default branch
+  in, as [Keeping up to date](merging.md#keeping-up-to-date) says, where the changed or added claim counts as a changed
+  contract.
 - Once the dependent work is built by the answer, start each reviewer or observer that listed it under `waiting`, or had
   already judged it, again, with the answer in `previous` and `since: none`, even when the diff has not changed.
 
@@ -136,8 +139,8 @@ Only the person settles one. No role or lead writes, rewords or picks a claim, o
 
 Offer these three, and recommend one, without wording for a claim:
 
-- **Add it to the spec.** The workflow that writes the spec adds the claim, and the dependent work waits until that
-  change merges.
+- **Add it to the spec,** or to a requirement where the claims are acceptance criteria. The workflow that writes that
+  document adds the claim, and the dependent work waits until that change merges.
 - **It is an implementation rule.** The work goes on, and the test cites no ID.
 - **Drop it.** The test or the code that relies on the rule is left out. Name what the task then does not deliver, such
   as an acceptance criterion.
@@ -146,8 +149,10 @@ Record the answer on the Evidence section's `Stops for the person` line. When a 
 this task, give it the recorded answer: the stop does not reopen.
 
 A spec gap, a rule that an accepted requirement promises and no claim states, is not a missing claim. Put it to the
-person at the same stop, with the two answers its report gives and never with "It is an implementation rule". "Automated
-tests cite only the spec" in `requirements:claim-coverage` says which tests wait.
+person at the same stop, with the two answers its report gives and never with "It is an implementation rule". "What a
+test cites" in `formal-specs:spec-tests` says which tests wait. Without a spec, a rule that a requirement's Description
+promises and no criterion states is a missing claim, and that answer is left out for it too. Only the tests wait for it,
+not the code that keeps the promise.
 
 ## Findings format
 

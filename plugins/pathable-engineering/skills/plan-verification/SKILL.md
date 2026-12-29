@@ -14,6 +14,17 @@ the `verification-principles` skill.
 format, risk tiers, a verification plan section in its requirements), find it first and use its names, formats and
 commands. These steps supply the judgment; the repository supplies the vocabulary.
 
+## Accepted claims
+
+An **accepted claim** is a sentence that the repository has accepted and that its tests protect, with an ID of its own.
+"What a claim is" in `requirements:claim-coverage` has the rules:
+
+- where the repository keeps a spec, a numbered claim of that spec, which names the requirement it serves, if any;
+- where it keeps requirements and no spec, an acceptance criterion of an accepted requirement;
+- where it keeps neither, there are none.
+
+A claim or an acceptance criterion written for one change, in an issue, a task or a pull request, is never one.
+
 ## Steps
 
 1. **Find the definition.** Locate the requirements, acceptance criteria or issue scope the change touches. If none
@@ -23,17 +34,17 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    Verification Plan, start from it: it names the external evidence the requirement expects. A plan a person waived is
    not a gap, and neither is a missing plan where the repository does not ask for one.
 
-   **What the evidence cites.** Where the repository keeps an accepted spec, an automated test, end-to-end tests
-   included, cites the claim it protects, and the claim names the requirement it serves, if any. A test of a module's
-   own contract that protects no claim cites neither, and its title states the rule it protects: "Spec claim or
-   implementation rule" in `requirements:claim-coverage` tells the two apart. A behaviour that a requirement promises
-   and no claim states is a gap in the spec: report it to the person (`requirements:claim-coverage`). Evidence outside
-   the automated tests, such as a manual accessibility review, cites the requirement
-   (`requirements:acceptance-evidence`). Where there is no spec, tests cite the requirement as well.
+   **What the evidence cites.** An automated test, end-to-end tests included, cites the
+   [accepted claim](#accepted-claims) it protects. A test of a module's own contract that protects no claim cites
+   nothing, and its title states the rule it protects: "Claim or implementation rule" in `requirements:claim-coverage`
+   tells the two apart. A behaviour that a requirement promises and no claim states is a gap: report it to the person
+   ("Missing claims" in [role-common](../role-common/SKILL.md#missing-claims)). Evidence outside the automated tests,
+   such as a manual accessibility review, cites the requirement (`requirements:acceptance-evidence`).
 
    **Never an ID that only an issue or pull request defines.** With a spec or without one, no committed test carries
-   such an ID, for example the number of a verification claim. Its title says the rule in words. An existing test that
-   carries one is an advisory finding, and the ID goes when a change touches that test.
+   such an ID, for example the number of a verification claim or of an issue's own acceptance criterion. Its title says
+   the rule in words. An existing test that carries one is an advisory finding, and the ID goes when a change touches
+   that test.
 2. **Write each claim as consumer, claim, meaningful violation.** Who depends on the behaviour, what they rely on,
    under which conditions, and what a real violation would look like. State the conditions as carefully as the
    outcome. Give each claim its expected observation, the concrete value or state, taken from the requirement and not
@@ -47,8 +58,8 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 
    **Code that only configures a library.** When the product's code only configures a third-party library, the durable
    test checks what the code gives the library, not what the library then does. A check that runs once shows that the
-   library does what the code expects of it. A spec claim that depends on how an outside system really behaves still
-   needs an end-to-end test, as `requirements:claim-coverage` says.
+   library does what the code expects of it. An accepted claim that depends on how an outside system really behaves
+   still needs an end-to-end test, as `requirements:claim-coverage` says.
 4. **Choose the technique.** Decide how the cases are chosen, from cheapest to heaviest:
    - **Examples** when the claim names specific decisions or cases.
    - **Generated inputs** when the claim's conditions describe a set ("any valid date", "every tenant", "for all
@@ -65,10 +76,10 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 5. **Decide durable or one-off.** For each claim, say whether its check stays in the repository or runs once with its
    result in the pull request.
 
-   **A spec claim is settled.** A spec claim is a numbered claim in the repository's accepted spec, not one written for
-   this change. Its protection is durable: do not ask the person, and name the claim ID where a consumer would go. Plan
-   a new test only for what no existing test protects. The `requirements:claim-coverage` skill says what a claim needs,
-   where to protect it, how a test cites it and who accepts leaving one unprotected.
+   **An accepted claim is settled.** The protection of an [accepted claim](#accepted-claims) is durable: do not ask the
+   person, and name the claim ID where a consumer would go. Plan a new test only for what no existing test protects. The
+   `requirements:claim-coverage` skill says what a claim needs, where to protect it, how a test cites it and who accepts
+   leaving one unprotected.
 
    **Everything else** is durable only when you can name the consumer that depends on the claim continuing, and no
    existing check already shows it. Default to one-off. Tooling used only as part of CI infrastructure (check scripts,
@@ -77,9 +88,9 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    person about durable tests as their own question, never inside a batch, and recommend one-off unless a consumer is
    named.
 6. **Label the evidence kind.** Ask: would this check stay valid, unchanged, if the code were rewritten to the same
-   requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by
-   a person's recorded decision. A spec claim needs no such decision: the smallest check that would fail for it shows
-   the claim, whichever kind it is. It shows the claim, not the whole requirement the claim serves.
+   requirements? Yes is conformance; no is implementation. Implementation evidence stands in for conformance only by a
+   person's recorded decision. An accepted claim needs no such decision: the smallest check that would fail for it shows
+   the claim, whichever kind it is. It shows the claim, not the whole requirement behind it.
 7. **Scope by risk.** Decide what the change puts at risk from the change itself, in a way someone else could repeat.
    Your belief about what it affects may add checks, never remove them. A change to something everything depends on
    puts everything at risk. Say what you are not checking and why.
@@ -106,7 +117,7 @@ matrix; there is no required count of happy, edge and error cases.
 
 - Count tests, or aim for coverage, as the measure of the plan.
 - Plan a durable test because code exists, because a layer exists or because a branch is uncovered. A durable test
-  needs a spec claim it protects or a consumer who depends on its claim.
+  needs an accepted claim it protects or a consumer who depends on its claim.
 - Plan durable tests that assert logs, spans or other telemetry. Telemetry is observed, not tested.
 - Weaken, skip or delete an existing check to make room for the change unless a person approved a change to the
   definition. Otherwise it is a suppression.

@@ -147,9 +147,11 @@ problem, and report one in the form `role-common` gives, under `escalation`, in 
 - a claim that says more than a clear contract does, which your own file sorts.
 
 **Claim problems.** `test-reviewer` and `claim-breaker` report a claim that careful readers would test in different
-ways, that contradicts itself or another claim, or that no check could fail for. When the contract it serves has the same
-problem, report the requirement problem instead. Never pick a reading, recommend one or propose wording. Report it under
-`escalation`, in place of the form above:
+ways, that contradicts itself or another claim, or that no check could fail for. When the contract it serves has the
+same problem, report the requirement problem instead. An acceptance criterion that is a claim ("What a claim is" in
+`requirements:claim-coverage`) is part of its contract: report a requirement problem in it as that, unless the change
+you review adds or rewords the text at fault, and any other of these problems in it as a claim problem. Never pick a
+reading, recommend one or propose wording. Report it under `escalation`, in place of the form above:
 
 ```text
 - for the person: claim problem in <claim ID>: "<the claim's own words>"
@@ -157,8 +159,8 @@ problem, report the requirement problem instead. Never pick a reading, recommend
   waiting: <each test or part of the task that depends on the answer>
 ```
 
-**Missing claims.** `test-reviewer` looks for missing claims, as its own file says. It reports each one as
-`role-common` says, under `escalation`, in place of the form above.
+**Missing claims.** `test-reviewer` looks for missing claims, criteria included where they are the claims, as its own
+file says. It reports each one as `role-common` says, under `escalation`, in place of the form above.
 
 ## Boundaries
 

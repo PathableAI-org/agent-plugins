@@ -35,7 +35,7 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
 - **Unrelated defects** become their own issues, filed as the repository says. Name each in your round summary. Never
   add one to the pull request's scope.
 - **No suppressions.** Never disable or loosen a lint, type, test or accessibility check to get green. Never skip or
-  quarantine a test. Never add or widen an accepted gap in a spec claim's protection (the
+  quarantine a test. Never add or widen an accepted gap in an accepted claim's protection (the
   `requirements:claim-coverage` skill) without the person's answer.
 - **The oracle comes first.** The confirmed claims and the protected evidence are fixed before anything is built. Only
   the person changes what they mean. Answer a conflict the implementer reports; never press it for a passing run, which
@@ -84,17 +84,16 @@ command fails because GitHub GraphQL is blocked, take the REST routes in [cloud-
 
 1. **Intake.** Follow the profile's `intake`. The result is a task with an outcome, scope, exclusions, acceptance
    criteria, the protected evidence and, when a verifier may run, numbered claims, each with its expected observation.
-   Mark the evidence for each criterion durable (committed, gating later changes, with its consumer or spec claim ID) or
-   one-off (run once, result in the pull request), as the `plan-verification` skill's step 5 says: durable without
-   asking for a claim in an accepted spec, one-off by default for the rest, and never durable for tooling used only as
-   part of CI infrastructure.
-   Draft claims and protected evidence with the `plan-verification` skill, using the repository's evidence channels
-   (`docs.evidence-channels`). A filed issue is confirmed scope: its outcome, scope, exclusions and acceptance criteria
-   as written, and the claims and protected evidence you draft from them, need no confirmation, so start without
-   stopping and record the drafted claims as `drafted-claims`. Stop once for the person's confirmation only when you
-   add an outcome, scope or acceptance criterion the issue or task file does not state, or the argument is prose with
-   no issue or task file. When the task reverts a pull request, read
-   [Reverting a plan-approved pull request](plan-approval.md#reverting-a-plan-approved-pull-request) before you build.
+   Mark the evidence for each criterion durable (committed, gating later changes, with its consumer or accepted claim
+   ID) or one-off (run once, result in the pull request), as the `plan-verification` skill's step 5 says: durable
+   without asking for an accepted claim, one-off by default for the rest, and never durable for tooling used only as
+   part of CI infrastructure. Draft claims and protected evidence with the `plan-verification` skill, using the
+   repository's evidence channels (`docs.evidence-channels`). A filed issue is confirmed scope: its outcome, scope,
+   exclusions and acceptance criteria as written, and the claims and protected evidence you draft from them, need no
+   confirmation, so start without stopping and record the drafted claims as `drafted-claims`. Stop once for the person's
+   confirmation only when you add an outcome, scope or acceptance criterion the issue or task file does not state, or
+   the argument is prose with no issue or task file. When the task reverts a pull request, read [Reverting a
+   plan-approved pull request](plan-approval.md#reverting-a-plan-approved-pull-request) before you build.
 2. **Size.** If the task is larger than the profile's `size-limit`, propose a split (the `size` stop).
 3. **Branch.** Resume an existing pull request or branch for the task, or branch from the current default branch as
    `docs.git-workflow` says.
@@ -152,9 +151,9 @@ These are the only reasons to stop for a choice you would otherwise make yoursel
 - `no-recommendation`: you have no recommendation you would defend, or the options set two documented rules against
   each other;
 - `weakens-check`: the change would delete, skip or weaken a test, check or accessibility claim, add or widen an
-  accepted gap in a spec claim's protection or leave a gap in a [stated claim](review.md#stated-claims)'s (one claim per
-  question), or change protected evidence in a way that weakens it. Moving a test, changing only its paths, making it
-  stricter, or regenerated output the task's claims predict is not weakening;
+  accepted gap in an accepted claim's protection or leave a gap in a [stated claim](review.md#stated-claims)'s (one
+  claim per question), or change protected evidence in a way that weakens it. Moving a test, changing only its paths,
+  making it stricter, or regenerated output the task's claims predict is not weakening;
 - `criterion-cannot-hold`: a confirmed acceptance criterion cannot hold as written;
 - `dependency`: a new runtime dependency the task did not name, or any new dependency that is unmaintained or not
   widely used;
@@ -167,7 +166,7 @@ Stop, too, when:
 - `requirement-problem`: a role reports a problem in a requirement, or you find one. No role or lead changes the
   contract. [requirement-problem.md](requirement-problem.md) says what stops, what may continue and what the person can
   answer;
-- `claim-problem`: a role reports a problem in a spec claim or a missing claim, or you find one. Only the work that
+- `claim-problem`: a role reports a flawed or a missing claim, or you find one. Only the work that
   depends on it waits ([Claim problems](review.md#claim-problems));
 - `scope`: the task needs scope or a claim the person has not confirmed;
 - `size`: the task is above the profile's `size-limit`;

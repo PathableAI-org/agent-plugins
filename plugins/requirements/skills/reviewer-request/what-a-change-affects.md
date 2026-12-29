@@ -37,14 +37,18 @@ it counts only the rows that changed.
 
 ## Claims and tests
 
+"What a claim is" in the `claim-coverage` skill says what a claim is in this repository. An acceptance criterion counts
+as one only where it says so.
+
 - **a claim** added, reworded, removed or given a new pending mark, or one whose mark is removed;
-- **a glossary term, table or rule** that changed: every claim that rests on it, and for a row of the visible-outcomes
-  table, every claim it names;
+- **a glossary term, table or rule** that changed, or a definition or limit in a requirement's Description where
+  criteria are the claims: every claim that rests on it, and for a row of the visible-outcomes table, every claim it
+  names;
 - **a test** added, changed or deleted, or one that uses a changed helper or fixture: every claim it cites at `base` or
   at `head`, and the test itself when it cites none;
 - **a test** added or changed that cites an ID that is unknown or retired (`assess-tests`): the test itself;
 - **a claim retired or removed** (`assess-tests`): each test that still cites it;
 - **an accepted gap** added, changed or removed: the claim it names;
-- **the line that says the tests have moved over** added or taken out: every test that cites a requirement, even beside
-  a claim;
+- **the line that says the tests have moved over** added or taken out: every test that cites a whole requirement, even
+  beside a claim;
 - **product code:** every claim the changed lines could break, such as one about an operation the change adds.

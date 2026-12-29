@@ -53,6 +53,14 @@ blocking.
       criteria, a limit's value in a section that a classification adds for limits included. One stated only in Sources,
       or only in a shared context document, is blocking: name the rule and suggest the Description or the acceptance
       criterion that states it.
+- [ ] **A criterion for each obligation.** Only when the repository [keeps no
+      spec](../claim-coverage/SKILL.md#what-a-claim-is). An acceptance criterion states every obligation, and every
+      exception to one. An obligation or exception stated only in the Description is blocking: name it, and suggest the
+      criterion that would state it. A definition or a limit in the Description is no obligation by itself, and needs no
+      criterion of its own.
+- [ ] **Criterion IDs.** Only when the repository keeps no spec. Each criterion has [an
+      ID](ids-and-lifecycle.md#criterion-ids) of its own, written out. A criterion that is still the same promise keeps
+      its ID, and no ID was used before for another one, a criterion that is gone included.
 - [ ] **Sources.** The section meets [sources.md](sources.md): links only, no decision history, a regulatory duty links
       its regulation, nothing invented. A missing section is a finding only on a requirement that `sources.md` requires
       to link its regulation. An entry that is not a link a reader needs, such as decision history, is a finding.

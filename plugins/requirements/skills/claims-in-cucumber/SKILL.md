@@ -1,6 +1,6 @@
 ---
 name: claims-in-cucumber
-description: Use when writing, changing or reviewing a Cucumber scenario or its step definitions, in any language, that protect a spec claim. claim-coverage decides whether the claim needs one; in a repository without a spec, where a scenario cites a requirement ID, use acceptance-evidence.
+description: Use when writing, changing or reviewing a Cucumber scenario or its step definitions, in any language, that protect a claim, with or without a spec. claim-coverage says what a claim is and decides whether it needs one.
 ---
 
 # Protecting a claim with Cucumber

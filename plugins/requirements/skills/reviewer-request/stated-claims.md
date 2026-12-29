@@ -4,9 +4,8 @@ Read when a request holds `stated-claims`, or before you fill that field. Shared
 `assess-tests` and `claim-coverage` skills.
 
 A **stated claim** is one sentence, given by whoever starts the agent, that says what must stay true. It is for a test
-that cites no ID, such as a test of an [implementation
-rule](../claim-coverage/SKILL.md#spec-claim-or-implementation-rule). It has no ID, and no list or file in the repository
-keeps it: what stays is the test's title and comment.
+that cites no ID, such as a test of an [implementation rule](../claim-coverage/SKILL.md#claim-or-implementation-rule).
+It has no ID, and no list or file in the repository keeps it: what stays is the test's title and comment.
 
 ## The field
 
@@ -28,7 +27,7 @@ stated-claims:
 
 Judge every entry, whether or not the change touches its tests, and beside what `subject` or the changed files give. In
 a [later round](SKILL.md#later-rounds), an entry with `new: yes` counts as changed since `since`.
-Your own rules for a spec claim apply to it, read like this:
+Your own rules for a claim with an ID apply to it, read like this:
 
 - **The tests that cite it** are the tests its entry names. A test no entry names is an uncited test. When a named test
   is not there, say so under `Limits` or `Not run`, and go on with the others.

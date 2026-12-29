@@ -1,17 +1,32 @@
 ---
 name: claim-coverage
-description: Use when planning, writing or reviewing the tests, types or other permanent checks that protect a spec claim, when moving a test from a requirement ID to claims, or when asked whether a claim is covered, whether it needs an end-to-end test or whether it may go unprotected. For a report on the tests of several claims, a diff, an area or a whole suite use assess-tests; for judging any single test use review-evidence; for evidence outside the automated tests, or in a repository without a spec, use acceptance-evidence.
+description: Use when planning, writing or reviewing the tests, types or other permanent checks that protect a claim - a spec claim, or an acceptance criterion where the repository keeps requirements and no spec - or when asked whether a claim is covered, whether it needs an end-to-end test or whether it may go unprotected. For a report on the tests of several claims, a diff, an area or a whole suite use assess-tests; for judging any single test use review-evidence; for evidence outside the automated tests use acceptance-evidence. Where a spec is kept, formal-specs:spec-tests adds to this skill.
 ---
 
-# Protecting a spec's claims
+# Protecting claims
 
-These rules say what a claim in an accepted spec needs from the tests, where to protect it and when it counts as
-covered. They apply only to claims in a repository that keeps a spec. Work outside the spec, such as CI tooling, and
-repositories without one follow the `pathable-engineering:plan-verification` skill alone.
+These rules say what a claim needs from the tests, where to protect it and when it counts as covered. Work that no
+claim speaks of, such as CI tooling, follows the `pathable-engineering:plan-verification` skill alone.
 
 **The repository wins.** The `## Tests` section of the planning file (`.agents/planning.md`) says where tests live,
-how each kind of test cites a claim, how a pending claim is marked, where accepted gaps are recorded and whether the
-tests have [moved over](#automated-tests-cite-only-the-spec). Without it, follow the tests already there.
+how each kind of test cites a claim, how a pending claim is marked and where accepted gaps are recorded. Without it,
+follow the tests already there.
+
+## What a claim is
+
+A **claim** is the sentence a test protects. The planning file and the default branch say which sentences those are:
+
+| The repository | A claim is | Its ID |
+| --- | --- | --- |
+| **Keeps a spec:** a spec with a claim map is on the default branch, in the root that `## Specs` names | A spec claim, and never an acceptance criterion | The claim ID in the claim map |
+| Keeps requirements and no spec | An acceptance criterion of a requirement under the [requirement roots](../requirement-writing/classifications.md#the-requirement-roots) | The [criterion's written-out ID](../requirement-writing/ids-and-lifecycle.md#criterion-ids) |
+| Keeps neither | Nothing, and this skill does not apply | |
+
+- **Where the repository keeps a spec,** load the `formal-specs:spec-tests` skill as well. It says what a spec adds, and
+  its `moving-citations.md` reference how a test moves from a requirement to claims.
+- **Where it keeps none,** "the spec" in these rules, in the skills for one tool and in the agents that check tests
+  means the requirements: the criteria, and what they rest on, which is the definitions and limits in the Description or
+  a limits section, the glossary and the requirements they depend on. Merging the requirement accepts its criteria.
 
 ## Covered
 
@@ -22,14 +37,12 @@ A claim is **covered** when something permanent would fail for every [likely mis
   models, which shows that the design holds, not that the code follows it.
 - **Judge each part.** A part is anything in the claim that the code could break while the rest still holds. "A refund
   is never negative and never exceeds the payment" has two. The claim is covered when every part is.
-  Each row of the spec's visible-outcomes table (the `visible-outcomes.md` reference of `formal-specs:spec-writing`) is
-  a part of the claims it names.
 - **Many to many.** Several tests may cover one claim together, and one test may protect several claims.
 - **Pending.** A claim is pending while the code that would keep it is not built: its tests wait for that code, or are
   not written yet. Report it as pending, never as covered, and say whether its tests exist. A waiting test is committed
   only in a form that records an expected failure and still runs, never as a skipped test. Where the tool has none, the
-  tests land with the code. The change that adds a claim to the spec marks it when its code is not built, and the change
-  that builds the code removes the mark. Marking a claim pending when its code exists, or leaving the mark on, is adding
+  tests land with the code. The change that adds a claim marks it when its code is not built, and the change that
+  builds the code removes the mark. Marking a claim pending when its code exists, or leaving the mark on, is adding
   an [accepted gap](#accepted-gaps).
 
 ### Likely mistakes
@@ -71,19 +84,18 @@ keep it.
   behaviour before you add one. When an existing test nearly protects the part, strengthen that test.
 - **Tests that could only fail together are a finding.** Say which one could be deleted and what still protects the
   claim. Tests at two levels are not duplicates when a likely mistake would fail one and pass the other.
-- **Every durable test has a reason:** a spec claim, or a claim of its own with a consumer who depends on it. Until the
-  repository has [moved over](#automated-tests-cite-only-the-spec), a requirement the test cites is a reason too. A test
-  with none of these is a finding.
+- **Every durable test has a reason:** a claim, or a rule of its own with a consumer who depends on it. A requirement
+  that a test [still cites as a whole](#a-test-that-cites-a-whole-requirement) is a reason too, except where
+  `formal-specs:spec-tests` says that the tests have moved over. A test with none of these is a finding.
 
-## Spec claim or implementation rule
+## Claim or implementation rule
 
 Ask of each rule that a test or the code relies on and that no claim states: **if this were rewritten in another stack,
 would the new version have to keep this rule?**
 
-- **Yes:** it belongs in the spec. Where a requirement promises it, report the [spec
-  gap](moving-citations.md#spec-gaps). Otherwise it may be a **missing claim**: "Missing claims" in
-  `pathable-engineering:role-common` says when it is one, and how to report it. In an area that no spec covers, a rule
-  that nothing promises is no missing claim, and there is nothing to report.
+- **Yes:** it may be a **missing claim**, which goes to the person. "Missing claims" in
+  `pathable-engineering:role-common` says when it is one, and how to report it. Without a spec, it goes to them as a
+  possible requirement.
 - **No:** it is an **implementation rule**, which only this implementation has.
 
 "Data goes to paths under the address the operator set" is a yes. "Each client object is given this URL" is a no. The
@@ -104,15 +116,13 @@ An implementation rule that nobody depends on gets a check that runs once, and n
 ## Expected values
 
 A test that cites a claim takes each expected value from the spec: a claim, the glossary, a table, a rule or a named
-example. What an outsider sees for an outcome, such as a response code, comes from the visible-outcomes table. When the
-spec does not give a value the test needs, report that to whoever started you, and never take it from the code. The
-value of an assertion with an open [spec gap](moving-citations.md#spec-gaps) comes from the requirement the test still
-cites. Paths, page text and selectors are how a test reaches an outcome, and come from the product.
+example. When the spec does not give a value the test needs, report that to whoever started you, and never take it from
+the code. Paths, page text and selectors are how a test reaches an outcome, and come from the product.
 
 ## Choose the protection
 
 For each part, describe the [likely mistakes](#likely-mistakes) in it, then use the smallest thing that would fail for
-them. The mistake picks the row, not the shape the claim map gives the claim:
+them. The mistake picks the row, not the shape a claim map gives the claim:
 
 | What could break | Protection |
 | --- | --- |
@@ -132,8 +142,6 @@ them. The mistake picks the row, not the shape the claim map gives the claim:
   the same thing. That alone does not make it end-to-end.
 - One claim may need more than one row. A claim about stored data that two actors could break needs the constraint's
   test and the forced overlap.
-- The `from-spec-to-code.md` reference of `formal-specs:spec-writing` maps each spec element to the code that
-  carries it.
 
 ### When an end-to-end test is needed
 
@@ -156,10 +164,6 @@ instant is atomic in the code. Hold the actors without a test seam, such as with
 the test supplies. A hook in shipped code for this is a test seam, and the `test-seams.md` reference of
 `pathable-engineering:plan-verification` says when one may exist.
 
-When a design model has many possible orders and the code can be driven one step at a time, also replaying sequences
-generated from the model, comparing the state after each step, is recommended
-(`pathable-engineering:property-testing`). It never replaces the forced overlap.
-
 Tests may require the code to take time and messages as inputs instead of reading or sending them itself.
 
 ## Citations
@@ -174,27 +178,24 @@ Tests may require the code to take time and messages as inputs instead of readin
   agent shows by running code whether they can fail for the claim, before the code exists or after, and the
   `requirements:test-reviewer` agent judges by reading whether each test enforces the claim it cites.
 
-### Automated tests cite only the spec
+### Automated tests cite claims
 
-A repository **keeps a spec** once a spec with a claim map is on its default branch, in the root the planning file's
-`## Specs` section names. In one, an automated test never cites a requirement. It cites the claims it protects, and a
-claim's `Serves` entry leads to what was promised.
+An **automated test** is a committed check that runs or type-checks the product's code as part of a test suite or the
+build. End-to-end tests and behaviour scenarios are automated tests. It cites the claims it protects, never a
+requirement as a whole. Everything else is evidence outside them, such as a manual accessibility review, a recovery
+drill, a look at production telemetry, a policy check of a configuration or a check of a deployed environment. It cites
+the requirement, as `requirements:acceptance-evidence` says.
 
-- An **automated test** is a committed check that runs or type-checks the product's code as part of a test suite or the
-  build. End-to-end tests and behaviour scenarios are automated tests. Everything else is evidence outside them, such as
-  a manual accessibility review, a recovery drill, a look at production telemetry, a policy check of a configuration or
-  a check of a deployed environment. It cites the requirement, as `requirements:acceptance-evidence` says.
-- **A test with neither a claim nor a promise behind it,** such as one of a module's own contract with a named consumer,
-  cites neither. Ask [the question above](#spec-claim-or-implementation-rule) before you leave a test without a claim.
-- **A repository has moved over** when its `## Tests` section holds the line `Tests have moved over to the spec.`
-  Without that line it has not. Until it has, a test that cites a requirement is reported and does not fail. After that,
-  it fails.
-- **A new test cites the claims it protects,** whether or not the repository has moved over. When a requirement promises
-  what the test would check and no claim states it, report the [spec gap](moving-citations.md#spec-gaps). Until the
-  person answers, a test in a repository that has not moved over may cite that requirement, and one in a repository that
-  has moved over waits.
-- [moving-citations.md](moving-citations.md) says how to move a test that cites a requirement, and when a repository
-  has moved over.
+A test with no claim behind it, such as one of a module's own contract with a named consumer, cites nothing. Ask [the
+question above](#claim-or-implementation-rule) before you leave a test without a claim.
+
+### A test that cites a whole requirement
+
+A test that cites a requirement's ID, and not a claim, is one still to be moved. Where the repository keeps a spec, a
+criterion's ID counts as its requirement's, and `formal-specs:spec-tests` says how it moves and when such a citation
+fails. Where it keeps none, the citation is reported and does not fail. To move the test, cite each criterion of that
+requirement that it would fail for in place of the requirement, and change no assertion. An assertion that no criterion
+states goes through [the question above](#claim-or-implementation-rule).
 
 ## Accepted gaps
 
@@ -207,6 +208,8 @@ An **accepted gap** is a claim, or a part of one, that the person agreed to leav
   report the claim as not covered, in the pull request too.
 - **Record it beside the tests,** where the `## Tests` section says, never in the spec: the claim ID, the part left
   unprotected, the reason, and who accepted it. When the section names no place, ask the person where.
+- **An acceptance criterion that no automated test can show,** such as one that only a person can judge, is a gap too
+  when it is a claim. Its record also says how the criterion is checked instead, such as by a manual review.
 - Remove the record in the change that covers the claim or retires it.
 
 ## The static check

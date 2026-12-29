@@ -1,6 +1,6 @@
 ---
 name: claims-in-typescript
-description: Use when a TypeScript type protects a spec claim, such as an order between steps or a value that never changes, or when writing, changing or reviewing the type test that goes with it. claim-coverage decides whether a type is the right protection; claims-in-vitest covers tests that run.
+description: Use when a TypeScript type protects a claim, with or without a spec, such as an order between steps or a value that never changes, or when writing, changing or reviewing the type test that goes with it. claim-coverage decides whether a type is the right protection; claims-in-vitest covers tests that run.
 ---
 
 # Protecting a claim with a TypeScript type

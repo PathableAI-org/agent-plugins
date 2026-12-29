@@ -29,12 +29,12 @@ as `context`. Never pass it to the checker or a reviewer: it carries your reason
 [`role-implementer`](../role-implementer/SKILL.md#request) defines the brief's fields. Before you write the first one,
 read that Request section and no more of the file. Then fill it like this:
 
-- `durable tests` and `protected` come from the confirmed task, never from the diff. `durable tests` lists the tests
-  the task marks durable. Name each by the rule it protects, with its spec claim ID or its consumer, never by the number
+- `durable tests` and `protected` come from the confirmed task, never from the diff. `durable tests` lists the tests the
+  task marks durable. Name each by the rule it protects, with its accepted claim ID or its consumer, never by the number
   of a verification claim alone.
-- When the task cites spec claim IDs, list them in `protected` and `constraints`, name the spec files in `constraints`,
-  and tell the implementer to derive the code from them as the `spec-writing` skill's from-spec-to-code reference maps
-  it. The verifier request carries the same claim IDs.
+- When the task cites accepted claim IDs, list them in `protected` and `constraints`, and name in `constraints` the spec
+  files or requirements that hold them. For a spec, also tell the implementer to derive the code from it as the
+  `spec-writing` skill's from-spec-to-code reference maps it. The verifier request carries the same claim IDs.
 - `skills` come from the profile's `builders` entries, and `context` is the path to the [digest](#digest).
 - `quick checks` are lint or format checks on the changed files or one test file, never a full suite.
 - When a change needs a changeset or other release note the repository requires, whoever writes the code writes it: put
@@ -141,9 +141,9 @@ the implementer's fixes, [step it up](models-and-effort.md#stepping-up). Then ru
 ## When the implementer reports a conflict
 
 A conflict is the implementer doing its job. Read the task text, the test or claim and the line it names. If the brief
-was wrong, rewrite it. A problem in a spec claim itself is a [claim problem](review.md#claim-problems), and so is a
-missing claim it reports under Open. If the test, fixture or numbered claim is wrong, or both readings are possible,
-settle it yourself when you have a recommendation you would defend and settling it weakens no check and keeps every
-confirmed criterion as written; record it under `Decided without asking`. Otherwise it is a [reason to
+was wrong, rewrite it. A problem in the text of a claim that tests cite is a [claim problem](review.md#claim-problems),
+and so is a missing claim it reports under Open. If the test, fixture or numbered claim is wrong, or both readings are
+possible, settle it yourself when you have a recommendation you would defend and settling it weakens no check and keeps
+every confirmed criterion as written; record it under `Decided without asking`. Otherwise it is a [reason to
 ask](SKILL.md#reasons-to-ask) or a [stop point](SKILL.md#stop-points-that-stay): stop for the person with both readings
 and your recommendation, and record the answer on the Evidence section's `Test changes:` line.

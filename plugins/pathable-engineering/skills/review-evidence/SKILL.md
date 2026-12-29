@@ -18,15 +18,15 @@ and the concrete reason (for example, the broken implementation it would still p
 
 ## Every check
 
-- **Traced.** Which requirement part, acceptance criterion or claim does it support? Where the repository keeps an
-  accepted spec, an automated test cites the spec claims it protects, never a requirement; a claim names the requirement
-  it serves, if any. A test of a module's own contract cites neither. No test carries an ID that only an issue or pull
-  request defines ([step 1](../plan-verification/SKILL.md#steps)). A test there that cites a requirement is reported,
-  and is a finding that fails once the planning file says the tests have moved over. Evidence outside the automated
-  tests, and any test where there is no spec, cites the requirement: the ID records which requirement it serves and does
-  not establish the whole requirement. A check that cites a spec claim ID must fail for that claim's violation, not only
-  mention the ID or pass through the behaviour. The `requirements:claim-coverage` skill says when a spec claim is
-  covered and what a test cites.
+- **Traced.** Which requirement part, acceptance criterion or claim does it support? An automated test
+  cites the [accepted claims](../plan-verification/SKILL.md#accepted-claims) it protects: claims of the spec or, where
+  the repository keeps none, acceptance criteria of its requirements. It never cites a requirement as a whole. A test of
+  a module's own contract cites nothing. No test carries an ID that only an issue or pull request defines ([step
+  1](../plan-verification/SKILL.md#steps)). A test that cites a whole requirement is reported, and is a finding that
+  fails once the planning file says the tests have moved over to the spec. Evidence outside the automated tests cites
+  the requirement: the ID records which requirement it serves and does not establish the whole requirement. A check that
+  cites an accepted claim's ID must fail for that claim's violation, not only mention the ID or pass through the
+  behaviour. The `requirements:claim-coverage` skill says when a claim is covered and what a test cites.
 - **Rewrite test.** Would it stay valid, unchanged, if the code were rewritten from scratch to the same requirements?
   If not, it is implementation evidence. That is fine for a module's contract; it is a finding when it is presented
   as proof the product works.
@@ -39,22 +39,22 @@ and the concrete reason (for example, the broken implementation it would still p
   uses (accessible roles and names, HTTP responses, the published artifact), rather than private helpers, DOM
   ancestry or which internal API was called?
 - **Library left to the library.** Does a durable test of code that only configures a third-party library check what the
-  code gives the library? One that checks what the library then does, such as sending through it to a stand-in server, is
-  a finding: that check runs once. An end-to-end test of a spec claim about how an outside system really behaves is not
-  one ([step 3](../plan-verification/SKILL.md#steps) of `plan-verification`).
+  code gives the library? One that checks what the library then does, such as sending through it to a stand-in server,
+  is a finding: that check runs once. An end-to-end test of an accepted claim about how an outside system really behaves
+  is not one ([step 3](../plan-verification/SKILL.md#steps) of `plan-verification`).
 - **Gaps are closed once.** When a check could not fail for some break, the fix depends on the claim. For a durable
-  claim, which every spec claim is, strengthen the durable check. Otherwise, show the break once (a mutation run or a
-  one-off case, recorded in the pull request); do not add a durable test just to close the gap.
+  claim, which every accepted claim is, strengthen the durable check. Otherwise, show the break once (a mutation run or
+  a one-off case, recorded in the pull request); do not add a durable test just to close the gap.
 - **Right boundary.** Does it observe at the boundary responsible for the claim, through a channel that can see the
   fact? Does it duplicate an observation another layer already makes, without a distinct reason?
 - **Seam named.** Does it observe or set up through a test seam? Evidence that does so without naming the seam as a
   limit is a finding, as rule 5 of [test-seams.md](../plan-verification/test-seams.md) says.
 - **Stable.** Could it fail intermittently? A flaky conformance check is a defect to fix, not noise to retry past.
-- **Worth keeping.** Does a new durable check protect a spec claim, or a claim some named consumer depends on
+- **Worth keeping.** Does a new durable check protect an accepted claim, or a claim some named consumer depends on
   continuing, that no existing check already shows? If not, it is scaffolding: a finding, fixed by running it once,
   recording the result in the pull request and not committing it. A new check that could only fail together with an
-  existing one protects nothing new, even when it cites a spec claim: name both in the finding. Tooling used only as
-  part of CI infrastructure gets no durable tests at all.
+  existing one protects nothing new, even when it cites an accepted claim: name both in the finding. Tooling used only
+  as part of CI infrastructure gets no durable tests at all.
 
 ## Changes to existing evidence
 
@@ -67,8 +67,8 @@ and the concrete reason (for example, the broken implementation it would still p
   checks; a branch in product code on a test-only value. Each is a finding until the change to the definition is shown
   to be approved. A snapshot or fixture regenerated to match output the task's confirmed claims predict is not a
   change to the definition: it needs only to be recorded as a decision.
-- An accepted gap in a spec claim's protection, added or widened without the person's own answer for that claim, is a
-  suppression, like a skipped test.
+- An accepted gap in an accepted claim's protection, added or widened without the person's own answer for that claim, is
+  a suppression, like a skipped test.
 - When tests are consolidated, the surviving evidence for each claim should be named.
 - Durable tests should not assert logs, spans, metrics or telemetry payloads. Telemetry is observed by people and
   verification agents.
@@ -99,7 +99,7 @@ and the concrete reason (for example, the broken implementation it would still p
   monitoring from evidence that the monitoring works.
 - Does every claim the change makes have evidence, and every gap a mention?
 - Is anything presented as conformance that is really implementation evidence, without a person's recorded decision to
-  accept it as a substitute? A check presented only as protecting a spec claim needs no such decision.
+  accept it as a substitute? A check presented only as protecting an accepted claim needs no such decision.
 - The number of tests, or coverage, is never the argument.
-- Does each new durable test name the spec claim it protects or its consumer, and is the one-off evidence recorded with
-  its result?
+- Does each new durable test name the accepted claim it protects or its consumer, and is the one-off evidence recorded
+  with its result?
