@@ -70,8 +70,7 @@ following one request through every service; that is legitimate, and the empty l
   data is about.
 - **Wording.** Write the Description and each criterion as [requirement-writing's
   Wording](../requirement-writing/SKILL.md#wording) says. A limit that a criterion needs is stated under Limits, not in
-  the Description. "An operator can tell", "an operator can return" and the like keep their "can", because there the
-  ability is the promise.
+  the Description.
 
 ## Sections
 
@@ -92,11 +91,6 @@ says. In a repository that keeps a spec, automated tests cite the claims that se
 Work through the shared [review checklist](../requirement-writing/review-checklist.md), then these, which hold only what
 differs for an expectation:
 
-- [ ] **Who must be told.** Only when the planning file says who relies on each classification. Only an operator,
-      on-call or the team shipping a change would have to be told before it changed. A statement a user, API client or
-      auditor would have to be told about, a regulatory or audit duty included, belongs to a requirement of another
-      classification. It is a question for the person, not a finding: name it and suggest the requirement that would
-      state it.
 - [ ] **Area.** The expectation is in one area the planning file allows.
 - [ ] **Serves.** Every `serves` ID exists under the requirement roots and is not retired. Name each expectation with no
       `serves` list as cross-cutting, which is not by itself a finding.
@@ -106,4 +100,3 @@ differs for an expectation:
       that does is a finding, not a question.
 - [ ] **Limits.** No criterion embeds a number; each limit is a named term with its value under Limits.
 - [ ] **Sources.** The section meets [Sources](format.md#sources), not the requirement rule.
-- [ ] **Wording.** "An operator can tell" and the like pass, as [Writing rules](#writing-rules) says.

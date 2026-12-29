@@ -46,8 +46,12 @@ rules of its own beyond what its classification gives.
 
 ## Which classification
 
-Ask which classification a statement belongs to only when the section says who relies on each classification it lists.
-When one of them does not say, never ask.
+**A requirement's own classification.** Whoever writes a requirement, where any classifications are listed, gives it at
+least one: the one the request names, or the one that fits by its name and by the requirements that already have it. Ask
+the person only when that is not clear.
+
+**Sorting a single statement.** Ask whether a statement is in the right classification only when the section says who
+relies on each classification it lists. When one of them does not say, never ask, and report no statement as misplaced.
 
 - A statement belongs to a classification that names someone who would have to be told before the statement changed.
   Judge each acceptance criterion by itself.

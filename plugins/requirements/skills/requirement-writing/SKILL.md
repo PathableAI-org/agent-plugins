@@ -40,10 +40,10 @@ environment. A detail only the code relies on, such as a storage choice or a CI 
 - **References run one way.** A spec cites the requirements it serves. A requirement never cites a spec file, a claim ID
   or the spec work that led to it.
 
-Whoever relies on a statement, it is a requirement like any other. [Which
-classification](classifications.md#which-classification) it belongs to is a second question, asked only when the
-planning file says who relies on each classification. For that question, a duty that answers to an auditor or a
-regulator is relied on by them, even when operators carry it out.
+Whoever relies on a statement, it is a requirement like any other. Whether it is in the [right
+classification](classifications.md#which-classification) is a second question, asked only when the planning file says
+who relies on each classification. For that question, a duty that answers to an auditor or a regulator is relied on by
+them, even when operators carry it out.
 
 Examples:
 
@@ -120,8 +120,8 @@ Write each sentence of the Description and the acceptance criteria with the `rul
   uses its term.
 - **Checks.** A rule takes every check, and an outcome statement takes
   [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement).
-- **An ability that is the promise.** "An operator can tell" and "a caller can cancel" keep their "can" when what is
-  promised is that they are able to. The check against "can" (6) fits every other "can".
+- **An ability that is the promise.** "An operator can tell", "an operator can return" and the like keep their "can",
+  because there the ability is the promise. The check against "can" (6) fits every other "can".
 - **Exceptions.** When the outcome differs in the case an exception names, a criterion covers that case.
 
 ## Changing a requirement

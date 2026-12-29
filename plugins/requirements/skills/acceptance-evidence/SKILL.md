@@ -41,7 +41,6 @@ tool's own readable convention over a uniform annotation.
   violation it would catch, and trace each to the requirement's description, a criterion or an approved constraint.
 - **Every classification the same way.** Evidence cites a requirement by its ID whatever its classification, an
   operations expectation included, and every rule here applies to it.
-
 - **Distinct observations, not permutations.** Choose the cases that show different outcomes. Don't add counts, error
   matrices or examples the requirement doesn't need.
 - **Cite precisely.** Add an ID only where the evidence contributes to that requirement. An ID establishes traceability,
