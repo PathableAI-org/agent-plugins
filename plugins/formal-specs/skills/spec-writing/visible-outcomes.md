@@ -1,7 +1,8 @@
 # Visible outcomes
 
 Read when a claim has an outcome, or a pipeline a failure, that someone outside the system sees, or when writing,
-changing or reviewing the table that says what they see. Shared by the `spec-writing`, `write-spec` and `claim-coverage` skills.
+changing or reviewing the table that says what they see. Shared by the `spec-writing`, `write-spec` and
+`requirements:claim-coverage` skills.
 
 A claim says when an outcome happens. The visible-outcomes table says what that outcome looks like to an **outsider**: a
 person or program that uses, runs or audits the system without reading its code. Tests take their expected values from

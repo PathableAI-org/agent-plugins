@@ -1,7 +1,7 @@
 # Claims
 
 Read when drafting, changing, retiring or reviewing a claim. Shared by the `spec-writing`, `write-spec` and
-`requirement-writing` skills.
+`requirements:requirement-writing` skills.
 
 A claim is one sentence that must always hold. It is the unit everything else in a spec answers to: a model exists to
 check claims, a design reason says how the plan keeps a claim, and development cites claims.
@@ -69,9 +69,9 @@ A design claim is where a design decision lives, so it needs no requirement to b
 
 - **It gives its reason.** Beside the check that holds it, one sentence in the present tense says why the design needs
   the claim, as the [decision table example](decision-tables.md#checks) does for BOOK-006.
-- **Visible ones are decided.** Apply [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) to the
-  claim, and to anything Limits or a rule calls a design choice. When someone in its first two rows would have to be
-  told before it changed, the person picks one of two answers:
+- **Visible ones are decided.** Apply the boundary test in `requirements:requirement-writing` to the claim, and to
+  anything Limits or a rule calls a design choice. When someone in its first two rows would have to be told before it
+  changed, the person picks one of two answers:
   - **promise it:** a requirement or operations expectation states it first, and the claim serves that ID;
   - **keep it free to change:** `Serves` reads `design, visible`, and the reason also says why it is not promised.
 - **What an outsider sees** for a claim's outcome, such as a response code, is not a claim: it is a row of the

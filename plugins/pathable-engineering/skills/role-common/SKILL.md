@@ -118,7 +118,7 @@ meet in a contract your work relies on, under `escalation`, or under Open when y
 
 This section applies only where the repository keeps a spec. A **missing claim** is a rule that the task's tests or code
 rely on, that belongs in the spec and that no claim states. A rule belongs in the spec when a rewrite in another stack
-would have to keep it: "Spec claim or implementation rule" in the `formal-specs:claim-coverage` skill has the question,
+would have to keep it: "Spec claim or implementation rule" in the `requirements:claim-coverage` skill has the question,
 with examples.
 
 Before you report one:
@@ -127,7 +127,7 @@ Before you report one:
    it, cite that claim.
 2. Search the accepted requirements and operations expectations. When one promises the rule, it is a **spec gap**
    instead, in any area: report it as "Spec gaps" in the `moving-citations.md` reference of
-   `formal-specs:claim-coverage` says, with the code in place of the assertion when only code relies on the rule. That
+   `requirements:claim-coverage` says, with the code in place of the assertion when only code relies on the rule. That
    skill says what the test does meanwhile. The code that keeps the promise may be built.
 3. Check that a spec on the default branch already covers the area, with claims about the same feature or operation.
    In an area no spec covers, there is no missing claim to report.

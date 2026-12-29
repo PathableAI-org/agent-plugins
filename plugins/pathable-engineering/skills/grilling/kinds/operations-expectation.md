@@ -1,6 +1,6 @@
 # Kind: operations expectation
 
-A durable contract with the people who run and change a system. The `formal-specs` plugin's `operations-writing`
+A durable contract with the people who run and change a system. The `requirements` plugin's `operations-writing`
 skill says what one holds.
 
 **Settles**: what operators, on-call and the team shipping a change rely on in the running system: what they must tell
@@ -23,4 +23,4 @@ apart, what a deploy or a rollback must preserve, how the system is diagnosed an
 5. **Source**: where the obligation comes from.
 6. **Verification**: the evidence that will show the expectation holds.
 
-**Next step**: `/formal-specs:write-operations-expectation`.
+**Next step**: `/requirements:write-operations-expectation`.

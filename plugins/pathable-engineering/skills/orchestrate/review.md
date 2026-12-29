@@ -147,7 +147,7 @@ this task, give it the recorded answer: the stop does not reopen.
 
 A spec gap, a rule that an accepted requirement or operations expectation promises and no claim states, is not a missing
 claim. Put it to the person at the same stop, with the two answers its report gives and never with "It is an
-implementation rule". "Automated tests cite only the spec" in `formal-specs:claim-coverage` says which tests wait.
+implementation rule". "Automated tests cite only the spec" in `requirements:claim-coverage` says which tests wait.
 
 ## Findings format
 

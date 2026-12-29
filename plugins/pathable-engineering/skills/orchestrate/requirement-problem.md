@@ -1,7 +1,7 @@
 # Requirement problem
 
 Shared by the `orchestrate`, `orchestrate-epic` and `orchestrate-milestone` skills and by the `formal-specs` plugin's
-`write-spec` and `acceptance-evidence` skills. Read it at the `requirement-problem`
+`write-spec` skill and the `requirements` plugin's `acceptance-evidence` skill. Read it at the `requirement-problem`
 [stop point](SKILL.md#stop-points-that-stay): when a role reports a requirement problem, when you find one yourself, or
 when you coordinate a lead that reports one.
 

@@ -11,7 +11,7 @@ spec, element by element. This table is the mapping. Use the repository's own co
 | Visible-outcomes row | The mapping from the outcome to the response or message, and the expected value of the tests that see it |
 | Alloy signature and its fields | A domain type and its schema |
 | Alloy fact | A database constraint, with a test that the database rejects a violation; or, when the planning says so, a named operation that keeps it |
-| Alloy assertion | No code of its own: it follows from the facts, so what protects those facts protects its claim. One about a whole run is protected as something that stays fixed ([claim-coverage](../claim-coverage/SKILL.md#choose-the-protection)). A failing assertion means a missing fact |
+| Alloy assertion | No code of its own: it follows from the facts, so what protects those facts protects its claim. One about a whole run is protected as something that stays fixed ("Choose the protection" in `requirements:claim-coverage`). A failing assertion means a missing fact |
 | Evidence row | A type with one constructor, made only by its stage, with its type test |
 | Stage | A function from the evidence it needs to the evidence it gives |
 | Handler row | A handler whose input is its evidence type |
@@ -25,7 +25,7 @@ spec, element by element. This table is the mapping. Use the repository's own co
 ## Rules
 
 - **Cite claim IDs.** A task and a pull request name the claims they deliver. The
-  [claim-coverage](../claim-coverage/SKILL.md) skill says how tests and types protect and cite a claim, and what to use
+  `requirements:claim-coverage` skill says how tests and types protect and cite a claim, and what to use
   when the language cannot express a protection this table names.
 - **The spec changes first.** When the code cannot meet the spec, stop and report the conflict. The person decides
   whether the spec or the design changes; the spec is updated before the code.

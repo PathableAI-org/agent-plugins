@@ -26,10 +26,10 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    **What the evidence cites.** Where the repository keeps an accepted spec, an automated test, end-to-end tests
    included, cites the claim it protects, and the claim names the requirement it serves, if any. A test of a module's
    own contract that protects no claim cites neither, and its title states the rule it protects: "Spec claim or
-   implementation rule" in `formal-specs:claim-coverage` tells the two apart. A behaviour that a requirement promises
-   and no claim states is a gap in the spec: report it to the person (`formal-specs:claim-coverage`). Evidence outside
+   implementation rule" in `requirements:claim-coverage` tells the two apart. A behaviour that a requirement promises
+   and no claim states is a gap in the spec: report it to the person (`requirements:claim-coverage`). Evidence outside
    the automated tests, such as a manual accessibility review, cites the requirement
-   (`formal-specs:acceptance-evidence`). Where there is no spec, tests cite the requirement as well.
+   (`requirements:acceptance-evidence`). Where there is no spec, tests cite the requirement as well.
 
    **Never an ID that only an issue or pull request defines.** With a spec or without one, no committed test carries
    such an ID, for example the number of a verification claim. Its title says the rule in words. An existing test that
@@ -48,7 +48,7 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    **Code that only configures a library.** When the product's code only configures a third-party library, the durable
    test checks what the code gives the library, not what the library then does. A check that runs once shows that the
    library does what the code expects of it. A spec claim that depends on how an outside system really behaves still
-   needs an end-to-end test, as `formal-specs:claim-coverage` says.
+   needs an end-to-end test, as `requirements:claim-coverage` says.
 4. **Choose the technique.** Decide how the cases are chosen, from cheapest to heaviest:
    - **Examples** when the claim names specific decisions or cases.
    - **Generated inputs** when the claim's conditions describe a set ("any valid date", "every tenant", "for all
@@ -67,7 +67,7 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 
    **A spec claim is settled.** A spec claim is a numbered claim in the repository's accepted spec, not one written for
    this change. Its protection is durable: do not ask the person, and name the claim ID where a consumer would go. Plan
-   a new test only for what no existing test protects. The `formal-specs:claim-coverage` skill says what a claim needs,
+   a new test only for what no existing test protects. The `requirements:claim-coverage` skill says what a claim needs,
    where to protect it, how a test cites it and who accepts leaving one unprotected.
 
    **Everything else** is durable only when you can name the consumer that depends on the claim continuing, and no

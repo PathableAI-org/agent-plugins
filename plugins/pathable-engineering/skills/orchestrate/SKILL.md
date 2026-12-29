@@ -36,7 +36,7 @@ the profile wins only for the keys [profile.md](profile.md) lets it set.
   add one to the pull request's scope.
 - **No suppressions.** Never disable or loosen a lint, type, test or accessibility check to get green. Never skip or
   quarantine a test. Never add or widen an accepted gap in a spec claim's protection (the
-  `formal-specs:claim-coverage` skill) without the person's answer.
+  `requirements:claim-coverage` skill) without the person's answer.
 - **The oracle comes first.** The confirmed claims and the protected evidence are fixed before anything is built. Only
   the person changes what they mean. Answer a conflict the implementer reports; never press it for a passing run, which
   rewards whatever gets it green.

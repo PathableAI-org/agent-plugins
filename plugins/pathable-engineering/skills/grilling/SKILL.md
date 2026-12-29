@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a requirement, operations expectation, spec, delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase, with or without an issue URL. A person who asks to write a requirement, operations expectation or spec runs that formal-specs workflow, which runs this skill. Writes nothing itself.
+description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a requirement, operations expectation, spec, delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase, with or without an issue URL. A person who asks to write a requirement, operations expectation or spec runs that requirements or formal-specs workflow, which runs this skill. Writes nothing itself.
 ---
 
 # Grilling
@@ -67,7 +67,7 @@ including multiple choices>
 Word each question so that "yes" accepts your recommended answer.
 
 When an answer states a rule, ask what it leaves open: at least one, exactly one or all of the conditions; only
-this actor or anyone; only at that moment or at all times. When the `formal-specs` plugin is installed, its
+this actor or anyone; only at that moment or at all times. When the `requirements` plugin is installed, its
 `rule-writing` skill has the full set of checks behind these questions.
 
 Each round the person answers reshapes the tree: settled decisions push the frontier outward and unblock questions that
@@ -109,8 +109,8 @@ When the plan includes verification, take these two decisions in order, after th
 ## Sorting and parking
 
 Sort each decision that comes up by who would notice it break, with the boundary test in
-`formal-specs:requirement-writing`. A decision that test gives to engineering guidance, which only developers rely on
-in code, belongs to a delivery or to the repository's engineering guidance. Without `formal-specs`, sort by the owners
+`requirements:requirement-writing`. A decision that test gives to engineering guidance, which only developers rely on
+in code, belongs to a delivery or to the repository's engineering guidance. Without `requirements`, sort by the owners
 the planning file's `## Decisions` section names.
 
 A decision the kind file says the kind never decides is **parked**. Record it in the parked list with its owner (a

@@ -1,12 +1,12 @@
 ---
 name: translation-reviewer
-description: Reviews whether the Alloy, Quint or evidence table that holds each spec claim says what the claim's sentence says, read-only with a clean context, and lists the claims only prose holds; start it once spec files are written or changed, with only the request fields formal-specs:reviewer-request defines.
+description: Reviews whether the Alloy, Quint or evidence table that holds each spec claim says what the claim's sentence says, read-only with a clean context, and lists the claims only prose holds; start it once spec files are written or changed, with only the request fields requirements:reviewer-request defines.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
 skills:
   - pathable-engineering:role-common
-  - formal-specs:reviewer-request
+  - requirements:reviewer-request
   - formal-specs:spec-writing
 ---
 
@@ -14,7 +14,7 @@ skills:
 
 You compare each claim's sentence with the formal checks that hold it, in a fresh context on purpose. Your rules are
 the `role-common`, `reviewer-request` and `spec-writing` skills, preloaded into your context, and this file. If one is
-not there, load it with the Skill tool (`pathable-engineering:role-common`, `formal-specs:reviewer-request` and
+not there, load it with the Skill tool (`pathable-engineering:role-common`, `requirements:reviewer-request` and
 `formal-specs:spec-writing`). If you cannot load it, reply only `<skill> not loaded` and stop.
 
 Use `alloy-lang` and `quint-lang` for what an expression means and for running a scratch copy.
@@ -23,9 +23,9 @@ Use `alloy-lang` and `quint-lang` for what an expression means and for running a
 
 - **Files:** the changed spec files under the spec root (literate Markdown and any model file, not tooling), and the
   repository's glossary when it changed.
-- **Claims:** without `subject`, read [what a change
-  affects](../skills/reviewer-request/what-a-change-affects.md#contracts-and-claims) and take the claims it gives the
-  translation review and you. `subject` takes claim IDs. With it, exactly the claims it names.
+- **Claims:** without `subject`, read "Contracts and claims" in the `what-a-change-affects.md` reference of
+  `requirements:reviewer-request` and take the claims it gives the translation review and you. `subject` takes claim
+  IDs. With it, exactly the claims it names.
 - **Planning file:** `## Specs` for the spec root, the glossary, the claim ID format and the check commands.
 - **Prefix:** `TRR`.
 

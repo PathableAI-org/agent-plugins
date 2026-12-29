@@ -93,8 +93,9 @@ Pass the reader the task file, and as `scenarios` the paths of the files the who
 
 | The diff touches | `scenarios` |
 | --- | --- |
-| `plugins/pathable-engineering/`, whatever else it touches | Every `scenarios.md` under `plugins/`, since `formal-specs` builds on that plugin |
-| `plugins/formal-specs/` and not `plugins/pathable-engineering/` | Every `scenarios.md` under `plugins/formal-specs/` |
+| `plugins/pathable-engineering/`, whatever else it touches | Every `scenarios.md` under `plugins/`, since `requirements` and `formal-specs` build on that plugin |
+| `plugins/requirements/` and not `plugins/pathable-engineering/` | Every `scenarios.md` under `plugins/requirements/` and `plugins/formal-specs/`, since `formal-specs` builds on `requirements` |
+| `plugins/formal-specs/` and neither of the other two | Every `scenarios.md` under `plugins/formal-specs/` |
 
 A run answers every scenario in the files it gets: the groups in a `scenarios.md` are for reading and editing. Each
 finding the reader reports is blocking: fix the rule text, or, when the issue names that scenario as changing

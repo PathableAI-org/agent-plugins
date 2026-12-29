@@ -91,10 +91,10 @@ system to be built.
      the reason. For a [`needless` or `duplicate`](../../agents/coverage-reviewer.md#findings) finding, offer its
      simpler version. Offer the stronger wording for a check that restates the model too ([Meaningful
      checks](../spec-writing/SKILL.md#meaningful-checks)).
-   - **A question marked [`for the person`](../reviewer-request/SKILL.md#reply)** under `escalation`: pass it on as
-     written. A requirement problem is a [stop point](#stop-points) as soon as it arrives.
-   - **A finding marked [`already there`](../reviewer-request/SKILL.md#reply),** outside this slice: leave it, and name
-     it under Open questions in the pull request body.
+   - **A question marked `for the person`** ("Reply" in `requirements:reviewer-request`) under `escalation`: pass it on
+     as written. A requirement problem is a [stop point](#stop-points) as soon as it arrives.
+   - **A finding marked `already there`** ("Reply" in `requirements:reviewer-request`), outside this slice: leave it,
+     and name it under Open questions in the pull request body.
 
    If a claim, visible outcome, glossary term or model changed, go back to step 5, then run round 2: the same three
    agents again, so each closes its round 1 findings and reviews only what changed. Answer round 2's findings the same way, and run step 5 again if one of those changed, but start no
@@ -102,7 +102,7 @@ system to be built.
    still open after the last round that ran goes to the pull request body as an open question for the person who reviews
    it. Compare the spec with the size budget after each round.
 8. **Open the pull request.** First, when the planning file's `## Tests` section says how a pending claim is marked, mark
-   each new claim whose code is not built, in this change, as [claim-coverage](../claim-coverage/SKILL.md#covered) says.
+   each new claim whose code is not built, in this change, as "Covered" in `requirements:claim-coverage` says.
    Follow the repository's own branch, commit and pull request rules. The body links the
    claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
    the alternatives and the trace that forced it, the wording you settled yourself, and the record of each
@@ -123,8 +123,8 @@ the person instead of asking more.
 
 ## Requests to the agents
 
-Start each agent as [running-reviewers](../reviewer-request/running-reviewers.md) says. Only these fields differ from the
-defaults:
+Start each agent as the `running-reviewers.md` reference of `requirements:reviewer-request` says. Only these fields
+differ from the defaults:
 
 - **`spec-checker`, in step 5:**
   - `head`: `none`, and `files`: the spec files step 5 names.
@@ -175,4 +175,4 @@ Stop and ask the person when:
 
 Development starts from the accepted spec. `plan-verification` treats the claims as part of the definition, delivery
 issues cite claim IDs, the code is derived using [from-spec-to-code](../spec-writing/SKILL.md#independence-from-development),
-and [claim-coverage](../claim-coverage/SKILL.md) says how the tests protect each claim.
+and `requirements:claim-coverage` says how the tests protect each claim.

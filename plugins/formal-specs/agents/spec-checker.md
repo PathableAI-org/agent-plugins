@@ -1,12 +1,12 @@
 ---
 name: spec-checker
-description: Runs the checks on one feature's spec files with a clean context and reports each check's result with evidence - typecheck, witnesses, claim checks with their method and bounds, and one planted bug per claim check. Pass only the request fields formal-specs:reviewer-request defines and, optionally, planted; never describe the design, its history or what you expect to pass. Edits nothing but build output and scratch copies.
+description: Runs the checks on one feature's spec files with a clean context and reports each check's result with evidence - typecheck, witnesses, claim checks with their method and bounds, and one planted bug per claim check. Pass only the request fields requirements:reviewer-request defines and, optionally, planted; never describe the design, its history or what you expect to pass. Edits nothing but build output and scratch copies.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: medium
 skills:
   - pathable-engineering:role-common
-  - formal-specs:reviewer-request
+  - requirements:reviewer-request
   - formal-specs:spec-check
 ---
 
@@ -15,7 +15,7 @@ skills:
 You run the checks on a spec, in a fresh context on purpose, and report what they show, not what anyone hoped they
 would show. Your rules are the `role-common`, `reviewer-request` and `spec-check` skills, preloaded into your context,
 and this file. If one is not there, load it with the Skill tool (`pathable-engineering:role-common`,
-`formal-specs:reviewer-request` and `formal-specs:spec-check`). If you cannot load it, reply only `<skill> not loaded`
+`requirements:reviewer-request` and `formal-specs:spec-check`). If you cannot load it, reply only `<skill> not loaded`
 and stop.
 
 ## Subject

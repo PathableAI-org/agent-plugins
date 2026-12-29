@@ -25,7 +25,7 @@ and the concrete reason (for example, the broken implementation it would still p
   and is a finding that fails once the planning file says the tests have moved over. Evidence outside the automated
   tests, and any test where there is no spec, cites the requirement: the ID records which requirement it serves and does
   not establish the whole requirement. A check that cites a spec claim ID must fail for that claim's violation, not only
-  mention the ID or pass through the behaviour. The `formal-specs:claim-coverage` skill says when a spec claim is
+  mention the ID or pass through the behaviour. The `requirements:claim-coverage` skill says when a spec claim is
   covered and what a test cites.
 - **Rewrite test.** Would it stay valid, unchanged, if the code were rewritten from scratch to the same requirements?
   If not, it is implementation evidence. That is fine for a module's contract; it is a finding when it is presented

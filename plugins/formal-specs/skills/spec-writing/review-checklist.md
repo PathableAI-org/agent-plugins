@@ -24,10 +24,10 @@ When several agents review one spec, [who-reports.md](who-reports.md) says which
 - [ ] **Response code.** A claim that names one ([rules](visible-outcomes.md#rules)). Blocking.
 - [ ] **Intent.** A claim that restates the design or could not fail if the design were wrong ([restating the
       table](decision-tables.md#a-claim-that-restates-the-table)).
-- [ ] **Rule patterns.** A claim the change adds or rewords that fails one of the `rule-writing` checks that apply to
-      claims ([claims](SKILL.md#claims)). The finding names the check and gives a rewrite. Advisory, except that a claim
-      careful readers could take in two ways is blocking: give each reading, with a case that tells them apart. A
-      failure that another item covers goes under that item.
+- [ ] **Rule patterns.** A claim the change adds or rewords that fails one of the `requirements:rule-writing` checks
+      that apply to claims ([claims](SKILL.md#claims)). The finding names the check and gives a rewrite. Advisory,
+      except that a claim careful readers could take in two ways is blocking: give each reading, with a case that tells
+      them apart. A failure that another item covers goes under that item.
 - [ ] **Sentence place.** A claim's sentence written outside the claim map ([claims](SKILL.md#claims)).
 - [ ] **Held claim.** A claim that no file holds and Limits does not list with the reason ([meaningful
       checks](SKILL.md#meaningful-checks)).
