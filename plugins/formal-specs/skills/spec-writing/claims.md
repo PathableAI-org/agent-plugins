@@ -24,10 +24,9 @@ Each claim is a row in the spec's claim map, in the spec folder's `README.md`:
   the map.
 - **Shape:** one of data, order, computation or actors. "Data, then several actors" marks a structure claim that also
   needs a behaviour model (see below).
-- **Serves:** the requirement and operations-expectation IDs it supports, when the repository keeps them. A claim
-  that serves none is a design claim: write `design`, or `design, visible` ([design claims](#design-claims)). A claim
-  that contradicts a requirement or expectation it serves is a stop point: the requirement or expectation changes
-  first, or in the same pull request.
+- **Serves:** the requirement IDs it supports, when the repository keeps them. A claim that serves none is a design
+  claim: write `design`, or `design, visible` ([design claims](#design-claims)). A claim that contradicts a requirement
+  it serves is a stop point: the requirement changes first, or in the same pull request.
 - **Held by:** the files that hold it. A claim with no file yet is open, and Limits says so.
 
 ## Retiring a claim
@@ -70,22 +69,21 @@ A design claim is where a design decision lives, so it needs no requirement to b
 - **It gives its reason.** Beside the check that holds it, one sentence in the present tense says why the design needs
   the claim, as the [decision table example](decision-tables.md#checks) does for BOOK-006.
 - **Visible ones are decided.** Apply the boundary test in `requirements:requirement-writing` to the claim, and to
-  anything Limits or a rule calls a design choice. When someone in its first two rows would have to be told before it
+  anything Limits or a rule calls a design choice. When someone who relies on it would have to be told before it
   changed, the person picks one of two answers:
-  - **promise it:** a requirement or operations expectation states it first, and the claim serves that ID;
+  - **promise it:** a requirement states it first, and the claim serves that ID;
   - **keep it free to change:** `Serves` reads `design, visible`, and the reason also says why it is not promised.
 - **What an outsider sees** for a claim's outcome, such as a response code, is not a claim: it is a row of the
   [visible-outcomes table](visible-outcomes.md), which takes the same two answers.
-- **`design` alone** means nobody in those rows would have to be told.
-- **A served sentence bounds the claim.** For each ID in Serves, read the accepted text of that requirement or
-  operations expectation, its description and acceptance criteria, beside the claim, and ask whether that text
-  promises what the claim says, not only which ID the claim serves. What the claim says beyond the text is a visible
-  design claim without the boundary test, since a claim that serves a contract already speaks to the people the
-  contract is for. Split it off as a claim of its own, and the person picks one of the two answers above for it.
-  The claim that remains serves the ID.
-- **"Promised" needs a promise.** A reason says a choice is promised, required or guaranteed only when Serves
-  cites the requirement or operations expectation that promises it. A reason for a design claim says why the design
-  needs it, never that someone was promised it.
+- **`design` alone** means nobody would have to be told.
+- **A served sentence bounds the claim.** For each ID in Serves, read the accepted text of that requirement, its
+  description and acceptance criteria, beside the claim, and ask whether that text promises what the claim says, not
+  only which ID the claim serves. What the claim says beyond the text is a visible design claim without the boundary
+  test, since a claim that serves a contract already speaks to the people the contract is for. Split it off as a claim
+  of its own, and the person picks one of the two answers above for it. The claim that remains serves the ID.
+- **"Promised" needs a promise.** A reason says a choice is promised, required or guaranteed only when Serves cites the
+  requirement that promises it. A reason for a design claim says why the design needs it, never that someone was
+  promised it.
 
 ## Is it a claim?
 

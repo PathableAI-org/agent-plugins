@@ -31,8 +31,8 @@ You judge by reading. Whether a test fails when the code is broken is for `requi
 - **Planning file:** `## Specs` for the spec root, the glossary, the ID format and retired claims, and `## Tests` for
   where tests live, how they cite a claim, the pending mark, the accepted gaps, the static check and whether the tests
   have [moved over](../skills/claim-coverage/SKILL.md#automated-tests-cite-only-the-spec). With no `## Tests` section,
-  follow the tests already there instead of stopping. `## Requirements` and `## Operations` give the ID formats that
-  show a test citing a contract.
+  follow the tests already there instead of stopping. `## Requirements` gives the ID formats, its classifications'
+  included, that show a test citing a contract.
 - **Prefix:** `TSR`.
 
 Without `subject`, read [what a change affects](../skills/reviewer-request/what-a-change-affects.md#claims-and-tests)
@@ -97,9 +97,9 @@ fail together with one of the subject's.
      added by this change, so that whoever started you confirms the answer;
    - for a pending claim, check that its code is not built. A mark on a claim whose code exists is a finding;
    - a claim that nothing cites, but that step 3 found protected, is the missing citation and not `unprotected`;
-   - list each test that cites a requirement or operations expectation as a `contract-citation` finding, with the claims
-     it would move to, or the spec gap, as [moving-citations](../skills/claim-coverage/moving-citations.md) finds them.
-     For tests outside your subject, the list is enough;
+   - list each test that cites a requirement as a `contract-citation` finding, with the claims it would move to, or the
+     spec gap, as [moving-citations](../skills/claim-coverage/moving-citations.md) finds them. For tests outside your
+     subject, the list is enough;
    - for a claim that changed while its tests did not, or the other way round, say whether they still match.
 6. **Overcomplication.** Look across the whole suite, not only your subject, for what could go:
    - **duplicate:** tests that could only fail together. Before you report a pair, look for a
@@ -126,10 +126,10 @@ Two headings and nothing else:
 
 Copy the code as it is, apart from these:
 
-- Take out every claim, requirement and expectation ID, every test, group and scenario title, every tag, every comment
-  and every message an assertion prints. Keep a marker that itself asserts something, such as one that expects a
-  compiler error, without the words after it. Take off a mark that only says the test waits for its code, which would
-  turn the rule it enforces around.
+- Take out every claim and requirement ID, every test, group and scenario title, every tag, every comment and every
+  message an assertion prints. Keep a marker that itself asserts something, such as one that expects a compiler error,
+  without the words after it. Take off a mark that only says the test waits for its code, which would turn the rule it
+  enforces around.
 - Give a neutral name to a test function, file or helper whose name states a claim or an outcome. Use it everywhere.
 - Where a test is written as sentences bound to code, give the code each sentence runs, with its values, in place of the
   sentence.

@@ -2,7 +2,10 @@
 
 Two operations expectations for the imaginary room-booking app that the `requirement-writing` and
 `formal-specs:spec-writing` examples use. The ID format here is `OPS-<NNN>`, which keeps expectation IDs apart from
-requirement IDs such as `REQ-BOOK-002` and spec claim IDs such as `BOOK-001`; use the planning file's format.
+requirement IDs such as `REQ-BOOK-002` and spec claim IDs such as `BOOK-001`; use the planning file's format. The
+planning file of this app gives a classification Operations the folder that holds these files, this ID format, the
+fields `area` and `serves` and a Limits section, names this skill as its writing guide, and turns the Verification Plan
+on.
 
 ## OPS-001
 
@@ -107,6 +110,6 @@ rolls back, and staging does not prove production has the same capacity.
 
 Points to notice: no criterion names a span, a metric or a dashboard, and the rollback time is a named term with its
 value under Limits. Criterion 3 of OPS-001 limits this diagnosis only; a rule that no signal carries member data would
-be a requirement. So would "bookings made after a release survive a rollback", since a member would have to be told
-before bookings could be lost; OPS-002 would then serve it. The operator need for member removals in REQ-BOOK-001 would
-be a third expectation, in its own file.
+be a requirement for members. So would "bookings made after a release survive a rollback", since a member would have to
+be told before bookings could be lost; OPS-002 would then serve it. The operator need for member removals in
+REQ-BOOK-001 would be a third expectation, in its own file.

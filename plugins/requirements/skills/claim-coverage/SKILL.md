@@ -72,16 +72,16 @@ keep it.
 - **Tests that could only fail together are a finding.** Say which one could be deleted and what still protects the
   claim. Tests at two levels are not duplicates when a likely mistake would fail one and pass the other.
 - **Every durable test has a reason:** a spec claim, or a claim of its own with a consumer who depends on it. Until the
-  repository has [moved over](#automated-tests-cite-only-the-spec), a requirement or operations expectation the test
-  cites is a reason too. A test with none of these is a finding.
+  repository has [moved over](#automated-tests-cite-only-the-spec), a requirement the test cites is a reason too. A test
+  with none of these is a finding.
 
 ## Spec claim or implementation rule
 
 Ask of each rule that a test or the code relies on and that no claim states: **if this were rewritten in another stack,
 would the new version have to keep this rule?**
 
-- **Yes:** it belongs in the spec. Where a requirement or operations expectation promises it, report the
-  [spec gap](moving-citations.md#spec-gaps). Otherwise it may be a **missing claim**: "Missing claims" in
+- **Yes:** it belongs in the spec. Where a requirement promises it, report the [spec
+  gap](moving-citations.md#spec-gaps). Otherwise it may be a **missing claim**: "Missing claims" in
   `pathable-engineering:role-common` says when it is one, and how to report it. In an area that no spec covers, a rule
   that nothing promises is no missing claim, and there is nothing to report.
 - **No:** it is an **implementation rule**, which only this implementation has.
@@ -104,11 +104,10 @@ An implementation rule that nobody depends on gets a check that runs once, and n
 ## Expected values
 
 A test that cites a claim takes each expected value from the spec: a claim, the glossary, a table, a rule or a named
-example. What an outsider sees for an outcome, such as a response code, comes from the visible-outcomes
-table. When the spec does not give a value the test needs, report that to whoever
-started you, and never take it from the code. The value of an assertion with an open [spec
-gap](moving-citations.md#spec-gaps) comes from the requirement or operations expectation the test still cites. Paths,
-page text and selectors are how a test reaches an outcome, and come from the product.
+example. What an outsider sees for an outcome, such as a response code, comes from the visible-outcomes table. When the
+spec does not give a value the test needs, report that to whoever started you, and never take it from the code. The
+value of an assertion with an open [spec gap](moving-citations.md#spec-gaps) comes from the requirement the test still
+cites. Paths, page text and selectors are how a test reaches an outcome, and come from the product.
 
 ## Choose the protection
 
@@ -178,23 +177,22 @@ Tests may require the code to take time and messages as inputs instead of readin
 ### Automated tests cite only the spec
 
 A repository **keeps a spec** once a spec with a claim map is on its default branch, in the root the planning file's
-`## Specs` section names. In one, an automated test never cites a requirement or an operations expectation. It cites the
-claims it protects, and a claim's `Serves` entry leads to what was promised.
+`## Specs` section names. In one, an automated test never cites a requirement. It cites the claims it protects, and a
+claim's `Serves` entry leads to what was promised.
 
 - An **automated test** is a committed check that runs or type-checks the product's code as part of a test suite or the
   build. End-to-end tests and behaviour scenarios are automated tests. Everything else is evidence outside them, such as
   a manual accessibility review, a recovery drill, a look at production telemetry, a policy check of a configuration or
-  a check of a deployed environment. It cites the requirement or operations expectation, as
-  `requirements:acceptance-evidence` says.
+  a check of a deployed environment. It cites the requirement, as `requirements:acceptance-evidence` says.
 - **A test with neither a claim nor a promise behind it,** such as one of a module's own contract with a named consumer,
   cites neither. Ask [the question above](#spec-claim-or-implementation-rule) before you leave a test without a claim.
 - **A repository has moved over** when its `## Tests` section holds the line `Tests have moved over to the spec.`
-  Without that line it has not. Until it has, a test that cites a requirement or an operations expectation is reported
-  and does not fail. After that, it fails.
-- **A new test cites the claims it protects,** whether or not the repository has moved over. When a requirement or
-  operations expectation promises what the test would check and no claim states it, report the
-  [spec gap](moving-citations.md#spec-gaps). Until the person answers, a test in a repository that has not moved over
-  may cite that requirement or expectation, and one in a repository that has moved over waits.
+  Without that line it has not. Until it has, a test that cites a requirement is reported and does not fail. After that,
+  it fails.
+- **A new test cites the claims it protects,** whether or not the repository has moved over. When a requirement promises
+  what the test would check and no claim states it, report the [spec gap](moving-citations.md#spec-gaps). Until the
+  person answers, a test in a repository that has not moved over may cite that requirement, and one in a repository that
+  has moved over waits.
 - [moving-citations.md](moving-citations.md) says how to move a test that cites a requirement, and when a repository
   has moved over.
 

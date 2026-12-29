@@ -119,8 +119,8 @@ There are two kinds of **claim problem**:
 
 Only the person settles one. No role or lead writes, rewords or picks a claim, or picks a reading.
 
-- When the requirement or operations expectation the claim serves has the same problem, stop at
-  [requirement-problem.md](requirement-problem.md) instead, where nothing new starts.
+- When the requirement the claim serves has the same problem, stop at [requirement-problem.md](requirement-problem.md)
+  instead, where nothing new starts.
 - Otherwise stop at `claim-problem`: pass the report on as written, with what waits, and send reports you hold at the
   same time together. For a flawed claim, give its readings and recommend none. For a missing claim, give the [three
   answers](#answers-to-a-missing-claim). Only the tests and code that depend on the claim or the rule wait. Other work
@@ -145,9 +145,9 @@ Offer these three, and recommend one, without wording for a claim:
 Record the answer on the Evidence section's `Stops for the person` line. When a role reports the same rule again in
 this task, give it the recorded answer: the stop does not reopen.
 
-A spec gap, a rule that an accepted requirement or operations expectation promises and no claim states, is not a missing
-claim. Put it to the person at the same stop, with the two answers its report gives and never with "It is an
-implementation rule". "Automated tests cite only the spec" in `requirements:claim-coverage` says which tests wait.
+A spec gap, a rule that an accepted requirement promises and no claim states, is not a missing claim. Put it to the
+person at the same stop, with the two answers its report gives and never with "It is an implementation rule". "Automated
+tests cite only the spec" in `requirements:claim-coverage` says which tests wait.
 
 ## Findings format
 

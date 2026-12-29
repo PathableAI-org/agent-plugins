@@ -164,9 +164,9 @@ These are the only reasons to stop for a choice you would otherwise make yoursel
 
 Stop, too, when:
 
-- `requirement-problem`: a role reports a problem in a requirement or operations expectation, or you find one. No role
-  or lead changes the contract. [requirement-problem.md](requirement-problem.md) says what stops, what may continue
-  and what the person can answer;
+- `requirement-problem`: a role reports a problem in a requirement, or you find one. No role or lead changes the
+  contract. [requirement-problem.md](requirement-problem.md) says what stops, what may continue and what the person can
+  answer;
 - `claim-problem`: a role reports a problem in a spec claim or a missing claim, or you find one. Only the work that
   depends on it waits ([Claim problems](review.md#claim-problems));
 - `scope`: the task needs scope or a claim the person has not confirmed;

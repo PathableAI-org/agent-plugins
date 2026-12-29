@@ -1,8 +1,8 @@
 # Running the requirements and formal-specs reviewers
 
 Read when starting an agent that takes the [reviewer request](SKILL.md#request) outside the `orchestrate` loop. Shared
-by the `reviewer-request`, `formal-specs:write-spec`, `write-requirement`, `write-operations-expectation`,
-`acceptance-evidence`, `formal-specs:assess-spec` and `assess-tests` skills.
+by the `reviewer-request`, `formal-specs:write-spec`, `write-requirement`, `acceptance-evidence`,
+`formal-specs:assess-spec` and `assess-tests` skills.
 
 ## Start
 

@@ -6,11 +6,10 @@ user-invocable: false
 
 # Request and reply of the requirements and formal-specs reviewers
 
-Shared by the agents `requirements-reviewer`, `operations-reviewer`, `acceptance-reviewer`, `test-reviewer` and
-`claim-breaker` of this plugin and `spec-reviewer`, `translation-reviewer`, `coverage-reviewer` and `spec-checker` of
-`formal-specs`, which follow it. Whoever starts one outside the `orchestrate` loop reads
-[running-reviewers](running-reviewers.md), which no agent needs. The loop starts the same agents as repository
-reviewers, with the request it sends every reviewer.
+Shared by the agents `requirements-reviewer`, `acceptance-reviewer`, `test-reviewer` and `claim-breaker` of this plugin
+and `spec-reviewer`, `translation-reviewer`, `coverage-reviewer` and `spec-checker` of `formal-specs`, which follow it.
+Whoever starts one outside the `orchestrate` loop reads [running-reviewers](running-reviewers.md), which no agent needs.
+The loop starts the same agents as repository reviewers, with the request it sends every reviewer.
 
 "You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
 and core marker. Your own file names your subject, the planning file sections you read, your finding prefix, when a
@@ -28,7 +27,7 @@ previous: <none; in a later round, your own earlier findings and questions, each
 since: <none; in a later round, the SHA you reviewed last>
 task: <the issue the person passed, as a task file's path, an issue URL or the person's text; or none>
 files: <none; with `head: none`, the files to review as they are on disk, committed or not, as paths, scratch copies included>
-locations: <the roots, ID format, areas, template, glossary and check commands the person gave because the planning file does not say; or none>
+locations: <the roots, ID format, classifications, template, glossary and check commands the person gave because the planning file does not say; or none>
 subject: <none; or the IDs to judge in place of the changed files>
 stated-claims: <none; or claims in words, each with the tests meant to protect it>
 ```
@@ -139,13 +138,12 @@ finding is blocking only when the change caused it. One that `base` already has 
 with `already there:`. Your own file says which findings the rule covers, what counts as caused by the change and what
 the exceptions are.
 
-**Requirement problems.** When you read a requirement or operations expectation, judge whether its text has a
-requirement problem, and report one in the form `role-common` gives, under `escalation`, in place of the form above.
-List under `waiting` each claim that serves the contract and depends on the answer. These are not requirement
-problems:
+**Requirement problems.** When you read a requirement of any classification, judge whether its text has a requirement
+problem, and report one in the form `role-common` gives, under `escalation`, in place of the form above. List under
+`waiting` each claim that serves the contract and depends on the answer. These are not requirement problems:
 
-- a defect in a requirement or expectation file you were started to review, or a conflict between it and another
-  contract, which stays a finding;
+- a defect in a requirement file you were started to review, or a conflict between it and another contract, which stays
+  a finding;
 - a claim that says more than a clear contract does, which your own file sorts.
 
 **Claim problems.** `test-reviewer` and `claim-breaker` report a claim that careful readers would test in different

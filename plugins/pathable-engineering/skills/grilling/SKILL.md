@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a requirement, operations expectation, spec, delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase, with or without an issue URL. A person who asks to write a requirement, operations expectation or spec runs that requirements or formal-specs workflow, which runs this skill. Writes nothing itself.
+description: Interview a person relentlessly about a plan, decision or idea until you share an understanding, asking every open question each round with a recommended answer. Use to stress-test a plan, or to shape a requirement, spec, delivery, milestone or other plan before any issue or code exists, or when a person uses a "grill" phrase, with or without an issue URL. A person who asks to write a requirement or spec runs that requirements or formal-specs workflow, which runs this skill. Writes nothing itself.
 ---
 
 # Grilling
@@ -15,10 +15,9 @@ invoked it, or to the workflow the person runs next, and only after the person a
 
 ## The kind of plan
 
-A session works toward one **kind** of plan. The plugin defines five, each in its own file:
-[requirement](kinds/requirement.md), [operations expectation](kinds/operations-expectation.md),
-[spec](kinds/spec.md), [delivery](kinds/delivery.md) and [milestone](kinds/milestone.md). Read only the file for the
-session's kind.
+A session works toward one **kind** of plan. The plugin defines four, each in its own file:
+[requirement](kinds/requirement.md), [spec](kinds/spec.md), [delivery](kinds/delivery.md) and
+[milestone](kinds/milestone.md). Read only the file for the session's kind.
 
 Take the kind from the arguments or from the workflow skill that runs this one. Otherwise ask for it as the only
 question, before any round, with your recommended kind. "Another plan" is an answer: the session then has no kind file
@@ -108,10 +107,11 @@ When the plan includes verification, take these two decisions in order, after th
 
 ## Sorting and parking
 
-Sort each decision that comes up by who would notice it break, with the boundary test in
-`requirements:requirement-writing`. A decision that test gives to engineering guidance, which only developers rely on
-in code, belongs to a delivery or to the repository's engineering guidance. Without `requirements`, sort by the owners
-the planning file's `## Decisions` section names.
+Sort each decision that comes up with the boundary test in `requirements:requirement-writing`: would someone who relies
+on it have to be told before it changed? What only operators or the team shipping a change rely on is a requirement too.
+A decision that test gives to engineering guidance, which only developers rely on in code, belongs to a delivery or to
+the repository's engineering guidance. Without `requirements`, sort by the owners the planning file's `## Decisions`
+section names.
 
 A decision the kind file says the kind never decides is **parked**. Record it in the parked list with its owner (a
 kind, or engineering guidance) and the question as the person would be asked it. Write nothing from a parked decision
@@ -119,12 +119,10 @@ and plan nothing around a guessed answer. Go on with the branches that do not de
 wait.
 
 Some owners exist only in some repositories, and a kind file parks for them only when the repository keeps them. A
-repository keeps requirements when its planning file has a `## Requirements` section, says where accepted
-requirements live, or names requirements as an owner under `## Decisions`. It keeps operations expectations when the
-file has an `## Operations` section or names them as an owner under `## Decisions`, and specs when it has a
-`## Specs` section. A decision the kind file parks only on such a condition, in a repository that does not keep that
-owner, is not parked: put it to the person as a frontier question like any other, and record the answer where the
-kind file says.
+repository keeps requirements when its planning file has a `## Requirements` section, says where accepted requirements
+live, or names requirements as an owner under `## Decisions`. It keeps specs when the file has a `## Specs` section. A
+decision the kind file parks only on such a condition, in a repository that does not keep that owner, is not parked: put
+it to the person as a frontier question like any other, and record the answer where the kind file says.
 
 ## Ending
 

@@ -1,6 +1,6 @@
 ---
 name: requirement-writing
-description: Use when writing, changing, retiring or reviewing a durable requirement - a behavioural contract that says what a user, API client or auditor can expect - or when deciding whether a statement belongs in a requirement, an operations expectation, a spec or engineering guidance. The style guide for requirements; operations expectations have their own guide, operations-writing.
+description: Use when writing, changing, retiring or reviewing a durable requirement - a behavioural contract that says what someone who depends on the system can expect, such as a user, a caller, an auditor or an operator - or when deciding whether a statement belongs in a requirement, a spec or engineering guidance. The style guide for requirements of every classification; a classification may name a further guide, such as operations-writing.
 ---
 
 # Writing a requirement
@@ -11,40 +11,39 @@ be entirely unimplemented and have no evidence yet; that is a gap, not a defect 
 
 **The repository wins.** Read the `## Requirements` section of the repository's planning file (`.agents/planning.md`,
 the file the `grilling` skill reads) before writing anything. It says where requirements live, the ID format and area
-tokens, the template, the allowed classifications, where evidence lives and any extra rules. Without that section, ask
-the person where requirements go before writing a file.
+tokens, the template, where evidence lives and any extra rules. Without that section, ask the person where requirements
+go before writing a file. The section also makes three choices that are off by default: classifications, the
+Verification Plan and a retired folder. [classifications.md](classifications.md) says how it makes each. When it lists
+classifications, read that file and the writing guide of each classification your requirement has.
 
 ## The boundary test
 
-This is the one copy of the test that sorts a statement between a requirement, an operations expectation, a spec and
-engineering guidance. Ask: **who would have to be told before this changed?**
+This is the one copy of the test that sorts a statement between a requirement, a spec and engineering guidance. Ask:
+**would someone who relies on this have to be told before it changed?**
 
 | Who must be told | It is |
 | --- | --- |
-| A user, API client or auditor | A requirement |
-| An operator, on-call or the team shipping a change | An operations expectation |
-| Nobody in the rows above | A design claim in a spec (`formal-specs:spec-writing`), or engineering guidance |
+| Someone who relies on it, whoever they are: a user, an API client, a caller of a package, an auditor, an operator, on-call, the team shipping a change | A requirement |
+| Nobody | A design claim in a spec (`formal-specs:spec-writing`), or engineering guidance |
 
 A user or API client observes almost every detail, such as a status code, a field order or a timing. Observing a detail
-is not the test. A detail is a promise when changing it would break someone in the table's first two rows who is
-entitled to rely on it, so they would have to be told first. "The team shipping a change" is in the second row for what
-it relies on in the running system, such as a deploy, a rollback or an environment; a detail only the code relies on,
-such as a storage choice or a CI gate, is in the third row.
+is not the test. A detail is a promise when changing it would break someone who is entitled to rely on it, so they would
+have to be told first. The team shipping a change relies on the running system, such as a deploy, a rollback or an
+environment. A detail only the code relies on, such as a storage choice or a CI gate, is in the second row.
 
 - **Each statement passes by itself.** The test applies to each acceptance criterion and each spec claim, not only to a
-  file as a whole. A criterion that nobody in the first two rows would have to be told about is a design claim. A
-  criterion that states how an outcome is reached, where the outcome alone would do, states a mechanism, which is a
-  design claim.
-- **A visible design claim is decided, not assumed.** A design claim that someone in the first two rows would have to be
-  told about is a missing requirement or operations expectation, until the person decides to promise it or to keep it
-  free to change ("Design claims" in the `claims.md` reference of `formal-specs:spec-writing` says how a spec
-  records each).
-- **References run one way.** A spec cites the requirements and expectations it serves. A requirement or expectation
-  never cites a spec file, a claim ID or the spec work that led to it.
+  file as a whole. A criterion that nobody would have to be told about is a design claim. A criterion that states how an
+  outcome is reached, where the outcome alone would do, states a mechanism, which is a design claim.
+- **A visible design claim is decided, not assumed.** A design claim that someone would have to be told about is a
+  missing requirement, until the person decides to promise it or to keep it free to change ("Design claims" in the
+  `claims.md` reference of `formal-specs:spec-writing` says how a spec records each).
+- **References run one way.** A spec cites the requirements it serves. A requirement never cites a spec file, a claim ID
+  or the spec work that led to it.
 
-A duty that answers to an auditor or a regulator stays a requirement even when operators carry it out. A need that only
-operators, on-call or the team shipping a change would have to be told about is an operations expectation, never a
-requirement section: write it with `write-operations-expectation`.
+Whoever relies on a statement, it is a requirement like any other. Whether it is in the [right
+classification](classifications.md#which-classification) is a second question, asked only when the planning file says
+who relies on each classification. For that question, a duty that answers to an auditor or a regulator is relied on by
+them, even when operators carry it out.
 
 Examples:
 
@@ -53,7 +52,7 @@ Examples:
 | An unknown tenant's request is refused | Users and API clients | Requirement |
 | Protected data is recoverable from backups | An auditor | Requirement |
 | The session check runs in under 50 ms | Clients, if they were promised it; otherwise nobody | Requirement, or engineering guidance |
-| An operator tells an unknown tenant apart from a failed configuration load | Operators | Operations expectation |
+| An operator tells an unknown tenant apart from a failed configuration load | Operators | Requirement |
 | The cache read and the session check are one atomic step | Nobody; it carries one of the above | Design claim in a spec |
 | Sessions are stored in Redis with a TTL | Nobody | Engineering guidance or code |
 
@@ -67,18 +66,18 @@ Examples:
 
 ## One contract per file
 
-One coherent contract per file, named by its ID. A contract may include its success, unknown-input and failure
-outcomes. Split only when obligations can be adopted, revised or retired independently. Several acceptance criteria,
-evidence types, components or technical boundaries are not by themselves a reason to split. A distinct obligation gets
-a new ID; a refinement of the same contract keeps its ID.
+One coherent contract per file, named by its ID. A contract may include its success, unknown-input and failure outcomes.
+Split only when obligations can be adopted, revised or retired independently. Several acceptance criteria, evidence
+types, components or technical boundaries are not by themselves a reason to split. A distinct obligation gets a new ID;
+the same promise to the same people keeps its ID when its meaning changes.
 
 [ids-and-lifecycle.md](ids-and-lifecycle.md) covers IDs, dependencies and retiring a requirement.
 
 ## Sections
 
-Every requirement has a title, Description, Rationale, Acceptance criteria and Verification Plan, plus optional
-Sources and Open questions. [format.md](format.md) says what goes in each. A repository's template may add sections; it
-never drops the Verification Plan, and it holds no section for operator needs.
+Every requirement has a title, Description, Rationale and Acceptance criteria, plus optional Sources and Open questions.
+It has a Verification Plan too when the planning file turns that on. [format.md](format.md) says what goes in each. A
+repository's template, or a classification, may add sections.
 
 - **The whole contract:** the Description and the acceptance criteria state every obligation and every exception. No
   obligation, or exception to one, appears only in Sources or only in a shared context document.
@@ -87,7 +86,7 @@ never drops the Verification Plan, and it holds no section for operator needs.
   or a client practice.
 - **Sources:** optional, and links only. [sources.md](sources.md) has the rules, including which requirements link
   their regulation and never naming a client or partner in a public file.
-- **Verification Plan:** what external evidence would show the contract holds.
+- **Verification Plan,** when it is on: what external evidence would show the contract holds.
   [verification-plans.md](verification-plans.md) has the rules and the human waiver.
 
 [example.md](example.md) has two complete requirements to copy from.
@@ -116,17 +115,22 @@ Write each sentence of the Description and the acceptance criteria with the `rul
 - **Description.** It holds rules and outcome statements, as
   [that skill tells them apart](../rule-writing/SKILL.md#when-the-forms-apply). A sentence that restricts something or
   defines a term, and is not an outcome statement, is a rule and uses one of the sentence forms.
-- **Acceptance criteria.** Every criterion is an outcome statement, whatever its shape. A definition or a limit that a criterion needs is
-  stated in the Description, and the criterion uses its term.
+- **Acceptance criteria.** Every criterion is an outcome statement, whatever its shape. A definition or a limit that a
+  criterion needs is stated in the Description, or in a section that a classification adds for limits, and the criterion
+  uses its term.
 - **Checks.** A rule takes every check, and an outcome statement takes
   [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement).
+- **An ability that is the promise.** "An operator can tell", "an operator can return" and any other ability promised to
+  an operator keep their "can", because there the ability is the promise. The check against "can" (6) fits every other
+  "can".
 - **Exceptions.** When the outcome differs in the case an exception names, a criterion covers that case.
 
 ## Changing a requirement
 
-Before editing an accepted requirement, explain the effect on its contract, its dependents, its verification plan, the
-evidence that cites it, the claims that serve it with their tests, the operations expectations that serve it and other areas. Update the verification plan with
-changed criteria in the same pull request. Group logically dependent changes; don't bundle unrelated ones.
+Before editing an accepted requirement, explain the effect on its contract, its dependents, the evidence that cites it,
+the claims that serve it with their tests, the requirements that list it under a field such as `serves`, its
+Verification Plan when it has one, and other areas. Update that plan with changed criteria in the same pull request.
+Group logically dependent changes; don't bundle unrelated ones.
 
 ## Evidence
 

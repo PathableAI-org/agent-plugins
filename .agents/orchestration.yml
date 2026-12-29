@@ -27,7 +27,7 @@ select:
         - "plugins/requirements/agents/**"
         - "plugins/requirements/skills/reviewer-request/**"
         - "plugins/requirements/skills/write-requirement/**"
-        - "plugins/requirements/skills/write-operations-expectation/**"
+        - "plugins/requirements/skills/requirement-writing/**"
         - "plugins/requirements/skills/assess-tests/**"
         - "plugins/requirements/skills/claim-coverage/**"
         - "plugins/formal-specs/agents/**"

@@ -12,11 +12,10 @@ skills each step names.
 
 Before step 1, read the `## Specs` section of the repository's planning file (`.agents/planning.md`). Without one, say
 so in one line and ask the person where the spec should go, which glossary to use and which tools the repository uses.
-Read the `## Requirements` and `## Operations` sections too, when the planning file has them, for where the
-requirements and operations expectations the claims serve live. When the person passes an issue, requirement or
-operations expectation, read it as seed: questions to put to the person, not answers. You may read the current code
-to find questions to ask and gaps to file; it is never a reason in a recommendation, since the spec describes the
-system to be built.
+Read the `## Requirements` section too, when the planning file has one, for where the requirements the claims serve
+live, the folders its classifications set included. When the person passes an issue or requirement, read it as seed:
+questions to put to the person, not answers. You may read the current code to find questions to ask and gaps to file; it
+is never a reason in a recommendation, since the spec describes the system to be built.
 
 ## Steps
 
@@ -35,17 +34,17 @@ system to be built.
    [belongs to two phases](../spec-writing/layout.md#splitting-a-model-that-belongs-to-two-phases), and one that moves
    each kind of run the spec already has into its phase folder, when it has none.
 2. **Draft claims.** Following `spec-writing` and its [claims](../spec-writing/claims.md) reference, turn the answers
-   into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one
-   list and ask the person to accept, reword or drop each. Before you show the list, read each requirement and operations
-   expectation the claims serve, sentence by sentence, and name beside the list each promise in this slice that no claim
-   or visible outcome makes: the person adds a claim or row or has Limits list it. When someone outside sees a claim's
-   outcome, show its [visible-outcomes](../spec-writing/visible-outcomes.md) rows too, and ask about each design row.
-   Nothing is modelled before this. **Stop for the person.** Whenever a later step rewords or drops a claim, name to the
-   person again each promise that no claim or visible outcome now makes. Then compare the accepted claims with the size
-   budget. When the budget names no model and an accepted claim has a shape a tool could check, ask the person whether
-   that claim stays unchecked this slice. A claim has such a shape when its part in `spec-writing`'s parts table is
-   checked by Alloy or Quint: a domain model, a branching pipeline, a decision table or a behaviour model. **Stop for
-   the person.** Limits lists each claim they leave unchecked as checked by review only.
+   into numbered claims, one shape each, each stating intent rather than reading the design aloud. Show them as one list
+   and ask the person to accept, reword or drop each. Before you show the list, read each requirement the claims serve,
+   sentence by sentence, and name beside the list each promise in this slice that no claim or visible outcome makes: the
+   person adds a claim or row or has Limits list it. When someone outside sees a claim's outcome, show its
+   [visible-outcomes](../spec-writing/visible-outcomes.md) rows too, and ask about each design row. Nothing is modelled
+   before this. **Stop for the person.** Whenever a later step rewords or drops a claim, name to the person again each
+   promise that no claim or visible outcome now makes. Then compare the accepted claims with the size budget. When the
+   budget names no model and an accepted claim has a shape a tool could check, ask the person whether that claim stays
+   unchecked this slice. A claim has such a shape when its part in `spec-writing`'s parts table is checked by Alloy or
+   Quint: a domain model, a branching pipeline, a decision table or a behaviour model. **Stop for the person.** Limits
+   lists each claim they leave unchecked as checked by review only.
 3. **Settle terms.** Run `domain-modeling` on every domain noun the claims use, except the stage, evidence and handler
    names the evidence table defines. New terms go to the glossary the planning file names, the way its
    `## Glossary writes` says.
@@ -80,11 +79,10 @@ system to be built.
    a witness or named example of the settled outcome. Keep the choice, who made it and the trace for the pull request
    body, not the spec. Then go back to step 5. Never edit a model to make a check pass without the person's choice.
 7. **Review, at most two rounds.** Before each round, commit the spec files on a branch, as the repository's branch and
-   commit rules say, so a later round has a base. Round 1 starts three agents at the same time, and they
-   review the whole slice: `formal-specs:spec-reviewer` (the spec's own quality),
-   `formal-specs:coverage-reviewer` (whether the claims promise what their requirements and expectations promise) and
-   `formal-specs:translation-reviewer` (whether each check says what its claim says). Once all three
-   have reported, answer every finding:
+   commit rules say, so a later round has a base. Round 1 starts three agents at the same time, and they review the
+   whole slice: `formal-specs:spec-reviewer` (the spec's own quality), `formal-specs:coverage-reviewer` (whether the
+   claims promise what their requirements promise) and `formal-specs:translation-reviewer` (whether each check says what
+   its claim says). Once all three have reported, answer every finding:
    - **A slip:** fix it. A check corrected to say what its sentence says is one.
    - **A change to a claim, a decision or a limit:** put it to the person. For a
      [`gap`](../../agents/coverage-reviewer.md#findings), that is a new or wider claim or row, or a line in Limits with
@@ -101,17 +99,17 @@ system to be built.
    third round, apart from the restart that `requirement-problem.md` asks for after a requirement problem. Every finding
    still open after the last round that ran goes to the pull request body as an open question for the person who reviews
    it. Compare the spec with the size budget after each round.
-8. **Open the pull request.** First, when the planning file's `## Tests` section says how a pending claim is marked, mark
-   each new claim whose code is not built, in this change, as "Covered" in `requirements:claim-coverage` says.
-   Follow the repository's own branch, commit and pull request rules. The body links the
-   claim map instead of copying the claims, and holds what the spec does not: **Decisions** (each choice, who made it,
-   the alternatives and the trace that forced it, the wording you settled yourself, and the record of each
-   [retired claim](../spec-writing/claims.md#retiring-a-claim)), **Evidence** (what each check
-   proved, with method and bounds, sampled or exhaustive; the planted bugs, the requirement or expectation sentence each
-   came from and the check that caught each; and the CI job that ran the spec's checks, when the repository has one) and
-   **Open questions** (each review finding still open after the last review round, as the reviewer wrote it, or none).
-   Merging it is the acceptance; the spec has no status field. Once the pull request is up, file each gap between the
-   spec and the current code or requirements as an issue that cites the spec.
+8. **Open the pull request.** First, when the planning file's `## Tests` section says how a pending claim is marked,
+   mark each new claim whose code is not built, in this change, as "Covered" in `requirements:claim-coverage` says.
+   Follow the repository's own branch, commit and pull request rules. The body links the claim map instead of copying
+   the claims, and holds what the spec does not: **Decisions** (each choice, who made it, the alternatives and the trace
+   that forced it, the wording you settled yourself, and the record of each [retired
+   claim](../spec-writing/claims.md#retiring-a-claim)), **Evidence** (what each check proved, with method and bounds,
+   sampled or exhaustive; the planted bugs, the requirement sentence each came from and the check that caught each; and
+   the CI job that ran the spec's checks, when the repository has one) and **Open questions** (each review finding still
+   open after the last review round, as the reviewer wrote it, or none). Merging it is the acceptance; the spec has no
+   status field. Once the pull request is up, file each gap between the spec and the current code or requirements as an
+   issue that cites the spec.
 
 ## Questions to the person
 
@@ -140,16 +138,16 @@ differ from the defaults:
 Stop and ask the person when:
 
 - a claim needs to be added, dropped or given a different meaning;
-- a claim contradicts an accepted requirement or operations expectation. It changes first, or in the same pull
-  request; a spec never merges in disagreement with either;
-- a requirement or operations expectation has a requirement problem, whether you or an agent found it at any step.
+- a claim contradicts an accepted requirement. It changes first, or in the same pull request; a spec never merges in
+  disagreement with a requirement;
+- a requirement has a requirement problem, whether you or an agent found it at any step.
   `pathable-engineering:role-common` says what one is and gives the report, and the `requirement-problem.md` reference
   of `pathable-engineering:orchestrate` says what stops, what may continue and the three answers to offer. Here the
-  dependent work is each claim that waits on it, with the models, tables and rules that hold it, work already
-  under way is a check or review already running and the files already begun, and new work is any further claim, file or
-  step. A claim left out goes to the pull request body as an open question;
-- a design claim or visible-outcomes row, or anything Limits or a rule calls a design choice, is one someone in the
-  boundary test's first two rows would have to be told about before it changed. Offer the two answers in [design
+  dependent work is each claim that waits on it, with the models, tables and rules that hold it, work already under way
+  is a check or review already running and the files already begun, and new work is any further claim, file or step. A
+  claim left out goes to the pull request body as an open question;
+- a design claim or visible-outcomes row, or anything Limits or a rule calls a design choice, is one that someone would
+  have to be told about before it changed, by the boundary test. Offer the two answers in [design
   claims](../spec-writing/claims.md#design-claims): promise it, or keep it free to change;
 - a decision grilling parked is answered in a claim, visible outcome or glossary definition, or the spec needs an answer
   to it;

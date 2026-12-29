@@ -7,14 +7,12 @@ document owns.
 migration and rollback), the verification seams and the completion evidence, plus any decision below whose owner
 the repository does not keep.
 
-**Treats as fixed**: the accepted requirements, accepted operations expectations and merged specs the delivery meets.
+**Treats as fixed**: the accepted requirements and merged specs the delivery meets.
 
 **Never decides**, and parks for its owner:
 
-- behaviour a user, API client or auditor would have to be told about before it changed, when the repository keeps
-  requirements: a requirement;
-- a need an operator or the team shipping a change would have to be told about, when the repository keeps operations
-  expectations: an operations expectation;
+- what someone who relies on it would have to be told about before it changed, an operator or the team shipping a change
+  included, when the repository keeps requirements: a requirement;
 - a property the design must keep that nobody outside the team relies on, when the repository keeps specs: a spec.
 
 When the repository does not keep that owner, the delivery settles the decision with the person and the epic records

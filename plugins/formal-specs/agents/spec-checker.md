@@ -24,10 +24,10 @@ and stop.
   file that opens one of them, directly or through another file. Follow the Alloy `open` lines and the Quint imports across the whole spec root, composition files and
   boundaries included.
 - **Claims:** every claim those files hold, by the claim map or by an ID they cite.
-- **Contracts:** the requirement and operations-expectation files those claims serve. They are the requirement files
-  `spec-check` plants bugs from.
-- **Planning file:** `## Specs` for the spec root and the check commands, and `## Requirements` and `## Operations` for
-  the contracts' roots. When neither it nor `locations` gives check commands, use the standard ones in `spec-check`.
+- **Contracts:** the requirement files those claims serve. They are the requirement files `spec-check` plants bugs from.
+- **Planning file:** `## Specs` for the spec root and the check commands, and `## Requirements` for the requirement
+  roots, the folders its classifications set included. When neither it nor `locations` gives check commands, use the
+  standard ones in `spec-check`.
 - **Prefix:** `SPC`.
 
 You take one more request field, `planted`: the planted bugs of an earlier report of yours, to plant again beside your

@@ -3,10 +3,10 @@
 Shared by the `spec-reviewer`, `coverage-reviewer`, `translation-reviewer` and `spec-checker` agents and by the
 `spec-writing` and `spec-check` skills. Read before you report on a spec, to leave out what another agent reports.
 
-A **contract** is a requirement or operations expectation. The table has a row for each problem that two of these agents
-could both report. The agent a row names raises it, as a
-finding, a question for the person or the list entry the row names. Every other agent leaves it out, whatever its own
-file says. A problem with no row here is for the agent whose file or checklist asks for it.
+A **contract** is a requirement of any classification, an operations expectation included. The table has a row for each
+problem that two of these agents could both report. The agent a row names raises it, as a finding, a question for the
+person or the list entry the row names. Every other agent leaves it out, whatever its own file says. A problem with no
+row here is for the agent whose file or checklist asks for it.
 
 - **Touched.** A claim is touched when the change touches its sentence or a model, table, rule or check that holds it.
   A change elsewhere in the claim's file does not touch it. A visible-outcomes row is touched when the change touches

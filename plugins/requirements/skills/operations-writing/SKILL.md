@@ -1,42 +1,43 @@
 ---
 name: operations-writing
-description: Use when writing, changing, retiring or reviewing an operations expectation - a durable contract with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills). The style guide for operations expectations; for sorting a statement between a requirement, an operations expectation, a spec and engineering guidance, requirement-writing's boundary test wins.
+description: Use beside requirement-writing when writing, changing, retiring or reviewing an operations expectation - a requirement for the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills) - in a repository whose planning file names this skill as the writing guide of a classification. requirement-writing wins for sorting statements and for every rule not given here.
 ---
 
 # Writing an operations expectation
 
-An operations expectation is a durable, normative contract with the people who run and change a system: operators,
-on-call, and developers who set it up or ship a change to it. It says what they rely on to see, run and recover the
-system. A requirement says what users, API clients and auditors rely on; a spec claim says what the design guarantees
-to meet either. An accepted expectation may be unimplemented and have no evidence yet; that is a gap, not a defect in
-the expectation.
+An operations expectation is a requirement for the people who run and change a system: operators, on-call, and
+developers who set it up or ship a change to it. It says what they rely on to see, run and recover the system.
 
-An expectation is a requirement in everything but its consumer and its sources. It uses the requirement format and
-lifecycle, with its own ID area and folder, and its own [Sources](format.md#sources) rule. Follow the
-`requirements:requirement-writing` skill for authority by merge, one contract per file, IDs, discovery, dependencies,
-retiring, confidentiality, verification plans and the human waiver. This skill holds only what differs.
+This skill is a writing guide for one classification, usually called Operations. It applies when the planning file names
+it as that classification's guide ([What a classification
+gives](../requirement-writing/classifications.md#what-a-classification-gives)). In any other repository, an operator
+need is a requirement like any other, written by `requirements:requirement-writing` alone. Run
+`requirements:write-requirement` to write or change one.
 
-**The repository wins.** Read the `## Operations` section of the repository's planning file (`.agents/planning.md`)
-before writing anything. It names the root folder, the ID format, the areas in use, the template, the retired folder
-and any extra rules. Without that section, ask the person where expectations go before writing a file.
+Follow `requirements:requirement-writing` for everything this skill does not say. This skill holds only what differs.
+
+**The repository wins.** The planning file's classification says where expectations live, their ID format, template and
+extra fields, and the areas in use. The `area` and `serves` fields, with their checklist items, apply only when it lists
+them.
 
 ## Who must be told
 
-Sort each statement with [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) in
-`requirements:requirement-writing`, and apply it to each criterion by itself. A statement belongs here when only
-operators, on-call or the team shipping a change would have to be told before it changed. These cases are specific to
+A statement belongs here when only operators, on-call or the team shipping a change would have to be told before it
+changed. Apply that to each criterion by itself, and only when the planning file [says who relies on each
+classification](../requirement-writing/classifications.md#which-classification). These cases are specific to
 expectations:
 
-- A duty that answers to an auditor stays a requirement, as that test says. An expectation may add how operators see
-  that the duty is met, such as an alert when a backup fails.
-- A statement a user, API client or auditor would have to be told about is a missing requirement: raise it with the
-  person and write it with `requirements:write-requirement`.
+- A duty that answers to an auditor is relied on by the auditor, even when operators carry it out. An expectation may
+  add how operators see that the duty is met, such as an alert when a backup fails.
+- A statement a user, API client or auditor would have to be told about belongs to a requirement of another
+  classification. Raise it with the person.
 - CI quality gates such as lint, tests and review protect the code, not a running system, and stay engineering
   guidance.
 
 ## Areas
 
-Every expectation belongs to one area. A repository uses the areas its planning file names; these are the defaults.
+Every expectation belongs to one area, in the `area` field. A repository uses the areas its planning file names; these
+are the defaults.
 
 | Area | What it covers |
 | --- | --- |
@@ -48,9 +49,9 @@ Every expectation belongs to one area. A repository uses the areas its planning 
 
 ## Serves
 
-The `serves` list names the requirements an expectation supports. Each one exists and is not retired. Requirements
-never link to expectations. An expectation with no `serves` list is a cross-cutting need, such as following one request
-through every service; that is legitimate, and the empty list is how a reviewer spots one.
+The `serves` list names the requirements an expectation supports. Each one exists and is not retired. A requirement
+never links back to an expectation that serves it. An expectation with no `serves` list is a cross-cutting need, such as
+following one request through every service; that is legitimate, and the empty list is how a reviewer spots one.
 
 ## Writing rules
 
@@ -65,12 +66,11 @@ through every service; that is legitimate, and the empty list is how a reviewer 
 - **No numbers in criteria.** A limit such as a rollback time is a named term in the criterion, with its value under
   Limits.
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
-  diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement.
-- **Wording.** Write the Description and each criterion as
-  [requirement-writing's Wording](../requirement-writing/SKILL.md#wording) says, with two differences:
-  - a limit that a criterion needs is stated under Limits, not in the Description;
-  - "an operator can tell", "an operator can return" and the like stay, because there the ability is the promise. The
-    check against "can" (6) does not apply to them.
+  diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement for the people the
+  data is about.
+- **Wording.** Write the Description and each criterion as [requirement-writing's
+  Wording](../requirement-writing/SKILL.md#wording) says. A limit that a criterion needs is stated under Limits, not in
+  the Description.
 
 ## Sections
 
@@ -79,25 +79,20 @@ has two complete expectations to copy from.
 
 ## Verification
 
-An expectation has a Verification Plan, written as `requirements:requirement-writing` says. The evidence categories
-that fit expectations are telemetry checks in the repository's local verification mode, workflow and policy checks on
-pipeline configuration, deployed-environment checks run by people or CI, and manual drills for rollback and restore.
-Evidence cites an expectation's ID the way it cites a requirement's, as `requirements:acceptance-evidence` says. In a
-repository that keeps a spec, automated tests cite the claims that serve the expectation instead, as
+An expectation has a Verification Plan when the planning file turns that on, as for any requirement. The evidence
+categories that fit expectations are telemetry checks in the repository's local verification mode, workflow and policy
+checks on pipeline configuration, deployed-environment checks run by people or CI, and manual drills for rollback and
+restore. Evidence cites an expectation's ID the way it cites a requirement's, as `requirements:acceptance-evidence`
+says. In a repository that keeps a spec, automated tests cite the claims that serve the expectation instead, as
 `requirements:claim-coverage` says.
 
 ## Review checklist
 
-Work through the "Every contract" and "Wording" parts of the shared
-[review checklist](../requirement-writing/review-checklist.md), then these, which hold only what differs for an
-expectation:
+Work through the shared [review checklist](../requirement-writing/review-checklist.md), then these, which hold only what
+differs for an expectation:
 
-- [ ] **Who must be told.** Only an operator, on-call or the team shipping a change would have to be told before it
-      changed. A statement a user, API client or auditor would have to be told about, a regulatory or audit duty
-      included, is a missing requirement. It is a question for the person, not a finding: name it and suggest the
-      requirement that would state it.
 - [ ] **Area.** The expectation is in one area the planning file allows.
-- [ ] **Serves.** Every `serves` ID exists under the requirements root and is not retired. Name each expectation with no
+- [ ] **Serves.** Every `serves` ID exists under the requirement roots and is not retired. Name each expectation with no
       `serves` list as cross-cutting, which is not by itself a finding.
 - [ ] **Outcomes.** Every criterion names the outcomes the operator tells apart, or the state they rely on, and a
       violation.
@@ -105,4 +100,3 @@ expectation:
       that does is a finding, not a question.
 - [ ] **Limits.** No criterion embeds a number; each limit is a named term with its value under Limits.
 - [ ] **Sources.** The section meets [Sources](format.md#sources), not the requirement rule.
-- [ ] **Wording.** "An operator can tell" and the like pass, as [Writing rules](#writing-rules) says.

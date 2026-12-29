@@ -1,57 +1,69 @@
 # Review checklist
 
-Read this before you send a requirement or an operations expectation to review, and when you review one. Shared by the
-`requirement-writing` and `operations-writing` skills and the `requirements-reviewer` and `operations-reviewer` agents.
+Read this before you send a requirement to review, and when you review one. Shared by the `requirement-writing` and
+`operations-writing` skills and the `requirements-reviewer` agent.
 
-Below, a **contract** is a requirement or an operations expectation, and its **root** is the folder the planning file
-names for its kind. An item that names a severity fixes it. For any other item, the reviewer's own rule decides whether
-a finding is blocking.
+First read the `## Requirements` section of the planning file for its [classifications and options](classifications.md).
+An item about a choice the section leaves at its default does not apply: raise no finding, no question and no advice
+about a missing classification, Verification Plan, waiver or retired folder.
 
-## Every contract
+An item that names a severity fixes it. For any other item, the reviewer's own rule decides whether a finding is
+blocking.
+
+## The contract
 
 - [ ] **Boundary.** Each new or changed criterion passes [the boundary test](SKILL.md#the-boundary-test) by itself: the
       review names who would have to be told before it changed, and finds no criterion that states a mechanism. A
-      criterion that fails, because nobody in the test's first two rows would have to be told or because it states a
-      mechanism, is a question for the person, not a finding: name the criterion, who would have to be told, and the
-      outcome stated without the mechanism. Only the person says what is promised.
+      criterion that fails, because nobody would have to be told or because it states a mechanism, is a question for the
+      person, not a finding: name the criterion, who would have to be told, and the outcome stated without the
+      mechanism. Only the person says what is promised.
+- [ ] **Classification.** Only when the planning file lists classifications. The requirement has at least one of them
+      and no other, at most one that sets a folder, and it follows the folder, ID format, template and extra fields its
+      classifications give.
+- [ ] **Right classification.** Only when the planning file says who relies on each classification. Every obligation, in
+      any section, belongs to one of the requirement's classifications, as [Which
+      classification](classifications.md#which-classification) says. One that does not is a question for the person, not
+      a finding: name it, who would have to be told, and the classification whose requirement would state it.
 - [ ] **Spec citations.** No spec file, claim ID or spec work is cited. A citation is blocking.
 - [ ] **Test seams.** No test seam is named.
 - [ ] **One contract.** The file holds one coherent contract; any split is independently adoptable.
-- [ ] **ID.** The ID follows the planning file's format, is unique across active and retired contracts and is never
-      reused.
+- [ ] **ID.** The ID follows the planning file's format and was never used before, by a file that is gone included ([Git
+      history](ids-and-lifecycle.md#the-next-free-id) shows it). A changed requirement that is still the same promise to
+      the same people keeps its ID; one that became a different obligation has a new one.
 - [ ] **Dependencies.** They are hard prerequisites only, with none missing, circular or retired.
-- [ ] **Overlap.** Search the whole active tree under the root for duplicates and conflicts, and the retired folder for
-      ID reuse, supersession and dependencies on retired contracts.
-- [ ] **Changes to accepted contracts.** Diff each file against its old path at `base`. Match a file that has no old
+- [ ] **Overlap.** Search every active requirement under the [requirement
+      roots](classifications.md#the-requirement-roots) for duplicates and conflicts, and the retired folder, when there
+      is one, for supersession and dependencies on retired requirements.
+- [ ] **Changes to accepted requirements.** Diff each file against its old path at `base`. Match a file that has no old
       path there (a scratch copy outside the repository, or an unstaged move) to the accepted file with the same ID
-      under the root at `base`, and compare against that. Name each changed obligation, the dependents it affects, and
-      evidence that cites the ID and may no longer hold (search the repository for the ID).
-- [ ] **Verification Plan.** It names external evidence categories, claims and limits, or records a person's waiver.
-- [ ] **Waivers.** A recorded human waiver of a verification plan is respected, not re-flagged. A waiver with no
-      person's reason is a finding.
+      under the requirement roots at `base`, and compare against that. Name each changed obligation, the dependents it
+      affects, and evidence that cites the ID and may no longer hold (search the repository for the ID).
+- [ ] **Verification Plan.** Only when the plan is [turned on](verification-plans.md). It names external evidence
+      categories, claims and limits, or records a person's waiver. A requirement with neither is a finding.
+- [ ] **Waivers.** Only when the plan is turned on. A recorded human waiver of a plan is respected, not re-flagged. A
+      waiver with no person's reason is a finding.
+- [ ] **Retiring.** A retired requirement moves to the retired folder with its reason. When there is no such folder, its
+      file is deleted, which is no finding, and nothing active depends on it or links to it.
 - [ ] **Authority.** There are no status fields, evidence inventories, test steps, or invented sources or approvals.
 - [ ] **Confidentiality.** No client or partner is named anywhere in the file, its links or its filename.
-
-Missing implementation or evidence is not by itself a defect in a clear contract.
-
-## Requirements only
-
 - [ ] **No design.** No design detail or implementation is stated.
 - [ ] **Outcomes.** Consumer, conditions, and success and failure outcomes are stated; every criterion names a
       meaningful violation.
 - [ ] **The whole contract.** Every obligation, condition and exception is in the Description or the acceptance
-      criteria. One stated only in Sources, or only in a shared context document, is blocking: name the rule and suggest
-      the Description or the acceptance criterion that states it.
+      criteria, a limit's value in a section that a classification adds for limits included. One stated only in Sources,
+      or only in a shared context document, is blocking: name the rule and suggest the Description or the acceptance
+      criterion that states it.
 - [ ] **Sources.** The section meets [sources.md](sources.md): links only, no decision history, a regulatory duty links
       its regulation, nothing invented. A missing section is a finding only on a requirement that `sources.md` requires
       to link its regulation. An entry that is not a link a reader needs, such as decision history, is a finding.
 - [ ] **Rationale.** It says why the obligation exists and, when a regulation is involved, whether it is a direct duty,
       a product decision informed by the regulation or a client practice.
-- [ ] **Operator needs.** No operator need is stated in the requirement; each is an operations expectation. A statement
-      only an operator, on-call or the team shipping a change would have to be told about, in any section, is a question
-      for the person, not a finding: name it and suggest the operations expectation that would state it.
+- [ ] **Writing guide.** The requirement passes the review checklist of the writing guide that each of its
+      classifications names. Where that guide and this checklist differ, [What a classification
+      gives](classifications.md#what-a-classification-gives) says which holds.
 
-A missing optional section is not a finding.
+Missing implementation or evidence is not by itself a defect in a clear contract, and neither is a missing optional
+section.
 
 ## Wording
 

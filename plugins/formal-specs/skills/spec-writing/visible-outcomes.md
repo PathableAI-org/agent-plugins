@@ -26,7 +26,7 @@ The table goes in the `README.md` that holds the claim map, under the map, with 
 - **Claims:** the ID of each claim that says when the outcome happens. For a pipeline failure that no claim names, the
   ID of the pipeline's order claim that the failing stage helps to keep.
 - **What an outsider sees:** the response code, or what the answer tells them.
-- **Serves:** the ID of the requirement or operations expectation that promises it, or `design, visible`.
+- **Serves:** the ID of the requirement that promises it, or `design, visible`.
 
 ## Rules
 

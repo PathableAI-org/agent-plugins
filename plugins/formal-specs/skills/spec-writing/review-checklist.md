@@ -3,7 +3,8 @@
 Read when reviewing a spec, your own draft or another's, against `spec-writing`.
 
 Each item names a problem to look for and links the rule it checks. An item is met when you find none. Look in the
-changed spec files, and wider where the item says so. A **contract** is a requirement or operations expectation.
+changed spec files, and wider where the item says so. A **contract** is a requirement of any classification, an
+operations expectation included.
 
 **Severity.** A finding is blocking when the spec would mislead a reader, a check proves less than its claim says, or
 the spec holds history or contradicts a contract; otherwise it is advisory. An item states a severity only where it is
@@ -39,21 +40,20 @@ When several agents review one spec, [who-reports.md](who-reports.md) says which
 For each claim and each visible-outcomes row, and for each ID it serves, read the accepted text of that contract, its
 description and acceptance criteria, beside the claim or row, and compare them word by word.
 
-- [ ] **Served ID.** An ID under Serves that is retired, or that exists under neither the requirements root nor the
-      operations root. Blocking.
+- [ ] **Served ID.** An ID under Serves that is retired, or that exists under none of the requirement roots. Blocking.
 - [ ] **Cited contract.** A claim or visible-outcomes row that contradicts a contract it cites
       ([parts](SKILL.md#parts-of-a-spec)). Blocking: the contract changes first, or in the same pull request.
 - [ ] **Uncited contract.** A claim, visible-outcomes row, rule, reason or limit that contradicts a contract the spec
       does not cite. List the kinds of value the slice emits, prints, logs or stores, such as addresses, credentials,
-      identifiers and log content, from its claims, rules, reasons and Limits. Search every active contract under both
-      roots for each kind. Blocking; cite both places. Without a root, say so in an advisory finding and read only the
-      contracts the claims cite.
+      identifiers and log content, from its claims, rules, reasons and Limits. Search every active contract under the
+      requirement roots for each kind. Blocking; cite both places. Without a root, say so in an advisory finding and
+      read only the contracts the claims cite.
 - [ ] **Beyond the contract.** Any part of a claim that the text it serves does not promise, however sensible it is: a
       claim about every booking says more than a contract about some bookings ([a served sentence bounds the
       claim](claims.md#design-claims)). Question: split it off as a visible design claim, with the two answers.
-- [ ] **Visible design.** A claim marked `design`, or anything Limits or a rule calls a design choice, that someone in
-      the first two rows of the boundary test would have to be told about, such as one that fixes what an API client may
-      rely on ([design claims](claims.md#design-claims)). Question: the two answers.
+- [ ] **Visible design.** A claim marked `design`, or anything Limits or a rule calls a design choice, that someone
+      would have to be told about by the boundary test, such as one that fixes what an API client may rely on ([design
+      claims](claims.md#design-claims)). Question: the two answers.
 - [ ] **Design reason.** A design claim with no reason beside the check that holds it ([design
       claims](claims.md#design-claims)). Blocking. A `design, visible` claim whose reason leaves out why it is not
       promised is a finding too, by the severity test above.

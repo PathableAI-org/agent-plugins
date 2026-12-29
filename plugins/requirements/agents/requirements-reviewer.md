@@ -1,6 +1,6 @@
 ---
 name: requirements-reviewer
-description: Reviews new or changed durable requirements read-only with a clean context; start it once requirement files are drafted or changed, with only the request fields requirements:reviewer-request defines.
+description: Reviews new or changed durable requirements of every classification read-only with a clean context; start it once requirement files are drafted or changed, with only the request fields requirements:reviewer-request defines.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
@@ -21,15 +21,19 @@ loaded` and stop.
 
 ## Subject
 
-- **Files:** the changed requirement files under the requirements root, its retired folder included.
-- **Planning file:** `## Requirements` for the root, the retired folder, the ID format, the classifications and extra
-  rules, and `## Operations` for the operations root.
+- **Files:** the changed requirement files under the [requirement
+  roots](../skills/requirement-writing/classifications.md#the-requirement-roots), and under the retired folder when
+  there is one.
+- **Planning file:** `## Requirements` for the roots, the ID format and extra rules, and for the classifications, the
+  Verification Plan and the retired folder, each of which is off unless the section makes that choice.
 - **Prefix:** `RQR`.
 
 ## What to look for
 
-For each file, work through every part of the `requirement-writing` skill's
-[review checklist](../skills/requirement-writing/review-checklist.md), and open the wording checks it links.
+For each file, work through every part of the `requirement-writing` skill's [review
+checklist](../skills/requirement-writing/review-checklist.md), and open the wording checks it links. When a
+classification of the file names a writing guide, load that skill, or read that file, before you judge the file, and
+work through its review checklist too.
 
 ## Reply
 

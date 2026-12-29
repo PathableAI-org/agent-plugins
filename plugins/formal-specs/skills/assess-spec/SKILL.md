@@ -1,18 +1,19 @@
 ---
 name: assess-spec
-description: Assess whether a spec completely, faithfully and simply states the requirements and operations expectations it answers to, and report without changing anything. Use when a person asks what a spec misses, what a diff or commit does to it, which contracts affect an area, or for an audit of a whole spec. Inside write-spec or an orchestrate task those workflows run the reviewers; whether the models' checks can fail is spec-check's.
+description: Assess whether a spec completely, faithfully and simply states the requirements it answers to, and report without changing anything. Use when a person asks what a spec misses, what a diff or commit does to it, which contracts affect an area, or for an audit of a whole spec. Inside write-spec or an orchestrate task those workflows run the reviewers; whether the models' checks can fail is spec-check's.
 ---
 
 # Assess a spec
 
-You run two reviewers and give the person one report. A **contract** is a requirement or operations expectation.
+You run two reviewers and give the person one report. A **contract** is a requirement of any classification, an
+operations expectation included.
 
 Read the `assessment-rules.md` reference of `requirements:assess-tests`, the **assessment rules**, first, and again
 after context compaction. Its rules hold in every step below, and this file adds to them.
 
-Read `## Specs`, `## Requirements` and `## Operations` in the repository's planning file (`.agents/planning.md`) for the
-spec root, the glossary and the contracts' roots. Ask the person for what it does not say, and pass their answer as
-`locations`.
+Read `## Specs` and `## Requirements` in the repository's planning file (`.agents/planning.md`) for the spec root, the
+glossary and the requirement roots, the folders that classifications set included. Ask the person for what it does not
+say, and pass their answer as `locations`.
 
 ## 1. List the contracts
 
@@ -22,8 +23,8 @@ Turn what the person gave into one list of contract IDs, each with its file and 
 | --- | --- |
 | Contract files or IDs | Those contracts |
 | A diff, commit, branch or pull request | Every contract the change affects, and the claims step 1 adds for a diff: read "Contracts and claims" in the `what-a-change-affects.md` reference of `requirements:reviewer-request` |
-| An area or theme | Every contract under both roots that affects it. Read each contract, not only its title, and follow `dependencies` and `serves` in both directions; a linked contract belongs when it says something about the area |
-| The whole spec, or nothing | Every contract under both roots |
+| An area or theme | Every contract under the requirement roots that affects it. Read each contract, not only its title, and follow `dependencies` and `serves` in both directions; a linked contract belongs when it says something about the area |
+| The whole spec, or nothing | Every contract under the requirement roots |
 
 Leave out retired contracts. Then add the ID of each claim that no contract stands behind: a design claim, or one whose
 Serves names only contracts that are retired or have no file. For a diff, add those under the last item of that
@@ -94,5 +95,4 @@ Not done: <each limit a reviewer reported, and each part or review that did not 
 - **"No findings":** when Requirement problems, Gaps, Translation findings and Advisory findings are all empty. Then
   give the commit, the contracts and the dependent claims.
 - **Out of date:** after a change to a contract, claim, visible-outcomes row, glossary term or model.
-- **Next step:** `requirements:write-requirement` or `requirements:write-operations-expectation` for a requirement
-  problem, `write-spec` for a gap.
+- **Next step:** `requirements:write-requirement` for a requirement problem, `write-spec` for a gap.
