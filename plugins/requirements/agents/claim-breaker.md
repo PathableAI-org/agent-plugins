@@ -19,18 +19,19 @@ file. If one is not there, load it with the Skill tool (`pathable-engineering:ro
 spec](../skills/claim-coverage/SKILL.md#what-a-claim-is), also load `formal-specs:spec-tests`. If you cannot load one,
 reply only `<skill> not loaded` and stop.
 
-"Tests" below includes types, type tests and stored constraints that cite a claim.
+"Tests" below includes types, type tests and stored constraints that cite a claim. A "term" that a claim rests on
+includes, where the claims are acceptance criteria, a definition or a limit in a requirement.
 
 ## Subject
 
 - **Files:** the changed files that hold a claim map or, without a spec, a requirement, a test, or a helper or fixture a
   test uses.
-- **Claims:** each claim whose sentence, or a visible-outcomes row that names it, is new or changed, each one whose
-  pending mark is removed, and each one cited by a test that is new or changed, or that uses a changed helper or
-  fixture. When a test is deleted, or loses a citation, the claims it cited at `base` count. Read each claim's sentence
-  in the claim map or the requirement, and the glossary terms, visible-outcomes rows, rules files, definitions and
-  limits it relies on. `subject` takes claim IDs. With it, take the claims it names instead, or none when it names no
-  claim.
+- **Claims:** each claim whose sentence, or a term it rests on in a requirement, or a visible-outcomes row that names
+  it, is new or changed, each one whose pending mark is removed, and each one cited by a test that is new or changed, or
+  that uses a changed helper or fixture. When a test is deleted, or loses a citation, the claims it cited at `base`
+  count. Read each claim's sentence in the claim map or the requirement, and the glossary terms, visible-outcomes rows,
+  rules files, definitions and limits it relies on. `subject` takes claim IDs. With it, take the claims it names
+  instead, or none when it names no claim.
 - **Stated claims:** each entry of `stated-claims`, as [stated
   claims](../skills/reviewer-request/stated-claims.md#judging-one) says. "Claim" below includes them.
 - **Tests:** every test that cites one of those claims, changed or not.

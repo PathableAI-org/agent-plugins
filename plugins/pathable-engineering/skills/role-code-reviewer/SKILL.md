@@ -62,7 +62,7 @@ the task did not name (`dependency`). Verification and repository reviewers have
    - `test-integrity` is blocking, unless `approvals` records the person's yes to that change, or the task as the person
      accepted it approves that change, or the change only moves a test, changes its paths or makes it stricter: then it
      is advisory. A snapshot or fixture regenerated to match new output is also advisory when the task's own outcome or
-     acceptance criteria, or an accepted claim, predict that output. A claim the lead drafted never counts for
+     acceptance criteria, or a claim in an accepted spec, predict that output. A claim the lead drafted never counts for
      this, wherever it is recorded. Without such a prediction the finding blocks, and the lead's written justification
      may close it. This rule wins over the one in the `review-evidence` skill.
    - `dependency` is blocking, unless `approvals` records the person's yes to that package, or the package is maintained

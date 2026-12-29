@@ -6,9 +6,10 @@ hand.
 The check compares the IDs of the [claims](SKILL.md#what-a-claim-is), in the spec's claim maps or, without a spec, in
 the requirements' acceptance criteria, with the IDs that tests, types and constraints cite, and with the accepted gaps.
 It finds a cited requirement by the ID formats in the planning file, those its classifications set included. A
-criterion's ID holds its requirement's ID, and citing it is no citation of the whole requirement. It is defined by what
-it reports. Each repository that wants one supplies its own script, and adding it to that repository's checks is that
-repository's decision. Without a script, a reviewer finds the same things by searching.
+criterion's ID holds its requirement's ID. Without a spec, citing it is no citation of the whole requirement. With one,
+it is, and never an unknown claim. It is defined by what it reports. Each repository that wants one supplies its own
+script, and adding it to that repository's checks is that repository's decision. Without a script, a reviewer finds the
+same things by searching.
 
 | Finding | Result |
 | --- | --- |

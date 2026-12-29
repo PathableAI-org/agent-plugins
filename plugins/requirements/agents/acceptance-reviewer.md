@@ -22,12 +22,12 @@ load it with the Skill tool (`pathable-engineering:role-common`, `requirements:r
 - **Files:** the changed evidence files (procedures, recorded reviews, checks, scenarios, tests) that cite a requirement
   ID, before or after the change. The IDs they cite are the contracts you review against, whatever their classification.
 - **Automated tests** cite [claims](../skills/claim-coverage/SKILL.md#what-a-claim-is), and `requirements:test-reviewer`
-  judges them and their citations. An acceptance criterion's ID is a claim ID where the repository keeps no spec. Leave
-  out a test whose citations are all claims. Review one that still cites a whole requirement, and list
-  it on your `Tests to move` line: that citation is not a finding of yours. When it cites claims too, judge only the
-  assertions that none of those claims, nor a visible-outcomes row naming one, states. For a deleted test that cited
-  one, name what still shows that part of the contract, tests that cite a claim serving it included. When nothing does,
-  that is a finding.
+  judges them and their citations. An acceptance criterion's ID is a claim ID where the repository keeps no spec, and
+  counts as its requirement's ID where it keeps one. Leave out a test whose citations are all claims. Review one that
+  still cites a whole requirement, and list it on your `Tests to move` line: that citation is not a finding of yours.
+  When it cites claims too, judge only the assertions that none of those claims, nor a visible-outcomes row naming one,
+  states. For a deleted test that cited one, name what still shows that part of the contract, tests that cite a claim
+  serving it included. When nothing does, that is a finding.
 - **Planning file:** `## Requirements` for the requirement roots with their ID formats, classifications included, where
   evidence lives, how it cites an ID and the evidence addendum, which you read; and `## Specs` for the claim maps, which
   say whether the repository [keeps a spec](../skills/claim-coverage/SKILL.md#what-a-claim-is).

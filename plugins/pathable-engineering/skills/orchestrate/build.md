@@ -141,9 +141,9 @@ the implementer's fixes, [step it up](models-and-effort.md#stepping-up). Then ru
 ## When the implementer reports a conflict
 
 A conflict is the implementer doing its job. Read the task text, the test or claim and the line it names. If the brief
-was wrong, rewrite it. A problem in an accepted claim itself is a [claim problem](review.md#claim-problems), and so is a
-missing claim it reports under Open. If the test, fixture or numbered claim is wrong, or both readings are possible,
-settle it yourself when you have a recommendation you would defend and settling it weakens no check and keeps every
-confirmed criterion as written; record it under `Decided without asking`. Otherwise it is a [reason to
+was wrong, rewrite it. A problem in the text of a claim that tests cite is a [claim problem](review.md#claim-problems),
+and so is a missing claim it reports under Open. If the test, fixture or numbered claim is wrong, or both readings are
+possible, settle it yourself when you have a recommendation you would defend and settling it weakens no check and keeps
+every confirmed criterion as written; record it under `Decided without asking`. Otherwise it is a [reason to
 ask](SKILL.md#reasons-to-ask) or a [stop point](SKILL.md#stop-points-that-stay): stop for the person with both readings
 and your recommendation, and record the answer on the Evidence section's `Test changes:` line.

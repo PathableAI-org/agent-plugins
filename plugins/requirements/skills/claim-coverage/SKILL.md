@@ -22,7 +22,8 @@ A **claim** is the sentence a test protects. The planning file and the default b
 | Keeps requirements and no spec | An acceptance criterion of a requirement under the [requirement roots](../requirement-writing/classifications.md#the-requirement-roots) | The [criterion's written-out ID](../requirement-writing/ids-and-lifecycle.md#criterion-ids) |
 | Keeps neither | Nothing, and this skill does not apply | |
 
-- **Where the repository keeps a spec,** load the `formal-specs:spec-tests` skill as well. It says what a spec adds.
+- **Where the repository keeps a spec,** load the `formal-specs:spec-tests` skill as well. It says what a spec adds, and
+  its `moving-citations.md` reference how a test moves from a requirement to claims.
 - **Where it keeps none,** "the spec" in these rules, in the skills for one tool and in the agents that check tests
   means the requirements: the criteria, and what they rest on, which is the definitions and limits in the Description or
   a limits section, the glossary and the requirements they depend on. Merging the requirement accepts its criteria.
@@ -190,11 +191,11 @@ question above](#claim-or-implementation-rule) before you leave a test without a
 
 ### A test that cites a whole requirement
 
-A test that cites a requirement's ID, and not a claim, is one still to be moved. Where the repository keeps a spec,
-`formal-specs:spec-tests` says how it moves and when such a citation fails. Where it keeps none, the citation is
-reported and does not fail. To move the test, cite each criterion of that requirement that it would fail for in place of
-the requirement, and change no assertion. An assertion that no criterion states goes through [the question
-above](#claim-or-implementation-rule).
+A test that cites a requirement's ID, and not a claim, is one still to be moved. Where the repository keeps a spec, a
+criterion's ID counts as its requirement's, and `formal-specs:spec-tests` says how it moves and when such a citation
+fails. Where it keeps none, the citation is reported and does not fail. To move the test, cite each criterion of that
+requirement that it would fail for in place of the requirement, and change no assertion. An assertion that no criterion
+states goes through [the question above](#claim-or-implementation-rule).
 
 ## Accepted gaps
 

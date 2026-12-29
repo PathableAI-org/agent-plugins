@@ -111,9 +111,9 @@ After [Round](SKILL.md#round) step 5 batches the accepted fixes through step 1:
 
 There are two kinds of **claim problem**:
 
-- **A flawed claim:** an [accepted claim](../plan-verification/SKILL.md#accepted-claims), or an acceptance criterion
-  that the task writes, that careful readers would test in different ways, that contradicts itself or another claim, or
-  that no check could fail for.
+- **A flawed claim:** an [accepted claim](../plan-verification/SKILL.md#accepted-claims), or, where the claims are the
+  acceptance criteria of requirements, a criterion that the task adds or rewords in a requirement, that careful readers
+  would test in different ways, that contradicts itself or another claim, or that no check could fail for.
 - **A missing claim:** a rule that the task's tests or code rely on and that a rewrite in another stack would have to
   keep, but that no claim states. [Missing claims](../role-common/SKILL.md#missing-claims) in `role-common` says when a
   rule is one, and gives the form of the report. Write one you find yourself in that form.
@@ -151,7 +151,8 @@ this task, give it the recorded answer: the stop does not reopen.
 A spec gap, a rule that an accepted requirement promises and no claim states, is not a missing claim. Put it to the
 person at the same stop, with the two answers its report gives and never with "It is an implementation rule". "What a
 test cites" in `formal-specs:spec-tests` says which tests wait. Without a spec, a rule that a requirement's Description
-promises and no criterion states is a missing claim, and that answer is left out for it too.
+promises and no criterion states is a missing claim, and that answer is left out for it too. Only the tests wait for it,
+not the code that keeps the promise.
 
 ## Findings format
 

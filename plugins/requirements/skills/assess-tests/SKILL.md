@@ -96,7 +96,7 @@ Tests that can't fail for their claim: <each test, the claim, and the break it p
 Wrong citations and values: <each unknown or retired ID, wrong pending mark, expected value copied from the code, test that refuses a correct product, test that cites a whole requirement in a repository that has moved over, accepted gap whose record is wrong or lacks who accepted it, and a diff that takes out the line that says the tests have moved over; or none>
 Tests of implementation rules:
   - <each stated claim, quoted>: <protected by <test>: <bug caught | judged by reading> | not protected by <test>: <the bug planted, the likely cheat accepted, or what the test enforces instead> | protected by nothing | waits on a problem>
-  - <each loose test that cites nothing>, only read: <the rule it enforces>; <implementation rule | may belong in the spec>
+  - <each loose test that cites nothing>, only read: <the rule it enforces>; <implementation rule | may belong in the spec or, without one, is a possible requirement>
 Tests that already fail: <each test that fails with nothing changed, unless its claim is pending; or none>
 Advisory findings: <duplicate tests, tests with no reason and needless setup, each with what to delete and what still protects the claim; tests that cite a whole requirement in any other repository; each other advisory finding; or none>
 Reported-only gaps: <one short line each: the claim, the mistake and why it is not likely, with both views when the agents differ; or none>

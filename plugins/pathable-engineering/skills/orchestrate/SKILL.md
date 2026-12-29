@@ -166,7 +166,7 @@ Stop, too, when:
 - `requirement-problem`: a role reports a problem in a requirement, or you find one. No role or lead changes the
   contract. [requirement-problem.md](requirement-problem.md) says what stops, what may continue and what the person can
   answer;
-- `claim-problem`: a role reports a problem in an accepted claim or a missing claim, or you find one. Only the work that
+- `claim-problem`: a role reports a flawed or a missing claim, or you find one. Only the work that
   depends on it waits ([Claim problems](review.md#claim-problems));
 - `scope`: the task needs scope or a claim the person has not confirmed;
 - `size`: the task is above the profile's `size-limit`;

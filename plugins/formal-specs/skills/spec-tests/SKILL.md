@@ -27,6 +27,11 @@ that, it fails.
 
 [moving-citations.md](moving-citations.md) says how to move a test that cites a requirement, and when to add the line.
 
+A repository whose tests cite acceptance criteria stops treating them as claims when its first spec merges. Each of
+those tests then counts as one that cites a requirement, and moves the same way. An accepted gap recorded for a
+criterion moves to the claim that states the same part of it. When no claim does, ask the person what becomes of the
+gap.
+
 ## Visible outcomes
 
 The spec's [visible-outcomes table](../spec-writing/visible-outcomes.md) says what an outsider sees for an outcome.
