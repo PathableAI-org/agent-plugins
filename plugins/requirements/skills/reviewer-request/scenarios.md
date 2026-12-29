@@ -1,7 +1,7 @@
 # Scenarios
 
 Fixed questions with expected answers, answered from this skill's files; the definitions of this plugin's agents; the
-`write-requirement`, `write-operations-expectation`, `assess-tests` and `claim-coverage` skills; and
+`write-requirement`, `requirement-writing`, `assess-tests` and `claim-coverage` skills; and
 `pathable-engineering:role-common`. They cover the rules that one agent relies on another to follow. A change that
 alters a rule on purpose updates that scenario's expected answer in the same pull request. Never change an expected
 answer to make a scenario pass when the rule was not meant to change.
@@ -67,8 +67,18 @@ Protects [Spec claim or implementation rule](../claim-coverage/SKILL.md#spec-cla
 
 ## The skills that start reviewers
 
-Protects the review steps of `write-requirement` and `write-operations-expectation`.
+Protects the review step of `write-requirement`.
 
 | ID | Question | Expected answer |
 | --- | --- | --- |
-| F-27 | In `write-operations-expectation`, the reviewer returns two findings: a misspelled word, and a condition whose fix would narrow the scope of the expectation. What does the lead do with each? | It fixes the misspelling, which is a slip, and puts the change of scope to the person. |
+| F-27 | In `write-requirement`, the reviewer returns two findings: a misspelled word, and a condition whose fix would narrow the scope of the requirement. What does the lead do with each? | It fixes the misspelling, which is a slip, and puts the change of scope to the person. |
+
+## Choices a repository leaves off
+
+Protects [Classifications and options](../requirement-writing/classifications.md) and the [boundary
+test](../requirement-writing/SKILL.md#the-boundary-test) in `requirement-writing`.
+
+| ID | Question | Expected answer |
+| --- | --- | --- |
+| F-32 | The planning file's `## Requirements` section says nothing about a Verification Plan. A new requirement has none, and records no waiver. What does the `requirements-reviewer` report about that? | Nothing: neither a finding nor a question. The plan is off unless the section turns it on, and then no waiver is needed. |
+| F-33 | The planning file's `## Requirements` section lists no classifications. What is a need that only an operator would have to be told about before it changed, and what does the `requirements-reviewer` ask about which classification it belongs to? | A requirement like any other. It asks nothing: the question comes up only where the section says who relies on each classification. |

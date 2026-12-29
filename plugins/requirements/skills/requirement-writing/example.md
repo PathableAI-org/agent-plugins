@@ -5,6 +5,9 @@ members and rooms; a member books a room for a slot; an admin can remove a membe
 `REQ-<AREA>-<NNN>`, which keeps requirement IDs apart from spec claim IDs such as `BOOK-001`; use the planning file's
 format. These are the requirements that example's claim map serves.
 
+The planning file of this app lists the classifications Functional and Security and turns the Verification Plan on. In a
+repository that does neither, the same files have no `classifications` field and no Verification Plan section.
+
 ## REQ-BOOK-002
 
 ````markdown

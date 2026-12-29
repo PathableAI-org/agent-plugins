@@ -21,7 +21,7 @@
     {
       "name": "requirements",
       "source": "./plugins/requirements",
-      "description": "Durable requirements and operations expectations, one per file and accepted by merge, and the tests and other evidence that protect what was promised, with the write-requirement and write-operations-expectation workflows and clean-context reviewers. Needs no modelling tool. Depends on pathable-engineering."
+      "description": "Durable requirements, one per file, in the classifications a repository chooses, and accepted by merge, and the tests and other evidence that protect what was promised, with the write-requirement workflow and clean-context reviewers. Needs no modelling tool. Depends on pathable-engineering."
     },
     {
       "name": "formal-specs",

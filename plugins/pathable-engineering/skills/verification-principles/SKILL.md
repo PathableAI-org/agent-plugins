@@ -26,19 +26,18 @@ which revision, and with what result.
 
 ## The definition is made of discrete, verifiable parts
 
-The definition of the product is its accepted requirements and, where the repository keeps them, its accepted operations
-expectations. Each is made of discrete parts, such as acceptance criteria. Each part must be something we can verify. A
-part that cannot be checked is a hole in the definition, even when the prose is clear, because nothing would tell us
-that a release violated it. The requirement or operations expectation stays the unit of traceability: conformance
-evidence leads to its ID, and its stated claims say which parts it supports. How evidence leads there depends on the
-repository:
+The definition of the product is its accepted requirements, those that operators rely on included. Each is made of
+discrete parts, such as acceptance criteria. Each part must be something we can verify. A part that cannot be checked is
+a hole in the definition, even when the prose is clear, because nothing would tell us that a release violated it. The
+requirement stays the unit of traceability: conformance evidence leads to its ID, and its stated claims say which parts
+it supports. How evidence leads there depends on the repository:
 
 - **Where the repository keeps an accepted spec,** an automated test of what the product promises, end-to-end tests
-  included, supports a claim of the spec, and the claim serves a requirement or operations expectation. The test cites
-  the claim only, and the claim names what it serves.
-- **Evidence outside the automated tests,** such as a manual accessibility review, cites the requirement or operations
-  expectation itself, in every repository.
-- **Where there is no spec,** tests cite the requirement or operations expectation too.
+  included, supports a claim of the spec, and the claim serves a requirement. The test cites the claim only, and the
+  claim names what it serves.
+- **Evidence outside the automated tests,** such as a manual accessibility review, cites the requirement itself, in
+  every repository.
+- **Where there is no spec,** tests cite the requirement too.
 
 Each part has a boundary where it holds, and through that an interface used to observe it:
 
@@ -47,7 +46,7 @@ Each part has a boundary where it holds, and through that an interface used to o
 | A user             | What they can perceive and operate: accessible roles, names, and states |
 | An API client      | The requests, statuses, headers, and bodies the contract names          |
 | A package consumer | The published artifact: its exports, files, and documented behaviour   |
-| An operator        | The telemetry facts its operations expectations name                    |
+| An operator        | The telemetry facts that show what the requirements promise operators   |
 
 These interfaces are deliberate. Accessible roles and names are the formal statement of what a user can interact
 with. That is what a requirement is about, so a check written against them survives any implementation that still
@@ -123,10 +122,10 @@ Some deviations only appear in production: real traffic, real timing, real confi
 definition is checked there. That needs telemetry that speaks in the definition's terms: "a session expired" or "a
 cross-tenant request was denied", not only request spans and runtime metrics.
 
-For every part of the definition, the requirement or operations expectation that holds it makes clear whether it has a
-runtime signal, or is not observable at runtime and why. Many parts will not be observable. Deciding that deliberately
-is what matters. Runtime signals follow the same data-safety rules as all telemetry; a fact that cannot be emitted
-safely is verified another way. Telemetry is observed, by people and verification agents, not asserted in durable tests.
+For every part of the definition, the requirement that holds it makes clear whether it has a runtime signal, or is not
+observable at runtime and why. Many parts will not be observable. Deciding that deliberately is what matters. Runtime
+signals follow the same data-safety rules as all telemetry; a fact that cannot be emitted safely is verified another
+way. Telemetry is observed, by people and verification agents, not asserted in durable tests.
 
 ## The release is the unit of conformance
 

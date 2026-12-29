@@ -1,5 +1,10 @@
 # Verification plans
 
+Read when the `## Requirements` section of the planning file holds the line `Verification Plan: on`.
+
+Without that line, the plan is off, whatever else the section or a template says: a requirement needs no Verification
+Plan and no waiver, and no reviewer reports that either is missing. The rest of this file applies only when it is on.
+
 ## Verification Plan
 
 Each requirement owns a high-level plan for the external evidence that would show the contract holds:

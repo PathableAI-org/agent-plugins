@@ -5,10 +5,10 @@ description: Use before implementing a change, or when writing acceptance criter
 
 # Plan verification for a change
 
-Confidence in a change comes from checks against the product's definition (its accepted requirements and operations
-expectations), not from the amount of testing. Conformance evidence shows the product meets its definition.
-Implementation evidence shows a module keeps its contract. Both are useful; only the first establishes the product. For
-the reasoning behind these steps, use the `verification-principles` skill.
+Confidence in a change comes from checks against the product's definition (its accepted requirements), not from the
+amount of testing. Conformance evidence shows the product meets its definition. Implementation evidence shows a module
+keeps its contract. Both are useful; only the first establishes the product. For the reasoning behind these steps, use
+the `verification-principles` skill.
 
 **The repository wins.** If the repository has its own verification guidance (an evidence-channel list, a claim
 format, risk tiers, a verification plan section in its requirements), find it first and use its names, formats and
@@ -17,11 +17,11 @@ commands. These steps supply the judgment; the repository supplies the vocabular
 ## Steps
 
 1. **Find the definition.** Locate the requirements, acceptance criteria or issue scope the change touches. If none
-   exist, or a part cannot be checked, report the gap to the person. Do not invent requirements, and do not write
-   tests to stand in for missing ones. When the repository has an accepted spec for the feature, its claims are part
-   of the definition: take each expected observation from the claim and its named examples. When a
-   requirement has a Verification Plan, start from it: it names the external evidence the requirement expects. A plan a
-   person waived is not a gap.
+   exist, or a part cannot be checked, report the gap to the person. Do not invent requirements, and do not write tests
+   to stand in for missing ones. When the repository has an accepted spec for the feature, its claims are part of the
+   definition: take each expected observation from the claim and its named examples. When a requirement has a
+   Verification Plan, start from it: it names the external evidence the requirement expects. A plan a person waived is
+   not a gap, and neither is a missing plan where the repository does not ask for one.
 
    **What the evidence cites.** Where the repository keeps an accepted spec, an automated test, end-to-end tests
    included, cites the claim it protects, and the claim names the requirement it serves, if any. A test of a module's
@@ -40,8 +40,8 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    from existing code. Settle an ambiguous claim with the person now: an implementer working against an ambiguous
    check is the case most likely to bend the check instead of meeting it.
 3. **Choose the observation and channel.** Pick the interface the consumer depends on: accessible roles, names and
-   states for users; requests and responses for API clients; the packed artifact for package consumers; the signals an
-   operations expectation names for operators. Pick the channel that can actually observe the fact. A build does not
+   states for users; requests and responses for API clients; the packed artifact for package consumers; the signals that
+   show what a requirement promises to operators. Pick the channel that can actually observe the fact. A build does not
    prove keyboard behaviour, a DOM snapshot does not prove rendering, and a source diff does not prove the published
    artifact. When the plan adds or removes a test-only route, switch or hook, follow [test-seams.md](test-seams.md).
 
@@ -84,8 +84,8 @@ commands. These steps supply the judgment; the repository supplies the vocabular
    Your belief about what it affects may add checks, never remove them. A change to something everything depends on
    puts everything at risk. Say what you are not checking and why.
 8. **Decide runtime.** For each claim, say whether there is a runtime signal an operator could watch, or why not. An
-   operator need with no accepted operations expectation behind it is a gap in the definition: report it to the
-   person.
+   operator need with no accepted requirement behind it is a gap in the definition, where the repository keeps
+   requirements: report it to the person.
 9. **Plan to see each new check fail.** Name the deliberate, realistic break you will use to show it can fail.
 10. **Name the limits.** What inputs, dependencies, environments or outcomes the planned evidence does not exercise.
 11. **Name the protected evidence.** List the existing tests, fixtures, snapshots and scenarios that encode accepted

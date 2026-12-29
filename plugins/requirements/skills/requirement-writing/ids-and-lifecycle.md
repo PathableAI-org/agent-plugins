@@ -5,31 +5,55 @@ Read when giving a requirement its ID, or searching, changing or retiring one. S
 
 ## IDs
 
-- Use the format the planning file names, typically a prefix, an area token and a three-digit number.
+- Use the format the planning file names for the requirement's classification, or else for every requirement. It is
+  typically a prefix, an area token and a three-digit number.
 - Keep the area tokens already allocated. Add a new token only when no existing area owns the obligation, and say so
   to the person.
-- Before allocating, search active **and** retired requirements. Allocate the next number after the area's highest,
-  starting at `001`.
-- Never reuse an ID, even a retired one. Templates allocate no ID.
-- Name the file by the ID alone. Keep the ID when the file moves or the contract is refined.
+- Never reuse an ID, even one whose file is gone. Templates allocate no ID.
+- A new requirement takes the number after the highest that its area has ever used, starting at `001`. The files do not
+  show that number once a requirement has been deleted, so [find it in Git history](#the-next-free-id).
+- Name the file by the ID alone. Keep the ID when the file moves.
+
+### The next free ID
+
+Search the file names in the history of the default branch, under every [requirement
+root](classifications.md#the-requirement-roots). For the IDs `REQ-BOOK-<NNN>`, where the default branch is `main`:
+
+```sh
+git fetch origin main
+git log --format= --name-only --no-renames origin/main -- <each requirement root> | sed 's|.*/||; s|\.md$||' | grep -xE 'REQ-BOOK-[0-9]+' | sort -V | tail -1
+```
+
+The search reports no error when it misses IDs:
+
+- **A shallow clone** lacks part of the history. Run `git fetch --unshallow` first.
+- **A root that has moved** keeps its earlier history under its old path. Add each earlier path after `--`, and the
+  retired folder when it is outside the roots.
+- **A wrong path or format** gives an empty result. Only a new area has no used ID.
 
 ## Discovery
 
 The file system is the index; keep no separate list of requirements. Before writing, search the whole active tree for
 overlapping obligations, conflicts and prerequisites, not just the area you expect to own it. Skip templates,
-documentation written for people and the folders the planning file marks to skip. Include the retired folder when checking IDs,
-supersession and dependencies.
+documentation written for people and the folders the planning file marks to skip. Include the retired folder, when there
+is one, when checking supersession and dependencies.
 
 ## Dependencies
 
 Check every dependency: it must exist, must not be retired, and must not form a cycle. A cross-area dependency is fine;
 a hidden cross-area implication is something to point out in review.
 
-## Refine, replace or retire
+## Change, replace or retire
 
-- **Refine:** the same obligation said better, with the same ID.
-- **Replace:** a distinct obligation takes over. The new requirement gets a new ID and links to the one it replaces.
-- **Retire:** move the file to the planning file's retired folder, keeping its ID and content, and record the reason
-  and any replacement IDs. Replacements link back to the retired ID.
+- **Change:** the requirement stays the same promise to the same people, so it keeps its ID, also when its meaning
+  changes. A booking limit that goes from 4 hours to 6 is a change.
+- **Replace:** a different obligation, or a promise to different people, takes over. The new requirement gets a new ID,
+  and the old one is retired.
+- **Retire:** the obligation no longer holds, or another requirement replaces it. The body of the pull request that
+  retires it gives the ID, the reason and any replacement IDs. What happens to the file depends on the planning file:
+  - **with a retired folder,** move the file there, keeping its ID and content, and record the reason and any
+    replacement IDs in it. Each replacement links back to the retired ID;
+  - **with none,** delete the file. No requirement links to it or lists it as a dependency, a replacement included.
 
-Agents may propose retirement. Only a person authorizes deleting a requirement file permanently.
+Agents may propose retirement. Only a person decides it, and only a person authorizes deleting the file of a requirement
+that is not being retired, or one in the retired folder.

@@ -41,20 +41,18 @@ feature may have only claims and a rules file.
 Each feature has a folder with a `README.md` (scope, actors, the claim map, visible outcomes and limits) and only the
 files that are its own. Things many features rely on, such as the core domain, the request pipeline and shared
 components, are written once as shared models and opened or imported, never copied. The claim map is the index: it links
-each claim to the requirement or operations expectation it serves and the file that holds it. The spec cites
-requirements and operations expectations; neither cites the spec, as the boundary test's one-way reference rule says.
-Cite requirements in the ID format the planning file's `## Requirements` section names, or as `## Specs` says when there
-is no such section, and operations expectations in the format its `## Operations` section names. Cite only what is
-merged to the default branch.
+each claim to the requirement it serves and the file that holds it. The spec cites requirements, and a requirement never
+cites the spec, as the boundary test's one-way reference rule says. Cite requirements in the ID format the planning
+file's `## Requirements` section names, or as `## Specs` says when there is no such section. A classification there may
+give its own format. Cite only what is merged to the default branch.
 
-Sort each claim with the boundary test in `requirements:requirement-writing`. A claim the test
-sends to a requirement or operations expectation, with none accepted behind it, is a missing one: raise it with the
-person (`requirements:write-requirement`, `requirements:write-operations-expectation`). A design claim gives its reason,
-and the person decides each visible one ([design claims](claims.md#design-claims)). A claim that contradicts an accepted
-requirement or operations expectation is a stop point: the requirement or expectation changes first, or in the same pull
-request. A spec never merges in disagreement with either. Such a change is made through `requirements:write-requirement`
-or `requirements:write-operations-expectation`, never as part of the spec work. Work on a spec never picks between two
-readings of a contract: that is a requirement problem, reported as `pathable-engineering:role-common` says.
+Sort each claim with the boundary test in `requirements:requirement-writing`. A claim the test sends to a requirement,
+with none accepted behind it, is a missing one: raise it with the person (`requirements:write-requirement`). A design
+claim gives its reason, and the person decides each visible one ([design claims](claims.md#design-claims)). A claim that
+contradicts an accepted requirement is a stop point: the requirement changes first, or in the same pull request. A spec
+never merges in disagreement with a requirement. Such a change is made through `requirements:write-requirement`, never
+as part of the spec work. Work on a spec never picks between two readings of a contract: that is a requirement problem,
+reported as `pathable-engineering:role-common` says.
 
 [layout.md](layout.md) has the layout for a project of any size and the paths the tools need, and
 [producers.md](producers.md) how a shared model that features contribute to, a phase's environment and result, and a

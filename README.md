@@ -6,8 +6,8 @@ PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its
 | --- | --- |
 | `pathable-context` | When to read PathAble's Notion entry page ("PathAble: context for agents"), how to choose between project and company memory, and how to keep company knowledge up to date. The knowledge itself lives in Notion; this plugin only holds the rules for using it. |
 | `pathable-engineering` | Engineering practice shared across PathAble repositories. Its skills are the source of truth for that practice: `verification-principles` (why we verify the way we do), `plan-verification` (what evidence a change needs, and the rules that keep test seams temporary and out of every contract), `property-testing` (when a rule should be checked over generated inputs or operation sequences, and how), `design-models` (when a design is worth a formal model checked across every interleaving, how to scope it and what a pass proves), `review-evidence` (whether a test or a pull request's evidence means anything), `orchestrate` (the loop that leads one task through implementation, checks and review to one pull request, and how it merges, by GitHub's merge queue or a pinned merge), `to-epic`, `to-tickets` and `to-milestone` (person-run skills that turn a settled plan into an epic, split an epic into one-pull-request child issues, and plan a milestone as draft epics, with native sub-issue and blocked-by links), `epic-milestone` (takes a milestone's draft epics to epics one cloud session at a time, then reviews them for consistency), `orchestrate-epic` and `orchestrate-milestone` (skills that deliver an epic's sub-issues or a milestone's issues in parallel within a session budget, each in its own cloud session, then audit the result; a person runs `orchestrate-milestone`, and a person or a milestone session runs `orchestrate-epic`), with the loop's five core subagents (`implementer`, `checker`, `code-reviewer`, `scope-reviewer` and `verifier`) and the role skills (`role-common` plus one per role) that hold their rules, the planning skills `grilling`, `grill-me`, `grill-with-docs` and `domain-modeling` (planning by interview and sharpening a repository's vocabulary), `drift-review` (finding slow drift in one area of a repository), `code-comments` (when a comment earns its place, how to write it, which exports need JSDoc and its shape, in the style of the Effect library) with the `comment-writer` agent (adds or repairs comments in named files and changes no code), and `comment-drift` (checking a Git diff for comments it made false or added false) with the read-only `comment-reviewer` agent. A repository [opts in](#comment-code-and-check-comments-in-a-repo) to the comment style and review through its profile. |
-| `requirements` | What users and operators rely on, and the tests that protect it. It needs no modelling tool. Requirements: `write-requirement` (the workflow a person runs: search, grill, draft, settle product decisions, explain impact, review, open the pull request), `requirement-writing` (the style guide: the boundary test, "who would have to be told before this changed?", applied to each criterion and claim, against operations expectations, specs and engineering guidance, authority by merge, one contract per file, IDs and retiring, sources and confidentiality, verification plans, an example), `acceptance-evidence` (writing and judging evidence that cites a requirement or operations expectation: evidence outside the automated tests, such as a manual accessibility review, and in a repo without a spec the tests too), and the clean-context `requirements-reviewer` and `acceptance-reviewer` agents. Operations expectations, the durable contracts with the people who run and change a system (diagnosis, health and alerting, deployment and rollback, environments, recovery drills): `write-operations-expectation` (the `write-requirement` steps with operator questions), `operations-writing` (the style guide: who must be told before a change, areas, the `serves` list, criteria that name the need and never the signal, the format as differences from a requirement, an example), and the clean-context `operations-reviewer` agent. Tests: `assess-tests` (one report on whether the tests protect the spec's claims, for a list of claims, a diff, an area or the whole suite; it changes nothing), `claim-coverage` (when a claim counts as covered, which mistakes are likely, the smallest protection that would fail for it, when it needs an end-to-end test, how tests cite it and never a requirement, how to tell a spec claim from an implementation rule, whose test cites no ID, how to move an older test over, gaps only the person accepts, and what a repo's static check reports) with one skill for each tool, `claims-in-vitest`, `claims-in-cucumber` and `claims-in-typescript` (where the claim ID goes, what the tool protects best, how to cover many inputs, how to see a check fail, and what to do with a test whose code is not built yet), the `claim-breaker` agent (tries, in scratch copies, to write code that passes a claim's tests and breaks the claim, or plants a bug once the code is built, for a spec claim or for a claim given in words with its tests), and the clean-context `test-reviewer` agent (whether each test enforces the claim it cites or is given, which claims nothing protects and which tests could go, with the blind `test-reader` agent, which has no tools). Its five agents other than the blind `test-reader`, and the four of `formal-specs` other than its two blind readers, share `reviewer-request` (the request they take with its defaults, the reply they give, the same as any reviewer in the `orchestrate` loop, and the steps for whoever starts them outside it), so a repo can list them in its orchestration profile. `rule-writing` (sentence forms, a named before-and-after check for each way a rule goes ambiguous, and which checks fit an outcome statement) serves requirements, expectations, spec claims, the glossary and grilling. Depends on `pathable-engineering`. |
-| `formal-specs` | Planning a feature before development: how the design meets what users and operators rely on. `write-spec` (grill, draft claims, settle terms, write the spec files, check, resolve counterexamples, review, open the pull request), `assess-spec` (one report on whether a spec states its requirements and operations expectations completely, faithfully and simply, for a list of contracts, a diff, an area or the whole spec; it changes nothing), `spec-writing` (the style guide: parts of a spec, claim shapes, design claims with their reason and visible ones the person decides, a table of what an outsider sees for each outcome, evidence tables, literate Alloy and Quint, the five kinds of file, a phase for each kind of run with the environment it assumes and the result it gives, mechanisms that consumers contribute to, and the boundaries that prove one phase builds what the next assumes, what each part becomes in code, a worked example), `spec-check` (run order, witnesses, planted bugs, what a result proves), `alloy-lang` (Alloy 6 reference), and the clean-context `spec-checker`, `spec-reviewer`, `translation-reviewer` (whether each formal check says what its claim's sentence says, and which claims only prose holds) and `coverage-reviewer` (whether the claims promise everything the requirements and operations expectations promise, and no more than they need, with the blind `promise-reader` and `claim-reader` agents, which have no tools) agents. Depends on `requirements`, on `pathable-engineering` and on `quint-llm-kit` from Informal's marketplace. |
+| `requirements` | What users and operators rely on, and the tests that protect it. It needs no modelling tool. Requirements: `write-requirement` (the workflow a person runs: search, grill, draft, settle product decisions, explain impact, review, open the pull request), `requirement-writing` (the style guide: the boundary test, "who would have to be told before this changed?", applied to each criterion and claim, against specs and engineering guidance, authority by merge, one contract per file, the classifications a repo may define, IDs and retiring, sources and confidentiality, optional verification plans, an example), `operations-writing` (a writing guide a repo can name for a classification of its own, for requirements of the people who run and change a system, called operations expectations: diagnosis, health and alerting, deployment and rollback, environments, recovery drills; areas, the `serves` list, criteria that name the need and never the signal, an example), `acceptance-evidence` (writing and judging evidence that cites a requirement: evidence outside the automated tests, such as a manual accessibility review, and in a repo without a spec the tests too), and the clean-context `requirements-reviewer` and `acceptance-reviewer` agents. Tests: `assess-tests` (one report on whether the tests protect the spec's claims, for a list of claims, a diff, an area or the whole suite; it changes nothing), `claim-coverage` (when a claim counts as covered, which mistakes are likely, the smallest protection that would fail for it, when it needs an end-to-end test, how tests cite it and never a requirement, how to tell a spec claim from an implementation rule, whose test cites no ID, how to move an older test over, gaps only the person accepts, and what a repo's static check reports) with one skill for each tool, `claims-in-vitest`, `claims-in-cucumber` and `claims-in-typescript` (where the claim ID goes, what the tool protects best, how to cover many inputs, how to see a check fail, and what to do with a test whose code is not built yet), the `claim-breaker` agent (tries, in scratch copies, to write code that passes a claim's tests and breaks the claim, or plants a bug once the code is built, for a spec claim or for a claim given in words with its tests), and the clean-context `test-reviewer` agent (whether each test enforces the claim it cites or is given, which claims nothing protects and which tests could go, with the blind `test-reader` agent, which has no tools). Its four agents other than the blind `test-reader`, and the four of `formal-specs` other than its two blind readers, share `reviewer-request` (the request they take with its defaults, the reply they give, the same as any reviewer in the `orchestrate` loop, and the steps for whoever starts them outside it), so a repo can list them in its orchestration profile. `rule-writing` (sentence forms, a named before-and-after check for each way a rule goes ambiguous, and which checks fit an outcome statement) serves requirements, spec claims, the glossary and grilling. Depends on `pathable-engineering`. |
+| `formal-specs` | Planning a feature before development: how the design meets what users and operators rely on. `write-spec` (grill, draft claims, settle terms, write the spec files, check, resolve counterexamples, review, open the pull request), `assess-spec` (one report on whether a spec states its requirements completely, faithfully and simply, for a list of contracts, a diff, an area or the whole spec; it changes nothing), `spec-writing` (the style guide: parts of a spec, claim shapes, design claims with their reason and visible ones the person decides, a table of what an outsider sees for each outcome, evidence tables, literate Alloy and Quint, the five kinds of file, a phase for each kind of run with the environment it assumes and the result it gives, mechanisms that consumers contribute to, and the boundaries that prove one phase builds what the next assumes, what each part becomes in code, a worked example), `spec-check` (run order, witnesses, planted bugs, what a result proves), `alloy-lang` (Alloy 6 reference), and the clean-context `spec-checker`, `spec-reviewer`, `translation-reviewer` (whether each formal check says what its claim's sentence says, and which claims only prose holds) and `coverage-reviewer` (whether the claims promise everything the requirements promise, and no more than they need, with the blind `promise-reader` and `claim-reader` agents, which have no tools) agents. Depends on `requirements`, on `pathable-engineering` and on `quint-llm-kit` from Informal's marketplace. |
 | `effect` | Skills for Effect v4 TypeScript code: `effect-lookup` (finding the API that matches the installed version: the package's own agent guide, examples and source, the Effect repository at the matching tag, effect.website and the language-service CLI), `effect-v4` (idioms, worked patterns and a review checklist), `effect-schema` and `effect-testing`. Examples are type-checked against the Effect version named in each file. |
 
 ## Rules for plugin content
@@ -67,10 +67,10 @@ Fixed questions in each `scenarios.md` protect the rules of the loop, of the pla
 ## Use the planning skills and drift review in a repo
 
 Enable `pathable-engineering`, then add `.agents/planning.md` for `grilling`, `grill-me`, `grill-with-docs` and
-`domain-modeling`. A grilling session works toward one kind of plan (requirement, operations expectation, spec,
-delivery or milestone); the plugin holds each kind's default design tree and next step, and the planning file
-overrides either per kind. It also names where terms already live, who owns each kind of decision and whether glossary entries are written directly
-or proposed. A `## Test seams` section names where the repo lists its open test seams, which `plan-verification` and
+`domain-modeling`. A grilling session works toward one kind of plan (requirement, spec, delivery or milestone); the
+plugin holds each kind's default design tree and next step, and the planning file overrides either per kind. It also
+names where terms already live, who owns each kind of decision and whether glossary entries are written directly or
+proposed. A `## Test seams` section names where the repo lists its open test seams, which `plan-verification` and
 `drift-review` read. `plugins/pathable-engineering/skills/grilling/planning-file.md` lists its sections. Without it the
 planning skills still run, but with no repo context.
 
@@ -137,15 +137,15 @@ static check still fails a claim that no test cites, so moving a test also clear
 
 Run `/formal-specs:assess-spec` with one of these:
 
-- requirement or operations-expectation files or IDs;
+- requirement files or IDs;
 - a diff, commit, branch or pull request, to see its effect on the spec, claims in other files that build on a changed
   model included;
-- an area or theme, such as "cancelling": it first lists every requirement and expectation that affects the area, with
+- an area or theme, such as "cancelling": it first lists every requirement that affects the area, with
   the reason for each, and waits for you to go on or stop;
 - nothing, for the whole spec.
 
 It runs `coverage-reviewer`, with its two blind readers, and `translation-reviewer`, in parts when there are more than
-four requirements and expectations. You get one report: requirement problems first, then gaps, translation findings and
+four requirements. You get one report: requirement problems first, then gaps, translation findings and
 advisory findings, with the commit assessed. It changes no file and files no issue. It reads the same planning file
 sections as the workflows. `write-spec` runs both reviewers itself in its review step, and a repo runs them on every
 spec change by [listing them in its
@@ -176,30 +176,40 @@ file and files no issue. It reads the planning file's `## Specs` and `## Tests` 
 every change to its spec, tests or code by [listing them in its
 profile](#run-the-requirements-and-formal-specs-reviewers-from-the-orchestration-loop).
 
-## Use the requirements and operations workflows in a repo
+## Use the requirements workflow in a repo
 
-Both come with `requirements`, which installs with `pathable-engineering` and needs no modelling tool:
+It comes with `requirements`, which installs with `pathable-engineering` and needs no modelling tool:
 
 ```sh
 claude plugin install requirements@pathable
 ```
 
 On claude.ai, enable `pathable-engineering` beside `requirements`. Then add a `## Requirements` section to
-`.agents/planning.md`: the requirements root and retired folder, the ID format and area tokens, the template, the
-allowed classifications, where evidence that cites a requirement lives and how it cites an ID, and any extra rules. A
-repository's own tool conventions for evidence (tag format, partial marker, step folders) go in an addendum the section
-names. Run `/requirements:write-requirement`.
+`.agents/planning.md`: the requirements root, the ID format and area tokens, the template, where evidence that cites a
+requirement lives and how it cites an ID, and any extra rules. A repository's own tool conventions for evidence (tag
+format, partial marker, step folders) go in an addendum the section names. Run `/requirements:write-requirement`.
 
-For operations expectations, add a `## Operations` section: the operations root and retired folder, the ID format, the
-areas in use, the template and any extra rules. Requirements keep no Observability section; an operator need goes in an
-operations expectation that lists the requirements it serves. Run `/requirements:write-operations-expectation`.
-`plugins/pathable-engineering/skills/grilling/planning-file.md` lists the fields of both sections.
+Three choices are off until the section makes them:
+
+- **Classifications.** List the repo's own, such as Functional, Regulatory or Operations. Each needs only a name, and may
+  also give who relies on it, its folder, ID format, template, extra fields and a writing guide. When every one says who
+  relies on it, the reviewer also asks whether each statement is in the right one. Without a list, all requirements are
+  one group, and what an operator relies on is a requirement like any other.
+- **Verification Plan.** The line `Verification Plan: on` makes every requirement say what evidence would show it holds,
+  or record a person's reason for leaving that out.
+- **Retired folder.** The line `Retired folder: <path>` keeps retired requirements there. Without it they are deleted,
+  and Git history keeps their IDs from being used again.
+
+To keep operations expectations apart from other requirements, add a classification for them with its own folder and ID
+format, the extra fields `area` and `serves`, and `requirements:operations-writing` as its writing guide.
+`plugins/requirements/skills/requirement-writing/classifications.md` has the rules and an example, and
+`plugins/pathable-engineering/skills/grilling/planning-file.md` lists the section's other fields.
 
 ## Run the requirements and formal-specs reviewers from the orchestration loop
 
-The nine agents of `requirements` and `formal-specs` other than the three blind readers take the loop's own reviewer
+The eight agents of `requirements` and `formal-specs` other than the three blind readers take the loop's own reviewer
 request, so a repo can list those of the plugins it enables in `.agents/orchestration.yml`. A change to a spec,
-requirement, expectation, evidence or test file then gets its specialist review, and its builder loads the matching
+requirement, evidence or test file then gets its specialist review, and its builder loads the matching
 style guide. Copy the entries the repo needs, replace each `<...>` with the repo's own folder, and keep the planning
 file's sections current, since the agents read their locations there:
 
@@ -209,8 +219,8 @@ builders:
     skills: [formal-specs:spec-writing, formal-specs:spec-check]
   - paths: ["<requirements root>/**"]
     skills: [requirements:requirement-writing]
-  - paths: ["<operations root>/**"]
-    skills: [requirements:operations-writing]
+  - paths: ["<folder of a classification with a writing guide>/**"]
+    skills: [requirements:requirement-writing, <the writing guide, such as requirements:operations-writing>]
   - paths: ["<evidence folder>/**"]
     skills: [requirements:acceptance-evidence]
   - paths: ["<tests folder>/**"]
@@ -230,13 +240,10 @@ reviewers:
     paths: ["<spec root>/**/*.md", "<glossary file>"]
   - agent: formal-specs:coverage-reviewer
     kind: static
-    paths: ["<spec root>/**/*.md", "<glossary file>", "<requirements root>/**", "<operations root>/**"]
+    paths: ["<spec root>/**/*.md", "<glossary file>", "<requirements root>/**", "<folder of each classification that sets one>/**"]
   - agent: requirements:requirements-reviewer
     kind: static
-    paths: ["<requirements root>/**"]
-  - agent: requirements:operations-reviewer
-    kind: static
-    paths: ["<operations root>/**"]
+    paths: ["<requirements root>/**", "<folder of each classification that sets one>/**"]
   - agent: requirements:acceptance-reviewer
     kind: static
     paths: ["<evidence folder>/**"]

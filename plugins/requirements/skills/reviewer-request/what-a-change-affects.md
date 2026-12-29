@@ -10,10 +10,11 @@ part of an item that follows one, is only for the one named. Everything else is 
 
 ## Contracts and claims
 
-A **contract** is a requirement or operations expectation. `assess-spec` takes every contract that `coverage-reviewer`
-takes. Of the claims, it lists only those of the two items that name it. The others reach its reviewers through the
-contracts on the list, so one whose contracts are all off the list is not judged. In a claim map, it counts only the
-rows that changed.
+A **contract** is a requirement of any classification, an operations expectation included. The **requirement roots**
+hold them all, as `requirement-writing`'s `classifications.md` reference says. `assess-spec` takes every contract that
+`coverage-reviewer` takes. Of the claims, it lists only those of the two items that name it. The others reach its
+reviewers through the contracts on the list, so one whose contracts are all off the list is not judged. In a claim map,
+it counts only the rows that changed.
 
 - **a changed contract** (`coverage-reviewer`): the contract, every claim that serves it, and every contract that
   depends on it for what it promises;
@@ -30,7 +31,7 @@ rows that changed.
 - **a dependent claim** (`translation-reviewer` and `assess-spec`): each claim held by a file that opens or imports a
   changed one, directly or through another file, when the change could alter what the claim's check says;
 - **a claim that serves no contract** and that another item here gives `coverage-reviewer` (`coverage-reviewer`): the
-  contracts under both roots that speak of the same things;
+  contracts under the requirement roots that speak of the same things;
 - **a claim that no contract stands behind** (`assess-spec`, whose step 1 says which those are): the claim, when the
   change touches its sentence, model, table, rule or check, or retires or deletes a contract it serves.
 
@@ -44,6 +45,6 @@ rows that changed.
 - **a test** added or changed that cites an ID that is unknown or retired (`assess-tests`): the test itself;
 - **a claim retired or removed** (`assess-tests`): each test that still cites it;
 - **an accepted gap** added, changed or removed: the claim it names;
-- **the line that says the tests have moved over** added or taken out: every test that cites a requirement or operations
-  expectation, even beside a claim;
+- **the line that says the tests have moved over** added or taken out: every test that cites a requirement, even beside
+  a claim;
 - **product code:** every claim the changed lines could break, such as one about an operation the change adds.

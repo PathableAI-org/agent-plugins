@@ -28,15 +28,14 @@ Run the steps in order for every spec file you were given. Run all of them even 
 4. **Planted bugs.** For each claim-bearing check, make a scratch copy of the file, plant one realistic design bug, and
    confirm that check fails. Good bugs remove a guard, split an atomic step in two, drop a fact the claim relies on, or
    add a shortcut stage to an evidence table, or change one row of a decision table. When you were given requirement
-   files, which may include operations expectations, also read the sentences each claim serves (the claim map, in the
-   spec folder's `README.md`, links them), and for each "never", "only" and "whatever" in them plant the design that
-   does the opposite. When you were given `planted`, plant each of those bugs again too, so the report compares the
-   same bugs. When a planted bug that drops a fact or clause is not caught, first test whether the other facts imply
-   that clause: in a scratch copy without it, check the clause as an assertion from the remaining facts. When that
-   check passes, the clause is redundant: report the bug as not caught, redundant fact, with the facts that imply it
-   and the scope of that check, and plant another bug for that check. A check no realistic bug breaks is vacuous:
-   report it. The planted bugs go in your report, and the lead lists them in the pull request body, never in a spec
-   file.
+   files, also read the sentences each claim serves (the claim map, in the spec folder's `README.md`, links them), and
+   for each "never", "only" and "whatever" in them plant the design that does the opposite. When you were given
+   `planted`, plant each of those bugs again too, so the report compares the same bugs. When a planted bug that drops a
+   fact or clause is not caught, first test whether the other facts imply that clause: in a scratch copy without it,
+   check the clause as an assertion from the remaining facts. When that check passes, the clause is redundant: report
+   the bug as not caught, redundant fact, with the facts that imply it and the scope of that check, and plant another
+   bug for that check. A check no realistic bug breaks is vacuous: report it. The planted bugs go in your report, and
+   the lead lists them in the pull request body, never in a spec file.
 5. **Judge what the checks are worth.** Read [Meaningful checks](../spec-writing/SKILL.md#meaningful-checks). List any
    check that cites nothing or restates the model, as that section defines both, and any accepted claim that no check,
    evidence table or rules file holds. A computation claim a rules file holds as properties and named examples is not a
@@ -90,8 +89,8 @@ members both saw 9:00 free, then both saved a booking". Then it is a question fo
 - **Add a missing fact or guard** the real system has, and write down why it holds.
 - **Correct the claim**, if the claim itself was wrong.
 - **Make it a product decision**, when the outcome the trace forces is one the boundary test in
-  `requirements:requirement-writing` gives to a requirement or operations expectation. That contract changes first; the
-  claim waits for it to merge.
+  `requirements:requirement-writing` gives to a requirement. That contract changes first; the claim waits for it to
+  merge.
 
 Never add a guard, shrink a scope, drop an invariant or reword a claim to make a check pass without that choice.
 
