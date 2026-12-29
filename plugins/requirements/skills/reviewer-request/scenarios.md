@@ -2,13 +2,13 @@
 
 Fixed questions with expected answers, answered from this skill's files; the definitions of this plugin's agents; the
 `write-requirement`, `write-operations-expectation`, `assess-tests` and `claim-coverage` skills; and
-`pathable-engineering:role-common`. The scenarios about writing and assessing a spec, with their own `F-` numbers, are
-in the `formal-specs:write-spec` skill. They cover the rules that one agent relies on another to follow. A change that
+`pathable-engineering:role-common`. They cover the rules that one agent relies on another to follow. A change that
 alters a rule on purpose updates that scenario's expected answer in the same pull request. Never change an expected
 answer to make a scenario pass when the rule was not meant to change.
 
-Each group names the files or sections it protects. A new scenario takes the next free number, whichever group or
-file it joins, and an ID never changes. No cell holds a `|`, so that a command can take out the IDs and questions alone.
+Each group names the files or sections it protects. The other `F-` numbers are in the scenarios of
+`formal-specs:write-spec`. A new scenario takes the next free number, whichever group or file it joins, and an ID never
+changes. No cell holds a `|`, so that a command can take out the IDs and questions alone.
 
 ## The request
 
