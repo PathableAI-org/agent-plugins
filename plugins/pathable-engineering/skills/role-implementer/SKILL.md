@@ -53,7 +53,7 @@ missing field is a question for the lead.
 2. In a repository that keeps a spec or requirements, look at each rule your tests or code will rely on that no claim ID
    in the brief covers, above all the rule of a test that would cite nothing. Check whether it is a [missing
    claim](../role-common/SKILL.md#missing-claims), and report one instead of building on it. When you meet such a rule
-   later, take out what depends on it.
+   later, take out what that section says has to wait.
 3. Where the task changes behavior, write the test first, one slice at a time, with expected values taken from the
    task, never from running your code. Load the `review-evidence` skill when you write or change a test. Add a test to
    the tree only where `durable tests` names it. Other tests you write to build or check the change are

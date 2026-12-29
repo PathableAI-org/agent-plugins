@@ -147,7 +147,8 @@ Report a missing claim under `escalation`, or under Open when your reply has no 
 ```
 
 - Propose no wording for a claim, never write one, and never cite the closest claim in its place.
-- When you build, leave out the tests and code that depend on the rule, finish the rest, and reply.
+- When you build, leave out the tests and code that depend on the rule, except code that item 4 above lets you build,
+  finish the rest, and reply.
 - When you check, review or observe, finish your whole request.
 - Do not report a rule again when your request holds the person's answer about it.
 
