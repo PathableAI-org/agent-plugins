@@ -54,7 +54,7 @@ These wordings in a rule usually hide a missing term. Propose one for each:
 - a number written into a rule: name the threshold;
 - a condition written into a rule: name the condition.
 
-When the `formal-specs` plugin is installed, its `rule-writing` skill has the forms for naming each one.
+When the `requirements` plugin is installed, its `rule-writing` skill has the forms for naming each one.
 
 ### Stress-test with scenarios
 

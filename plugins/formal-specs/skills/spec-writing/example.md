@@ -5,7 +5,7 @@ Read when writing a first spec, or to see how the parts fit together.
 A small spec to copy from. The app books meeting rooms: teams have members and rooms, a member books a room for a
 slot, the booker or a team admin can cancel, and an admin can remove a member. Two members can book the same room at
 once, and a member can book while an admin removes them, which is what makes it worth a behaviour model. The
-requirements its claims serve are the `requirement-writing` skill's example.
+requirements its claims serve are the `requirements:requirement-writing` skill's example.
 
 The spec root, in the location the planning file names, holds the request pipeline, which every feature shares from
 the first, and the booking feature's folder. The app has one kind of run, a request, so it has one pipeline,

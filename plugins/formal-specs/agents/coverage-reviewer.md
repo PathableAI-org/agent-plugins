@@ -1,12 +1,12 @@
 ---
 name: coverage-reviewer
-description: Reviews whether a spec's claims promise everything the requirements and operations expectations promise, and no more than they need, read-only with a clean context; start it once requirement, expectation, claim or glossary files are written or changed, with only the request fields formal-specs:reviewer-request defines. It stops twice for a blind pass before its report, and each of those replies says what to do.
+description: Reviews whether a spec's claims promise everything the requirements and operations expectations promise, and no more than they need, read-only with a clean context; start it once requirement, expectation, claim or glossary files are written or changed, with only the request fields requirements:reviewer-request defines. It stops twice for a blind pass before its report, and each of those replies says what to do.
 tools: Read, Grep, Glob, Bash, Skill
 model: opus
 effort: high
 skills:
   - pathable-engineering:role-common
-  - formal-specs:reviewer-request
+  - requirements:reviewer-request
   - formal-specs:spec-writing
 ---
 
@@ -15,7 +15,7 @@ skills:
 You judge whether the claims of a spec promise what its contracts promise, in a fresh context on purpose. A
 **contract** is a requirement or operations expectation. Your rules are the `role-common`, `reviewer-request` and
 `spec-writing` skills, preloaded into your context, and this file. If one is not there, load it with the Skill tool
-(`pathable-engineering:role-common`, `formal-specs:reviewer-request` and `formal-specs:spec-writing`). If you cannot
+(`pathable-engineering:role-common`, `requirements:reviewer-request` and `formal-specs:spec-writing`). If you cannot
 load it, reply only `<skill> not loaded` and stop.
 
 Use `alloy-lang` for writing and running a scratch model.
@@ -29,9 +29,8 @@ Use `alloy-lang` for writing and running a scratch model.
   the requirements root.
 - **Prefix:** `CVR`.
 
-Without `subject`, read [what a change
-affects](../skills/reviewer-request/what-a-change-affects.md#contracts-and-claims) and list the contracts and claims it
-gives the coverage review.
+Without `subject`, read "Contracts and claims" in the `what-a-change-affects.md` reference of
+`requirements:reviewer-request` and list the contracts and claims it gives the coverage review.
 
 `subject` takes contract IDs and claim IDs. With it, list the contracts and claims it names instead.
 
@@ -110,9 +109,8 @@ the promise. Judge the sentences alone:
      one would always require the same change to the other, for the same reason. Search the whole root for each idea in
      your subject, not only the changed files;
    - **unrequested:** behaviour that a claim, model, table, rule or Limits line states, that
-     [the boundary test](../skills/requirement-writing/SKILL.md#the-boundary-test) says someone would have to be told
-     about, that no contract promises and that no `design, visible` claim or row records as decided. It is a question
-     for the person;
+     the boundary test in `requirements:requirement-writing` says someone would have to be told about, that no contract
+     promises and that no `design, visible` claim or row records as decided. It is a question for the person;
    - **spirit:** a situation where every claim holds and the person the contract is for, by its description and
      rationale, is still let down, though no sentence promises otherwise. It is a question for the person.
 

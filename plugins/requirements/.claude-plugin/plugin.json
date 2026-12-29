@@ -1,0 +1,15 @@
+{
+  "name": "requirements",
+  "displayName": "Requirements and tests",
+  "description": "Durable requirements for users, clients and auditors, operations expectations for the people who run and change a system, and the tests that protect what was promised. Includes the write-requirement and write-operations-expectation workflows, style guides, rules for evidence outside the automated tests that cites a requirement, how tests protect and cite a spec's claims and how to move a test from a requirement to claims, with a skill each for Vitest, Cucumber and TypeScript types, a skill that assesses whether the tests protect the spec's claims, sentence patterns for rules, and clean-context reviewers of requirements, expectations, evidence and tests, with an agent that tries to break a claim while its tests pass.",
+  "version": "0.5.0",
+  "author": {
+    "name": "PathAble"
+  },
+  "dependencies": [
+    {
+      "name": "pathable-engineering",
+      "marketplace": "pathable"
+    }
+  ]
+}

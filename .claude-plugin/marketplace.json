@@ -19,9 +19,14 @@
       "description": "Shared engineering practice: the orchestration loop with its core subagents, verification principles, planning verification for a change, property testing, design models, reviewing tests and evidence, planning by interview and drift review."
     },
     {
+      "name": "requirements",
+      "source": "./plugins/requirements",
+      "description": "Durable requirements and operations expectations, one per file and accepted by merge, and the tests and other evidence that protect what was promised, with the write-requirement and write-operations-expectation workflows and clean-context reviewers. Needs no modelling tool. Depends on pathable-engineering."
+    },
+    {
       "name": "formal-specs",
       "source": "./plugins/formal-specs",
-      "description": "Planning before development: durable requirements and operations expectations, one per file and accepted by merge, and checked feature specs (claims sorted by shape, an Alloy domain model, evidence tables, Quint behaviour models and rules), with the write-requirement, write-operations-expectation and write-spec workflows and clean-context reviewers and spec checker. Depends on pathable-engineering and quint-llm-kit."
+      "description": "Checked feature specs before development (claims sorted by shape, an Alloy domain model, evidence tables, Quint behaviour models and rules), with the write-spec workflow, clean-context reviewers and a spec checker. Depends on requirements, pathable-engineering and quint-llm-kit."
     },
     {
       "name": "effect",

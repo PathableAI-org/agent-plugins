@@ -1,6 +1,6 @@
 # Kind: requirement
 
-A durable contract that says what a user, API client or auditor can rely on. The `formal-specs` plugin's
+A durable contract that says what a user, API client or auditor can rely on. The `requirements` plugin's
 `requirement-writing` skill says what one holds.
 
 **Settles**: who depends on the behaviour, under which conditions, what success and failure look like, why the
@@ -26,4 +26,4 @@ change.
    needs.
 5. **Verification**: the evidence categories that will show the contract holds.
 
-**Next step**: `/formal-specs:write-requirement`.
+**Next step**: `/requirements:write-requirement`.

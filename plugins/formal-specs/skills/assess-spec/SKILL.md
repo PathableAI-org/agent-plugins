@@ -7,8 +7,8 @@ description: Assess whether a spec completely, faithfully and simply states the 
 
 You run two reviewers and give the person one report. A **contract** is a requirement or operations expectation.
 
-Read [assessment-rules](assessment-rules.md) first, and again after context compaction. Its rules hold in every step
-below, and this file adds to them.
+Read the `assessment-rules.md` reference of `requirements:assess-tests`, the **assessment rules**, first, and again
+after context compaction. Its rules hold in every step below, and this file adds to them.
 
 Read `## Specs`, `## Requirements` and `## Operations` in the repository's planning file (`.agents/planning.md`) for the
 spec root, the glossary and the contracts' roots. Ask the person for what it does not say, and pass their answer as
@@ -21,7 +21,7 @@ Turn what the person gave into one list of contract IDs, each with its file and 
 | The person gives | The list holds |
 | --- | --- |
 | Contract files or IDs | Those contracts |
-| A diff, commit, branch or pull request | Every contract the change affects, and the claims step 1 adds for a diff: read [what a change affects](../reviewer-request/what-a-change-affects.md#contracts-and-claims) |
+| A diff, commit, branch or pull request | Every contract the change affects, and the claims step 1 adds for a diff: read "Contracts and claims" in the `what-a-change-affects.md` reference of `requirements:reviewer-request` |
 | An area or theme | Every contract under both roots that affects it. Read each contract, not only its title, and follow `dependencies` and `serves` in both directions; a linked contract belongs when it says something about the area |
 | The whole spec, or nothing | Every contract under both roots |
 
@@ -34,12 +34,12 @@ For a diff, also add each **dependent claim** in that list, with the changed fil
 already on the list as one that no contract stands behind. It is for the translation review alone and brings no contract
 with it.
 
-Then show the list, or stop, as [The list](assessment-rules.md#the-list) says.
+Then show the list, or stop, as "The list" in the assessment rules says.
 
 ## 2. Fix the commits
 
-As [The commits](assessment-rules.md#the-commits) says. The uncommitted changes to ask about are those to the spec, the
-contracts and the glossary.
+As "The commits" in the assessment rules says. The uncommitted changes to ask about are those to the spec, the contracts
+and the glossary.
 
 ## 3. Split into parts
 
@@ -52,8 +52,9 @@ Each reviewer still searches the whole spec for duplicates and for claims that h
 
 ## 4. Run the reviewers
 
-For each part, start `formal-specs:coverage-reviewer` and `formal-specs:translation-reviewer` as
-[running-reviewers](../reviewer-request/running-reviewers.md) says, with only these fields different from the defaults:
+For each part, start `formal-specs:coverage-reviewer` and `formal-specs:translation-reviewer` as the
+`running-reviewers.md` reference of `requirements:reviewer-request` says, with only these fields different from the
+defaults:
 
 - `base`, `head` and `files`: from step 2.
 - `task`: `none`.
@@ -65,14 +66,14 @@ A claim that serves contracts of two parts is in the subject of both for the cov
 for the translation reviewer, which gets no claim that is gone at `head`. A part with no claim needs no translation
 reviewer, and a part that holds only dependent claims no coverage reviewer.
 
-Start the parts and pass on problems as [Running the agents](assessment-rules.md#running-the-agents) says. The problems
-to collect are requirement problems, and the reviewers to wait for are the coverage reviewers. What waits on a problem
-is each promise that depends on the answer.
+Start the parts and pass on problems as "Running the agents" in the assessment rules says. The problems to collect are
+requirement problems, and the reviewers to wait for are the coverage reviewers. What waits on a problem is each promise
+that depends on the answer.
 
 ## 5. Report
 
-Follow [The report](assessment-rules.md#the-report). Before you call something a gap, check that no claim in another
-part closes it.
+Follow "The report" in the assessment rules. Before you call something a gap, check that no claim in another part closes
+it.
 
 ```text
 Assessed: <the full SHA of `head`, or "uncommitted changes on <base>">; for a diff, compared with <base>
@@ -93,5 +94,5 @@ Not done: <each limit a reviewer reported, and each part or review that did not 
 - **"No findings":** when Requirement problems, Gaps, Translation findings and Advisory findings are all empty. Then
   give the commit, the contracts and the dependent claims.
 - **Out of date:** after a change to a contract, claim, visible-outcomes row, glossary term or model.
-- **Next step:** `write-requirement` or `write-operations-expectation` for a requirement problem, `write-spec` for a
-  gap.
+- **Next step:** `requirements:write-requirement` or `requirements:write-operations-expectation` for a requirement
+  problem, `write-spec` for a gap.

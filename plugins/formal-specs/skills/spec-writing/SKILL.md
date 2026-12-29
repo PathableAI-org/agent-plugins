@@ -47,14 +47,14 @@ Cite requirements in the ID format the planning file's `## Requirements` section
 is no such section, and operations expectations in the format its `## Operations` section names. Cite only what is
 merged to the default branch.
 
-Sort each claim with [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) in `requirement-writing`.
-A claim the test sends to a requirement or operations expectation, with none accepted behind it, is a missing one:
-raise it with the person (`write-requirement`, `write-operations-expectation`). A design claim gives its reason, and
-the person decides each visible one ([design claims](claims.md#design-claims)). A claim that contradicts an accepted
-requirement or operations expectation is a stop point: the requirement or expectation changes first, or in the same
-pull request. A spec never merges in disagreement with either. Such a change is made through `write-requirement` or
-`write-operations-expectation`, never as part of the spec work. Work on a spec never picks between two readings of a
-contract: that is a requirement problem, reported as `pathable-engineering:role-common` says.
+Sort each claim with the boundary test in `requirements:requirement-writing`. A claim the test
+sends to a requirement or operations expectation, with none accepted behind it, is a missing one: raise it with the
+person (`requirements:write-requirement`, `requirements:write-operations-expectation`). A design claim gives its reason,
+and the person decides each visible one ([design claims](claims.md#design-claims)). A claim that contradicts an accepted
+requirement or operations expectation is a stop point: the requirement or expectation changes first, or in the same pull
+request. A spec never merges in disagreement with either. Such a change is made through `requirements:write-requirement`
+or `requirements:write-operations-expectation`, never as part of the spec work. Work on a spec never picks between two
+readings of a contract: that is a requirement problem, reported as `pathable-engineering:role-common` says.
 
 [layout.md](layout.md) has the layout for a project of any size and the paths the tools need, and
 [producers.md](producers.md) how a shared model that features contribute to, a phase's environment and result, and a
@@ -98,8 +98,9 @@ a several-actors claim.
 ### Claims
 
 - **One claim, one sentence, one shape.** Use "every", "never" or "always".
-- **Rule patterns.** Review each claim against the checks in [rule-writing](../rule-writing/pairs.md). A claim keeps
-  "every", "never" or "always" in place of that skill's rule keywords, and check 7 does not apply to those three words.
+- **Rule patterns.** Review each claim against the checks in the `pairs.md` reference of `requirements:rule-writing`. A
+  claim keeps "every", "never" or "always" in place of that skill's rule keywords, and check 7 does not apply to those
+  three words.
 - **Name what a violation looks like.** "Two active bookings for one room overlap" is checkable. "Bookings are
   consistent" is not.
 - **Use glossary words only,** or the stage, evidence and handler names the evidence table defines. No database
