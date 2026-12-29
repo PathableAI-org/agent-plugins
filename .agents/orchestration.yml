@@ -34,6 +34,7 @@ select:
         - "plugins/formal-specs/skills/write-spec/**"
         - "plugins/formal-specs/skills/assess-spec/**"
         - "plugins/formal-specs/skills/spec-writing/**"
+        - "plugins/formal-specs/skills/spec-tests/**"
       roles: [scenario-reader]
 
 roles:

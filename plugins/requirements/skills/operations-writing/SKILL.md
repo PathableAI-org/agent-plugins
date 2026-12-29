@@ -83,8 +83,8 @@ An expectation has a Verification Plan when the planning file turns that on, as 
 categories that fit expectations are telemetry checks in the repository's local verification mode, workflow and policy
 checks on pipeline configuration, deployed-environment checks run by people or CI, and manual drills for rollback and
 restore. Evidence cites an expectation's ID the way it cites a requirement's, as `requirements:acceptance-evidence`
-says. In a repository that keeps a spec, automated tests cite the claims that serve the expectation instead, as
-`requirements:claim-coverage` says.
+says. Automated tests cite claims instead, as `requirements:claim-coverage` says: the spec claims that serve the
+expectation or, without a spec, its acceptance criteria.
 
 ## Review checklist
 

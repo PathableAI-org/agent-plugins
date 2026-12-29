@@ -86,7 +86,7 @@ Carry every section over, in this order. Leave out Risk tier when the repository
 
 ## Verification
 
-<!-- The agreed verification seams, what each one shows, and whether its check is durable (name the consumer or the spec claim IDs) or one-off. When the tier requires numbered claims, number each observable claim V-001, V-002 and so on, with the meaningful violation, the observation that distinguishes it, and the evidence channel that can see it. Otherwise concise acceptance bullets. -->
+<!-- The agreed verification seams, what each one shows, and whether its check is durable (name the consumer or the accepted claim IDs) or one-off. When the tier requires numbered claims, number each observable claim V-001, V-002 and so on, with the meaningful violation, the observation that distinguishes it, and the evidence channel that can see it. Otherwise concise acceptance bullets. -->
 
 ## Implementation approach
 

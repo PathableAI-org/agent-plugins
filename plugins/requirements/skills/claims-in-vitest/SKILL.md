@@ -1,6 +1,6 @@
 ---
 name: claims-in-vitest
-description: Use when writing, changing or reviewing a Vitest test that protects a spec claim, or a Vitest test that waits for code that is not built yet. Covers Vitest only; claim-coverage decides what a claim needs, and claims-in-typescript covers type tests, including ones Vitest runs.
+description: Use when writing, changing or reviewing a Vitest test that protects a claim, with or without a spec, or a Vitest test that waits for code that is not built yet. Covers Vitest only; claim-coverage decides what a claim needs, and claims-in-typescript covers type tests, including ones Vitest runs.
 ---
 
 # Protecting a claim with Vitest

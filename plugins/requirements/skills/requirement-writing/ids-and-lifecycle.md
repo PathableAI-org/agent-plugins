@@ -1,7 +1,7 @@
 # IDs and lifecycle
 
-Read when giving a requirement its ID, or searching, changing or retiring one. Shared by the `requirement-writing` and
-`write-requirement` skills.
+Read when giving a requirement its ID, or searching, changing or retiring one. Shared by the `requirement-writing`,
+`write-requirement` and `claim-coverage` skills.
 
 ## IDs
 
@@ -30,6 +30,25 @@ The search reports no error when it misses IDs:
 - **A root that has moved** keeps its earlier history under its old path. Add each earlier path after `--`, and the
   retired folder when it is outside the roots.
 - **A wrong path or format** gives an empty result. Only a new area has no used ID.
+
+## Criterion IDs
+
+Only a repository that [keeps no spec](../claim-coverage/SKILL.md#what-a-claim-is) gives its acceptance criteria IDs.
+
+- The ID is the requirement's ID, a dot and a number, such as `REQ-BOOK-005.3`, unless the planning file gives another
+  format. It is [written out](format.md#acceptance-criteria-without-a-spec) at the start of the criterion.
+- A criterion keeps its ID when it is reworded or moved within the list, and also when its meaning changes while it is
+  the same promise to the same people. A different obligation gets a new ID, and so does a criterion that moves to
+  another requirement.
+- Never reuse an ID, even one whose criterion is gone. A new criterion takes the number after the highest that its
+  requirement has ever used, starting at `1`. For `REQ-BOOK-005`, where the default branch is `main`:
+
+  ```sh
+  git log -p --format= --no-renames origin/main -- <each requirement root> | grep -oE 'REQ-BOOK-005\.[0-9]+' | sort -Vu | tail -1
+  ```
+
+  What [The next free ID](#the-next-free-id) says about results that miss IDs holds here too.
+- Criteria that have only list numbers so far take those numbers as their first IDs.
 
 ## Discovery
 

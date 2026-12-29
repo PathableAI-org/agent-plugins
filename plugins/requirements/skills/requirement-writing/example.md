@@ -6,7 +6,9 @@ members and rooms; a member books a room for a slot; an admin can remove a membe
 format. These are the requirements that example's claim map serves.
 
 The planning file of this app lists the classifications Functional and Security and turns the Verification Plan on. In a
-repository that does neither, the same files have no `classifications` field and no Verification Plan section.
+repository that does neither, the same files have no `classifications` field and no Verification Plan section. The app
+keeps a spec. In a repository that keeps none, each criterion has a written-out ID in place of its list number, and
+every obligation has a criterion ([Acceptance criteria without a spec](format.md#acceptance-criteria-without-a-spec)).
 
 ## REQ-BOOK-002
 

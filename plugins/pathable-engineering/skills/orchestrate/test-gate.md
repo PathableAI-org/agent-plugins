@@ -91,7 +91,8 @@ changes no existing assertion.
 
 When a blocking finding, new or carried, is still open at the end of gate round three, which is after two fixes, stop
 for the person (`test-gate`). Give the case that shows the weak test, and offer another way to protect the claim, one
-more fix that you describe, or leaving that part of the claim unprotected, which for a spec claim is an accepted gap.
+more fix that you describe, or leaving that part of the claim unprotected, which for an accepted claim is an accepted
+gap.
 
 ## After the gate
 

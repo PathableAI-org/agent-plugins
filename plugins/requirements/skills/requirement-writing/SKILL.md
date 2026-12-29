@@ -81,6 +81,11 @@ repository's template, or a classification, may add sections.
 
 - **The whole contract:** the Description and the acceptance criteria state every obligation and every exception. No
   obligation, or exception to one, appears only in Sources or only in a shared context document.
+- **Criteria as claims:** where the repository keeps no spec ([What a claim
+  is](../claim-coverage/SKILL.md#what-a-claim-is) in `claim-coverage` tells), tests protect the acceptance criteria
+  themselves. Each criterion then has a written-out [ID](ids-and-lifecycle.md#criterion-ids), and every obligation and
+  every exception has a criterion that states it. The Description still explains the contract and holds the definitions
+  and limits that the criteria use.
 - **Rationale:** why the obligation exists and what a failure means to its consumer. When the obligation involves a
   regulation, the Rationale says whether it is a direct regulatory duty, a product decision informed by the regulation
   or a client practice.
@@ -128,15 +133,15 @@ Write each sentence of the Description and the acceptance criteria with the `rul
 ## Changing a requirement
 
 Before editing an accepted requirement, explain the effect on its contract, its dependents, the evidence that cites it,
-the claims that serve it with their tests, the requirements that list it under a field such as `serves`, its
-Verification Plan when it has one, and other areas. Update that plan with changed criteria in the same pull request.
-Group logically dependent changes; don't bundle unrelated ones.
+the claims that serve it with their tests, the tests that cite its criteria, the requirements that list it under a field
+such as `serves`, its Verification Plan when it has one, and other areas. Update that plan with changed criteria in the
+same pull request. Group logically dependent changes; don't bundle unrelated ones.
 
 ## Evidence
 
 Evidence owns its links to requirement IDs; requirements never list their tests or results. The `acceptance-evidence`
-skill covers writing and judging evidence that cites a requirement. In a repository that keeps a spec, automated tests
-cite the claims that serve the requirement instead, as `claim-coverage` says.
+skill covers writing and judging evidence that cites a requirement. Automated tests cite claims instead, as
+`claim-coverage` says: the spec claims that serve the requirement or, without a spec, its acceptance criteria.
 
 ## Review checklist
 

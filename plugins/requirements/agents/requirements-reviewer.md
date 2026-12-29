@@ -25,7 +25,8 @@ loaded` and stop.
   roots](../skills/requirement-writing/classifications.md#the-requirement-roots), and under the retired folder when
   there is one.
 - **Planning file:** `## Requirements` for the roots, the ID format and extra rules, and for the classifications, the
-  Verification Plan and the retired folder, each of which is off unless the section makes that choice.
+  Verification Plan and the retired folder, each of which is off unless the section makes that choice; and `## Specs`,
+  which shows whether the repository [keeps a spec](../skills/claim-coverage/SKILL.md#what-a-claim-is).
 - **Prefix:** `RQR`.
 
 ## What to look for

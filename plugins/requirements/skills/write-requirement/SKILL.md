@@ -27,9 +27,10 @@ put to the person, not answers.
    parked decision.
 3. **Draft.** Following `requirement-writing`, draft one contract per requirement, in the repository's template. When
    the planning file lists classifications, give the requirement its own, and follow the template, the extra fields and
-   the writing guide they name. Ask the person which one only when that is not clear. Don't write to an accepted
-   requirement yet. Don't ask for or record the history of a decision; the pull request body holds the decisions the
-   person makes.
+   the writing guide they name. Ask the person which one only when that is not clear. Where the repository keeps no
+   spec, state every obligation in a criterion and give each criterion its
+   [ID](../requirement-writing/ids-and-lifecycle.md#criterion-ids). Don't write to an accepted requirement yet. Don't
+   ask for or record the history of a decision; the pull request body holds the decisions the person makes.
 4. **Decide.** Before the person sees the drafts, apply [the boundary
    test](../requirement-writing/SKILL.md#the-boundary-test) to each criterion: name who would have to be told before it
    changed, restate a criterion that states a mechanism as its outcome, and put one that nobody would have to be told
@@ -39,12 +40,15 @@ put to the person, not answers.
    person each criterion that is in the [wrong one](../requirement-writing/classifications.md#which-classification).
    Settle editorial points yourself. Keep drafting what doesn't depend on the answer.
 5. **Impact.** For a change to an accepted requirement, tell the person its effect on dependents, the requirements that
-   serve it, its Verification Plan when it has one, the evidence that cites it and other areas, before you edit it.
+   serve it, its Verification Plan when it has one, the evidence that cites it, the tests that cite its criteria and
+   other areas, before you edit it.
 6. **Write.** Once the person has reviewed the drafts and settled every decision, write the files: one per contract,
    named by its ID. Move a file with `git mv`, and stage new files with `git add -N`, so the reviewer sees a move as a
    rename. Retire one as [ids-and-lifecycle](../requirement-writing/ids-and-lifecycle.md#change-replace-or-retire) says:
    `git mv` to the retired folder, or `git rm` when there is none. For a request to draft only, write them to a scratch
-   folder outside the repository instead, so the reviewer can still read them.
+   folder outside the repository instead, so the reviewer can still read them. Where the repository keeps no spec and
+   the planning file's `## Tests` section says how a pending claim is marked, also mark each new criterion whose code is
+   not built, as "Covered" in `claim-coverage` says.
 7. **Review.** Start the `requirements:requirements-reviewer` agent with only the request below. Fix what is clearly a
    slip; put anything that changes behaviour, scope or a source to the person.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body lists each
@@ -77,5 +81,5 @@ Stop and ask the person when:
 ## After the merge
 
 Delivery planning takes the accepted IDs. A spec, where the repository keeps one, cites them in its claim map. Evidence
-that cites them follows `acceptance-evidence`, and automated tests in a repository that keeps a spec follow
-`claim-coverage`.
+that cites them follows `acceptance-evidence`, and automated tests follow `claim-coverage`: where the repository keeps
+no spec, they cite the acceptance criteria.

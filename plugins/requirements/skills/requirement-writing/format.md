@@ -33,12 +33,28 @@ behaviour, replacements and open product questions are not dependencies.
 | Description | The consumer, the expected behaviour, the conditions, the scope, and success and failure outcomes | How it is built |
 | Rationale | Why the obligation exists and what a failure means to its consumer ([SKILL.md](SKILL.md#sections)) | A restatement of the description, decision history |
 | Sources | Optional: links a reader needs, such as an architecture decision record, a regulation or further reading ([sources.md](sources.md)) | Decision history, obligations, conditions, exceptions, classifications |
-| Acceptance criteria | Numbered, externally meaningful outcomes under named conditions, including failure and boundary outcomes | Test steps, internal checks |
+| Acceptance criteria | Numbered, externally meaningful outcomes under named conditions, including failure and boundary outcomes. [Without a spec](#acceptance-criteria-without-a-spec), one for each obligation, with a written-out ID | Test steps, internal checks |
 | Verification Plan | Only when [the planning file turns it on](verification-plans.md): the external evidence expected: what must be shown, the evidence category, the claim, assumptions, limits and open questions | Unit tests, test steps, internal strategies |
 | Open questions | Optional: unresolved decisions or source conflicts | Anything already decided |
 
-Acceptance criteria need no IDs of their own. The requirement is the unit of traceability. Evidence that
-[cites a requirement](../acceptance-evidence/SKILL.md) names its ID and, where useful, the criterion number.
+Evidence that [cites a requirement](../acceptance-evidence/SKILL.md) names its ID and, where useful, the criterion.
+
+## Acceptance criteria without a spec
+
+In a repository that [keeps a spec](../claim-coverage/SKILL.md#what-a-claim-is), acceptance criteria are a numbered list
+and need no IDs of their own. In one that keeps none, tests cite the criteria, so each one starts with its
+[ID](ids-and-lifecycle.md#criterion-ids), written out in a bulleted list. A list number is never cited, because Markdown
+numbers a list again when an item is removed:
+
+```markdown
+## Acceptance criteria
+
+- **REQ-BOOK-005.1:** When a member asks for a room's bookings, the answer holds every active booking of that room.
+- **REQ-BOOK-005.3:** When a member asks for the bookings of a room that does not exist, the request is refused, and the
+  member is told that there is no such room.
+```
+
+Criterion 2 was removed, and its number stays unused.
 
 Optional sections a repository may add, when a person approves their content: an owner, explicitly approved design
 constraints, and links to designs or to the requirement this one replaces.

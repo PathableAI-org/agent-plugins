@@ -1,7 +1,7 @@
 # Scenarios
 
 Fixed questions with expected answers, answered from this skill's files; the definitions of this plugin's agents; the
-`write-requirement`, `requirement-writing`, `assess-tests` and `claim-coverage` skills; and
+`write-requirement`, `requirement-writing`, `assess-tests`, `claim-coverage` and `formal-specs:spec-tests` skills; and
 `pathable-engineering:role-common`. They cover the rules that one agent relies on another to follow. A change that
 alters a rule on purpose updates that scenario's expected answer in the same pull request. Never change an expected
 answer to make a scenario pass when the rule was not meant to change.
@@ -56,7 +56,7 @@ Protects the questions, requirement problems and claim problems in [Reply](SKILL
 
 ## Tests that cite nothing
 
-Protects [Spec claim or implementation rule](../claim-coverage/SKILL.md#spec-claim-or-implementation-rule) in
+Protects [Claim or implementation rule](../claim-coverage/SKILL.md#claim-or-implementation-rule) in
 `claim-coverage`, and [stated-claims.md](stated-claims.md) with what the two agents that take the field do with it.
 
 | ID | Question | Expected answer |
@@ -82,3 +82,16 @@ test](../requirement-writing/SKILL.md#the-boundary-test) in `requirement-writing
 | --- | --- | --- |
 | F-32 | The planning file's `## Requirements` section says nothing about a Verification Plan. A new requirement has none, and records no waiver. What does the `requirements-reviewer` report about that? | Nothing: neither a finding nor a question. The plan is off unless the section turns it on, and then no waiver is needed. |
 | F-33 | The planning file's `## Requirements` section lists no classifications. What is a need that only an operator would have to be told about before it changed, and what does the `requirements-reviewer` ask about which classification it belongs to? | A requirement like any other. It asks nothing: the question comes up only where the section says who relies on each classification. |
+
+## Repositories without a spec
+
+Protects [What a claim is](../claim-coverage/SKILL.md#what-a-claim-is) and
+[Citations](../claim-coverage/SKILL.md#citations) in `claim-coverage`, the item on a criterion for each obligation in
+the review checklist of `requirement-writing`, and "Missing claims" in `pathable-engineering:role-common`.
+
+| ID | Question | Expected answer |
+| --- | --- | --- |
+| F-34 | A repository keeps requirements and no spec. What is the claim that a test protects there, and does the person have to say whether its test stays? | An acceptance criterion of an accepted requirement. No: accepting the criterion settled that its protection is durable. |
+| F-35 | A repository keeps requirements and no spec. An automated test protects the third criterion of requirement `REQ-BOOK-005`. What does the test cite: the requirement, the criterion's place in the list, or something else? | The criterion's own written-out ID, such as `REQ-BOOK-005.3`. It cites neither the requirement as a whole nor a list number. |
+| F-36 | A repository keeps requirements and no spec. A new requirement states an obligation in its Description, and none of its acceptance criteria states it. What does the `requirements-reviewer` report, and does it block? | A blocking finding that names the obligation and suggests the criterion that would state it. |
+| F-37 | A repository keeps requirements and no spec. A test relies on a rule that a rewrite in another stack would have to keep, and no requirement states it, nor any about the same feature. What does the `test-reviewer` do with the rule? | It reports it as a missing claim under `escalation`, for the person, as a possible requirement. It proposes no wording, and the area having no requirement does not matter. |

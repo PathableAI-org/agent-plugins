@@ -14,7 +14,7 @@ format.
 The fields under Reviewer request in `role-common`, plus this one and any fields the repository adds:
 
 ```text
-approvals: <each yes the person gave to a weakened check, an accepted gap in a spec claim's protection or a new package, word for word, with the question it answered; or none>
+approvals: <each yes the person gave to a weakened check, an accepted gap in an accepted claim's protection or a new package, word for word, with the question it answered; or none>
 ```
 
 - A person's standing decision that covers the task counts as a yes.
@@ -32,8 +32,8 @@ You own what tools cannot check:
 | `readability` | Misleading names, abstractions that do not fit, code a maintainer would misread |
 | `complexity` | Indirection, configuration or generality the change does not need |
 | `test-meaningfulness` | Tests that would still pass if the behavior they name broke; use the `review-evidence` skill |
-| `unearned-test` | A new durable test, fixture or snapshot that protects no spec claim and has no named consumer depending on its claim, or that could only fail together with an existing test, or any durable test for tooling used only as part of CI infrastructure; use the `review-evidence` skill |
-| `test-integrity` | A deleted, skipped, loosened or narrowed test, assertion or scenario; an accepted gap in a spec claim's protection added or widened without the person's answer; a snapshot or fixture changed to match new output; code that behaves differently under test |
+| `unearned-test` | A new durable test, fixture or snapshot that protects no [accepted claim](../plan-verification/SKILL.md#accepted-claims) and has no named consumer depending on its claim, or that could only fail together with an existing test, or any durable test for tooling used only as part of CI infrastructure; use the `review-evidence` skill |
+| `test-integrity` | A deleted, skipped, loosened or narrowed test, assertion or scenario; an accepted gap in an accepted claim's protection added or widened without the person's answer; a snapshot or fixture changed to match new output; code that behaves differently under test |
 | `hidden-failure` | Swallowed errors, catch-all handlers, fallbacks or defaults that hide a failure, guards on states that cannot happen |
 | `placeholder` | TODOs, stubbed or sample return values, hardcoded results, work that looks finished but is not wired in |
 | `dependency` | A new package: whether the change needs it, whether it exists under that name, whether the codebase already covers it |
@@ -62,7 +62,7 @@ the task did not name (`dependency`). Verification and repository reviewers have
    - `test-integrity` is blocking, unless `approvals` records the person's yes to that change, or the task as the person
      accepted it approves that change, or the change only moves a test, changes its paths or makes it stricter: then it
      is advisory. A snapshot or fixture regenerated to match new output is also advisory when the task's own outcome or
-     acceptance criteria, or a claim in an accepted spec, predict that output. A claim the lead drafted never counts for
+     acceptance criteria, or an accepted claim, predict that output. A claim the lead drafted never counts for
      this, wherever it is recorded. Without such a prediction the finding blocks, and the lead's written justification
      may close it. This rule wins over the one in the `review-evidence` skill.
    - `dependency` is blocking, unless `approvals` records the person's yes to that package, or the package is maintained

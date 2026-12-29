@@ -1,8 +1,8 @@
 # Classifications and options
 
 Read when a repository's planning file lists classifications for its requirements, or when you write the part of that
-file that does. Shared by the `requirement-writing`, `operations-writing`, `write-requirement` and `reviewer-request`
-skills.
+file that does. Shared by the `requirement-writing`, `operations-writing`, `write-requirement`, `reviewer-request` and
+`claim-coverage` skills.
 
 A repository makes three choices in the `## Requirements` section of its planning file. A choice that the section does
 not make has its default. Nobody asks the person about a default, and no reviewer reports one.

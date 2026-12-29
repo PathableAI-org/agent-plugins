@@ -1,6 +1,7 @@
 # From spec to code
 
-Read when deriving code or tests from a spec, or when planning the work that does.
+Read when deriving code or tests from a spec, or when planning the work that does. Shared by the `spec-writing`
+and `spec-tests` skills.
 
 The spec holds no implementation code. During development, a person or an implementer agent derives the code from the
 spec, element by element. This table is the mapping. Use the repository's own conventions for each kind of code.
@@ -24,9 +25,9 @@ spec, element by element. This table is the mapping. Use the repository's own co
 
 ## Rules
 
-- **Cite claim IDs.** A task and a pull request name the claims they deliver. The
-  `requirements:claim-coverage` skill says how tests and types protect and cite a claim, and what to use
-  when the language cannot express a protection this table names.
+- **Cite claim IDs.** A task and a pull request name the claims they deliver. The `requirements:claim-coverage` skill,
+  with [`spec-tests`](../spec-tests/SKILL.md), says how tests and types protect and cite a claim, and what to use when
+  the language cannot express a protection this table names.
 - **The spec changes first.** When the code cannot meet the spec, stop and report the conflict. The person decides
   whether the spec or the design changes; the spec is updated before the code.
 - **Don't widen the spec in code.** Behaviour the spec does not mention is either out of scope (Limits) or a gap to

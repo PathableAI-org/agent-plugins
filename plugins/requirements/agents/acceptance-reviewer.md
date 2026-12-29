@@ -1,6 +1,6 @@
 ---
 name: acceptance-reviewer
-description: Reviews evidence that cites requirement IDs of any classification - evidence outside the automated tests, and the tests too in a repository without a spec - read-only, with a clean context - each assertion against the requirement as merged on the default branch, partial markers against their stated gaps, hidden assertions in shared steps and helpers, and claims the evidence does not support. Pass only the request fields requirements:reviewer-request defines; never describe the change or what you expect.
+description: Reviews evidence that cites requirement IDs of any classification - evidence outside the automated tests, and an automated test that still cites a whole requirement - read-only, with a clean context - each assertion against the requirement as merged on the default branch, partial markers against their stated gaps, hidden assertions in shared steps and helpers, and claims the evidence does not support. Pass only the request fields requirements:reviewer-request defines; never describe the change or what you expect.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: high
@@ -21,15 +21,16 @@ load it with the Skill tool (`pathable-engineering:role-common`, `requirements:r
 
 - **Files:** the changed evidence files (procedures, recorded reviews, checks, scenarios, tests) that cite a requirement
   ID, before or after the change. The IDs they cite are the contracts you review against, whatever their classification.
-- **Automated tests in a repository that keeps a spec** cite claims, and `requirements:test-reviewer` judges them and
-  their citations. Leave out a test whose citations moved to claims. Review one that still cites a requirement, and list
+- **Automated tests** cite [claims](../skills/claim-coverage/SKILL.md#what-a-claim-is), and `requirements:test-reviewer`
+  judges them and their citations. An acceptance criterion's ID is a claim ID where the repository keeps no spec. Leave
+  out a test whose citations are all claims. Review one that still cites a whole requirement, and list
   it on your `Tests to move` line: that citation is not a finding of yours. When it cites claims too, judge only the
   assertions that none of those claims, nor a visible-outcomes row naming one, states. For a deleted test that cited
   one, name what still shows that part of the contract, tests that cite a claim serving it included. When nothing does,
   that is a finding.
 - **Planning file:** `## Requirements` for the requirement roots with their ID formats, classifications included, where
   evidence lives, how it cites an ID and the evidence addendum, which you read; and `## Specs` for the claim maps, which
-  say whether the repository [keeps a spec](../skills/claim-coverage/SKILL.md#automated-tests-cite-only-the-spec).
+  say whether the repository [keeps a spec](../skills/claim-coverage/SKILL.md#what-a-claim-is).
 - **Prefix:** `ACR`.
 
 ## Work
@@ -51,6 +52,6 @@ says; otherwise it is advisory. After the findings block:
 ```text
 Baseline: <default-branch revision read, or not available: reason>
 Requirement gaps: <each behaviour worth checking that no requirement states, also a question for the person; or none>
-Tests to move: <each changed automated test that cites a requirement where the repository keeps a spec; or none>
+Tests to move: <each changed automated test that cites a whole requirement; or none>
 Executed: <what run output you inspected, or none>
 ```
