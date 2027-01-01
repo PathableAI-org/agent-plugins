@@ -38,7 +38,7 @@ When several agents review one spec, [who-reports.md](who-reports.md) says which
 ## Contracts and design choices
 
 For each claim and each visible-outcomes row, and for each ID it serves, read the accepted text of that contract, its
-description and acceptance criteria, beside the claim or row, and compare them word by word.
+description, definitions and acceptance criteria, beside the claim or row, and compare them word by word.
 
 - [ ] **Served ID.** An ID under Serves that is retired, or that exists under none of the requirement roots. Blocking.
 - [ ] **Cited contract.** A claim or visible-outcomes row that contradicts a contract it cites

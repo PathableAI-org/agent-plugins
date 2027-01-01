@@ -68,9 +68,9 @@ following one request through every service; that is legitimate, and the empty l
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
   diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement for the people the
   data is about.
-- **Wording.** Write the Description and each criterion as [requirement-writing's
-  Wording](../requirement-writing/SKILL.md#wording) says. A limit that a criterion needs is stated under Limits, not in
-  the Description.
+- **Wording.** Write each definition and each criterion as [requirement-writing's
+  Wording](../requirement-writing/SKILL.md#wording) says. A limit that a criterion needs is stated under Limits, not
+  under Definitions.
 
 ## Sections
 

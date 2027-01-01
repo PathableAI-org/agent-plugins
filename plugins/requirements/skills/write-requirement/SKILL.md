@@ -27,8 +27,8 @@ put to the person, not answers.
    parked decision.
 3. **Draft.** Following `requirement-writing`, draft one contract per requirement, in the repository's template. When
    the planning file lists classifications, give the requirement its own, and follow the template, the extra fields and
-   the writing guide they name. Ask the person which one only when that is not clear. Where the repository keeps no
-   spec, state every obligation in a criterion and give each criterion its
+   the writing guide they name. Ask the person which one only when that is not clear. State every obligation, condition
+   and exception in a criterion, and where the repository keeps no spec, give each criterion its
    [ID](../requirement-writing/ids-and-lifecycle.md#criterion-ids). Don't write to an accepted requirement yet. Don't
    ask for or record the history of a decision; the pull request body holds the decisions the person makes.
 4. **Decide.** Before the person sees the drafts, apply [the boundary
@@ -41,7 +41,9 @@ put to the person, not answers.
    Settle editorial points yourself. Keep drafting what doesn't depend on the answer.
 5. **Impact.** For a change to an accepted requirement, tell the person its effect on dependents, the requirements that
    serve it, its Verification Plan when it has one, the evidence that cites it, the tests that cite its criteria and
-   other areas, before you edit it.
+   other areas, before you edit it. When rules leave its Description, show the person the list that [Rules in an
+   accepted Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description) asks for, and
+   write the change only once they approve it.
 6. **Write.** Once the person has reviewed the drafts and settled every decision, write the files: one per contract,
    named by its ID. Move a file with `git mv`, and stage new files with `git add -N`, so the reviewer sees a move as a
    rename. Retire one as [ids-and-lifecycle](../requirement-writing/ids-and-lifecycle.md#change-replace-or-retire) says:
@@ -52,8 +54,9 @@ put to the person, not answers.
 7. **Review.** Start the `requirements:requirements-reviewer` agent with only the request below. Fix what is clearly a
    slip; put anything that changes behaviour, scope or a source to the person.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body lists each
-   contract and its ID, each retired ID with its reason and any replacement IDs, the decisions the person made, the
-   evidence that may no longer hold, and open questions. Merging it is the acceptance.
+   contract and its ID, each retired ID with its reason and any replacement IDs, each rule that left a Description with
+   where it went or why it was dropped, the decisions the person made, the evidence that may no longer hold, and open
+   questions. Merging it is the acceptance.
 
 A request to create or change a requirement authorizes writing it at step 6. A request to discuss or draft authorizes
 only the scratch copy.
@@ -74,7 +77,8 @@ written.
 Stop and ask the person when:
 
 - a product decision is needed (step 4);
-- a change to an accepted requirement would affect dependents or evidence (step 5);
+- a change to an accepted requirement would affect dependents or evidence, or moves or drops a rule in its Description
+  (step 5);
 - a reviewer finding would change behaviour, scope or a source;
 - the planning file is missing, or a source can't be reached and the draft depends on it.
 

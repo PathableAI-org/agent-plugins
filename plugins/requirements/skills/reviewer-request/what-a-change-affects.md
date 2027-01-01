@@ -41,8 +41,8 @@ it counts only the rows that changed.
 as one only where it says so.
 
 - **a claim** added, reworded, removed or given a new pending mark, or one whose mark is removed;
-- **a glossary term, table or rule** that changed, or a definition or limit in a requirement's Description where
-  criteria are the claims: every claim that rests on it, and for a row of the visible-outcomes table, every claim it
+- **a glossary term, table or rule** that changed, or a definition or limit in a requirement where criteria are
+  the claims: every claim that rests on it, and for a row of the visible-outcomes table, every claim it
   names;
 - **a test** added, changed or deleted, or one that uses a changed helper or fixture: every claim it cites at `base` or
   at `head`, and the test itself when it cites none;

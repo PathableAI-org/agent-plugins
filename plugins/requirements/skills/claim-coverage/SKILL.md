@@ -25,8 +25,8 @@ A **claim** is the sentence a test protects. The planning file and the default b
 - **Where the repository keeps a spec,** load the `formal-specs:spec-tests` skill as well. It says what a spec adds, and
   its `moving-citations.md` reference how a test moves from a requirement to claims.
 - **Where it keeps none,** "the spec" in these rules, in the skills for one tool and in the agents that check tests
-  means the requirements: the criteria, and what they rest on, which is the definitions and limits in the Description or
-  a limits section, the glossary and the requirements they depend on. Merging the requirement accepts its criteria.
+  means the requirements: the criteria, and what they rest on, which is the definitions and limits in the requirement,
+  the glossary and the requirements they depend on. Merging the requirement accepts its criteria.
 
 ## Covered
 

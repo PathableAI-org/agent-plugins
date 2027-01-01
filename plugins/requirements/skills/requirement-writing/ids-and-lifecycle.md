@@ -1,7 +1,7 @@
 # IDs and lifecycle
 
 Read when giving a requirement its ID, or searching, changing or retiring one. Shared by the `requirement-writing`,
-`write-requirement` and `claim-coverage` skills.
+`write-requirement`, `claim-coverage` and `reviewer-request` skills.
 
 ## IDs
 
@@ -76,3 +76,19 @@ a hidden cross-area implication is something to point out in review.
 
 Agents may propose retirement. Only a person decides it, and only a person authorizes deleting the file of a requirement
 that is not being retired, or one in the retired folder.
+
+## Rules in an accepted Description
+
+An accepted requirement may state rules in its Description. Each one is part of the contract until a change moves it,
+also when no criterion states it. A change moves each rule whose sentence it would otherwise reword, and may leave the
+others where they are. A change that moves any rule goes in this order:
+
+1. **List** every obligation, condition, exception, definition and limit in the sentences that leave the Description,
+   before you edit the file.
+2. **Give each one its result:**
+   - **moved,** with the criterion, definition or glossary entry that states it from now on. When that text covers fewer
+     cases or promises less, reword it or add a criterion first;
+   - **dropped,** with the reason.
+3. **Stop for the person,** who approves the list, each rule moved and each one dropped. Dropping a rule changes what is
+   promised, also when it looks like a repetition.
+4. **Put the approved list** in the body of the pull request.

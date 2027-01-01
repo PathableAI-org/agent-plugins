@@ -133,9 +133,9 @@ Before you report one:
    says what the test does meanwhile. The code that keeps the promise may be built.
 3. **Where it keeps a spec,** check that a spec on the default branch already covers the area, with claims about the
    same feature or operation. In an area no spec covers, there is no missing claim to report.
-4. **Where it keeps none,** report the rule in any area, as a possible requirement. When the Description of a
-   requirement promises it and no criterion states it, name that requirement under `closest`. The code that keeps that
-   promise may be built, and only the tests wait.
+4. **Where it keeps none,** report the rule in any area, as a possible requirement. When an accepted requirement
+   promises it outside its criteria, such as in its Description, and no criterion states it, name that requirement under
+   `closest`. The code that keeps that promise may be built, and only the tests wait.
 
 Report a missing claim under `escalation`, or under Open when your reply has no `escalation`:
 

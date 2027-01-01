@@ -86,8 +86,8 @@ test](../requirement-writing/SKILL.md#the-boundary-test) in `requirement-writing
 ## Repositories without a spec
 
 Protects [What a claim is](../claim-coverage/SKILL.md#what-a-claim-is) and
-[Citations](../claim-coverage/SKILL.md#citations) in `claim-coverage`, the item on a criterion for each obligation in
-the review checklist of `requirement-writing`, and "Missing claims" in `pathable-engineering:role-common`.
+[Citations](../claim-coverage/SKILL.md#citations) in `claim-coverage`, the Description item in the review checklist of
+`requirement-writing`, and "Missing claims" in `pathable-engineering:role-common`.
 
 | ID | Question | Expected answer |
 | --- | --- | --- |
@@ -95,3 +95,17 @@ the review checklist of `requirement-writing`, and "Missing claims" in `pathable
 | F-35 | A repository keeps requirements and no spec. An automated test protects the third criterion of requirement `REQ-BOOK-005`. What does the test cite: the requirement, the criterion's place in the list, or something else? | The criterion's own written-out ID, such as `REQ-BOOK-005.3`. It cites neither the requirement as a whole nor a list number. |
 | F-36 | A repository keeps requirements and no spec. A new requirement states an obligation in its Description, and none of its acceptance criteria states it. What does the `requirements-reviewer` report, and does it block? | A blocking finding that names the obligation and suggests the criterion that would state it. |
 | F-37 | A repository keeps requirements and no spec. A test relies on a rule that a rewrite in another stack would have to keep, and no requirement states it, nor any about the same feature. What does the `test-reviewer` do with the rule? | It reports it as a missing claim under `escalation`, for the person, as a possible requirement. It proposes no wording, and the area having no requirement does not matter. |
+
+## Where a requirement states its rules
+
+Protects [Sections](../requirement-writing/SKILL.md#sections) and the Description item of the review checklist in
+`requirement-writing`, its [Rules in an accepted
+Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description), and the impact step of
+`write-requirement`.
+
+| ID | Question | Expected answer |
+| --- | --- | --- |
+| F-38 | A repository keeps a spec. A change adds a sentence to the Description of a requirement. The sentence states an exception that the requirement's third acceptance criterion states too, in the same words. What does the `requirements-reviewer` report about the sentence, and does it block? | A blocking finding that quotes the exception and names the third criterion as the one that states it. |
+| F-39 | A repository keeps a spec. A change rewords one criterion of an accepted requirement. The Description, which the change leaves as it was, states a condition that another criterion states too. What does the `requirements-reviewer` report about the condition, and does it block? | An advisory finding that quotes the condition and names the criterion that states it. It does not block. |
+| F-40 | In `write-requirement`, the lead shortens the Description of an accepted requirement. One rule in it looks like a repetition, and the lead wants to leave it out. What has to happen before the lead writes the file? | The lead lists every rule that leaves the Description, with where each one moved or the reason it is dropped, this one included, and the person approves the list. |
+| F-41 | The planning file lists no classifications. One requirement, and no other, uses a limit of 3 bookings for each member. Where does the value of the limit go, and how does a criterion refer to it? | In the requirement's Definitions section. The criterion uses the limit's term and does not repeat the value. |

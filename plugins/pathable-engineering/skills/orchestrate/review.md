@@ -150,9 +150,9 @@ this task, give it the recorded answer: the stop does not reopen.
 
 A spec gap, a rule that an accepted requirement promises and no claim states, is not a missing claim. Put it to the
 person at the same stop, with the two answers its report gives and never with "It is an implementation rule". "What a
-test cites" in `formal-specs:spec-tests` says which tests wait. Without a spec, a rule that a requirement's Description
-promises and no criterion states is a missing claim, and that answer is left out for it too. Only the tests wait for it,
-not the code that keeps the promise.
+test cites" in `formal-specs:spec-tests` says which tests wait. Without a spec, a rule that a requirement promises
+outside its criteria, such as in its Description, and no criterion states is a missing claim, and that answer is left
+out for it too. Only the tests wait for it, not the code that keeps the promise.
 
 ## Findings format
 

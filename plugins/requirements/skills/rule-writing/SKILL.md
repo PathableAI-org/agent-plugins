@@ -1,6 +1,6 @@
 ---
 name: rule-writing
-description: Use when writing or reviewing a sentence that constrains what may be true - a requirement's description or acceptance criterion, a spec claim, a glossary definition that classifies, or a rule sentence in agent guidance - to put it in a fixed sentence form and check it for ambiguity. Sentence patterns only; formal-specs:spec-writing, requirement-writing and domain-modeling still own what each document holds.
+description: Use when writing or reviewing a sentence that constrains what may be true - a requirement's acceptance criterion or definition, a spec claim, a glossary definition that classifies, or a rule sentence in agent guidance - to put it in a fixed sentence form and check it for ambiguity. Sentence patterns only; formal-specs:spec-writing, requirement-writing and domain-modeling still own what each document holds.
 ---
 
 # Writing rules

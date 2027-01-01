@@ -75,17 +75,25 @@ the same promise to the same people keeps its ID when its meaning changes.
 
 ## Sections
 
-Every requirement has a title, Description, Rationale and Acceptance criteria, plus optional Sources and Open questions.
-It has a Verification Plan too when the planning file turns that on. [format.md](format.md) says what goes in each. A
-repository's template, or a classification, may add sections.
+Every requirement has a title, Description, Rationale and Acceptance criteria, plus optional Definitions, Sources and
+Open questions. It has a Verification Plan too when the planning file turns that on. [format.md](format.md) says what
+goes in each. A repository's template, or a classification, may add sections.
 
-- **The whole contract:** the Description and the acceptance criteria state every obligation and every exception. No
-  obligation, or exception to one, appears only in Sources or only in a shared context document.
+Each fact has one home, with or without a spec:
+
+- **Acceptance criteria:** every obligation, condition and exception. No other section states one, and neither does a
+  shared context document.
+- **Description:** who relies on the contract and what they get, in one short paragraph and in terms as general as the
+  title's. It promises nothing of its own: without it, the contract is the same. A sentence that says what happens in
+  some case states a rule, and so does one that gives a condition, an exception, a refusal, a restriction or a limit. A
+  rule goes in a criterion.
+- **Definitions:** a term or a limit that only this requirement uses. A criterion uses the term and does not repeat its
+  definition. A term that several requirements use goes in the repository's glossary, and a limit goes in the section
+  that a classification adds for limits, when there is one. A definition says what a term covers or what value a limit
+  has. What must happen then is an obligation.
 - **Criteria as claims:** where the repository keeps no spec ([What a claim
   is](../claim-coverage/SKILL.md#what-a-claim-is) in `claim-coverage` tells), tests protect the acceptance criteria
-  themselves. Each criterion then has a written-out [ID](ids-and-lifecycle.md#criterion-ids), and every obligation and
-  every exception has a criterion that states it. The Description still explains the contract and holds the definitions
-  and limits that the criteria use.
+  themselves, and each one has a written-out [ID](ids-and-lifecycle.md#criterion-ids).
 - **Rationale:** why the obligation exists and what a failure means to its consumer. When the obligation involves a
   regulation, the Rationale says whether it is a direct regulatory duty, a product decision informed by the regulation
   or a client practice.
@@ -94,7 +102,7 @@ repository's template, or a classification, may add sections.
 - **Verification Plan,** when it is on: what external evidence would show the contract holds.
   [verification-plans.md](verification-plans.md) has the rules and the human waiver.
 
-[example.md](example.md) has two complete requirements to copy from.
+[example.md](example.md) has four complete requirements to copy from.
 
 ## Writing rules
 
@@ -115,14 +123,13 @@ repository's template, or a classification, may add sections.
 
 ## Wording
 
-Write each sentence of the Description and the acceptance criteria with the `rule-writing` skill:
+Write each definition and each acceptance criterion with the `rule-writing` skill, which
+[tells a rule from an outcome statement](../rule-writing/SKILL.md#when-the-forms-apply):
 
-- **Description.** It holds rules and outcome statements, as
-  [that skill tells them apart](../rule-writing/SKILL.md#when-the-forms-apply). A sentence that restricts something or
-  defines a term, and is not an outcome statement, is a rule and uses one of the sentence forms.
-- **Acceptance criteria.** Every criterion is an outcome statement, whatever its shape. A definition or a limit that a
-  criterion needs is stated in the Description, or in a section that a classification adds for limits, and the criterion
-  uses its term.
+- **Description.** Plain sentences that state neither ([Sections](#sections)).
+- **Definitions.** Each one is a rule and uses one of the sentence forms.
+- **Acceptance criteria.** Every criterion is an outcome statement, whatever its shape. A criterion that needs a
+  definition or a limit uses its term.
 - **Checks.** A rule takes every check, and an outcome statement takes
   [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement).
 - **An ability that is the promise.** "An operator can tell", "an operator can return" and any other ability promised to
@@ -136,6 +143,9 @@ Before editing an accepted requirement, explain the effect on its contract, its 
 the claims that serve it with their tests, the tests that cite its criteria, the requirements that list it under a field
 such as `serves`, its Verification Plan when it has one, and other areas. Update that plan with changed criteria in the
 same pull request. Group logically dependent changes; don't bundle unrelated ones.
+
+When the Description of an accepted requirement states rules, follow [Rules in an accepted
+Description](ids-and-lifecycle.md#rules-in-an-accepted-description).
 
 ## Evidence
 
