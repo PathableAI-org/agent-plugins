@@ -1,6 +1,6 @@
 ---
 name: rule-writing
-description: Use when writing or reviewing a sentence that constrains what may be true - a requirement's description or acceptance criterion, a spec claim, a glossary definition that classifies, or a rule sentence in agent guidance - to put it in a fixed sentence form and check it for ambiguity. Sentence patterns only; formal-specs:spec-writing, requirement-writing and domain-modeling still own what each document holds.
+description: Use when writing or reviewing a sentence that constrains what may be true - a requirement's acceptance criterion or definition, a spec claim, a glossary definition that classifies, or a rule sentence in agent guidance - to put it in a fixed sentence form and check it for ambiguity. Sentence patterns only; formal-specs:spec-writing, requirement-writing and domain-modeling still own what each document holds.
 ---
 
 # Writing rules
@@ -81,8 +81,9 @@ event, such as a request arriving, and "if" for a standing condition, such as a 
 
 - **Widening is a question.** Removing a "when" or a create, update or delete verb usually makes a rule cover more
   events than before. Ask the person whether the wider rule is meant; never rewrite it silently.
-- **New terms go to the glossary.** A rule that names a condition, threshold or list (checks 21 and 23, or a derived
-  list) makes a new term. Record it as the `domain-modeling` skill says.
+- **New terms get a home.** A rule that names a condition, threshold or list (checks 21 and 23, or a derived list) makes
+  a new term. It goes in the glossary, as the `domain-modeling` skill says, unless the document's own style guide gives
+  it another place, as `requirement-writing` does for a term that only one requirement uses.
 
 ## Reviewing
 

@@ -40,8 +40,9 @@ their promises, whatever its Serves says. When you are unsure of a contract or a
 ## The unit
 
 A **promise** is one outcome a contract commits to that can be broken on its own. One acceptance criterion often holds
-several. A finding cites the contract's ID and quotes the words that make the promise. Promises get no IDs outside
-your reply.
+several. A Description sentence that only says who relies on a requirement and what they get, in general terms, makes no
+promise of its own ("Sections" in `requirements:requirement-writing`). A finding cites the contract's ID and quotes the
+words that make the promise. Promises get no IDs outside your reply.
 
 The spec's **sentences** are its claims and the rows of its
 [visible-outcomes tables](../skills/spec-writing/visible-outcomes.md). A row says what an outsider sees whenever its

@@ -229,11 +229,10 @@ requirement lives and how it cites an ID, and any extra rules. A repository's ow
 format, partial marker, step folders) go in an addendum the section names. Run `/requirements:write-requirement`.
 
 In a repo with no spec, the tests protect the acceptance criteria themselves. Each criterion has an ID of its own, such
-as `REQ-BOOK-005.3`, which tests cite, and every obligation has a criterion. Add a `## Tests` section too: where tests
-live, how each kind cites a criterion, how one whose code isn't built yet is marked, and where accepted gaps are
-recorded. A criterion that no automated test can show is such a gap, with how it is checked instead. Then
-`test-reviewer`, `claim-breaker` and `/requirements:assess-tests` check the tests against the criteria, as they do
-against a spec's claims.
+as `REQ-BOOK-005.3`, which tests cite. Add a `## Tests` section too: where tests live, how each kind cites a criterion,
+how one whose code isn't built yet is marked, and where accepted gaps are recorded. A criterion that no automated test
+can show is such a gap, with how it is checked instead. Then `test-reviewer`, `claim-breaker` and
+`/requirements:assess-tests` check the tests against the criteria, as they do against a spec's claims.
 
 Three choices are off until the section makes them:
 

@@ -7,8 +7,17 @@ format. These are the requirements that example's claim map serves.
 
 The planning file of this app lists the classifications Functional and Security and turns the Verification Plan on. In a
 repository that does neither, the same files have no `classifications` field and no Verification Plan section. The app
-keeps a spec. In a repository that keeps none, each criterion has a written-out ID in place of its list number, and
-every obligation has a criterion ([Acceptance criteria without a spec](format.md#acceptance-criteria-without-a-spec)).
+keeps a spec. In a repository that keeps none, each criterion has a written-out ID in place of its list number
+([Acceptance criteria without a spec](format.md#acceptance-criteria-without-a-spec)).
+
+More than one requirement, or a requirement and the spec, use these terms, so the app's glossary defines them:
+
+- **Slot:** a start time and an end time. The start is included and the end is not.
+- **Valid slot:** a slot that meets four validity conditions: it starts before it ends, it lasts at most 4 hours, it
+  starts and ends on a slot boundary, which falls every 15 minutes from midnight, and it has not started when a member
+  asks for it.
+- **Overlap:** two slots for the same room overlap when each starts before the other ends. Back-to-back slots don't.
+- **Active booking:** a booking that has not been cancelled, whether or not its slot has started or ended.
 
 ## REQ-BOOK-002
 
@@ -25,32 +34,7 @@ dependencies:
 
 ## Description
 
-When a current member of a team asks to book one of the team's rooms for a slot, the request succeeds if all of the
-following are true:
-
-- the slot is valid;
-- the slot is free in that room.
-
-When the request succeeds, the member is told which room and slot they booked.
-
-A slot must be considered valid if all of the following are true:
-
-- it starts before it ends;
-- its length is at most the maximum slot length;
-- all of the following fall on a slot boundary:
-  - its start;
-  - its end;
-- it has not started when the member asks for it.
-
-The maximum slot length must be 4 hours. A time must be considered a slot boundary if the time from midnight to it is a
-whole multiple of the slot interval. The slot interval must be 15 minutes. A slot must be considered free in a room if
-no active booking for that room overlaps it. A slot must be considered back-to-back with another slot if one of them
-ends as the other starts. A slot must not be considered to overlap a slot that it is back-to-back with.
-
-When the member asks for a slot that is not valid, the request is refused, and the member is told every validity
-condition that the slot breaks. When the member asks for a slot that overlaps an active booking for the same room, the
-request is refused, and the member is told that the slot is taken. When two requests for overlapping slots in one room
-arrive together, at most one of them succeeds.
+Members of a team rely on booking its rooms for their meetings, and on a booked room being theirs for the slot.
 
 ## Rationale
 
@@ -59,12 +43,12 @@ and the member who booked second has no warning.
 
 ## Acceptance criteria
 
-1. A current member of a team who asks for a free, valid slot in one of the team's rooms gets a booking that holds that
-   room for that slot, and is told the room and the slot.
+1. When a current member of a team asks to book one of the team's rooms for a valid slot that overlaps no active booking
+   for that room, the member gets a booking that holds that room for that slot, and is told the room and the slot.
 2. When a current member of a team asks to book one of the team's rooms for a slot that overlaps an active booking for
    that room, the request is refused, and the member is told that the slot is taken.
 3. When two requests for overlapping slots in one room arrive together, at most one booking results.
-4. No request is refused because the requested slot is back-to-back with another slot.
+4. No request is refused because the requested slot starts as another slot ends, or ends as another slot starts.
 5. When a current member of a team asks to book one of the team's rooms for a slot that is not valid, the request is
    refused, and the member is told every validity condition that the slot breaks.
 
@@ -90,16 +74,17 @@ classifications:
 
 ## Description
 
-A booking must be considered upcoming if its slot has not started. The holder of an active upcoming booking must be a
-current member of the team that the booked room belongs to. When an admin of a team removes a member from that team,
-every upcoming booking that the member holds for one of the team's rooms is cancelled. A booking of the removed member
-that has started by the time of the removal stays as it was, whether or not it has ended. While the removed member is
-not a current member of the team, a request from them to book one of the team's rooms is refused.
+A team and its admins rely on the team's rooms being held for its current members, and on the record of past meetings
+staying as it was.
 
 ## Rationale
 
 A removed member who keeps future bookings blocks rooms they no longer have a right to, and can still see when the
 team meets. Bookings that have started are the team's history.
+
+## Definitions
+
+- A booking must be considered upcoming if its slot has not started.
 
 ## Acceptance criteria
 
@@ -113,6 +98,7 @@ team meets. Bookings that have started are the team's history.
    - the request is refused;
    - the booking that results is cancelled by the removal;
    - the booking that results stays as it was, because it had started by the time of the removal.
+5. The holder of each active upcoming booking is a current member of the team that the booked room belongs to.
 
 ## Verification Plan
 
@@ -136,17 +122,7 @@ dependencies:
 
 ## Description
 
-A user must be considered entitled to cancel a booking if all of the following are true:
-
-- the user is a current member of the booked room's team;
-- the user is at least one of the following:
-  - the member who made the booking;
-  - an admin of that team.
-
-A booking may be cancelled at a user's request only if the user is entitled to cancel it. When an entitled user asks to
-cancel an active booking, the booking is cancelled. When a booking is cancelled, it is no longer active and its slot is
-free again in its room. When an entitled user asks to cancel a booking that is already cancelled, the request succeeds
-and nothing changes.
+Members and team admins rely on giving up a room that is no longer needed, so that others can book it.
 
 ## Rationale
 
@@ -154,9 +130,18 @@ Plans change, and a room held for a meeting that will not happen is lost to the 
 member who booked it is away. Two people may cancel the same booking, or one person may try twice, and neither should
 have to work out what a failure means.
 
+## Definitions
+
+- A user must be considered entitled to cancel a booking if all of the following are true:
+  - the user is a current member of the booked room's team;
+  - the user is at least one of the following:
+    - the member who made the booking;
+    - an admin of that team.
+
 ## Acceptance criteria
 
-1. When an entitled user asks to cancel an active booking, the booking is no longer active.
+1. When an entitled user asks to cancel an active booking, the booking is no longer active, and no later request to book
+   its room is refused because of it.
 2. When an entitled user asks to cancel a booking that is already cancelled, the request succeeds and nothing changes.
 3. A cancel request from anyone who is not entitled to cancel the booking, a removed member who made it included, leaves
    the booking as it was.
@@ -180,17 +165,19 @@ classifications:
 
 ## Description
 
-A request may read or change a team's data only if the user who sent it is signed in. A record must be considered part
-of a team's data if it is any of the following:
-
-- one of the team's members;
-- one of the team's rooms;
-- a booking of one of the team's rooms.
+Members of a team rely on the team's data being private.
 
 ## Rationale
 
 Who meets, where and when is private to a team, and nothing about a request that no one signed in for says which team it
 may see.
+
+## Definitions
+
+- A record must be considered part of a team's data if it is any of the following:
+  - one of the team's members;
+  - one of the team's rooms;
+  - a booking of one of the team's rooms.
 
 ## Acceptance criteria
 
@@ -202,8 +189,11 @@ may see.
   without signing in.
 ````
 
-Points to notice: criterion 3 of REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes a member would have to be
-told about before they changed, so they belong here. How the design guarantees them (one atomic step, the order of
-removal and cancellation) belongs in the spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never
-supplies one. None of the four has a Sources section: no architecture decision record, regulation or further reading is
-needed to read them, and the decisions behind them stay in the pull requests that merged them.
+Points to notice: each Description names who relies on the contract and what they get, and every obligation, condition
+and exception is in a criterion. Upcoming, entitled to cancel and a team's data are each defined in the one requirement
+that uses them. REQ-BOOK-002 has no Definitions section, because the glossary holds every term it uses. Criterion 3 of
+REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes a member would have to be told about before they changed, so
+they belong here. How the design guarantees them (one atomic step, the order of removal and cancellation) belongs in the
+spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never supplies one. None of the four has a
+Sources section: no architecture decision record, regulation or further reading is needed to read them, and the
+decisions behind them stay in the pull requests that merged them.

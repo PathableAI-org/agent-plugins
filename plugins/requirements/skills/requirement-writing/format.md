@@ -30,14 +30,32 @@ behaviour, replacements and open product questions are not dependencies.
 | Section | Holds | Never holds |
 | --- | --- | --- |
 | Title | A human-readable name for the contract | The ID alone |
-| Description | The consumer, the expected behaviour, the conditions, the scope, and success and failure outcomes | How it is built |
+| Description | One short paragraph: who relies on the contract and what they get ([SKILL.md](SKILL.md#sections)) | Obligations, conditions, exceptions, definitions, limits, how it is built |
 | Rationale | Why the obligation exists and what a failure means to its consumer ([SKILL.md](SKILL.md#sections)) | A restatement of the description, decision history |
 | Sources | Optional: links a reader needs, such as an architecture decision record, a regulation or further reading ([sources.md](sources.md)) | Decision history, obligations, conditions, exceptions, classifications |
-| Acceptance criteria | Numbered, externally meaningful outcomes under named conditions, including failure and boundary outcomes. [Without a spec](#acceptance-criteria-without-a-spec), one for each obligation, with a written-out ID | Test steps, internal checks |
+| Definitions | Optional: [each term or limit that only this requirement uses](#definitions) | Obligations, a term that another requirement or a spec uses too |
+| Acceptance criteria | Numbered, externally meaningful outcomes under named conditions, including failure and boundary outcomes: every obligation, condition and exception of the contract. [Without a spec](#acceptance-criteria-without-a-spec), each has a written-out ID | Test steps, internal checks, the text of a definition |
 | Verification Plan | Only when [the planning file turns it on](verification-plans.md): the external evidence expected: what must be shown, the evidence category, the claim, assumptions, limits and open questions | Unit tests, test steps, internal strategies |
 | Open questions | Optional: unresolved decisions or source conflicts | Anything already decided |
 
 Evidence that [cites a requirement](../acceptance-evidence/SKILL.md) names its ID and, where useful, the criterion.
+
+## Definitions
+
+A short list, just before the acceptance criteria, with one term or limit in each item:
+
+```markdown
+## Definitions
+
+- A booking must be considered upcoming if its slot has not started.
+- The booking limit must be 3 upcoming bookings for each member of a team.
+```
+
+A criterion then uses the term: "When a member who has reached the booking limit asks for another slot, the request is
+refused, and the member is told the limit."
+
+When the contract promises nothing about a case, word the condition of each criterion, or the definition of a term that
+the criteria use, so that it does not cover the case.
 
 ## Acceptance criteria without a spec
 

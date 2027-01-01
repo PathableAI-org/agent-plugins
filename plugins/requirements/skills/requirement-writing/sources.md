@@ -17,8 +17,7 @@ further reading. Leave it out when there is none.
 - The history of a decision: who decided, when, what was weighed or what changed. That stays in Git, issues and pull
   requests.
 - Why the obligation exists. That is the Rationale ([Sections](SKILL.md#sections)).
-- An obligation, a condition or an exception. The Description and the acceptance criteria state the whole contract
-  ([Sections](SKILL.md#sections)).
+- An obligation, a condition or an exception. The acceptance criteria state every one ([Sections](SKILL.md#sections)).
 
 Never invent legal authority, a source, an approval or an attribution.
 

@@ -77,10 +77,10 @@ A design claim is where a design decision lives, so it needs no requirement to b
   [visible-outcomes table](visible-outcomes.md), which takes the same two answers.
 - **`design` alone** means nobody would have to be told.
 - **A served sentence bounds the claim.** For each ID in Serves, read the accepted text of that requirement, its
-  description and acceptance criteria, beside the claim, and ask whether that text promises what the claim says, not
-  only which ID the claim serves. What the claim says beyond the text is a visible design claim without the boundary
-  test, since a claim that serves a contract already speaks to the people the contract is for. Split it off as a claim
-  of its own, and the person picks one of the two answers above for it. The claim that remains serves the ID.
+  description, definitions and acceptance criteria, beside the claim, and ask whether that text promises what the claim
+  says, not only which ID the claim serves. What the claim says beyond the text is a visible design claim without the
+  boundary test, since a claim that serves a contract already speaks to the people the contract is for. Split it off as
+  a claim of its own, and the person picks one of the two answers above for it. The claim that remains serves the ID.
 - **"Promised" needs a promise.** A reason says a choice is promised, required or guaranteed only when Serves cites the
   requirement that promises it. A reason for a design claim says why the design needs it, never that someone was
   promised it.

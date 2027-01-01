@@ -47,7 +47,8 @@ is never a reason in a recommendation, since the spec describes the system to be
    lists each claim they leave unchecked as checked by review only.
 3. **Settle terms.** Run `domain-modeling` on every domain noun the claims use, except the stage, evidence and handler
    names the evidence table defines. New terms go to the glossary the planning file names, the way its
-   `## Glossary writes` says.
+   `## Glossary writes` says. A term that a requirement defines under Definitions and a claim now uses moves there from
+   the requirement, with the same meaning.
 4. **Write the spec files.** Following `spec-writing` and its [layout](../spec-writing/layout.md), change a shared
    model where the feature relies on one, rather than copying it, and add the feature's rows to the pipeline for each
    kind of run it takes part in ([pipelines](../spec-writing/layout.md#pipelines)). Where the feature consumes a

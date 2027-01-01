@@ -34,7 +34,8 @@ tool's own readable convention over a uniform annotation.
 ## Write
 
 - **Every assertion serves a cited requirement.** For each scenario or check, name the condition, the outcome and the
-  violation it would catch, and trace each to the requirement's description, a criterion or an approved constraint.
+  violation it would catch, and trace each to a criterion of the requirement, a rule its accepted Description states or
+  an approved constraint.
 - **Every classification the same way.** Evidence cites a requirement by its ID whatever its classification, an
   operations expectation included, and every rule here applies to it.
 - **Distinct observations, not permutations.** Choose the cases that show different outcomes. Don't add counts, error

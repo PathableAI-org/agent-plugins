@@ -24,13 +24,7 @@ serves:
 
 ## Description
 
-For a booking request that does not result in a booking, an operator can tell which one of the following caused it:
-
-- a refusal because a valid slot is taken;
-- a refusal because the slot is not valid, whether or not it is also taken;
-- any other cause.
-
-An operator can tell how many booking requests ended in each of these causes, for each room, over a period they choose.
+An operator who supports the app's teams relies on knowing why booking requests fail, and how often.
 
 ## Rationale
 
@@ -72,9 +66,7 @@ area: Deployment
 
 ## Description
 
-An operator can return every production service to the release that it was running when the latest deploy to production
-started, within the rollback time of starting the rollback and with no code change. An operator can tell which release
-each production service is running.
+The people who deploy and support the app rely on a fast way back from a bad release, and on knowing what is running.
 
 ## Rationale
 
@@ -84,7 +76,8 @@ is not a fast fix, and an operator who cannot see which release is running canno
 ## Acceptance criteria
 
 1. An operator can return every production service to the release that it was running when the latest deploy to
-   production started, within the rollback time of starting the rollback and using only the release pipeline.
+   production started, within the rollback time of starting the rollback, using only the release pipeline and with no
+   code change.
 2. No migration has to be reversed for a rollback: every released schema serves the release it ships with and the release
    that this one replaces.
 3. An operator can tell which release each production service is running.
