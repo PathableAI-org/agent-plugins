@@ -38,10 +38,6 @@ Members see a refusal either way, but the fixes differ. Many taken-slot refusals
 another room; a rise in the other causes can mean that the system is broken. An operator who sees only "refused" cannot
 tell a busy room from an outage.
 
-## Sources
-
-- Internal product decision, booking scope, 2026-11-30.
-
 ## Acceptance criteria
 
 1. For every booking request that does not result in a booking, an operator can tell which one of the following caused
@@ -84,10 +80,6 @@ each production service is running.
 
 A bad release needs a faster fix than a forward change through review and CI. A rollback that needs a schema reversal
 is not a fast fix, and an operator who cannot see which release is running cannot tell whether the rollback worked.
-
-## Sources
-
-- Internal decision, release process, 2026-12-01.
 
 ## Acceptance criteria
 

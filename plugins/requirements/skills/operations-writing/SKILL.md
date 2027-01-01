@@ -99,4 +99,3 @@ differs for an expectation:
 - [ ] **Signals.** No criterion names a signal, span, attribute, log field, metric, dashboard or tool. A criterion
       that does is a finding, not a question.
 - [ ] **Limits.** No criterion embeds a number; each limit is a named term with its value under Limits.
-- [ ] **Sources.** The section meets [Sources](format.md#sources), not the requirement rule.
