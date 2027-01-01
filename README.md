@@ -1,6 +1,6 @@
 # agent-plugins
 
-PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its own folder under `plugins/` and gets an entry in `.claude-plugin/marketplace.json`.
+PathAble's agent plugin marketplace (`pathable`). Each plugin lives under `plugins/` and has an entry in `.claude-plugin/marketplace.json`. For Claude, ChatGPT, and Codex setup for company context, see [Install the company context skill](#install-the-company-context-skill).
 
 | Plugin | What it gives agents |
 | --- | --- |
@@ -19,13 +19,51 @@ PathAble's Claude Code plugin marketplace (`pathable`). Each plugin lives in its
   (its tools, channels, formats and commands) and links here for the shared practice.
 - Shared skills tell agents to follow a repository's own guidance where it is more specific.
 
-## Install (personal claude.ai plan)
+## Install the company context skill
 
-1. Make sure the Notion connector is connected on your claude.ai account.
-2. On claude.ai, add this repo as a plugin marketplace (or upload the `plugins/pathable-context` folder),
-   then enable `pathable-context`. It syncs to cloud sessions, the desktop app and the CLI.
-3. From the CLI instead: `claude plugin marketplace add PathableAI-org/agent-plugins`
-   then `claude plugin install pathable-context@pathable`.
+`pathable-context` uses the Notion connection already available in the active session. On each surface, connect or
+enable the Notion app, plugin, or MCP server you use there, and check that its account can open
+“PathAble: context for agents” in the Pathable teamspace. Write access depends on that connection.
+
+### Claude
+
+In Claude Code, add the marketplace and install the plugin:
+
+```sh
+claude plugin marketplace add PathableAI-org/agent-plugins
+claude plugin install pathable-context@pathable
+```
+
+In claude.ai, add this repository as a plugin marketplace and enable `pathable-context` if your account offers plugin
+installation. Use the Notion connection available in that Claude session.
+
+### Codex CLI and ChatGPT desktop
+
+From a clone of this repository, run:
+
+```sh
+codex plugin marketplace add .
+codex plugin add pathable-context@pathable
+```
+
+In the ChatGPT desktop app, you can also open the clone as a project and use the `pathable` source in the Plugin
+Directory to install `pathable-context`. Use the Notion connection available in the active session, then select
+the skill from the composer. In the Codex CLI, type `$` and select the installed skill.
+
+### ChatGPT web
+
+- **Workspace with Skills enabled.** Open **Plugins → Skills → Add → Create with editor**. Copy the name, description,
+  and instructions from [the source skill](plugins/pathable-context/skills/pathable-context/SKILL.md). Install the
+  skill in your workspace and select it from the composer.
+- **ChatGPT Project.** Open **Project settings → Project instructions**. Copy the Markdown below the YAML frontmatter
+  from [the source skill](plugins/pathable-context/skills/pathable-context/SKILL.md) into the PathAble Project
+  instructions, keeping the existing project instructions. Use the connected Notion app in that Project's chats.
+  Refresh the copied instructions when the skill changes.
+
+In a fresh chat, ask the agent to open “PathAble: context for agents” from the Pathable teamspace and confirm which
+page it read. Try a substantial PathAble request and a mechanical edit in separate fresh chats. The skill calls
+for an entry-page read on the substantial request only. If the page is inaccessible, the agent asks for access or
+the relevant text.
 
 ## Enable in a repo
 
@@ -323,13 +361,13 @@ use the pathable-context skill. Keep facts about this repo in this repo.
 If Notion isn't reachable, say so and ask instead of guessing.
 ```
 
-And this to `AGENTS.md` (for Codex and other harnesses without the plugin):
+And this to `AGENTS.md` for Codex and other agents that read it:
 
 ```
-Company-wide context for PathAble lives in Notion: "PathAble: context for agents" in the Pathable teamspace.
-Read it before substantial work. Agents may write to "Company knowledge" and the Decision log directly, but only suggest
-changes to the core (entry page, principles). Never copy private Notion content into this repo
-without human approval. If Notion isn't reachable, say so and ask instead of guessing.
+Use the pathable-context skill before substantial PathAble work. If the skill is unavailable, open
+"PathAble: context for agents" in the Pathable Notion teamspace using the connection available in this session.
+Keep facts about this repo in this repo. If the entry page is inaccessible, say so and ask for the relevant guidance.
+Get human approval before copying private Notion content into this repo.
 ```
 
 Keep these pointers free of private details: repos may be public.

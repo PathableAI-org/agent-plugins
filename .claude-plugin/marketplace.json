@@ -11,7 +11,7 @@
     {
       "name": "pathable-context",
       "source": "./plugins/pathable-context",
-      "description": "Tells agents when to read PathAble's Notion entry page, how to choose project vs company memory, and how to propose (not make) edits."
+      "description": "Tells agents when to read PathAble's Notion entry page, how to choose project vs company memory, and how to contribute company knowledge."
     },
     {
       "name": "pathable-engineering",
