@@ -236,7 +236,7 @@ A picker must be considered in a cold area if the picker is in any of the follow
 ### Derive a term instead
 
 When one list appears in more than one rule, or one rule needs two lists, name the list with a derived rule and use
-the new term. The new term goes in the glossary.
+the new term. [Guardrails](SKILL.md#guardrails) says where the new term goes.
 
 - Before: A route must be flown by a senior crew if it is over water, at night, or into a mountain airport. A route
   must carry extra fuel if it is over water, at night, or into a mountain airport.
