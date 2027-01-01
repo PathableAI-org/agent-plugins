@@ -10,7 +10,9 @@ Company-wide knowledge for agents lives in Notion; project knowledge stays in ea
 **Entry page:** "PathAble: context for agents" in the Pathable teamspace
 https://app.notion.com/p/42d7cbd04b6d81289953e65f07940e63
 
-Read it with the Notion connector (`notion-fetch`, or search its title).
+Use the Notion connection available in this session. Open the entry page by URL when the connection accepts links.
+Otherwise, search for its exact title and verify it belongs to the Pathable teamspace before opening it. Use the page
+itself for context. A search result or preview does not count as reading the page.
 
 ## When to read the entry page
 
@@ -23,7 +25,8 @@ Read it whole, once per session, before you:
 
 Skip it for small mechanical tasks (a typo, a rename, an obvious test fix). Once you have read it, fetch only the linked pages the task needs, 5 fetches per question at most.
 
-If Notion isn't reachable, say so and ask. Don't guess company facts from memory or training data.
+If the session has no Notion access, the page is unavailable, or you only received a preview, say what you could not
+read and ask for access or the relevant excerpt. Don't guess company facts from memory or training data.
 
 ## Which source wins
 
@@ -46,7 +49,9 @@ When unsure, keep it in the project; promoting later is cheap.
 
 ## How to contribute
 
-Follow the entry page's "What agents may write" section, and tell the person what you wrote, with a link.
+Follow the entry page's "What agents may write" section. For an allowed write, use the connected Notion tool if it
+supports the action, and report what you wrote with a link after the tool confirms it. If the session cannot complete
+the write, give the person a draft and name its intended Notion destination.
 
 ## Hard boundaries
 
