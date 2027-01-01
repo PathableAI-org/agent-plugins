@@ -10,7 +10,7 @@ repository that does neither, the same files have no `classifications` field and
 keeps a spec. In a repository that keeps none, each criterion has a written-out ID in place of its list number
 ([Acceptance criteria without a spec](format.md#acceptance-criteria-without-a-spec)).
 
-Several contracts of this app use these terms, so its glossary defines them:
+More than one requirement, or a requirement and the spec, use these terms, so the app's glossary defines them:
 
 - **Slot:** a start time and an end time. The start is included and the end is not.
 - **Valid slot:** a slot that meets four validity conditions: it starts before it ends, it lasts at most 4 hours, it
@@ -98,8 +98,7 @@ team meets. Bookings that have started are the team's history.
    - the request is refused;
    - the booking that results is cancelled by the removal;
    - the booking that results stays as it was, because it had started by the time of the removal.
-5. At any moment, the holder of each active upcoming booking is a current member of the team that the booked room
-   belongs to.
+5. The holder of each active upcoming booking is a current member of the team that the booked room belongs to.
 
 ## Verification Plan
 
@@ -190,11 +189,11 @@ may see.
   without signing in.
 ````
 
-Points to notice: each Description names who relies on the contract and what they get, and every rule is in a criterion.
-Upcoming, entitled to cancel and a team's data are each defined in the one requirement that uses them. REQ-BOOK-002 has
-no Definitions section, because the glossary holds every term it uses. Criterion 3 of REQ-BOOK-002 and criterion 4 of
-REQ-BOOK-001 are outcomes a member would have to be told about before they changed, so they belong here. How the design
-guarantees them (one atomic step, the order of removal and cancellation) belongs in the spec. The waiver in REQ-BOOK-001
-records the person's reason; an agent never supplies one. None of the four has a Sources section: no architecture
-decision record, regulation or further reading is needed to read them, and the decisions behind them stay in the pull
-requests that merged them.
+Points to notice: each Description names who relies on the contract and what they get, and every obligation, condition
+and exception is in a criterion. Upcoming, entitled to cancel and a team's data are each defined in the one requirement
+that uses them. REQ-BOOK-002 has no Definitions section, because the glossary holds every term it uses. Criterion 3 of
+REQ-BOOK-002 and criterion 4 of REQ-BOOK-001 are outcomes a member would have to be told about before they changed, so
+they belong here. How the design guarantees them (one atomic step, the order of removal and cancellation) belongs in the
+spec. The waiver in REQ-BOOK-001 records the person's reason; an agent never supplies one. None of the four has a
+Sources section: no architecture decision record, regulation or further reading is needed to read them, and the
+decisions behind them stay in the pull requests that merged them.

@@ -38,10 +38,10 @@ blocking.
       path there (a scratch copy outside the repository, or an unstaged move) to the accepted file with the same ID
       under the requirement roots at `base`, and compare against that. Name each changed obligation, the dependents it
       affects, and evidence that cites the ID and may no longer hold (search the repository for the ID).
-- [ ] **Moved rules.** For each sentence that left the Description, name the criterion, definition or glossary entry
-      that now states each of its [rules](ids-and-lifecycle.md#rules-in-an-accepted-description). A rule that none of
-      them states, or that they state for fewer cases, is a question for the person, not a finding: quote the rule, and
-      say what is no longer promised.
+- [ ] **Moved rules.** For each sentence that left the Description, name the criterion, definition, limit or glossary
+      entry that now states each of its [rules](ids-and-lifecycle.md#rules-in-an-accepted-description). A rule that none
+      of them states, or that they state for fewer cases, is a question for the person, not a finding: quote the rule,
+      and say what is no longer promised.
 - [ ] **Verification Plan.** Only when the plan is [turned on](verification-plans.md). It names external evidence
       categories, claims and limits, or records a person's waiver. A requirement with neither is a finding.
 - [ ] **Waivers.** Only when the plan is turned on. A recorded human waiver of a plan is respected, not re-flagged. A
@@ -56,14 +56,14 @@ blocking.
 - [ ] **The whole contract.** The acceptance criteria state every obligation, condition and exception. One stated only
       in Sources, or only in a shared context document, is blocking: name the rule, and suggest the criterion that would
       state it. A definition or a limit is no obligation by itself, and needs no criterion of its own.
-- [ ] **Description.** It [states no rule](SKILL.md#sections). Report each obligation, condition or exception in it,
-      whether or not a criterion states it too: quote it, and name the criterion that states it, or suggest the one that
-      would. The finding is blocking when either of these holds, and otherwise advisory:
+- [ ] **Description.** It [states none of the contract](SKILL.md#sections). Report each obligation, condition or
+      exception in it, whether or not a criterion states it too: quote it, and name the criterion that states it, or
+      suggest the one that would. The finding is blocking when either of these holds, and otherwise advisory:
       - the change adds or rewords the sentence;
       - no criterion states the rule, and the repository [keeps no spec](../claim-coverage/SKILL.md#what-a-claim-is).
 - [ ] **Definitions.** A term or a limit that only this requirement uses is under Definitions, or in the section that a
-      classification adds for limits, and a term that several requirements use is in the glossary. One in the
-      Description is a finding, advisory when the change leaves its sentence as it was. A definition states no
+      classification adds for limits, and a term that another requirement or a spec uses too is in the glossary. One in
+      the Description is a finding, advisory when the change leaves its sentence as it was. A definition states no
       obligation.
 - [ ] **Criterion IDs.** Only when the repository keeps no spec. Each criterion has [an
       ID](ids-and-lifecycle.md#criterion-ids) of its own, written out. A criterion that is still the same promise keeps

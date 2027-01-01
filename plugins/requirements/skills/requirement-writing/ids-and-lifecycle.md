@@ -80,14 +80,19 @@ that is not being retired, or one in the retired folder.
 ## Rules in an accepted Description
 
 An accepted requirement may state rules in its Description. Each one is part of the contract until a change moves it,
-also when no criterion states it. A change moves each rule whose sentence it would otherwise reword, and may leave the
-others where they are. A change that moves any rule goes in this order:
+also when no criterion states it. A change to the requirement moves each of these, and may leave the others where
+they are:
+
+- a rule whose sentence the change would otherwise reword;
+- where the repository keeps no spec, a rule that no criterion states.
+
+A change that moves any rule goes in this order:
 
 1. **List** every obligation, condition, exception, definition and limit in the sentences that leave the Description,
    before you edit the file.
 2. **Give each one its result:**
-   - **moved,** with the criterion, definition or glossary entry that states it from now on. When that text covers fewer
-     cases or promises less, reword it or add a criterion first;
+   - **moved,** with the criterion, definition, limit or glossary entry that states it from now on. When that text
+     covers fewer cases or promises less, reword it or add a criterion first;
    - **dropped,** with the reason.
 3. **Stop for the person,** who approves the list, each rule moved and each one dropped. Dropping a rule changes what is
    promised, also when it looks like a repetition.

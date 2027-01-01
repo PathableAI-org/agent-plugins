@@ -68,6 +68,7 @@ the defaults:
 
 - `head`: `none`.
 - `files`: the new or changed requirement files, moved, retired and deleted ones included, or the scratch copies.
+- `task`: when a rule left a Description, the person's request and the list they approved, both word for word.
 
 Its findings carry an ID and a severity. Each question marked `for the person` under `escalation` goes to the person as
 written.

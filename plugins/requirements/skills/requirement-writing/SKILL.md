@@ -85,12 +85,12 @@ Each fact has one home, with or without a spec:
   shared context document.
 - **Description:** who relies on the contract and what they get, in one short paragraph and in terms as general as the
   title's. It promises nothing of its own: without it, the contract is the same. A sentence that says what happens in
-  some case states a rule, and so does one that gives a condition, an exception, a refusal, a restriction or a limit. A
-  rule goes in a criterion.
+  some case, or that gives a condition, an exception, a refusal or a restriction, belongs in a criterion instead, and a
+  definition or a limit where the next item says.
 - **Definitions:** a term or a limit that only this requirement uses. A criterion uses the term and does not repeat its
-  definition. A term that several requirements use goes in the repository's glossary, and a limit goes in the section
-  that a classification adds for limits, when there is one. A definition says what a term covers or what value a limit
-  has. What must happen then is an obligation.
+  definition. A term that another requirement or a spec uses too goes in the repository's glossary. A limit goes in the
+  section that a classification adds for limits, when there is one. A definition says what a term covers or what value a
+  limit has. What must happen then is an obligation.
 - **Criteria as claims:** where the repository keeps no spec ([What a claim
   is](../claim-coverage/SKILL.md#what-a-claim-is) in `claim-coverage` tells), tests protect the acceptance criteria
   themselves, and each one has a written-out [ID](ids-and-lifecycle.md#criterion-ids).
