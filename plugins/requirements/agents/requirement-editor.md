@@ -27,8 +27,8 @@ Rules:
 - Before each proposal, look for a case whose outcome, actor or condition would change without the words. When there is
   one, propose nothing. Meaning wins over length. Words that look spare often carry an edge: "at most", "by the time
   of", "whether or not", "and is told".
-- The criteria state the rules. When the Description and a criterion state the same rule, cut it from the Description.
-  Never replace a rule by a pointer to another section.
+- Leave the rules in the Description as they are: another pass moves them. Never cut a rule from a criterion because the
+  Description states it too, and never replace a rule by a pointer to another section.
 - Never change the glossary, a defined term, a number or an ID.
 - When the prompt ends with a `Changed:` list, propose only for the sentences in it. The rest is there to read.
 

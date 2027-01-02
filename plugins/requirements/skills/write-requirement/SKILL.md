@@ -45,9 +45,11 @@ put to the person, not answers.
      ambiguity, a failure policy, a scope or condition that the sources don't settle, a change to an established
      obligation, a criterion that nobody would have to be told about, as a design claim for a spec, and, when the
      planning file says who relies on each classification, a criterion that is in the [wrong
-     one](../requirement-writing/classifications.md#which-classification). Ask the question alone, without the drafts.
+     one](../requirement-writing/classifications.md#which-classification). A rule of an accepted Description that nothing
+     in the draft states is one of these too. Ask the question alone, without the drafts.
      Keep drafting what doesn't depend on the answer.
-   - **Keep for step 6** each new, renamed or removed term, and each rule that leaves a Description.
+   - **Keep for step 6** each new, renamed or removed term, and each rule that leaves a Description and is still stated
+     in full.
    - **Settle** editorial points yourself.
    - **Leave to the spec** a case the contract does not settle, when the answer changes nothing that someone was
      promised.
@@ -67,10 +69,10 @@ put to the person, not answers.
    When the person changes the wording, take the changed sentences through the passes as a small edit, then show the
    result.
 7. **Write.** Once the person has approved the drafts, bring the approved files from the scratch worktree to the branch:
-   one per contract, named by its ID, the glossary, the moves and the retirements. Then remove the worktree. Where the
-   repository keeps no spec and the planning file's `## Tests` section says how a pending claim is marked, also mark each
-   new criterion whose code is not built, as "Covered" in `claim-coverage` says. For a request to draft only, leave the
-   drafts in the scratch worktree and say where it is.
+   one per contract, named by its ID, the glossary, the moves and the retirements. Once they are there, remove the
+   worktree with `git worktree remove --force`. Where the repository keeps no spec and the planning file's `## Tests`
+   section says how a pending claim is marked, also mark each new criterion whose code is not built, as "Covered" in
+   `claim-coverage` says. For a request to draft only, leave the drafts in the scratch worktree and say where it is.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body lists each
    contract and its ID, each retired ID with its reason and any replacement IDs, each rule that left a Description with
    where it went or why it was dropped, each new, changed or removed glossary term, the decisions the person made, the
@@ -128,8 +130,7 @@ small edit, or after a later change, put `Changed:` under the text, with each ne
 Then the editor proposes only for those.
 
 Take a proposal when the promise stays the same. Meaning wins over length. Leave out a proposal that is longer than the
-words it replaces, or that adds something. When a cut takes a rule out of a Description, that rule goes on the list for
-step 6.
+words it replaces, or that adds something.
 
 ### The reader's text
 

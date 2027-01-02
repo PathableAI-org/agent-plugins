@@ -55,10 +55,9 @@ gives to another pass.
 
 ## Findings
 
-The categories are the five names above, and every finding is advisory. None needs the words `already there:`.
-
-Contract reports a sentence that has two readings, whatever causes them. With `subject`, no Contract pass runs beside
-you, so report one that a term causes yourself, with a case whose outcome differs.
+The categories are the five names above and **two-readings**, for the ones that the table gives to Terms, each with a
+case whose outcome differs. A `two-readings` finding that the change caused is blocking. Every other finding is
+advisory, and so is every one with `subject`. None needs the words `already there:`.
 
 Each finding quotes every sentence it is about, with its file, and gives the new wording of each. You only suggest: the
 person approves every new, renamed or removed term and every changed definition.

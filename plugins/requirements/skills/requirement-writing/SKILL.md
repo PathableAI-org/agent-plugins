@@ -131,8 +131,8 @@ Write each definition and each acceptance criterion with the `rule-writing` skil
 - **Acceptance criteria.** Every criterion is an outcome statement, whatever its shape. A criterion that needs a
   definition or a named limit uses its term.
 - **Checks.** A rule takes every check, and an outcome statement takes
-  [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement), apart from [the ones a
-  requirement leaves out](../rule-writing/SKILL.md#checks-for-a-requirement).
+  [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement). Neither takes [the
+  ones that a requirement leaves out](../rule-writing/SKILL.md#checks-for-a-requirement).
 - **An ability that is the promise.** "An operator can tell", "an operator can return" and any other ability promised to
   an operator keep their "can", because there the ability is the promise. The check against "can" (6) fits every other
   "can".
