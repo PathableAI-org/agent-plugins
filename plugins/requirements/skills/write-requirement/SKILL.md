@@ -48,7 +48,8 @@ put to the person, not answers.
      one](../requirement-writing/classifications.md#which-classification). So is a rule of an accepted Description that
      nothing in the draft states. Ask the question alone, without the drafts. Keep drafting what doesn't depend on the answer.
    - **Keep for step 6** each new, renamed or removed term, and each rule that leaves a Description and is still stated
-     in full.
+     in full. Step 6 is the stop that [Rules in an accepted
+     Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description) asks for.
    - **Settle** editorial points yourself.
    - **Leave to the spec** a case the contract does not settle, when the answer changes nothing that someone was
      promised.
@@ -56,6 +57,8 @@ put to the person, not answers.
 6. **Stop for the person.** They see the drafts once, when the passes are settled, and their approval is the last check.
    Show:
    - the final text of each requirement, and each one retired with its reason;
+   - each case in which the text promises more or less than the accepted one, a case that a new or changed definition
+     makes included;
    - each new, renamed or removed term, and each term whose definition changed. The person approves every one;
    - the list that [Rules in an accepted
      Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description) asks for, when a rule
@@ -109,10 +112,16 @@ different from the defaults:
 - `head`: `none`.
 - `files`: each file that the scratch worktree adds, changes, moves or deletes, as its path there.
 - `task`: the person's request and each answer they have given, word for word.
+- `since`: in the first round `none`; later, the tree of the text that this reviewer read last. Before each round, run
+  `git add -A` and then `git write-tree` in the scratch worktree, which prints that round's tree and commits nothing.
 
-Finish Contract before you start Terms. Fix what is clearly a slip, and sort every other finding as step 4 says. Each
-question marked `for the person` under `escalation` goes to them as written. Draft each term suggestion you take, and
-leave one that would change another requirement or a spec for step 6.
+Answer every finding of Contract before you start Terms; Contract reads the answers in the next round. Fix what is
+clearly a slip, and sort every other finding as step 4 says. Each question marked `for the person` under `escalation`
+goes to them as written.
+
+Draft each term suggestion you take. When one also changes another requirement or a spec, draft the part in this
+requirement and the glossary if every document still reads right without the rest. Leave the rest, or else all of it,
+for step 6. That counts as an answer.
 
 ### Normalize
 
@@ -122,14 +131,15 @@ names.
 ### Shorten
 
 Before the first Shorten, keep a second copy of each draft outside the worktree, the **full copy**. From then on the
-draft is the **short copy**. Every later change goes in both, except the editor's.
+draft is the **short copy**. Every later change goes in both, except the cuts: the editor's proposals that you take.
 
 Start a new `requirements:requirement-editor` with only the [reader's text](#the-readers-text) as its prompt. For a
 small edit, or after a later change, put `Changed:` under the text, with each new or changed sentence word for word.
 Then the editor proposes only for those.
 
-Take a proposal when the promise stays the same. Meaning wins over length. Leave out a proposal that is longer than the
-words it replaces, or that adds something.
+Take a proposal when the promise stays the same and the new wording passes the checks of Normalize, which the editor
+does not see. Meaning wins over length. Leave out a proposal that is longer than the words it replaces, or that adds
+something.
 
 ### The reader's text
 
@@ -138,19 +148,27 @@ The editor and the blind readers see only this:
 - the requirement's title and its sections, word for word, without the front matter, Sources, the Verification Plan and
   the open questions;
 - under the heading `Glossary`, the entry of each glossary term that the requirement uses, and of each term that those
-  entries use.
+  entries use, and no further.
 
 Add nothing: no path, no other requirement, and no word about the change or the review.
 
 ### When the drafts are settled
 
-Contract, Terms, Normalize and Shorten, those of them that run, make one round. When a reviewer has not seen the text as
-it now stands, start another round, with its `previous` findings and only the sentences that changed for Normalize and
-Shorten.
+Contract, Terms, Normalize and Shorten, those of them that run, make one round. What changed since a pass last ran
+decides whether it runs again:
 
-The rounds end when each reviewer that runs has read the short copy as it stands, has no blocking finding, and has every
-other finding fixed or answered with a reason. When a finding is still open after three rounds, put it to the person as
-a question, and go on with the answer.
+- **A sentence of a criterion, a definition or a glossary entry,** changed in any way but a cut: another round, with
+  Contract, and Normalize and Shorten for the changed sentences only. Terms too when a definition or a glossary entry
+  changed. A pass that the change doesn't run at all stays out.
+- **Anything else,** such as the Rationale or an open question: Contract alone.
+- **A cut, or a cut undone:** no pass. Read back checks the cuts.
+
+Give each reviewer its earlier findings in `previous`. The rounds end when no pass has to run again, no blocking finding
+is open, and every other finding is fixed or answered with a reason.
+
+After the third round, put each blocking finding that is open to the person as a question, one that the third round
+raised included. Draft the answers and run Contract once more, on them. What it still finds goes to the person too, and
+no further round starts.
 
 Then read back:
 
@@ -158,10 +176,13 @@ Then read back:
    one with the short copy, each as the [reader's text](#the-readers-text). Tell neither about the other.
 2. Compare the two lists by what each promises, not by its words or its place. Each entry of either list needs one in
    the other that holds for the same people, in the same cases and with the same outcome. Check each difference against
-   the text, since a reader may have missed a promise that is there.
-3. When a promise changed or is missing, undo the cut that caused it, and read the short copy back again with a new
-   reader. A cut that you reword instead goes through another round first. When the two copies can't be made to agree,
-   put the promise to the person.
+   the text, since a reader may have missed a promise that is there. An entry that only the short copy's list has under
+   `open` also points at a cut that made a promise doubtful.
+3. When a cut changed, lost or blurred a promise, undo it, read the short copy back with a new reader, and compare that
+   list with the one you have for the full copy.
+4. When the readers take the same words in two ways, no cut is the cause. Reword the sentence in both copies, run
+   another round, and read both back again with new readers. After the third round, put it to the person instead, as you
+   do a promise on which the two copies can't be made to agree.
 
 The drafts are settled when the lists agree. Nothing changes the wording after that but the person.
 
