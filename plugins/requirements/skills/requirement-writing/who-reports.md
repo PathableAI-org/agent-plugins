@@ -12,10 +12,10 @@ checklist](review-checklist.md) asks for it, and to nobody otherwise.
 | A gap, a conflict, or a scope, condition or failure outcome that is missing or unsettled | Contract |
 | A statement that nobody would have to be told about, or that states a mechanism | Contract |
 | An obligation, condition, exception, definition or limit in the Description, a copy of one in a criterion included | Contract |
-| A sentence with two readings, for a reason that no row below names | Contract |
+| A sentence with two readings that change an outcome, whatever causes them | Contract |
 | An idea that several sentences describe and that has no name | Terms |
 | Two names for one idea | Terms |
-| A word used against its definition, also when that gives a sentence two readings | Terms |
+| A word used against its definition, in a sentence with one reading | Terms |
 | A term in the wrong home: one that only one requirement uses in the glossary, or one that several use under Definitions | Terms |
 | A name that is used once or never | Terms |
 | A sentence that is not in the form its kind takes, or that fails a check of `rule-writing` and has one reading | Normalize |

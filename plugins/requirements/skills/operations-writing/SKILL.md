@@ -63,15 +63,13 @@ following one request through every service; that is legitimate, and the empty l
   names no violation.
 - **No test seams.** An expectation never names a test seam, as `pathable-engineering:plan-verification`'s
   `test-seams.md` reference defines it and says. An operator relies on production signals; a seam is not one.
-- **Limits.** A limit such as a rollback time follows
-  [Naming](../requirement-writing/SKILL.md#naming): used once, its value may stay in the criterion. Once it has a name,
-  its value goes under Limits.
+- **Limits.** [Naming](../requirement-writing/SKILL.md#naming) says when a limit such as a rollback time gets a name.
+  The value of a named limit goes under Limits, not under Definitions.
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
   diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement for the people the
   data is about.
 - **Wording.** Write each definition and each criterion as [requirement-writing's
-  Wording](../requirement-writing/SKILL.md#wording) says. A named limit is stated under Limits, not under
-  Definitions.
+  Wording](../requirement-writing/SKILL.md#wording) says.
 
 ## Sections
 

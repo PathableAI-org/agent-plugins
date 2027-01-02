@@ -100,8 +100,8 @@ Protects [What a claim is](../claim-coverage/SKILL.md#what-a-claim-is) and
 
 Protects [Sections](../requirement-writing/SKILL.md#sections) and the Description item of the review checklist in
 `requirement-writing`, its [Rules in an accepted
-Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description), and the impact step of
-`write-requirement`.
+Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description) and
+[Naming](../requirement-writing/SKILL.md#naming) there, and [the stop for the person](../write-requirement/SKILL.md#steps) in `write-requirement`.
 
 | ID | Question | Expected answer |
 | --- | --- | --- |

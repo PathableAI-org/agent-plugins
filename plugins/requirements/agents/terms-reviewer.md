@@ -55,10 +55,10 @@ gives to another pass.
 
 ## Findings
 
-The categories are the five names above. A finding is blocking when careful readers could take a sentence in two ways
-because of the term, with a case whose outcome differs. Every other one is advisory. `reviewer-request`'s rule for
-findings the change did not cause covers them all. With `subject: every active requirement`, every finding is advisory
-and none needs the words `already there:`.
+The categories are the five names above, and every finding is advisory. None needs the words `already there:`.
+
+Contract reports a sentence that has two readings, whatever causes them. With `subject`, no Contract pass runs beside
+you, so report one that a term causes yourself, with a case whose outcome differs.
 
 Each finding quotes every sentence it is about, with its file, and gives the new wording of each. You only suggest: the
 person approves every new, renamed or removed term and every changed definition.

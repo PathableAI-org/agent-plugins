@@ -61,7 +61,8 @@ under `docs/`. When neither the planning file nor `locations` says where your su
 
 - With a `head` SHA, take them from `git diff -M --name-status <base>...<head>`, with no path filter so that a move
   shows as a rename. Read each file as it is at `head`, never the lead's uncommitted work.
-- With `files`, take those files as they are on disk, wherever they are. `git diff -M --name-status
+- With `files`, take those files as they are on disk, wherever they are. When they are in another worktree of the
+  repository, work in that one, and read everything else there too. `git diff -M --name-status
   <base>` shows which were moved. When one neither exists nor is at `base`, reply with that and stop.
 - A moved file counts when its old or its new path is in your subject. A deleted file counts too: read it at `base`,
   and look for what its removal breaks.

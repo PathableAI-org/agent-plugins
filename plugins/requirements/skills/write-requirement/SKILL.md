@@ -23,25 +23,31 @@ put to the person, not answers.
    [ids-and-lifecycle](../requirement-writing/ids-and-lifecycle.md) says. Decide with the person whether this is still
    the same promise to the same people (same ID) or a different obligation (new ID).
 2. **Grill.** Run `grilling` for the kind `requirement`; it seeds the tree and parks each decision a requirement never
-   decides, such as a library or an interface, for its owner. Use `domain-modeling` for the words. Draft nothing from a
+   decides, such as a library or an interface, for its owner. Use `domain-modeling` for the words, with two
+   differences: [Naming](../requirement-writing/SKILL.md#naming) decides which numbers and conditions get a name, and no
+   glossary entry is written before step 3, whatever the planning file says about glossary writes. Draft nothing from a
    parked decision.
 3. **Draft.** Following `requirement-writing`, draft one contract per requirement, in the repository's template. When
    the planning file lists classifications, give the requirement its own, and follow the template, the extra fields and
    the writing guide they name. Ask the person which one only when that is not clear. State every obligation, condition
    and exception in a criterion, and where the repository keeps no spec, give each criterion its
    [ID](../requirement-writing/ids-and-lifecycle.md#criterion-ids). Don't ask for or record the history of a decision;
-   the pull request body holds the decisions the person makes. Write the drafts, and any new or changed glossary entry,
-   to a scratch folder outside the repository. The wording of an accepted requirement and of the glossary stays as it is
-   until step 7.
+   the pull request body holds the decisions the person makes. Work in a **scratch worktree**, made with
+   `git worktree add --detach <a folder outside the repository> <the tip of the default branch>`. Every draft, glossary
+   entry, move and retirement goes there, and nowhere else until step 7. Move a file with `git mv`, and stage a new one
+   with `git add -N`, so that a reviewer sees a move as a rename. Retire one as
+   [ids-and-lifecycle](../requirement-writing/ids-and-lifecycle.md#change-replace-or-retire) says: `git mv` to the
+   retired folder, or `git rm` when there is none.
 4. **Decide.** Apply [the boundary test](../requirement-writing/SKILL.md#the-boundary-test) to each criterion: name who
    would have to be told before it changed, and restate a criterion that states a mechanism as its outcome. Then sort
    each open question:
-   - **Ask the person now** about a conflict with an accepted requirement, a material ambiguity, a failure policy, or a
-     scope or condition that the sources don't settle. Keep drafting what doesn't depend on the answer.
-   - **Keep for step 6** a question whose recommended answer you can draft on, with that answer in the draft. These
-     include a criterion that nobody would have to be told about, as a design claim for a spec, and, when the planning
-     file says who relies on each classification, a criterion that is in the [wrong
-     one](../requirement-writing/classifications.md#which-classification).
+   - **Ask the person now** whatever decides what is promised: a conflict with an accepted requirement, a material
+     ambiguity, a failure policy, a scope or condition that the sources don't settle, a change to an established
+     obligation, a criterion that nobody would have to be told about, as a design claim for a spec, and, when the
+     planning file says who relies on each classification, a criterion that is in the [wrong
+     one](../requirement-writing/classifications.md#which-classification). Ask the question alone, without the drafts.
+     Keep drafting what doesn't depend on the answer.
+   - **Keep for step 6** each new, renamed or removed term, and each rule that leaves a Description.
    - **Settle** editorial points yourself.
    - **Leave to the spec** a case the contract does not settle, when the answer changes nothing that someone was
      promised.
@@ -55,24 +61,23 @@ put to the person, not answers.
      left a Description;
    - for a change to an accepted requirement, its effect on dependents, the requirements that serve it, its Verification
      Plan when it has one, the evidence that cites it, the tests that cite its criteria and other areas;
-   - each question kept for now, with the answer that the draft holds, each finding still open, and each term suggestion
-     that would change another requirement.
+   - each finding that you answered without a fix, with your reason, and each term suggestion that would change another
+     requirement or a spec.
 
    When the person changes the wording, take the changed sentences through the passes as a small edit, then show the
    result.
-7. **Write.** Once the person has approved the drafts, write the files: one per contract, named by its ID, and the
-   approved glossary entries. Move a file with `git mv`. Retire one as
-   [ids-and-lifecycle](../requirement-writing/ids-and-lifecycle.md#change-replace-or-retire) says: `git mv` to the
-   retired folder, or `git rm` when there is none. Where the repository keeps no spec and the planning file's `## Tests`
-   section says how a pending claim is marked, also mark each new criterion whose code is not built, as "Covered" in
-   `claim-coverage` says. For a request to draft only, leave the drafts in the scratch folder.
+7. **Write.** Once the person has approved the drafts, bring the approved files from the scratch worktree to the branch:
+   one per contract, named by its ID, the glossary, the moves and the retirements. Then remove the worktree. Where the
+   repository keeps no spec and the planning file's `## Tests` section says how a pending claim is marked, also mark each
+   new criterion whose code is not built, as "Covered" in `claim-coverage` says. For a request to draft only, leave the
+   drafts in the scratch worktree and say where it is.
 8. **Open the pull request.** Follow the repository's own branch, commit and pull request rules. The body lists each
    contract and its ID, each retired ID with its reason and any replacement IDs, each rule that left a Description with
    where it went or why it was dropped, each new, changed or removed glossary term, the decisions the person made, the
    evidence that may no longer hold, and open questions. Merging it is the acceptance.
 
 A request to create or change a requirement authorizes writing it at step 7. A request to discuss or draft authorizes
-only the scratch copy.
+only the scratch worktree.
 
 ## The passes
 
@@ -99,18 +104,14 @@ Which passes run:
 Start each reviewer as [running-reviewers](../reviewer-request/running-reviewers.md) says, with only these fields
 different from the defaults:
 
+- `base`: the commit that the scratch worktree was made from.
 - `head`: `none`.
-- `files`: the scratch copies, the glossary's included, and each file retired or moved.
+- `files`: each file that the scratch worktree adds, changes, moves or deletes, as its path there.
 - `task`: the person's request and each answer they have given, word for word.
 
-A retirement or a move changes no wording, so make it in the working tree before Contract, as step 7 says, and put the
-file back when the person does not approve it. Stage a new path with `git add -N`, so that the reviewer sees a move as a
-rename.
-
-Finish Contract before you start Terms. Fix what is clearly a slip. Anything else that changes behaviour, scope or a
-source is the person's: sort it as step 4 says, and so each question marked `for the person` under `escalation`, which
-they get as written. Draft each term suggestion you take, and leave one that would change another requirement for
-step 6.
+Finish Contract before you start Terms. Fix what is clearly a slip, and sort every other finding as step 4 says. Each
+question marked `for the person` under `escalation` goes to them as written. Draft each term suggestion you take, and
+leave one that would change another requirement or a spec for step 6.
 
 ### Normalize
 
@@ -119,15 +120,16 @@ names.
 
 ### Shorten
 
-Before the first Shorten, keep a second copy of each draft, the **full copy**. From then on the draft is the **short
-copy**. Every later change goes in both, except the editor's.
+Before the first Shorten, keep a second copy of each draft outside the worktree, the **full copy**. From then on the
+draft is the **short copy**. Every later change goes in both, except the editor's.
 
 Start a new `requirements:requirement-editor` with only the [reader's text](#the-readers-text) as its prompt. For a
 small edit, or after a later change, put `Changed:` under the text, with each new or changed sentence word for word.
 Then the editor proposes only for those.
 
 Take a proposal when the promise stays the same. Meaning wins over length. Leave out a proposal that is longer than the
-words it replaces, or that adds something.
+words it replaces, or that adds something. When a cut takes a rule out of a Description, that rule goes on the list for
+step 6.
 
 ### The reader's text
 
@@ -144,8 +146,11 @@ Add nothing: no path, no other requirement, and no word about the change or the 
 
 Contract, Terms, Normalize and Shorten, those of them that run, make one round. When a reviewer has not seen the text as
 it now stands, start another round, with its `previous` findings and only the sentences that changed for Normalize and
-Shorten. The rounds end when each reviewer that runs has read the short copy as it stands and has no finding that you
-would still fix, or after round three. Show the person each finding still open.
+Shorten.
+
+The rounds end when each reviewer that runs has read the short copy as it stands, has no blocking finding, and has every
+other finding fixed or answered with a reason. When a finding is still open after three rounds, put it to the person as
+a question, and go on with the answer.
 
 Then read back:
 
@@ -170,7 +175,9 @@ When the person asks to review the terms, with no requirement to write, run this
 1. Start `requirements:terms-reviewer` as [running-reviewers](../reviewer-request/running-reviewers.md) says, with
    `base` and `head` both the tip of the default branch and `subject: every active requirement`.
 2. Show the person its suggestions, each with the files it would change, and ask which ones they approve.
-3. Draft only the approved ones, and take each changed requirement through the passes as a small edit.
+3. Draft only the approved ones, in a scratch worktree as step 3 says, in every requirement and every spec that uses the
+   term. A change to a spec follows the repository's own rules for specs.
+4. Take each changed requirement through the passes as a small edit.
 
 Then go on from step 6, with one pull request.
 
@@ -178,8 +185,8 @@ Then go on from step 6, with one pull request.
 
 Stop and ask the person when:
 
-- a product decision is needed that the draft depends on (step 4);
-- the passes are settled, before any wording of an accepted requirement or the glossary changes (step 6);
+- a question decides what is promised, whoever raised it (step 4);
+- the passes are settled, before any file outside the scratch worktree changes (step 6);
 - the planning file is missing, or a source can't be reached and the draft depends on it.
 
 ## After the merge
