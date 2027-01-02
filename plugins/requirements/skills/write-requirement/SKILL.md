@@ -100,7 +100,7 @@ Which passes run:
 
 - **A new or rewritten requirement:** all five.
 - **A small edit,** which changes some sentences of an accepted requirement and leaves the rest: Contract, Shorten and
-  Read back, and Terms too when the edit adds or rewords a definition.
+  Read back, and Terms too when the edit changes a definition, a limit or a glossary entry.
 - **A retirement alone,** or a file that only moves: Contract.
 
 ### Contract and Terms
@@ -155,8 +155,8 @@ Add nothing: no path, no other requirement, and no word about the change or the 
 
 ### When the drafts are settled
 
-Contract, Terms, Normalize and Shorten, those of them that run, make one round. After a round, a pass runs again only
-for what it has not read:
+Contract, Terms, Normalize and Shorten, those of them that run, make one round. A pass that the kind of change leaves
+out stays out of every round. After a round, a pass runs again only for what it has not read:
 
 - **Contract:** any change but a cut, or your answer to one of its blocking findings.
 - **Terms:** a changed definition, limit or glossary entry, or your answer to one of its blocking findings.
@@ -167,8 +167,8 @@ closes it. The rounds end when no pass has to run again, no blocking finding is 
 or answered with a reason.
 
 When something is left after the third round, one last round closes it. First put each blocking finding that is open to
-the person as a question. Draft the answers, and give what changed to the passes as above. What a reviewer still finds
-then goes to the person too, and no further round starts.
+the person as a question. Draft the answers and normalize them before Contract reads them, then give what changed to the
+other passes as above. What a reviewer still finds then goes to the person too, and no further round starts.
 
 Then read back:
 
