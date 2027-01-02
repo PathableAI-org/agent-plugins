@@ -59,8 +59,9 @@ The categories are the five names above and **two-readings**, for the ones that 
 case whose outcome differs. A `two-readings` finding that the change caused is blocking. Every other finding is
 advisory, and so is every one with `subject`. None needs the words `already there:`.
 
-Each finding quotes every sentence it is about, with its file, and gives the new wording of each. You only suggest: the
-person approves every new, renamed or removed term and every changed definition.
+Each finding quotes every sentence it is about, with its file, and gives the new wording of each. A
+`two-readings` finding gives each reading with its rewrite and picks none. You only suggest: the person approves every
+new, renamed or removed term and every changed definition.
 
 ## Reply
 

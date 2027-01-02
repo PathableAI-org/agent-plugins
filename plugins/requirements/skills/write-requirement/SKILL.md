@@ -45,9 +45,8 @@ put to the person, not answers.
      ambiguity, a failure policy, a scope or condition that the sources don't settle, a change to an established
      obligation, a criterion that nobody would have to be told about, as a design claim for a spec, and, when the
      planning file says who relies on each classification, a criterion that is in the [wrong
-     one](../requirement-writing/classifications.md#which-classification). A rule of an accepted Description that nothing
-     in the draft states is one of these too. Ask the question alone, without the drafts.
-     Keep drafting what doesn't depend on the answer.
+     one](../requirement-writing/classifications.md#which-classification). So is a rule of an accepted Description that
+     nothing in the draft states. Ask the question alone, without the drafts. Keep drafting what doesn't depend on the answer.
    - **Keep for step 6** each new, renamed or removed term, and each rule that leaves a Description and is still stated
      in full.
    - **Settle** editorial points yourself.
