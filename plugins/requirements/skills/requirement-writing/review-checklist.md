@@ -1,7 +1,8 @@
 # Review checklist
 
 Read this before you send a requirement to review, and when you review one. Shared by the `requirement-writing` and
-`operations-writing` skills and the `requirements-reviewer` agent.
+`operations-writing` skills and the `requirements-reviewer` agent, which reports only what [who reports
+what](who-reports.md) gives to Contract.
 
 First read the `## Requirements` section of the planning file for its [classifications and options](classifications.md).
 An item about a choice the section leaves at its default does not apply: raise no finding, no question and no advice
@@ -52,7 +53,7 @@ blocking.
 - [ ] **Confidentiality.** No client or partner is named anywhere in the file, its links or its filename.
 - [ ] **No design.** No design detail or implementation is stated.
 - [ ] **Outcomes.** Consumer, conditions, and success and failure outcomes are stated; every criterion names a
-      meaningful violation.
+      meaningful violation. When the outcome differs in the case an exception names, a criterion covers that case.
 - [ ] **The whole contract.** The acceptance criteria state every obligation, condition and exception. One stated only
       in Sources, or only in a shared context document, is blocking: name the rule, and suggest the criterion that would
       state it. A definition or a limit is no obligation by itself, and needs no criterion of its own.
@@ -61,10 +62,8 @@ blocking.
       suggest the one that would. The finding is blocking when either of these holds, and otherwise advisory:
       - the change adds or rewords the sentence;
       - no criterion states the rule, and the repository [keeps no spec](../claim-coverage/SKILL.md#what-a-claim-is).
-- [ ] **Definitions.** A term or a limit that only this requirement uses is under Definitions, or in the section that a
-      classification adds for limits, and a term that another requirement or a spec uses too is in the glossary. One in
-      the Description is a finding, advisory when the change leaves its sentence as it was. A definition states no
-      obligation.
+- [ ] **Definitions.** No definition or named limit is in the Description. One there is a finding, advisory when the
+      change leaves its sentence as it was. A definition states no obligation.
 - [ ] **Criterion IDs.** Only when the repository keeps no spec. Each criterion has [an
       ID](ids-and-lifecycle.md#criterion-ids) of its own, written out. A criterion that is still the same promise keeps
       its ID, and no ID was used before for another one, a criterion that is gone included.
@@ -80,29 +79,18 @@ blocking.
 Missing implementation or evidence is not by itself a defect in a clear contract, and neither is a missing optional
 section.
 
-## Wording
+## Two readings
 
-Open `rule-writing`'s [checks](../rule-writing/pairs.md) on every review. Check each definition and each sentence of the
-acceptance criteria that the change adds or rewords, which is every one of them in a new contract. A sentence the change
-leaves as it was is not a wording finding. That limit holds for this part only.
+Check each definition and each sentence of the acceptance criteria that the change adds or rewords, which is every one
+of them in a new contract. A sentence the change leaves as it was is not a finding. That limit holds for this part only.
 
 Judge each sentence in its place, with the rest of the contract, the glossary and the contracts it depends on or serves.
 It has two readings when its words mean two things there and the outcome of some case differs between them. Name that
 case. A case that no sentence settles, or that is listed under Open questions, is a gap in the contract and not a second
 reading: judge it by the Outcomes item.
 
-- [ ] **Kind.** Each sentence is of a kind its section holds, as [Wording](SKILL.md#wording) says, and a rule uses one of
-      `rule-writing`'s sentence forms.
-- [ ] **Checks.** Each sentence passes every check that applies to its kind, and `rule-writing`'s
-      ["If" or "when"](../rule-writing/SKILL.md#if-or-when) and [Exceptions](../rule-writing/SKILL.md#exceptions). In a
-      criterion, each of these fails:
-      - a threshold value (21) or an unnamed condition (23) that is not a named term;
-      - several conditions (18) that are not listed under "the following" with a threshold (any, all, exactly one).
-- [ ] **Exceptions.** When the outcome differs in the case an exception names, a criterion covers that case.
+- [ ] **One reading.** No sentence has two readings. One that does is blocking. Give each reading with its rewrite, and
+      pick none.
 
-Report each failure by the check's name, with the sentence. Take the first severity that fits:
-
-1. **Blocking:** careful readers could take the sentence in two ways. Give each reading with its rewrite, and pick none.
-2. **A question for the person, not a finding:** the fix depends on what the person meant, or would widen the rule. Give
-   each option with its rewrite.
-3. **Advisory:** any other failure. Give a rewrite.
+Report nothing else about wording. The author puts each sentence through
+[Wording](SKILL.md#wording) before the review ends.

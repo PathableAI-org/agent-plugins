@@ -63,14 +63,15 @@ following one request through every service; that is legitimate, and the empty l
   names no violation.
 - **No test seams.** An expectation never names a test seam, as `pathable-engineering:plan-verification`'s
   `test-seams.md` reference defines it and says. An operator relies on production signals; a seam is not one.
-- **No numbers in criteria.** A limit such as a rollback time is a named term in the criterion, with its value under
-  Limits.
+- **Limits.** A limit such as a rollback time follows
+  [Naming](../requirement-writing/SKILL.md#naming): used once, its value may stay in the criterion. Once it has a name,
+  its value goes under Limits.
 - **Data rules stay narrow.** A data-protection rule in an expectation limits that operator tool only, such as "no
   diagnostic record of a denial carries an identity claim". A rule for every signal is a requirement for the people the
   data is about.
 - **Wording.** Write each definition and each criterion as [requirement-writing's
-  Wording](../requirement-writing/SKILL.md#wording) says. A limit that a criterion needs is stated under Limits, not
-  under Definitions.
+  Wording](../requirement-writing/SKILL.md#wording) says. A named limit is stated under Limits, not under
+  Definitions.
 
 ## Sections
 
@@ -98,4 +99,5 @@ differs for an expectation:
       violation.
 - [ ] **Signals.** No criterion names a signal, span, attribute, log field, metric, dashboard or tool. A criterion
       that does is a finding, not a question.
-- [ ] **Limits.** No criterion embeds a number; each limit is a named term with its value under Limits.
+- [ ] **Limits.** Each named limit has its value under Limits, and no criterion repeats that value. A number in a
+      criterion is no finding by itself.

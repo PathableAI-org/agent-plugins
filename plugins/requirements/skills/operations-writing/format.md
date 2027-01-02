@@ -33,9 +33,9 @@ The requirement sections apply, with these differences.
 | Section | Difference from a requirement |
 | --- | --- |
 | Description | Names the operator, on-call or developer who relies on it, not a user |
-| Definitions | Holds terms only: each limit goes under Limits |
+| Definitions | Holds terms only: each named limit goes under Limits |
 | Acceptance criteria | Operator outcomes: what they tell apart, see or do, with no signal names |
-| Limits | Optional. Each named value a criterion uses, such as "Rollback time: 15 minutes" |
+| Limits | Optional. The value of each named limit, such as "Rollback time: 15 minutes" |
 | Verification Plan | When it is on: the categories under [Verification](SKILL.md#verification) |
 
 Title, Rationale, Sources and Open questions are as for a requirement.

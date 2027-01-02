@@ -38,6 +38,12 @@ Every check in [pairs.md](pairs.md) applies to an outcome statement except these
 ["If" or "when"](#if-or-when), [Exceptions](#exceptions) and the list rules in [pairs.md](pairs.md#tabulation) apply
 too. A deadline in an outcome statement is a named period or time, as in the Deadline form, without "must".
 
+## Checks for a requirement
+
+In a requirement, neither a criterion nor a definition takes the checks for embedded thresholds (21) and embedded
+conditions (23), and a deadline may state its period without a name. "Naming" in `requirement-writing` says which
+numbers and conditions get one there. Every other document keeps both checks.
+
 ## Sentence forms
 
 Each rule has one rule keyword, "must" or "only". Each piece of advice has one advice keyword, "may" or "need not".
