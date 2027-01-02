@@ -100,12 +100,24 @@ Protects [What a claim is](../claim-coverage/SKILL.md#what-a-claim-is) and
 
 Protects [Sections](../requirement-writing/SKILL.md#sections) and the Description item of the review checklist in
 `requirement-writing`, its [Rules in an accepted
-Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description), and the impact step of
-`write-requirement`.
+Description](../requirement-writing/ids-and-lifecycle.md#rules-in-an-accepted-description) and
+[Naming](../requirement-writing/SKILL.md#naming) there, and [the stop for the person](../write-requirement/SKILL.md#steps) in `write-requirement`.
 
 | ID | Question | Expected answer |
 | --- | --- | --- |
 | F-38 | A repository keeps a spec. A change adds a sentence to the Description of a requirement. The sentence states an exception that the requirement's third acceptance criterion states too, in the same words. What does the `requirements-reviewer` report about the sentence, and does it block? | A blocking finding that quotes the exception and names the third criterion as the one that states it. |
 | F-39 | A repository keeps a spec. A change rewords one criterion of an accepted requirement. The Description, which the change leaves as it was, states a condition that another criterion states too. What does the `requirements-reviewer` report about the condition, and does it block? | An advisory finding that quotes the condition and names the criterion that states it. It does not block. |
 | F-40 | In `write-requirement`, the lead shortens the Description of an accepted requirement. One rule in it looks like a repetition, and the lead wants to leave it out. What has to happen before the lead writes the file? | The lead lists every rule that leaves the Description, with where each one moved or the reason it is dropped, this one included, and the person approves the list. |
-| F-41 | The planning file lists no classifications. One requirement, and no other, uses a limit of 3 bookings for each member. Where does the value of the limit go, and how does a criterion refer to it? | In the requirement's Definitions section. The criterion uses the limit's term and does not repeat the value. |
+| F-41 | The planning file lists no classifications. One criterion of one requirement, and nothing else, uses a limit of 3 bookings for each member. Does the limit need a name? And where does its value go once three criteria of that requirement use it under one name? | No: a value used once may stay in its criterion. Once it has a name, the value goes in the requirement's Definitions section, and the criteria use the name and do not repeat the value. |
+
+## The passes over a requirement
+
+Protects [The passes](../write-requirement/SKILL.md#the-passes) in `write-requirement`, and [who reports what about a
+requirement](../requirement-writing/who-reports.md) in `requirement-writing`.
+
+| ID | Question | Expected answer |
+| --- | --- | --- |
+| F-42 | In `write-requirement`, a change rewords one criterion of an accepted requirement and touches no definition. Which passes run, in order, and when does the person see the draft? | Contract, Shorten and Read back. The person sees the draft once, after the passes are settled, and before anything is written to the accepted requirement. |
+| F-43 | In `write-requirement`, the reader of the short copy lists no promise that the member is told the reason. The reader of the full copy does, and the sentence that said so was cut. What does the lead do before the person sees the draft? | It undoes the cut and reads the short copy back again with a new reader. It puts the promise to the person only when the two copies can't be made to agree. |
+| F-44 | The `requirements-reviewer` reads a new criterion that says "both" and states a number with no name. The sentence has only one reading. What does it report about the word and the number? | Nothing. The word is for the Normalize pass, which the author does, and a number needs no name just because a requirement states it. |
+| F-45 | In `write-requirement`, the second round ends with no open finding. The editor's two proposals in it, which the lead takes, are the only change since Contract and Terms last read the text. What runs next? | Read back, on the full copy and the short copy. No other pass runs again because of a cut. |

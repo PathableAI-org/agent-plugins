@@ -89,7 +89,7 @@ they are:
 A change that moves any rule goes in this order:
 
 1. **List** every obligation, condition, exception, definition and limit in the sentences that leave the Description,
-   before you edit the file.
+   before you edit the accepted file. A draft in a scratch worktree, as `write-requirement` makes, is not that file.
 2. **Give each one its result:**
    - **moved,** with the criterion, definition, limit or glossary entry that states it from now on. When that text
      covers fewer cases or promises less, reword it or add a criterion first;

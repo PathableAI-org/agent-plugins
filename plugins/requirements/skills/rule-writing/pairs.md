@@ -2,7 +2,8 @@
 
 Read when writing, checking or fixing a sentence with `rule-writing`. Shared by the `rule-writing`,
 `requirement-writing` and `formal-specs:spec-writing` skills. [SKILL.md](SKILL.md#checks-for-an-outcome-statement) says
-which checks an outcome statement takes.
+which checks an outcome statement takes, and [which ones a requirement leaves
+out](SKILL.md#checks-for-a-requirement).
 
 One pair per check. Each check has a name to cite in a review and the question to ask when the fix depends on what
 the person meant.

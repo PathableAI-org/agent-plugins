@@ -6,10 +6,11 @@ user-invocable: false
 
 # Request and reply of the requirements and formal-specs reviewers
 
-Shared by the agents `requirements-reviewer`, `acceptance-reviewer`, `test-reviewer` and `claim-breaker` of this plugin
-and `spec-reviewer`, `translation-reviewer`, `coverage-reviewer` and `spec-checker` of `formal-specs`, which follow it.
-Whoever starts one outside the `orchestrate` loop reads [running-reviewers](running-reviewers.md), which no agent needs.
-The loop starts the same agents as repository reviewers, with the request it sends every reviewer.
+Shared by the agents `requirements-reviewer`, `terms-reviewer`, `acceptance-reviewer`, `test-reviewer` and
+`claim-breaker` of this plugin and `spec-reviewer`, `translation-reviewer`, `coverage-reviewer` and `spec-checker` of
+`formal-specs`, which follow it. Whoever starts one outside the `orchestrate` loop reads
+[running-reviewers](running-reviewers.md), which no agent needs. The loop starts the same agents, `terms-reviewer`
+apart, as repository reviewers, with the request it sends every reviewer.
 
 "You" below is the agent. `pathable-engineering:role-common` applies too: its input rules, boundaries, findings format
 and core marker. Your own file names your subject, the planning file sections you read, your finding prefix, when a
@@ -28,7 +29,7 @@ since: <none; in a later round, the SHA you reviewed last>
 task: <the issue the person passed, as a task file's path, an issue URL or the person's text; or none>
 files: <none; with `head: none`, the files to review as they are on disk, committed or not, as paths, scratch copies included>
 locations: <the roots, ID format, classifications, template, glossary and check commands the person gave because the planning file does not say; or none>
-subject: <none; or the IDs to judge in place of the changed files>
+subject: <none; or what to judge in place of the changed files: IDs, or other words your own file accepts>
 stated-claims: <none; or claims in words, each with the tests meant to protect it>
 ```
 
@@ -36,9 +37,9 @@ stated-claims: <none; or claims in words, each with the tests meant to protect i
 - `files` and `head: none` come together. When only one of them is there, reply with that and stop.
 - `task` never changes what you look for or how you judge it. Read it only when you are about to put a question to the
   person, and drop the question when the task already records its answer.
-- `subject` holds what to judge whether or not the change touches it. Your own file says which IDs you accept. Leave
-  the others, and find the files of yours yourself, as they are at `head`, or on disk with `files`. `base` and `head`
-  may then be the same commit. The changed files only decide severity.
+- `subject` holds what to judge whether or not the change touches it. Your own file says which IDs or words you accept.
+  Leave the others, and find the files of yours yourself, as they are at `head`, or on disk with `files`. `base` and
+  `head` may then be the same commit. The changed files only decide severity.
 - Only `test-reviewer` and `claim-breaker` take `stated-claims`. When it is not `none`, they read [stated
   claims](stated-claims.md) first: its form, and how to judge one.
 - `locations` fills in only what the planning file does not say. Where the two differ, the planning file wins.
@@ -60,7 +61,8 @@ under `docs/`. When neither the planning file nor `locations` says where your su
 
 - With a `head` SHA, take them from `git diff -M --name-status <base>...<head>`, with no path filter so that a move
   shows as a rename. Read each file as it is at `head`, never the lead's uncommitted work.
-- With `files`, take those files as they are on disk, wherever they are. `git diff -M --name-status
+- With `files`, take those files as they are on disk, wherever they are. When they are in another worktree of the
+  repository, work in that one, and read everything else there too. `git diff -M --name-status
   <base>` shows which were moved. When one neither exists nor is at `base`, reply with that and stop.
 - A moved file counts when its old or its new path is in your subject. A deleted file counts too: read it at `base`,
   and look for what its removal breaks.

@@ -1,8 +1,8 @@
 {
   "name": "requirements",
   "displayName": "Requirements and tests",
-  "description": "Durable requirements for everyone who relies on a system, the people who run and change it included, in the classifications each repository chooses or in none, and the tests that protect what was promised. Includes the write-requirement workflow, style guides, rules for evidence outside the automated tests that cites a requirement, how tests protect and cite claims, which are a spec's claims or, without a spec, the requirements' acceptance criteria, with a skill each for Vitest, Cucumber and TypeScript types, a skill that assesses whether the tests protect those claims, sentence patterns for rules, and clean-context reviewers of requirements, evidence and tests, with an agent that tries to break a claim while its tests pass.",
-  "version": "0.9.0",
+  "description": "Durable requirements for everyone who relies on a system, the people who run and change it included, in the classifications each repository chooses or in none, and the tests that protect what was promised. Includes the write-requirement workflow, which reviews a requirement in separate passes that end by shortening it, style guides, rules for evidence outside the automated tests that cites a requirement, how tests protect and cite claims, which are a spec's claims or, without a spec, the requirements' acceptance criteria, with a skill each for Vitest, Cucumber and TypeScript types, a skill that assesses whether the tests protect those claims, sentence patterns for rules, and clean-context reviewers of requirements, their terms, evidence and tests, with an agent that tries to break a claim while its tests pass.",
+  "version": "0.10.0",
   "author": {
     "name": "PathAble"
   },

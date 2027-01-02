@@ -87,10 +87,10 @@ Each fact has one home, with or without a spec:
   title's. It promises nothing of its own: without it, the contract is the same. A sentence that says what happens in
   some case, or that gives a condition, an exception, a refusal or a restriction, belongs in a criterion instead, and a
   definition or a limit where the next item says.
-- **Definitions:** a term or a limit that only this requirement uses. A criterion uses the term and does not repeat its
-  definition. A term that another requirement or a spec uses too goes in the repository's glossary. A limit goes in the
-  section that a classification adds for limits, when there is one. A definition says what a term covers or what value a
-  limit has. What must happen then is an obligation.
+- **Definitions:** a named term or limit that only this requirement uses ([Naming](#naming) says what gets a name). A
+  criterion uses the term and does not repeat its definition. A term that another requirement or a spec uses too goes in
+  the repository's glossary. A limit goes in the section that a classification adds for limits, when there is one. A
+  definition says what a term covers or what value a limit has. What must happen then is an obligation.
 - **Criteria as claims:** where the repository keeps no spec ([What a claim
   is](../claim-coverage/SKILL.md#what-a-claim-is) in `claim-coverage` tells), tests protect the acceptance criteria
   themselves, and each one has a written-out [ID](ids-and-lifecycle.md#criterion-ids).
@@ -129,13 +129,24 @@ Write each definition and each acceptance criterion with the `rule-writing` skil
 - **Description.** Plain sentences that state neither ([Sections](#sections)).
 - **Definitions.** Each one is a rule and uses one of the sentence forms.
 - **Acceptance criteria.** Every criterion is an outcome statement, whatever its shape. A criterion that needs a
-  definition or a limit uses its term.
+  definition or a named limit uses its term.
 - **Checks.** A rule takes every check, and an outcome statement takes
-  [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement).
+  [the checks that skill lists for it](../rule-writing/SKILL.md#checks-for-an-outcome-statement). Neither takes [the
+  ones that a requirement leaves out](../rule-writing/SKILL.md#checks-for-a-requirement).
 - **An ability that is the promise.** "An operator can tell", "an operator can return" and any other ability promised to
   an operator keep their "can", because there the ability is the promise. The check against "can" (6) fits every other
   "can".
 - **Exceptions.** When the outcome differs in the case an exception names, a criterion covers that case.
+
+## Naming
+
+A requirement may state a number or a condition without naming it. Only these give one a name:
+
+- several sentences use it, in this requirement or in others;
+- the sentence is clearer with the name than without it.
+
+Otherwise the value or the condition stays in its sentence. One idea has one name, and a word keeps the meaning that its
+definition gives it. A person approves each new, renamed or removed glossary term, and each changed definition.
 
 ## Changing a requirement
 
@@ -156,4 +167,5 @@ skill covers writing and judging evidence that cites a requirement. Automated te
 ## Review checklist
 
 [review-checklist.md](review-checklist.md) holds every check a requirement must pass. Work through it before you send a
-requirement to review, and when you review one.
+requirement to review, and when you review one. [who-reports.md](who-reports.md) says which review reports each kind of
+finding.
