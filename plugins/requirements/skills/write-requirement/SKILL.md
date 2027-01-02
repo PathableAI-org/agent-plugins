@@ -112,16 +112,17 @@ different from the defaults:
 - `head`: `none`.
 - `files`: each file that the scratch worktree adds, changes, moves or deletes, as its path there.
 - `task`: the person's request and each answer they have given, word for word.
-- `since`: in the first round `none`; later, the tree of the text that this reviewer read last. Before each round, run
-  `git add -A` and then `git write-tree` in the scratch worktree, which prints that round's tree and commits nothing.
+- `since`: the first time `none`; later, the tree that this reviewer read last. Just before you start a reviewer, run
+  `git add -A` and then `git write-tree` in the scratch worktree: it prints the tree that the reviewer will read, and
+  commits nothing.
+- `previous`: that reviewer's own earlier findings, each with your answer.
 
 Answer every finding of Contract before you start Terms; Contract reads the answers in the next round. Fix what is
 clearly a slip, and sort every other finding as step 4 says. Each question marked `for the person` under `escalation`
 goes to them as written.
 
-Draft each term suggestion you take. When one also changes another requirement or a spec, draft the part in this
-requirement and the glossary if every document still reads right without the rest. Leave the rest, or else all of it,
-for step 6. That counts as an answer.
+Draft each term suggestion you take. Leave one that would change another requirement or a spec for step 6, whole. That
+counts as an answer.
 
 ### Normalize
 
@@ -154,21 +155,20 @@ Add nothing: no path, no other requirement, and no word about the change or the 
 
 ### When the drafts are settled
 
-Contract, Terms, Normalize and Shorten, those of them that run, make one round. What changed since a pass last ran
-decides whether it runs again:
+Contract, Terms, Normalize and Shorten, those of them that run, make one round. After a round, a pass runs again only
+for what it has not read:
 
-- **A sentence of a criterion, a definition or a glossary entry,** changed in any way but a cut: another round, with
-  Contract, and Normalize and Shorten for the changed sentences only. Terms too when a definition or a glossary entry
-  changed. A pass that the change doesn't run at all stays out.
-- **Anything else,** such as the Rationale or an open question: Contract alone.
-- **A cut, or a cut undone:** no pass. Read back checks the cuts.
+- **Contract:** any change but a cut, or your answer to one of its blocking findings.
+- **Terms:** a changed definition, limit or glossary entry, or your answer to one of its blocking findings.
+- **Normalize and Shorten:** each sentence of the [reader's text](#the-readers-text) that changed in any way but a cut.
 
-Give each reviewer its earlier findings in `previous`. The rounds end when no pass has to run again, no blocking finding
-is open, and every other finding is fixed or answered with a reason.
+A cut, or a cut undone, starts no pass: Read back checks the cuts. Only the reviewer that raised a blocking finding
+closes it. The rounds end when no pass has to run again, no blocking finding is open, and every other finding is fixed
+or answered with a reason.
 
-After the third round, put each blocking finding that is open to the person as a question, one that the third round
-raised included. Draft the answers and run Contract once more, on them. What it still finds goes to the person too, and
-no further round starts.
+When something is left after the third round, one last round closes it. First put each blocking finding that is open to
+the person as a question. Draft the answers, and give what changed to the passes as above. What a reviewer still finds
+then goes to the person too, and no further round starts.
 
 Then read back:
 
@@ -181,8 +181,8 @@ Then read back:
 3. When a cut changed, lost or blurred a promise, undo it, read the short copy back with a new reader, and compare that
    list with the one you have for the full copy.
 4. When the readers take the same words in two ways, no cut is the cause. Reword the sentence in both copies, run
-   another round, and read both back again with new readers. After the third round, put it to the person instead, as you
-   do a promise on which the two copies can't be made to agree.
+   another round, and read both back again with new readers. When no further round may start, put it to the person
+   instead, as you do a promise on which the two copies can't be made to agree.
 
 The drafts are settled when the lists agree. Nothing changes the wording after that but the person.
 

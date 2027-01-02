@@ -38,7 +38,9 @@ blocking.
 - [ ] **Changes to accepted requirements.** Diff each file against its old path at `base`. Match a file that has no old
       path there (a scratch copy outside the repository, or an unstaged move) to the accepted file with the same ID
       under the requirement roots at `base`, and compare against that. Name each changed obligation, the dependents it
-      affects, and evidence that cites the ID and may no longer hold (search the repository for the ID).
+      affects, and evidence that cites the ID and may no longer hold (search the repository for the ID). Look sentence by
+      sentence for a case in which the new text, read with its definitions, promises more or less than the accepted one.
+      Each such case that no answer in `task` chose is a question for the person, not a finding.
 - [ ] **Moved rules.** For each sentence that left the Description, name the criterion, definition, limit or glossary
       entry that now states each of its [rules](ids-and-lifecycle.md#rules-in-an-accepted-description). A rule that none
       of them states, or that they state for fewer cases, is a question for the person, not a finding: quote the rule,
